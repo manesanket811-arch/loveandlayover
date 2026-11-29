@@ -24,6 +24,7 @@
       "title": "Life in Singapore as an Indian",
       "intro": "Money, tax, healthcare, schools, groceries and the rules, everything for settling in.",
       "posts": [
+        "/blog/singapore-public-holidays-2027.html",
         "/blog/living-in-singapore-as-an-indian.html",
         "/blog/send-money-from-singapore-to-india.html",
         "/blog/nri-guide-for-indians-in-singapore.html",
@@ -652,6 +653,16 @@
       ],
       "title": "Chinese New Year in Singapore 2027",
       "desc": "Dates, public holidays, the Chinatown light-up, River Hongbao, Chingay and what closes.",
+      "date": "Nov 2026"
+    },
+    "/blog/singapore-public-holidays-2027.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "ArtScience Museum and the Marina Bay skyline, Singapore",
+      "chips": [
+        "Planning"
+      ],
+      "title": "Singapore Public Holidays 2027",
+      "desc": "All 11 holidays with dates and days, the 5 long weekends and leave hacks.",
       "date": "Nov 2026"
     }
   },
