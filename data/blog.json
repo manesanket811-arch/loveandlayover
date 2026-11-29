@@ -41,6 +41,7 @@
       "title": "Singapore travel guides",
       "intro": "Itineraries, food, costs and tips for a trip to the city we call home.",
       "posts": [
+        "/blog/chinese-new-year-singapore-2027.html",
         "/blog/singapore-first-timer-guide.html",
         "/blog/places-to-visit-in-singapore.html",
         "/blog/singapore-5-day-itinerary.html",
@@ -641,6 +642,16 @@
       "title": "Bintan Trip from Singapore: Our 2-Day Guide",
       "desc": "Ferry, visa for Indians, Lagoi stay, local taxi, places and total cost.",
       "meta": "9 min read",
+      "date": "Nov 2026"
+    },
+    "/blog/chinese-new-year-singapore-2027.html": {
+      "img": "/images/destinations/thumbs/chinatown-cny-hero.webp",
+      "alt": "Pagoda Street in Chinatown, Singapore, with festive decorations",
+      "chips": [
+        "Events"
+      ],
+      "title": "Chinese New Year in Singapore 2027",
+      "desc": "Dates, public holidays, the Chinatown light-up, River Hongbao, Chingay and what closes.",
       "date": "Nov 2026"
     }
   },

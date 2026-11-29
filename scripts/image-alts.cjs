@@ -29,6 +29,7 @@ const PHOTOS = {
   'india-food': 'A spicy anda (egg) curry',
   'indonesia-hero': 'Mount Bromo volcano at sunrise in Java, Indonesia',
   'bintan-hero': 'Crystal Pavilion at Plaza Lagoi, Bintan',
+  'chinatown-cny-hero': 'Pagoda Street in Chinatown, Singapore, with festive decorations',
   'indonesia-food': 'Indonesian gado-gado with peanut sauce',
   'italy-hero': 'The Colosseum in Rome',
   'italy-food': 'A vegetarian pizza',

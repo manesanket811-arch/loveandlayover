@@ -646,5 +646,13 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "query": "intitle:\"Lagoi Bintan\""
+  },
+  "chinatown-cny-hero": {
+    "title": "Pagoda Street Chinatown Singapore.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pagoda_Street_Chinatown_Singapore.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Chinatown Singapore\" incategory:Quality_images"
   }
 }
