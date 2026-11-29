@@ -171,7 +171,7 @@ ${footer()}
 
 <script type="application/json" id="tf-data">${JSON.stringify(dests).replace(/</g, '\\u003c')}</script>
 ${SCRIPT}
-<script src="/js/trip-finder.js" defer></script>
+<script src="/js/trip-finder.js?v=2" defer></script>
 </body>
 </html>
 `;

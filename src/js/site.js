@@ -253,7 +253,83 @@
     img.addEventListener('error', done, { once: true });
   });
 
+  // "Updated today" / "Today" on fresh news (Singapore time), with a live dot
+  (function () {
+    var sg = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    var yd = new Date(Date.now() + 8 * 3600e3 - 864e5).toISOString().slice(0, 10);
+    [].forEach.call(document.querySelectorAll('.nitem time[datetime], .nlead time[datetime], .hn time[datetime], .brief-head time[datetime]'), function (t) {
+      var d = t.getAttribute('datetime').slice(0, 10), upd = /^Updated/i.test(t.textContent.trim());
+      if (d === sg) { t.textContent = upd ? 'Updated today' : 'Today'; t.classList.add('fresh'); }
+      else if (d === yd) t.textContent = upd ? 'Updated yesterday' : 'Yesterday';
+    });
+  })();
+
   if (reduce) return;
+
+  // Number tweening: animates every number inside a piece of text (keeps commas, decimals, ranges)
+  var NUM = /\d[\d,]*(?:\.\d+)?/g;
+  var tween = function (el, fromText, toText, ms) {
+    var to = toText.match(NUM) || [], from = (fromText.match(NUM) || []).map(function (n) { return parseFloat(n.replace(/,/g, '')); });
+    if (!to.length) { el.textContent = toText; return; }
+    var ends = to.map(function (n) { return { v: parseFloat(n.replace(/,/g, '')), dec: (n.split('.')[1] || '').length, comma: n.indexOf(',') > -1 }; });
+    var t0 = performance.now(); el.classList.add('m-roll'); el._rolling = true;
+    (function step(t) {
+      var k = Math.min((t - t0) / ms, 1), e = 1 - Math.pow(1 - k, 3), i = 0;
+      el.textContent = k < 1 ? toText.replace(NUM, function () {
+        var end = ends[i], start = from[i] != null ? from[i] : 0; i++;
+        var v = start + (end.v - start) * e, s = end.dec ? v.toFixed(end.dec) : String(Math.round(v));
+        return end.comma ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+      }) : toText;
+      if (k < 1) requestAnimationFrame(step); else el._rolling = false;
+    })(t0);
+  };
+
+  // Cost figures count up when they come into view
+  if ('IntersectionObserver' in window) {
+    var costs = [].filter.call(document.querySelectorAll('.cost-card b, .day-foot .cost'), function (el) { return /\d/.test(el.textContent); });
+    var kio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { kio.unobserve(en.target); var txt = en.target.textContent; tween(en.target, '', txt, 1100); } });
+    }, { threshold: 0.6 });
+    costs.forEach(function (el) { kio.observe(el); });
+  }
+
+  // Calculator results roll to their new value as you type
+  [].forEach.call(document.querySelectorAll('.r b.big, [data-roll]'), function (el) {
+    var last = el.textContent;
+    new MutationObserver(function () {
+      if (el._rolling) return;
+      var now = el.textContent;
+      if (now !== last && /\d/.test(now) && /\d/.test(last)) { var prev = last; last = now; tween(el, prev, now, 450); }
+      else last = now;
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  // Article and guide headers: slow zoom on the header photo
+  [].forEach.call(document.querySelectorAll('.post-hero'), function (h) {
+    if (!h.style.backgroundImage || h.querySelector('.ph-bg')) return;
+    var bg = document.createElement('div'); bg.className = 'ph-bg'; bg.setAttribute('aria-hidden', 'true');
+    bg.style.backgroundImage = h.style.backgroundImage;
+    h.insertBefore(bg, h.firstChild); h.classList.add('kb');
+  });
+
+  // Guide itineraries: timeline line draws down the days as you scroll
+  var tls = [].slice.call(document.querySelectorAll('.days'));
+  if (tls.length) {
+    tls.forEach(function (d) { d.classList.add('tl'); });
+    var tlTick = false;
+    var tlRun = function () {
+      var mark = window.innerHeight * 0.62;
+      tls.forEach(function (d) {
+        var r = d.getBoundingClientRect(); if (!r.height) return;
+        d.style.setProperty('--tl', Math.max(0, Math.min(1, (mark - r.top) / r.height)).toFixed(3));
+        [].forEach.call(d.children, function (day) { if (day.classList.contains('day')) day.classList.toggle('passed', day.getBoundingClientRect().top + 26 < mark); });
+      });
+      tlTick = false;
+    };
+    window.addEventListener('scroll', function () { if (!tlTick) { tlTick = true; requestAnimationFrame(tlRun); } }, { passive: true });
+    document.addEventListener('click', function (e) { if (e.target.closest('.plan-tabs')) setTimeout(tlRun, 60); });
+    tlRun();
+  }
 
   // Partner brands: turn a grid into two rows gliding in opposite directions
   // (homepage logo wall and the About page partner cards). Pauses on hover.
@@ -328,6 +404,27 @@
     });
     c.addEventListener('pointerleave', function () { c.classList.remove('tilting'); });
   });
+
+  // Video cards: a muted preview plays after hovering for a moment
+  var pvTimer = null, pvCard = null;
+  var stopPreview = function () { clearTimeout(pvTimer); if (pvCard) { var f = pvCard.querySelector('.vprev'); if (f) f.remove(); pvCard = null; } };
+  document.addEventListener('mouseover', function (e) {
+    var card = e.target.closest && e.target.closest('a.vcard');
+    if (card === pvCard) return;
+    stopPreview();
+    var m = card && card.getAttribute('href').match(/\/videos\/([\w-]{11})\.html/), th = card && card.querySelector('.vthumb');
+    if (!m || !th) return;
+    pvCard = card;
+    pvTimer = setTimeout(function () {
+      var f = document.createElement('iframe');
+      f.className = 'vprev'; f.title = 'Preview'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+      f.allow = 'autoplay; encrypted-media';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=' + m[1] + '&modestbranding=1&rel=0';
+      f.addEventListener('load', function () { setTimeout(function () { f.classList.add('on'); }, 500); });
+      th.appendChild(f);
+    }, 700);
+  });
+  document.addEventListener('mouseout', function (e) { if (pvCard && !pvCard.contains(e.relatedTarget)) stopPreview(); });
 
   // Main call-to-action buttons lean towards the cursor
   [].forEach.call(document.querySelectorAll('a.site-cta, .hero-cta .btn-primary, .btn-light'), function (b) {

@@ -30,7 +30,7 @@
   var WHO = { couple: 'couples', family: 'families', seniors: 'travelling with parents', friends: 'friends', solo: 'solo travellers' };
   var VIBE = { beach: 'beaches', city: 'cities & food', theme: 'theme parks', nature: 'nature', culture: 'culture', luxury: 'luxury' };
 
-  var ans = {}, step = 0, started = false;
+  var ans = {}, step = 0, started = false, lastPct = 0;
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var track = function (name, params) { if (window.gtag) window.gtag('event', name, params || {}); };
   var num = function (x) { return x >= 100000 ? (Math.round(x / 10000) / 10) + ' lakh' : Math.round(x / 1000) + 'k'; };
@@ -94,15 +94,33 @@
     var q = Q[step];
     var html = '<div class="tf-top"><span class="tf-step">Question ' + (step + 1) + ' of ' + Q.length + '</span>' +
       '<button type="button" class="tf-back"' + (step ? '' : ' hidden') + '>← Back</button></div>' +
-      '<div class="tf-bar" aria-hidden="true"><i style="width:' + Math.round(step / Q.length * 100) + '%"></i></div>' +
+      '<div class="tf-bar" aria-hidden="true"><i style="width:' + lastPct + '%"></i></div>' +
       '<div class="tf-q"><h2 tabindex="-1">' + esc(q.title) + '</h2>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '') +
       '<div class="tf-opts' + (q.months ? ' months' : '') + '">' + q.opts.map(function (o) {
         return '<button type="button" class="tf-opt" data-v="' + esc(o[0]) + '" aria-pressed="' + (ans[q.key] === o[0]) + '">' +
           (o[1] ? '<span class="e" aria-hidden="true">' + o[1] + '</span>' : '') + '<b>' + esc(o[2]) + '</b>' + (o[3] ? '<small>' + esc(o[3]) + '</small>' : '') + '</button>';
       }).join('') + '</div></div>';
     box.innerHTML = html;
+    // slide the progress bar from where it was to the new step
+    var pct = Math.round(step / Q.length * 100), bar = box.querySelector('.tf-bar i');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (bar) bar.style.width = pct + '%'; }); });
+    lastPct = pct;
     var h = box.querySelector('h2');
     if (started) h.focus({ preventScroll: true });
+  }
+
+  // A small burst of confetti when the results appear
+  function celebrate() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'); c.className = 'tf-confetti'; document.body.appendChild(c);
+    var x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, cols = ['#e8743b', '#b5561a', '#f2c14e', '#1a9b8e', '#0a1628', '#ef3340'];
+    var ps = []; for (var i = 0; i < 110; i++) ps.push({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function f(t) {
+      var k = (t - t0) / 1800; x.clearRect(0, 0, W, H);
+      ps.forEach(function (p) { p.vy += .32; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.globalAlpha = Math.max(0, 1 - k); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+      if (k < 1) requestAnimationFrame(f); else c.remove();
+    })(t0);
   }
 
   function renderResults(fromLink) {
@@ -135,6 +153,7 @@
       '<div class="tf-more"><h3>Also worth a look</h3><ul>' + rest.map(function (r) { return '<li><a href="/destinations/' + esc(r.d.s) + '.html" data-tf="more" data-d="' + esc(r.d.s) + '">' + esc(r.d.n) + '</a></li>'; }).join('') + '</ul></div>' +
       '<p class="tf-note">Costs are rough per-person estimates for a mid-range trip: return economy flights from a major Indian city, a hotel shared by two, food, transport and a few paid sights. Prices and visa rules change, so check before you book. Some links are affiliate links; we may earn a small commission at no extra cost to you.</p></div>';
     box.innerHTML = html;
+    if (!fromLink) celebrate();
     try { history.replaceState(null, '', shareUrl()); } catch (e) {}
     track('trip_finder_complete', { destination: top[0].d.s, who: ans.who, days: +ans.days, budget: +ans.budget, month: +ans.month, vibe: ans.vibe, visa: ans.visa, from_link: !!fromLink });
     var h = box.querySelector('h2'); h.setAttribute('tabindex', '-1');

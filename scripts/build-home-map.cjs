@@ -17,8 +17,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const STOPS = [
   { name: 'India', note: 'Where it all began', lon: 73.86, lat: 18.52, href: '/destinations/india.html', side: 'left' },
   { name: 'Singapore', note: 'Home now', lon: 103.82, lat: 1.35, href: '/destinations/singapore.html', side: 'below' },
-  { name: 'Genting Highlands', note: 'Malaysia', lon: 101.79, lat: 3.42, href: '/destinations/malaysia.html', side: 'upleft' },
-  { name: 'Bintan', note: 'Indonesia', lon: 104.45, lat: 1.05, href: '/blog/bintan-trip-from-singapore.html', side: 'right' },
+  { name: 'Malaysia', note: '', lon: 101.79, lat: 3.42, href: '/destinations/malaysia.html', side: 'upleft' },
+  { name: 'Indonesia', note: '', lon: 104.45, lat: 1.05, href: '/blog/bintan-trip-from-singapore.html', side: 'right' },
 ];
 // Route legs between stops (indexes into STOPS) and how much each arc bends
 const LEGS = [[0, 1, -0.3], [1, 2, -0.6], [1, 3, 0.6]];
@@ -41,7 +41,8 @@ const guides = fs.readdirSync(path.join(REPO, 'data', 'guides')).filter(f => f.e
 
 const labelAt = (s, [x, y]) => {
   const o = { left: [-14, 5, 'end'], right: [14, 6, 'start'], below: [-6, 28, 'end'], upleft: [-12, -14, 'end'] }[s.side];
-  return `<text x="${x + o[0]}" y="${y + o[1]}" text-anchor="${o[2]}"><tspan class="jm-name">${esc(s.name)}</tspan><tspan class="jm-note" x="${x + o[0]}" dy="15">${esc(s.note)}</tspan></text>`;
+  const note = s.note ? `<tspan class="jm-note" x="${x + o[0]}" dy="15">${esc(s.note)}</tspan>` : '';
+  return `<text x="${x + o[0]}" y="${y + o[1]}" text-anchor="${o[2]}"><tspan class="jm-name">${esc(s.name)}</tspan>${note}</text>`;
 };
 
 const svg = `<svg class="jm-svg" id="jmSvg" viewBox="0 0 ${MAP.width} ${MAP.height}" role="img" aria-labelledby="jmTitle jmDesc" data-full="0 0 ${MAP.width} ${MAP.height}" data-focus="175 150 600 380">
@@ -61,7 +62,7 @@ const svg = `<svg class="jm-svg" id="jmSvg" viewBox="0 0 ${MAP.width} ${MAP.heig
       <path id="jmFly" d="${legs[0]}" fill="none" stroke="none"/>
       <g class="jm-plane" aria-hidden="true"><path d="M-9 0 L6 -1.6 L9 0 L6 1.6 Z M-2 0 L-6 -7 L-3 -7 L3 0 L-3 7 L-6 7 Z M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z"/><animateMotion id="jmAnim" dur="2.2s" begin="indefinite" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"><mpath href="#jmFly"/></animateMotion></g>
       <g class="jm-stops">
-        ${STOPS.map((s, i) => `<a href="${s.href}" class="jm-stop" style="--s:${[0.2, 1.4, 2.4, 3.4][i]}s"><circle class="jm-ring" cx="${P[i][0]}" cy="${P[i][1]}" r="9"/><circle class="jm-dot" cx="${P[i][0]}" cy="${P[i][1]}" r="6.5"/>${labelAt(s, P[i])}<title>${esc(s.name)}: ${esc(s.note)}</title></a>`).join('\n        ')}
+        ${STOPS.map((s, i) => `<a href="${s.href}" class="jm-stop" style="--s:${[0.2, 1.4, 2.4, 3.4][i]}s"><circle class="jm-ring" cx="${P[i][0]}" cy="${P[i][1]}" r="9"/><circle class="jm-dot" cx="${P[i][0]}" cy="${P[i][1]}" r="6.5"/>${labelAt(s, P[i])}<title>${esc(s.name)}${s.note ? ': ' + esc(s.note) : ''}</title></a>`).join('\n        ')}
       </g>
     </svg>`;
 

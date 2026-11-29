@@ -219,3 +219,54 @@ img.m-fade.loaded { opacity: 1; }
 .lm-track .partner { flex: 0 0 340px; }
 @media (max-width: 560px) { .lm-track .partner { flex-basis: 280px; } }
 .logo-wall.is-marquee .logo-more { display: inline-block; margin-top: 16px; padding: 10px 16px; height: auto; border-radius: 12px; }
+
+/* ============================================================
+   Motion kit, Phase 3: page-by-page effects
+   ============================================================ */
+/* Article and guide headers: slow documentary-style zoom on the photo */
+.post-hero.kb > .ph-bg { position: absolute; inset: 0; z-index: 0; background: inherit; background-size: cover; background-position: center; animation: llKenBurns 24s ease-in-out infinite alternate; }
+.post-hero.kb::before { z-index: 1; }
+.post-hero.kb > :not(.ph-bg) { z-index: 2; }
+.post-hero.kb > .wrap { position: relative; }
+@keyframes llKenBurns { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.2%, -1%); } }
+
+/* Guide itineraries: a timeline that draws down the days as you scroll */
+.days.tl { position: relative; padding-left: 30px; }
+.days.tl::before, .days.tl::after { content: ''; position: absolute; left: 9px; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; }
+.days.tl::before { background: #ece3d6; }
+.days.tl::after { background: linear-gradient(#e8743b, #b5561a); transform-origin: top; transform: scaleY(var(--tl, 0)); transition: transform .15s linear; }
+.days.tl > .day { position: relative; }
+.days.tl > .day::before { content: ''; position: absolute; left: -27px; top: 26px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid #e3d6c4; z-index: 1; transition: border-color .3s ease, transform .3s ease, background .3s ease; }
+.days.tl > .day.passed::before { border-color: #b5561a; background: #b5561a; transform: scale(1.15); box-shadow: 0 0 0 5px rgba(232,116,59,.18); }
+@media (max-width: 560px) { .days.tl { padding-left: 22px; } .days.tl::before, .days.tl::after { left: 5px; } .days.tl > .day::before { left: -23px; } }
+
+/* "Updated today" badges with a live dot */
+time.fresh { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #dc2626; }
+time.fresh::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #dc2626; animation: llLive 1.6s infinite; }
+@keyframes llLive { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(220,38,38,0); } }
+
+/* News topic filter: stories glide back in when you switch topics */
+.nlist .nitem:not([hidden]), .nlead:not([hidden]) { animation: llPop .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes llPop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Video cards: muted preview on hover */
+.vthumb { position: relative; overflow: hidden; }
+.vthumb .vprev { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.vthumb .vprev.on { opacity: 1; }
+
+/* Trip finder: smooth progress bar and results gliding in */
+.tf-bar i { transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.tf-res { animation: llPop .6s cubic-bezier(.2,.7,.2,1) both; }
+.tf-res:nth-child(2) { animation-delay: .12s; }
+.tf-res:nth-child(3) { animation-delay: .24s; }
+.tf-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 2000; }
+
+/* Rolling numbers keep their width steady */
+.m-roll { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .post-hero.kb > .ph-bg { animation: none; }
+  .days.tl::after { transform: scaleY(1); }
+  time.fresh::before { animation: none; }
+  .nlist .nitem:not([hidden]), .nlead:not([hidden]), .tf-res { animation: none; }
+}
