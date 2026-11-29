@@ -25,6 +25,7 @@
       "intro": "Money, tax, healthcare, schools, groceries and the rules, everything for settling in.",
       "posts": [
         "/blog/singapore-public-holidays-2027.html",
+        "/blog/singapore-school-holidays-2027.html",
         "/blog/living-in-singapore-as-an-indian.html",
         "/blog/send-money-from-singapore-to-india.html",
         "/blog/nri-guide-for-indians-in-singapore.html",
@@ -663,6 +664,16 @@
       ],
       "title": "Singapore Public Holidays 2027",
       "desc": "All 11 holidays with dates and days, the 5 long weekends and leave hacks.",
+      "date": "Nov 2026"
+    },
+    "/blog/singapore-school-holidays-2027.html": {
+      "img": "/images/destinations/thumbs/singapore-zoo-hero.webp",
+      "alt": "An Asian elephant at Singapore Zoo",
+      "chips": [
+        "Family"
+      ],
+      "title": "Singapore School Holidays 2027",
+      "desc": "MOE term dates, the four school holidays, extra days off and the best family breaks.",
       "date": "Nov 2026"
     }
   },
