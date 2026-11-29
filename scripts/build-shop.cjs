@@ -1,9 +1,10 @@
 // Builds the paid 1:1 call pages from data/shop.json (feature/shop branch, not live):
-//   site/ask-us.html         what the call covers + Razorpay Payment Button
-//   site/ask-us-thanks.html  shown after payment (Razorpay redirects here), with the booking link
+//   site/ask-us.html         what the call covers + the pay button
+//   site/ask-us-thanks.html  shown after a verified payment, with the booking link
 // Both pages are noindex and linked from nowhere, so they stay out of Google, the sitemap
-// and site search. Payment uses a Razorpay Payment Button made in the Razorpay dashboard,
-// so no server and no secret key are needed on the site.
+// and site search. Payment: Razorpay Standard Checkout through our API (api/, see
+// api/README.md) when "checkout": "standard", otherwise a dashboard Payment Button.
+// No secret key ever goes in the page or the repo.
 const fs = require('fs');
 const path = require('path');
 const { header, footer, HEAD_LINKS, SCRIPT, FONTS } = require('./site-chrome.cjs');
@@ -31,12 +32,17 @@ const CSS = `<style>
   .shop-pay { min-height: 48px; }
   .shop-pay .shop-missing { color: #8a5a00; background: #fff8e6; border: 1px dashed #e0b44c; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
   .shop-small { font-size: .85rem; color: #5b6472; margin-top: 12px; }
+  .shop-btn { width: 100%; justify-content: center; font-size: 1.02rem; padding: 14px 20px; }
+  .shop-btn:disabled { opacity: .7; cursor: wait; }
+  .shop-msg { margin: 10px 0 0; font-size: .92rem; color: #2f5d3a; min-height: 1em; }
+  .shop-msg.bad { color: #b42318; }
+  .shop-payid { font-family: ui-monospace, monospace; background: #f6f1ea; padding: 2px 8px; border-radius: 6px; }
   .post-body ol.shop-steps { counter-reset: s; list-style: none; padding: 0; }
   .post-body ol.shop-steps li { margin-top: 0; counter-increment: s; position: relative; padding-left: 44px; margin: 0 0 14px; }
   .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #0a1628; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
 </style>`;
 
-function page({ file, title, description, crumb, h1, h1Html, dek, body }) {
+function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,14 +84,55 @@ ${body}
 
 ${footer()}
 ${SCRIPT}
+${scripts}
 </body>
 </html>
 `;
 }
 
-const pay = S.razorpayButtonId
+// Standard Checkout (checkout: "standard"): the page asks our API (api/razorpay.mjs, deployed as a
+// Cloudflare Worker; apiBase = its URL, or "" for the local dev server) to create an order, opens
+// the Razorpay modal, then sends the result back to be verified before showing the thank-you page.
+// No keys in the page: the API returns the public key_id with each order.
+const standardJs = `<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script>
+(function () {
+  var API = ${JSON.stringify(String(S.apiBase || '').replace(/\/$/, ''))};
+  var btn = document.getElementById('payBtn'), msg = document.getElementById('payMsg');
+  function say(text, bad) { msg.textContent = text; msg.className = 'shop-msg' + (bad ? ' bad' : ''); }
+  function busy(on) { btn.disabled = on; btn.textContent = on ? 'Please wait…' : btn.dataset.label; }
+  function post(path, data) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }); });
+  }
+  btn.addEventListener('click', function () {
+    if (!window.Razorpay) { say('The payment window could not load. Check your connection and try again.', true); return; }
+    say(''); busy(true);
+    post('/api/create-order', { product: 'call' }).then(function (o) {
+      var rzp = new Razorpay({
+        key: o.key_id, order_id: o.order_id, amount: o.amount, currency: o.currency,
+        name: 'Love and Layovers', description: o.label, theme: { color: '#0a1628' },
+        handler: function (resp) {
+          say('Confirming your payment…');
+          post('/api/verify-payment', resp).then(function (v) {
+            location.href = '/ask-us-thanks.html?payment_id=' + encodeURIComponent(v.payment_id);
+          }).catch(function (e) { busy(false); say(e.message + ' If money was deducted, email us with your payment ID: ' + resp.razorpay_payment_id, true); });
+        },
+        modal: { ondismiss: function () { busy(false); say('Payment cancelled. You can try again whenever you are ready.'); } }
+      });
+      rzp.on('payment.failed', function (r) { busy(false); say('Payment failed: ' + ((r.error && r.error.description) || 'please try again.'), true); });
+      rzp.open();
+    }).catch(function (e) { busy(false); say(e.message, true); });
+  });
+})();
+</script>`;
+
+const pay = S.checkout === 'standard'
+  ? `<button type="button" class="btn btn-primary shop-btn" id="payBtn" data-label="Pay ${inr(S.priceInr)} &amp; book your call">Pay ${inr(S.priceInr)} &amp; book your call</button>
+  <p id="payMsg" class="shop-msg" role="status" aria-live="polite"></p>`
+  : S.razorpayButtonId
   ? `<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="${esc(S.razorpayButtonId)}" async></script></form>`
-  : '<p class="shop-missing">Payment button not connected yet: add your Razorpay test Payment Button id (pl_…) to <code>data/shop.json</code>.</p>';
+  : '<p class="shop-missing">Payment not connected yet: set "checkout": "standard" (with the API) or add a Razorpay Payment Button id (pl_…) in <code>data/shop.json</code>.</p>';
 
 const askBody = `<p class="lead">Thinking of moving to Singapore from India, or planning a trip and stuck on the details? Book a ${S.minutes}-minute video call with us and ask anything. We'll share what we've learnt from living here: honest answers, no sales pitch.</p>
 
@@ -124,7 +171,8 @@ const booking = S.bookingUrl
 const thanksBody = `<p class="lead">Thank you, your payment went through. One last step: choose a time for your call.</p>
 <div class="shop-card">
   ${booking}
-  <p class="shop-small">When booking, please enter the <strong>Razorpay payment ID</strong> from your receipt email (it starts with <code>pay_</code>) so we can match your payment to your slot.</p>
+  <p class="shop-small" id="payIdLine" hidden>Your payment ID: <span class="shop-payid" id="payId"></span></p>
+  <p class="shop-small">When booking, please enter your <strong>Razorpay payment ID</strong> (shown above and in your receipt email, it starts with <code>pay_</code>) so we can match your payment to your slot.</p>
 </div>
 <h2>What happens next</h2>
 <ol class="shop-steps">
@@ -141,11 +189,13 @@ fs.writeFileSync(path.join(ROOT, 'ask-us.html'), page({
   h1Html: 'Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: 1:1 Video Call',
   dek: 'Moving to Singapore or planning a trip? Get honest answers from an Indian couple living here.',
   body: askBody,
+  scripts: S.checkout === 'standard' ? standardJs : '',
 }));
 fs.writeFileSync(path.join(ROOT, 'ask-us-thanks.html'), page({
   title: 'Payment Received: Book Your Call | Love and Layovers',
   description: 'Thank you for booking a call with Love and Layovers.',
   crumb: 'Book your call', h1: 'Payment received: book your call', dek: 'Choose a time that works for you.',
   body: thanksBody,
+  scripts: `<script>(function () { var id = new URLSearchParams(location.search).get('payment_id'); if (id && /^pay_[A-Za-z0-9]+$/.test(id)) { document.getElementById('payId').textContent = id; document.getElementById('payIdLine').hidden = false; } })();</script>`,
 }));
-console.log(`ask-us.html + ask-us-thanks.html (${S.testMode ? 'test mode' : 'live'}, button ${S.razorpayButtonId ? 'connected' : 'not connected'}, booking ${S.bookingUrl ? 'set' : 'not set'})`);
+console.log(`ask-us.html + ask-us-thanks.html (${S.testMode ? 'test mode' : 'live'}, ${S.checkout === 'standard' ? `standard checkout via ${S.apiBase || 'same-origin API'}` : `button ${S.razorpayButtonId ? 'connected' : 'not connected'}`}, booking ${S.bookingUrl ? 'set' : 'not set'})`);

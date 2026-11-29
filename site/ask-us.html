@@ -27,6 +27,11 @@
   .shop-pay { min-height: 48px; }
   .shop-pay .shop-missing { color: #8a5a00; background: #fff8e6; border: 1px dashed #e0b44c; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
   .shop-small { font-size: .85rem; color: #5b6472; margin-top: 12px; }
+  .shop-btn { width: 100%; justify-content: center; font-size: 1.02rem; padding: 14px 20px; }
+  .shop-btn:disabled { opacity: .7; cursor: wait; }
+  .shop-msg { margin: 10px 0 0; font-size: .92rem; color: #2f5d3a; min-height: 1em; }
+  .shop-msg.bad { color: #b42318; }
+  .shop-payid { font-family: ui-monospace, monospace; background: #f6f1ea; padding: 2px 8px; border-radius: 6px; }
   .post-body ol.shop-steps { counter-reset: s; list-style: none; padding: 0; }
   .post-body ol.shop-steps li { margin-top: 0; counter-increment: s; position: relative; padding-left: 44px; margin: 0 0 14px; }
   .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #0a1628; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
@@ -70,7 +75,8 @@
   <div class="shop-price"><b>₹999</b><span>per call · 30 minutes</span></div>
   <p class="shop-small" style="margin-top:0">DRAFT test price</p>
   <ul class="shop-facts"><li>30-minute video call</li><li>Google Meet</li><li>English, Hindi or Marathi</li><li>Pay by UPI, card or net banking</li></ul>
-  <div class="shop-pay"><p class="shop-missing">Payment button not connected yet: add your Razorpay test Payment Button id (pl_…) to <code>data/shop.json</code>.</p></div>
+  <div class="shop-pay"><button type="button" class="btn btn-primary shop-btn" id="payBtn" data-label="Pay ₹999 &amp; book your call">Pay ₹999 &amp; book your call</button>
+  <p id="payMsg" class="shop-msg" role="status" aria-live="polite"></p></div>
   <p class="shop-small">Secure payment by Razorpay. After paying, you'll pick a time that suits you.</p>
 </div>
 
@@ -121,5 +127,37 @@
 </footer>
 <script src="/js/site.js?v=8"></script>
 <script src="/js/datadog.js" defer></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script>
+(function () {
+  var API = "";
+  var btn = document.getElementById('payBtn'), msg = document.getElementById('payMsg');
+  function say(text, bad) { msg.textContent = text; msg.className = 'shop-msg' + (bad ? ' bad' : ''); }
+  function busy(on) { btn.disabled = on; btn.textContent = on ? 'Please wait…' : btn.dataset.label; }
+  function post(path, data) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }); });
+  }
+  btn.addEventListener('click', function () {
+    if (!window.Razorpay) { say('The payment window could not load. Check your connection and try again.', true); return; }
+    say(''); busy(true);
+    post('/api/create-order', { product: 'call' }).then(function (o) {
+      var rzp = new Razorpay({
+        key: o.key_id, order_id: o.order_id, amount: o.amount, currency: o.currency,
+        name: 'Love and Layovers', description: o.label, theme: { color: '#0a1628' },
+        handler: function (resp) {
+          say('Confirming your payment…');
+          post('/api/verify-payment', resp).then(function (v) {
+            location.href = '/ask-us-thanks.html?payment_id=' + encodeURIComponent(v.payment_id);
+          }).catch(function (e) { busy(false); say(e.message + ' If money was deducted, email us with your payment ID: ' + resp.razorpay_payment_id, true); });
+        },
+        modal: { ondismiss: function () { busy(false); say('Payment cancelled. You can try again whenever you are ready.'); } }
+      });
+      rzp.on('payment.failed', function (r) { busy(false); say('Payment failed: ' + ((r.error && r.error.description) || 'please try again.'), true); });
+      rzp.open();
+    }).catch(function (e) { busy(false); say(e.message, true); });
+  });
+})();
+</script>
 </body>
 </html>

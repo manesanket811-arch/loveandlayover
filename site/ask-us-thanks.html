@@ -27,6 +27,11 @@
   .shop-pay { min-height: 48px; }
   .shop-pay .shop-missing { color: #8a5a00; background: #fff8e6; border: 1px dashed #e0b44c; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
   .shop-small { font-size: .85rem; color: #5b6472; margin-top: 12px; }
+  .shop-btn { width: 100%; justify-content: center; font-size: 1.02rem; padding: 14px 20px; }
+  .shop-btn:disabled { opacity: .7; cursor: wait; }
+  .shop-msg { margin: 10px 0 0; font-size: .92rem; color: #2f5d3a; min-height: 1em; }
+  .shop-msg.bad { color: #b42318; }
+  .shop-payid { font-family: ui-monospace, monospace; background: #f6f1ea; padding: 2px 8px; border-radius: 6px; }
   .post-body ol.shop-steps { counter-reset: s; list-style: none; padding: 0; }
   .post-body ol.shop-steps li { margin-top: 0; counter-increment: s; position: relative; padding-left: 44px; margin: 0 0 14px; }
   .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #0a1628; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
@@ -67,7 +72,8 @@
 <p class="lead">Thank you, your payment went through. One last step: choose a time for your call.</p>
 <div class="shop-card">
   <p class="shop-missing">Booking link not added yet: add your scheduling link to <code>data/shop.json</code> (bookingUrl).</p>
-  <p class="shop-small">When booking, please enter the <strong>Razorpay payment ID</strong> from your receipt email (it starts with <code>pay_</code>) so we can match your payment to your slot.</p>
+  <p class="shop-small" id="payIdLine" hidden>Your payment ID: <span class="shop-payid" id="payId"></span></p>
+  <p class="shop-small">When booking, please enter your <strong>Razorpay payment ID</strong> (shown above and in your receipt email, it starts with <code>pay_</code>) so we can match your payment to your slot.</p>
 </div>
 <h2>What happens next</h2>
 <ol class="shop-steps">
@@ -102,5 +108,6 @@
 </footer>
 <script src="/js/site.js?v=8"></script>
 <script src="/js/datadog.js" defer></script>
+<script>(function () { var id = new URLSearchParams(location.search).get('payment_id'); if (id && /^pay_[A-Za-z0-9]+$/.test(id)) { document.getElementById('payId').textContent = id; document.getElementById('payIdLine').hidden = false; } })();</script>
 </body>
 </html>
