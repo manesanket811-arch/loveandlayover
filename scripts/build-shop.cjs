@@ -16,10 +16,18 @@ const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 if (S.razorpayButtonId && !/^pl_[A-Za-z0-9]+$/.test(S.razorpayButtonId)) throw new Error('shop.json: razorpayButtonId should look like pl_XXXXXXXX');
 if (S.bookingUrl && !/^https:\/\//.test(S.bookingUrl)) throw new Error('shop.json: bookingUrl must start with https://');
 
-const IMG = '/assets/self/slides/couple-5.webp';
+const IMG = '/assets/self/slides/couple-8.webp';   // the two of us at Jewel Changi's Rain Vortex (portrait, 760×1350)
 const banner = S.testMode ? '<div class="shop-test" role="note"><b>Test mode</b> This page is private and payments are in Razorpay test mode: no real money is charged.</div>' : '';
 
 const CSS = `<style>
+  .post-hero.shop-hero { min-height: 280px; background: linear-gradient(135deg, #0a1628 0%, #13233d 60%, #1d3557 100%); }
+  .shop-hero::before, .shop-hero::after { display: none; }
+  .shop-intro { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: center; margin: 4px 0 8px; }
+  .shop-intro figure { margin: 0; }
+  .shop-intro img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 72%; border-radius: 20px; box-shadow: 0 14px 34px rgba(10,22,40,.22); }
+  .shop-intro figcaption { margin-top: 8px; font-size: .85rem; color: #5b6472; text-align: center; }
+  .shop-intro .lead { margin: 0; }
+  @media (max-width: 640px) { .shop-intro { grid-template-columns: 1fr; gap: 16px; } .shop-intro img { aspect-ratio: 4 / 3.4; } }
   .shop-test { background: #fff4d6; border: 1px solid #f0c75e; color: #6b4e00; border-radius: 12px; padding: 12px 16px; margin: 0 0 22px; font-size: .92rem; }
   .shop-test b { margin-right: 6px; }
   .shop-card { background: #fff; border: 1px solid var(--line, #e8e2d9); border-radius: 20px; padding: 24px; box-shadow: 0 12px 30px rgba(10,22,40,.08); margin: 26px 0; }
@@ -66,7 +74,7 @@ ${HEAD_LINKS}
 ${header('')}
 
 <main id="main">
-<section class="post-hero" style="background-image: url('${IMG}')">
+<section class="post-hero shop-hero">
   <div class="wrap">
     <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(crumb)}</nav>
     <h1>${h1Html || esc(h1)}</h1>
@@ -74,7 +82,7 @@ ${header('')}
   </div>
 </section>
 
-<div class="wrap" style="max-width:820px">
+<div class="wrap" style="max-width:820px;padding-top:28px;padding-bottom:56px">
   <article class="post-body">
 ${banner}
 ${body}
@@ -134,7 +142,10 @@ const pay = S.checkout === 'standard'
   ? `<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="${esc(S.razorpayButtonId)}" async></script></form>`
   : '<p class="shop-missing">Payment not connected yet: set "checkout": "standard" (with the API) or add a Razorpay Payment Button id (pl_…) in <code>data/shop.json</code>.</p>';
 
-const askBody = `<p class="lead">Thinking of moving to Singapore from India, or planning a trip and stuck on the details? Book a ${S.minutes}-minute video call with us and ask anything. We'll share what we've learnt from living here: honest answers, no sales pitch.</p>
+const askBody = `<div class="shop-intro">
+<figure><img src="${IMG}" alt="Sanket and Nikita at the Rain Vortex in Jewel Changi Airport, Singapore" width="760" height="1350" fetchpriority="high"><figcaption>Sanket &amp; Nikita, at Jewel Changi</figcaption></figure>
+<p class="lead">Thinking of moving to Singapore from India, or planning a trip and stuck on the details? Book a ${S.minutes}-minute video call with us and ask anything. We'll share what we've learnt from living here: honest answers, no sales pitch.</p>
+</div>
 
 <div class="shop-card" id="book">
   <div class="shop-price"><b>${inr(S.priceInr)}</b><span>per call · ${S.minutes} minutes</span></div>
