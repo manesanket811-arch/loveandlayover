@@ -16,6 +16,7 @@ const STEPS = [
   'apply-site-chrome',     // shared header/footer on hand-written pages
   'build-guides',          // destinations/<slug>.html
   'build-destinations',    // destinations/index.html, visa-checker.html, homepage month picks
+  'build-home-map',        // homepage 'Our journey so far' map
   'build-trip-finder',     // trip-finder.html
   'build-photo-credits',   // credits.html
   'fix-alts',              // alt text on images

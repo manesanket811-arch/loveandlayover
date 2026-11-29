@@ -257,7 +257,16 @@ if (/<!-- news:start -->[\s\S]*?<!-- news:end -->/.test(home)) {
     .home-news .hn-brief { display: grid; gap: 4px; margin-bottom: 14px; background: #fff8ec; border: 1px solid #f1d7b0; border-radius: 16px; padding: 14px 18px; transition: box-shadow .25s; }
     .home-news .hn-brief:hover { box-shadow: var(--shadow); }
     .home-news .hn-brief b { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #dc2626; }
-    .home-news .hn-brief span { color: var(--ink); font-weight: 600; line-height: 1.4; }
+    .home-news .hn-brief b { display: inline-flex; align-items: center; gap: 8px; }
+    .home-news .hn-live { width: 8px; height: 8px; border-radius: 50%; background: #dc2626; animation: hnLive 1.6s infinite; }
+    @keyframes hnLive { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(220,38,38,0); } }
+    .home-news .hn-ticker { display: block; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); }
+    .home-news .hn-track { display: inline-flex; width: max-content; animation: hnTick var(--tick, 40s) linear infinite; }
+    .home-news .hn-track span { color: var(--ink); font-weight: 600; line-height: 1.6; padding-right: 44px; position: relative; white-space: nowrap; }
+    .home-news .hn-track span::after { content: '•'; position: absolute; right: 18px; color: #dc2626; }
+    .home-news .hn-brief:hover .hn-track { animation-play-state: paused; }
+    @keyframes hnTick { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .home-news .hn-track { animation: none; flex-wrap: wrap; width: auto; } .home-news .hn-track span[aria-hidden] { display: none; } .home-news .hn-live { animation: none; } }
     .home-news .hn-brief em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .9rem; }
     .home-news .hn-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
     .home-news .hn-wa b { color: #128c4b; }
@@ -266,7 +275,7 @@ if (/<!-- news:start -->[\s\S]*?<!-- news:end -->/.test(home)) {
   </style>
   <div class="wrap">
     <div class="hn-head"><h2 id="homeNewsTitle">Latest Singapore news</h2><span><a class="hn-all" href="/singapore-this-month.html">What's on this month</a> · <a class="hn-all" href="/singapore-news.html">All news →</a></span></div>
-${briefings.length ? `    <a class="hn-brief" href="/singapore-news.html#briefing"><b>Daily briefing · ${day(briefings[0].date)}</b><span>${briefings[0].items.slice(0, 2).map(i => esc(i.headline)).join(' · ')}</span><em>Read today's briefing →</em></a>
+${briefings.length ? `    <a class="hn-brief" href="/singapore-news.html#briefing"><b><i class="hn-live" aria-hidden="true"></i>Daily briefing · ${day(briefings[0].date)}</b><span class="hn-ticker"><span class="hn-track" style="--tick:${briefings[0].items.length * 9}s">${[0, 1].map(k => briefings[0].items.map(i => `<span${k ? ' aria-hidden="true"' : ''}>${esc(i.headline)}</span>`).join('')).join('')}</span></span><em>Read today's briefing →</em></a>
 ` : ''}    <div class="hn-grid">
 ${news.slice(0, 3).map(n => `      <a class="hn" href="${n.url}"><small>${esc(n.newsTopic || 'Singapore')}</small><b>${esc(n.h1)}</b><span>${updatedTag(n)}</span></a>`).join('\n')}
     </div>
