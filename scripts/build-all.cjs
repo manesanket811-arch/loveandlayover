@@ -8,6 +8,7 @@ const path = require('path');
 const STEPS = [
   'build-visa-free-post',  // data/posts/visa-free-countries-for-indians.json from the guides
   'build-posts',           // blog/*.html from data/posts
+  'build-shop',            // ask-us pages from data/shop.json (feature/shop only)
   'apply-affiliates',      // Klook boxes, partner links, WhatsApp Channel buttons
   'build-news',            // singapore-news.html + homepage news strip
   'build-salary-calc',     // singapore-salary-calculator.html

@@ -1,0 +1,19 @@
+{
+  "_readme": "Paid 1:1 call (feature/shop branch only, not live). Edit here, then run node scripts/build-shop.cjs (or build-all). razorpayButtonId: the pl_... id of a Payment Button from the Razorpay dashboard (TEST mode while testing; it is not a secret). bookingUrl: your scheduling link (Google Calendar appointment page, Calendly, Cal.com) shown on the thank-you page after payment. testMode: shows a 'test mode' banner on both pages. Everything marked DRAFT needs your decision before going live. checkout: \"standard\" uses Razorpay Standard Checkout through our API (api/); apiBase is the deployed Worker URL, or \"\" when testing with node api/dev-server.mjs. Set checkout to \"button\" to use razorpayButtonId instead.",
+  "testMode": true,
+  "checkout": "standard",
+  "apiBase": "",
+  "razorpayButtonId": "",
+  "bookingUrl": "",
+  "priceInr": 999,
+  "priceNote": "DRAFT test price",
+  "minutes": 30,
+  "platform": "Google Meet",
+  "languages": "English, Hindi or Marathi",
+  "email": "theloveandlayover@gmail.com",
+  "policy": [
+    "DRAFT: Reschedule free of charge up to 24 hours before your call.",
+    "DRAFT: If we have to cancel, you get a full refund or a new slot, your choice.",
+    "DRAFT: No refunds for missed calls without notice."
+  ]
+}

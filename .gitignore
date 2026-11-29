@@ -1,6 +1,7 @@
 # Secrets and keys
 .env
 .env.*
+.dev.vars
 *.pem
 *.key
 credentials.json
