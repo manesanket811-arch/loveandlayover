@@ -41,7 +41,7 @@ To add or edit a blog post, change its file in `data/posts/` (not the HTML in `s
 |---|---|---|
 | Deploy site | every change to `main` | publishes `site/` to GitHub Pages |
 | Rebuild site | changes to `data/` or `scripts/` | regenerates all pages |
-| Update YouTube Videos | every 6 hours | fetches new videos and builds their pages |
+| Update YouTube Videos | Fridays 7:30 PM SGT | fetches new videos and builds their pages |
 | Minify CSS and JS | changes to `src/` | refreshes `site/css` and `site/js` |
 | Monthly Singapore events page | daily | switches the "this month" page on the 1st |
 | Site health check | Mondays | opens an issue if links, images or pages break |

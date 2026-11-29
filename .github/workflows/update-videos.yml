@@ -2,8 +2,8 @@ name: Update YouTube Videos
 
 on:
   schedule:
-    # Run every 6 hours
-    - cron: '0 */6 * * *'
+    # Every Friday at 7:30 PM Singapore time (GitHub cron is UTC: 11:30 UTC = 19:30 SGT)
+    - cron: '30 11 * * 5'
   workflow_dispatch:
     # Allow manual trigger
 
