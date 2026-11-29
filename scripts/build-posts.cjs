@@ -17,6 +17,9 @@ const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the publishe
 const SITE = 'https://www.loveandlayover.in';
 const DATA = path.join(REPO, 'data', 'posts');
 const credits = JSON.parse(fs.readFileSync(path.join(ROOT, 'images', 'destinations', 'credits.json'), 'utf8'));
+// Optional "video": a YouTube id from videos-data.json. Put {{video}} in the body where the
+// player goes: it renders a click-to-play thumbnail (no YouTube load until clicked) plus VideoObject data.
+const VIDEOS = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos-data.json'), 'utf8')); return Array.isArray(d) ? d : d.videos || []; } catch { return []; } })();
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s = '') => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
@@ -76,6 +79,20 @@ function build(p) {
   });
   if (faq.length) toc.push(['faq', 'FAQs']);
 
+  const vid = p.video ? VIDEOS.find(v => v.id === p.video) : null;
+  if (p.video && !vid) throw new Error(`${p.slug}: video ${p.video} is not in videos-data.json`);
+  if (vid && !body.includes('{{video}}')) throw new Error(`${p.slug}: has a video but no {{video}} in the body`);
+  const vTitle = vid ? vid.title.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s{2,}/g, ' ').trim() : '';
+  const player = vid ? `<figure class="post-video">
+<button type="button" class="pv-play" data-id="${esc(vid.id)}" aria-label="Play video: ${esc(vTitle)}"><img src="https://i.ytimg.com/vi/${esc(vid.id)}/hqdefault.jpg" alt="${esc(vTitle)}" loading="lazy" width="480" height="360"><span class="pv-btn" aria-hidden="true"></span></button>
+<figcaption>${esc(vTitle)} · <a href="https://www.youtube.com/watch?v=${esc(vid.id)}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+</figure>
+<style>.post-video{margin:28px 0}.pv-play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0a1628;cursor:pointer;box-shadow:0 12px 30px rgba(10,22,40,.18)}.pv-play img,.post-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.post-video .pv-play iframe{border-radius:16px}.pv-btn{position:absolute;left:50%;top:50%;width:72px;height:50px;margin:-25px 0 0 -36px;border-radius:14px;background:#e62117;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}.pv-btn::after{content:'';position:absolute;left:29px;top:15px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}.pv-play:hover .pv-btn{transform:scale(1.08)}.post-video figcaption{margin-top:8px;font-size:.88rem;color:#5b6472}</style>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pv-play');if(!b||b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.appendChild(f);});</script>` : '';
+  const videoLd = vid ? ld({ '@context': 'https://schema.org', '@type': 'VideoObject', name: vTitle, description: (vid.description || vTitle).slice(0, 500),
+    thumbnailUrl: [`https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`], uploadDate: vid.published, contentUrl: `https://www.youtube.com/watch?v=${vid.id}`,
+    embedUrl: `https://www.youtube.com/embed/${vid.id}`, url }) + '\n' : '';
+
   const posting = {
     '@context': 'https://schema.org', '@type': p.news ? 'NewsArticle' : 'BlogPosting', headline: p.h1, description: p.description, image: og,
     datePublished: p.published, dateModified: modified,
@@ -118,7 +135,7 @@ function build(p) {
 <link rel="preload" as="image" href="${img}" type="image/webp">
 ${FONTS}
 ${ld(posting)}
-${faqLd}${ld(crumbs)}
+${faqLd}${videoLd}${ld(crumbs)}
 ${GA}
 <link rel="stylesheet" href="/css/site.css?v=1">
 <link rel="stylesheet" href="/css/article.css?v=2">
@@ -152,14 +169,14 @@ ${header(p.news ? 'news' : 'blog')}
 
 <div class="wrap post-layout">
   <article class="post-body">
-${body}
+${body.replace('{{video}}', player)}
 ${faq.length ? `
 <h2 id="faq">FAQs</h2>
 <div class="post-faq">
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n')}
 </div>
 ` : ''}
-<aside class="ll-video" data-keywords="${esc(p.videoKeywords || '')}" aria-label="Related video"></aside>
+${vid ? '' : `<aside class="ll-video" data-keywords="${esc(p.videoKeywords || '')}" aria-label="Related video"></aside>`}
 
 <div class="post-follow">
   <h2>Follow our life in Singapore</h2>
