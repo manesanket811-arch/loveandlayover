@@ -316,9 +316,10 @@ async function main() {
 
   const videos = [...byId.values()].sort((a, b) => b.published.localeCompare(a.published));
   // Our channel handle changed: older descriptions still mention the old one, so store the new one
-  const OLD_HANDLE = /@nikita_sanket_mane/gi;
+  // (and some descriptions link to Nikita's Instagram without the dot, which goes nowhere)
+  const FIXES = [[/@nikita_sanket_mane/gi, '@LoveAndLayover'], [/instagram\.com\/nikitalagaskar\b/gi, 'instagram.com/nikita.lagaskar']];
   for (const v of videos) for (const k of ['title', 'description', 'fullDescription']) {
-    if (typeof v[k] === 'string') v[k] = v[k].replace(OLD_HANDLE, '@LoveAndLayover');
+    if (typeof v[k] === 'string') for (const [re, to] of FIXES) v[k] = v[k].replace(re, to);
   }
   fs.writeFileSync(DATA_FILE, JSON.stringify(videos, null, 2) + '\n');
   console.log(`${xml ? 'Feed' : 'Channel pages'} gave ${entries.length} entries (${fresh} new), ${renamed} older titles refreshed; videos-data.json now holds ${videos.length} videos`);

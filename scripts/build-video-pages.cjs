@@ -56,7 +56,7 @@ function chapters(v) {
 // when the video has chapters, minus the timestamp lines (shown as a chapter list instead)
 function descriptionLines(v) {
   // Our channel handle changed; older descriptions still mention the old one
-  const text = (v.fullDescription || v.description || '').replace(/@nikita_sanket_mane/gi, '@LoveAndLayover');
+  const text = (v.fullDescription || v.description || '').replace(/@nikita_sanket_mane/gi, '@LoveAndLayover').replace(/instagram\.com\/nikitalagaskar\b/gi, 'instagram.com/nikita.lagaskar');
   const hasChapters = chapters(v).length > 0;
   return text.split(/\n+/).map(l => l.trim()).filter(l => l && (l.match(/,/g) || []).length < 6)
     .filter(l => !hasChapters || (!STAMP.test(l) && !/^timestamps?:?$/i.test(l)));
