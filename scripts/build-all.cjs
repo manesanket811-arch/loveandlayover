@@ -21,6 +21,7 @@ const STEPS = [
   'build-photo-credits',   // credits.html
   'fix-alts',              // alt text on images
   'build-video-pages',     // videos/*.html (after fix-alts, as in update-videos.yml)
+  'build-page-videos',     // YouTube players in hand-written blog pages (after videos-data)
   'build-blog',            // blog.html
   'build-sitemap',         // sitemap.xml
   'build-search-index',    // search-index.json
