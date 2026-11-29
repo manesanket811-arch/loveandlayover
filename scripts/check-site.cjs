@@ -10,7 +10,7 @@ const http = require('http');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 const SITE = 'www.loveandlayover.in';
-const REDIRECT_PAGES = new Set(['itinerary-builder.html', 'faq.html', 'resources.html', 'newsletter.html', 'testimonials.html', 'googlea392d90b0eaf0e6a.html']);
+const REDIRECT_PAGES = new Set(['itinerary-builder.html', 'faq.html', 'resources.html', 'newsletter.html', 'testimonials.html', 'googlea392d90b0eaf0e6a.html', 'googledfb7c43a42441c71.html']);
 const errors = [], warnings = [];
 
 const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
