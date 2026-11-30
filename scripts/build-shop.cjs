@@ -7,7 +7,7 @@
 // No secret key ever goes in the page or the repo.
 const fs = require('fs');
 const path = require('path');
-const { header, footer, HEAD_LINKS, SCRIPT, FONTS } = require('./site-chrome.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, FONTS, GA } = require('./site-chrome.cjs');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 
 const S = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'shop.json'), 'utf8'));
@@ -50,7 +50,7 @@ const CSS = `<style>
   .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #0a1628; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
 </style>`;
 
-function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '', showBanner = true }) {
+function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '', showBanner = true, indexable = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,7 +58,7 @@ function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="noindex, nofollow">
+${indexable ? `<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://www.loveandlayover.in/${file}">\n${GA}` : '<meta name="robots" content="noindex, nofollow">'}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -135,26 +135,32 @@ const standardJs = `<script src="https://checkout.razorpay.com/v1/checkout.js" d
 })();
 </script>`;
 
-const pay = S.checkout === 'standard'
+const FREE = S.checkout === 'free';
+const bookBtn = S.bookingUrl
+  ? `<a class="btn btn-primary shop-btn" id="bookBtn" href="${esc(S.bookingUrl)}" target="_blank" rel="noopener">Book your free call →</a>`
+  : '<p class="shop-missing">Booking link not added yet: add your scheduling link to <code>data/shop.json</code> (bookingUrl).</p>';
+const trackJs = `<script>(function () { var b = document.getElementById('bookBtn'); if (b) b.addEventListener('click', function () { if (window.gtag) gtag('event', 'book_call_click', { call_type: 'free', minutes: ${Number(S.minutes)} }); }); })();</script>`;
+
+const pay = FREE ? bookBtn : S.checkout === 'standard'
   ? `<button type="button" class="btn btn-primary shop-btn" id="payBtn" data-label="Pay ${inr(S.priceInr)} &amp; book your call">Pay ${inr(S.priceInr)} &amp; book your call</button>
   <p id="payMsg" class="shop-msg" role="status" aria-live="polite"></p>`
   : S.razorpayButtonId
   ? `<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="${esc(S.razorpayButtonId)}" async></script></form>`
   : '<p class="shop-missing">Payment not connected yet: set "checkout": "standard" (with the API) or add a Razorpay Payment Button id (pl_…) in <code>data/shop.json</code>.</p>';
 
-const LEGAL_LINKS = '<a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund-policy.html">Cancellation &amp; refunds</a> · <a href="/contact.html">Contact</a>';
+const LEGAL_LINKS = '<a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · ' + (S.checkout === 'free' ? '' : '<a href="/refund-policy.html">Cancellation &amp; refunds</a> · ') + '<a href="/contact.html">Contact</a>';
 
 const askBody = `<div class="shop-intro">
 <figure><img src="${IMG}" alt="Sanket and Nikita at the Rain Vortex in Jewel Changi Airport, Singapore" width="760" height="1350" fetchpriority="high"><figcaption>Sanket &amp; Nikita, at Jewel Changi</figcaption></figure>
-<p class="lead">Thinking of moving to Singapore from India, or planning a trip and stuck on the details? Book a ${S.minutes}-minute video call with us and ask anything. We'll share what we've learnt from living here: honest answers, no sales pitch.</p>
+<p class="lead">Thinking of moving to Singapore from India, or planning a trip and stuck on the details? Book a ${FREE ? 'free ' : ''}${S.minutes}-minute video call with us and ask anything. We'll share what we've learnt from living here: honest answers, no sales pitch.</p>
 </div>
 
 <div class="shop-card" id="book">
-  <div class="shop-price"><b>${inr(S.priceInr)}</b><span>per call · ${S.minutes} minutes</span></div>
+  <div class="shop-price">${FREE ? `<b>Free</b><span>${S.minutes}-minute video call</span>` : `<b>${inr(S.priceInr)}</b><span>per call · ${S.minutes} minutes</span>`}</div>
   ${S.priceNote ? `<p class="shop-small" style="margin-top:0">${esc(S.priceNote)}</p>` : ''}
-  <ul class="shop-facts"><li>${S.minutes}-minute video call</li><li>${esc(S.platform)}</li><li>${esc(S.languages)}</li><li>Pay by UPI, card or net banking</li></ul>
+  <ul class="shop-facts"><li>${S.minutes}-minute video call</li><li>${esc(S.platform)}</li><li>${esc(S.languages)}</li>${FREE ? '' : '<li>Pay by UPI, card or net banking</li>'}</ul>
   <div class="shop-pay">${pay}</div>
-  <p class="shop-small">Secure payment by Razorpay. After paying, you'll pick a time that suits you.</p>
+  <p class="shop-small">${FREE ? `Pick a time that suits you in our Google Calendar. You'll get an invite with the ${esc(S.platform)} link.` : `Secure payment by Razorpay. After paying, you'll pick a time that suits you.`}</p>
 </div>
 
 <h2>What you can ask us</h2>
@@ -164,15 +170,15 @@ const askBody = `<div class="shop-intro">
 
 <h2>How it works</h2>
 <ol class="shop-steps">
-<li><strong>Pay securely</strong> with UPI, card or net banking through Razorpay.</li>
-<li><strong>Pick a time</strong> on the next page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>
+${FREE ? `<li><strong>Pick a time</strong> in our booking calendar. You'll get a calendar invite with the ${esc(S.platform)} link.</li>` : `<li><strong>Pay securely</strong> with UPI, card or net banking through Razorpay.</li>
+<li><strong>Pick a time</strong> on the next page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>`}
 <li><strong>Send your questions</strong> in advance if you like, so we can come prepared.</li>
 <li><strong>Talk to us</strong> for ${S.minutes} minutes and leave with clear next steps.</li>
 </ol>
 
 <h2>Good to know</h2>
 <ul>
-${S.policy.map(p => `<li>${esc(p)}</li>`).join('\n')}
+${FREE ? `<li>Can't make it? Reschedule or cancel from your calendar invite, so someone else can take the slot.</li>` : S.policy.map(p => `<li>${esc(p)}</li>`).join('\n')}
 <li>We share our own experience. It isn't legal, immigration, tax or financial advice, so confirm important decisions with official sources.</li>
 <li>Questions before booking? Email <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>.</li>
 </ul>
@@ -198,13 +204,15 @@ const thanksBody = `<p class="lead">Thank you, your payment went through. One la
 <p class="shop-small">${LEGAL_LINKS}</p>`;
 
 fs.writeFileSync(path.join(ROOT, 'ask-us.html'), page({
-  title: 'Ask Us Anything: 1:1 Video Call | Love and Layovers',
-  description: 'Book a 1:1 video call with Sanket and Nikita about moving to Singapore from India or planning your trip.',
-  crumb: 'Ask us', h1: 'Ask Us Anything: 1:1 Video Call',
-  h1Html: 'Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: 1:1 Video Call',
+  file: 'ask-us.html',
+  title: `Ask Us Anything: ${FREE ? 'Free ' : ''}1:1 Video Call | Love and Layovers`,
+  description: `Book a ${FREE ? 'free ' : ''}${S.minutes}-minute video call with Sanket and Nikita about moving to Singapore from India or planning your trip.`,
+  crumb: 'Ask us', h1: `Ask Us Anything: ${FREE ? 'Free ' : ''}1:1 Video Call`,
+  h1Html: `Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: ${FREE ? 'Free ' : ''}1:1 Video Call`,
+  indexable: FREE,
   dek: 'Moving to Singapore or planning a trip? Get honest answers from an Indian couple living here.',
   body: askBody,
-  scripts: S.checkout === 'standard' ? standardJs : '',
+  scripts: FREE ? trackJs : S.checkout === 'standard' ? standardJs : '',
 }));
 fs.writeFileSync(path.join(ROOT, 'ask-us-thanks.html'), page({
   title: 'Payment Received: Book Your Call | Love and Layovers',
@@ -219,11 +227,18 @@ const L = S.legal || {};
 const mail = `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`;
 const upd = `<p class="shop-small">Last updated: ${esc(L.updated || '')}</p>`;
 const LEGAL = [
-  { file: 'terms.html', title: 'Terms and Conditions | Love and Layovers', crumb: 'Terms', h1: 'Terms and conditions', dek: 'The terms for using this website and booking our paid calls.', body: `${upd}
-<p>This website, www.loveandlayover.in, is run by ${esc(L.operator)}, based in ${esc(L.based)} ("we", "us"). By using the site or booking a paid call, you agree to these terms.</p>
+  { file: 'terms.html', title: 'Terms and Conditions | Love and Layovers', crumb: 'Terms', h1: 'Terms and conditions', dek: `The terms for using this website and booking our ${FREE ? '' : 'paid '}calls.`, body: `${upd}
+<p>This website, www.loveandlayover.in, is run by ${esc(L.operator)}, based in ${esc(L.based)} ("we", "us"). By using the site or booking a call, you agree to these terms.</p>
 <h2>Our content</h2>
 <p>Our guides, videos and calls share our own experience of living in and travelling from Singapore. They are general information, not legal, immigration, tax or financial advice. Rules and prices change, so always check official sources before making decisions. We're not responsible for losses that come from relying on our content.</p>
-<h2>Paid 1:1 calls</h2>
+${FREE ? `<h2>Free 1:1 calls</h2>
+<ul>
+<li><strong>What it is:</strong> a free ${S.minutes}-minute video call on ${esc(S.platform)} with us, at a time you book through our calendar.</li>
+<li><strong>Availability:</strong> slots depend on our schedule. We may change or stop offering free calls at any time.</li>
+<li><strong>Cancelling:</strong> please reschedule or cancel from your calendar invite if you can't make it.</li>
+<li><strong>Conduct:</strong> we may end a call that becomes abusive.</li>
+</ul>
+` : `<h2>Paid 1:1 calls</h2>
 <ul>
 <li><strong>What you buy:</strong> a ${S.minutes}-minute video call on ${esc(S.platform)} with us, for ${inr(S.priceInr)} (inclusive of any applicable taxes), at a time you book after paying.</li>
 <li><strong>Payment:</strong> processed securely by Razorpay. We never see or store your full card or bank details.</li>
@@ -231,7 +246,7 @@ const LEGAL = [
 <li><strong>Cancellations and refunds:</strong> see our <a href="/refund-policy.html">cancellation and refund policy</a>.</li>
 <li><strong>Conduct:</strong> we may end a call that becomes abusive, and in that case no refund is due.</li>
 </ul>
-<h2>Links and affiliates</h2>
+`}<h2>Links and affiliates</h2>
 <p>Some links on the site are affiliate links (for example Klook or Wise). If you book through them, we may earn a small commission at no extra cost to you. Third-party sites have their own terms.</p>
 <h2>Copyright</h2>
 <p>Text, photos and videos on this site are ours unless credited otherwise. Please don't copy them without permission. Credited photos are used under their licences (see <a href="/credits.html">photo credits</a>).</p>
@@ -300,4 +315,4 @@ for (const p of LEGAL) {
   fs.writeFileSync(path.join(ROOT, p.file), page({ ...p, description: p.dek, body: p.body + `\n<p class="shop-small">${LEGAL_LINKS}</p>`, showBanner: false }));
 }
 
-console.log(`ask-us.html + ask-us-thanks.html + 4 policy pages (${S.testMode ? 'test mode' : 'live'}, ${S.checkout === 'standard' ? `standard checkout via ${S.apiBase || 'same-origin API'}` : `button ${S.razorpayButtonId ? 'connected' : 'not connected'}`}, booking ${S.bookingUrl ? 'set' : 'not set'})`);
+console.log(`ask-us.html + ask-us-thanks.html + 4 policy pages (${S.testMode ? 'test mode' : 'live'}, ${FREE ? 'free call' : S.checkout === 'standard' ? `standard checkout via ${S.apiBase || 'same-origin API'}` : `button ${S.razorpayButtonId ? 'connected' : 'not connected'}`}, booking ${S.bookingUrl ? 'set' : 'not set'})`);
