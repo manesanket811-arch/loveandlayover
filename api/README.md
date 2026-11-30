@@ -21,7 +21,7 @@ Never commit keys: the repo is public. They live only in:
   RAZORPAY_KEY_ID=rzp_test_...
   RAZORPAY_KEY_SECRET=...
   ```
-- **Production:** Cloudflare Worker secrets (see below).
+- **Production:** GitHub Actions secrets, copied into the Worker on each deploy (see below).
 
 The page never contains a key: `create-order` returns the public `key_id` with each order.
 
@@ -37,16 +37,30 @@ dashboard (Test Mode → Transactions → Payments).
 
 ## Deploy (Cloudflare Workers, free tier)
 
-1. Create a Cloudflare account, then from the repo root:
-   ```
-   npx wrangler login
-   npx wrangler secret put RAZORPAY_KEY_ID --config api/wrangler.toml
-   npx wrangler secret put RAZORPAY_KEY_SECRET --config api/wrangler.toml
-   npx wrangler deploy --config api/wrangler.toml
-   ```
-2. Put the Worker URL (e.g. `https://loveandlayover-pay.<account>.workers.dev`) in
-   `data/shop.json` as `apiBase`, and rebuild (`node scripts/build-all.cjs`).
-3. `ALLOWED_ORIGINS` in `wrangler.toml` lists the sites allowed to call the API.
+**Recommended: GitHub Actions** (`.github/workflows/deploy-worker.yml`). Keys live only in
+GitHub's encrypted secrets.
+
+1. Cloudflare: create a free account, open **Workers & Pages** once (it sets up your
+   `workers.dev` subdomain), and note your **Account ID** (shown on that page).
+2. Create an API token: profile → **API Tokens → Create Token → "Edit Cloudflare Workers"**.
+3. GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**, add:
+   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`.
+4. **Actions → "Deploy payment API (Cloudflare Worker)" → Run workflow.** It also runs on
+   pushes to `api/` or `data/shop.json`, and skips quietly while secrets are missing.
+5. Put the Worker URL from the deploy log (`https://loveandlayover-pay.<subdomain>.workers.dev`)
+   in `data/shop.json` as `apiBase`, and rebuild (`node scripts/build-all.cjs`).
+
+To change a Razorpay key, update the GitHub secret and run the workflow again.
+
+**Manual alternative** (from the repo root):
+```
+npx wrangler login
+npx wrangler secret put RAZORPAY_KEY_ID --config api/wrangler.toml
+npx wrangler secret put RAZORPAY_KEY_SECRET --config api/wrangler.toml
+npx wrangler deploy --config api/wrangler.toml
+```
+
+`ALLOWED_ORIGINS` in `wrangler.toml` lists the sites allowed to call the API.
 
 ## Going live
 

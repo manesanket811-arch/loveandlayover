@@ -1,0 +1,67 @@
+name: Deploy payment API (Cloudflare Worker)
+
+# Deploys api/ (Razorpay create-order + verify-payment) to Cloudflare Workers.
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   token from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare dashboard > Workers & Pages > Account ID
+#   RAZORPAY_KEY_ID        rzp_test_... (or rzp_live_... when going live)
+#   RAZORPAY_KEY_SECRET    the matching key secret
+# The Razorpay keys are copied into the Worker as Worker secrets on every deploy,
+# so to change a key: update the GitHub secret, then run this workflow again.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'data/shop.json'
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check secrets are set
+        id: check
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KID: ${{ secrets.RAZORPAY_KEY_ID }}
+          KSEC: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        run: |
+          missing=""
+          [ -n "$CF" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$ACC" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$KID" ] || missing="$missing RAZORPAY_KEY_ID"
+          [ -n "$KSEC" ] || missing="$missing RAZORPAY_KEY_SECRET"
+          if [ -n "$missing" ]; then
+            echo "::notice::Skipping deploy, missing repository secrets:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.check.outputs.ready == 'true'
+
+      - name: Deploy Worker and set its secrets
+        if: steps.check.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        env:
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '3.99.0'
+          command: deploy --config api/wrangler.toml
+          secrets: |
+            RAZORPAY_KEY_ID
+            RAZORPAY_KEY_SECRET
+
