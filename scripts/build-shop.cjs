@@ -34,6 +34,8 @@ const CSS = `<style>
   .shop-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
   .shop-price b { font-family: var(--serif, serif); font-size: 2.2rem; line-height: 1; }
   .shop-price span { color: #5b6472; }
+  .shop-price b.shop-cta-title { font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.15; }
+  .shop-cta-sub { margin: 4px 0 0; color: #4a5568; font-size: 1rem; line-height: 1.55; }
   .post-body ul.shop-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; padding: 0; list-style: none; }
   .post-body ul.shop-facts li { display: block; background: #f6f1ea; border-radius: 999px; padding: 6px 12px; font-size: .88rem; margin: 0; }
   .post-body ul.shop-facts li::before { content: none; }
@@ -156,7 +158,8 @@ const askBody = `<div class="shop-intro">
 </div>
 
 <div class="shop-card" id="book">
-  <div class="shop-price">${FREE ? `<b>Free</b><span>${S.minutes}-minute video call</span>` : `<b>${inr(S.priceInr)}</b><span>per call · ${S.minutes} minutes</span>`}</div>
+  <div class="shop-price">${FREE ? `<b class="shop-cta-title">Schedule a call with us</b>` : `<b>${inr(S.priceInr)}</b><span>per call · ${S.minutes} minutes</span>`}</div>
+  ${FREE ? `<p class="shop-cta-sub">Need information about moving to Singapore, or help planning your Singapore itinerary? Book a free ${S.minutes}-minute video call and we'll help.</p>` : ''}
   ${S.priceNote ? `<p class="shop-small" style="margin-top:0">${esc(S.priceNote)}</p>` : ''}
   <ul class="shop-facts"><li>${S.minutes}-minute video call</li><li>${esc(S.platform)}</li><li>${esc(S.languages)}</li>${FREE ? '' : '<li>Pay by UPI, card or net banking</li>'}</ul>
   <div class="shop-pay">${pay}</div>
