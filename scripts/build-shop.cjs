@@ -40,6 +40,7 @@ const CSS = `<style>
   .shop-cal iframe { display: block; width: 100%; height: 760px; border: 0; }
   @media (max-width: 640px) { .shop-cal iframe { height: 900px; } }
   #calendar { scroll-margin-top: 90px; }
+  .shop-cal-wrap h2 { margin-top: 1.6em; }
   .shop-cta-sub { margin: 4px 0 0; color: #4a5568; font-size: 1rem; line-height: 1.55; }
   .post-body ul.shop-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; padding: 0; list-style: none; }
   .post-body ul.shop-facts li { display: block; background: #f6f1ea; border-radius: 999px; padding: 6px 12px; font-size: .88rem; margin: 0; }
@@ -144,11 +145,23 @@ const standardJs = `<script src="https://checkout.razorpay.com/v1/checkout.js" d
 
 const FREE = S.checkout === 'free';
 const bookBtn = S.bookingEmbedUrl
-  ? `<a class="btn btn-primary shop-btn" id="bookBtn" href="#calendar">Book your free call ↓</a>`
+  ? `<a class="btn btn-primary shop-btn" id="bookBtn" href="${esc(S.bookingUrl || S.bookingEmbedUrl)}" target="_blank" rel="noopener" aria-controls="calendar" aria-expanded="false">Book your free call →</a>`
   : S.bookingUrl
   ? `<a class="btn btn-primary shop-btn" id="bookBtn" href="${esc(S.bookingUrl)}" target="_blank" rel="noopener">Book your free call →</a>`
   : '<p class="shop-missing">Booking link not added yet: add your scheduling link to <code>data/shop.json</code> (bookingUrl).</p>';
-const trackJs = `<script>(function () { var b = document.getElementById('bookBtn'); if (b) b.addEventListener('click', function () { if (window.gtag) gtag('event', 'book_call_click', { call_type: 'free', minutes: ${Number(S.minutes)} }); }); })();</script>`;
+const trackJs = `<script>(function () {
+  var b = document.getElementById('bookBtn'), cal = document.getElementById('calendar');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    if (window.gtag) gtag('event', 'book_call_click', { call_type: 'free', minutes: ${Number(S.minutes)} });
+    if (!cal) return;                       // no embed: the link opens the booking page
+    e.preventDefault();
+    var f = cal.querySelector('iframe[data-src]');
+    if (f && !f.src) f.src = f.getAttribute('data-src');
+    cal.hidden = false; b.setAttribute('aria-expanded', 'true');
+    cal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();</script>`;
 
 const pay = FREE ? bookBtn : S.checkout === 'standard'
   ? `<button type="button" class="btn btn-primary shop-btn" id="payBtn" data-label="Pay ${inr(S.priceInr)} &amp; book your call">Pay ${inr(S.priceInr)} &amp; book your call</button>
@@ -170,12 +183,14 @@ const askBody = `<div class="shop-intro">
   ${S.priceNote ? `<p class="shop-small" style="margin-top:0">${esc(S.priceNote)}</p>` : ''}
   <ul class="shop-facts"><li>${S.minutes}-minute video call</li><li>${esc(S.platform)}</li><li>${esc(S.languages)}</li>${FREE ? '' : '<li>Pay by UPI, card or net banking</li>'}</ul>
   <div class="shop-pay">${pay}</div>
-  <p class="shop-small">${FREE ? `Pick a time that suits you in the calendar below. You'll get an invite with the ${esc(S.platform)} link.` : `Secure payment by Razorpay. After paying, you'll pick a time that suits you.`}</p>
+  <p class="shop-small">${FREE ? `Tap the button to see open slots and pick a time. You'll get an invite with the ${esc(S.platform)} link.` : `Secure payment by Razorpay. After paying, you'll pick a time that suits you.`}</p>
 </div>
 
-${FREE && S.bookingEmbedUrl ? `<h2 id="calendar">Pick a time</h2>
-<div class="shop-cal"><iframe src="${esc(S.bookingEmbedUrl)}" title="Book a free call with Sanket and Nikita" loading="lazy"></iframe></div>
+${FREE && S.bookingEmbedUrl ? `<section id="calendar" class="shop-cal-wrap" hidden>
+<h2>Pick a time</h2>
+<div class="shop-cal"><iframe data-src="${esc(S.bookingEmbedUrl)}" title="Book a free call with Sanket and Nikita"></iframe></div>
 <p class="shop-small">Choose a slot, add your details and confirm. You'll get a confirmation email and a calendar invite with the ${esc(S.platform)} link. Calendar not loading? <a href="${esc(S.bookingUrl || S.bookingEmbedUrl)}" target="_blank" rel="noopener">Open the booking page</a>.</p>
+</section>
 
 ` : ''}<h2>What you can ask us</h2>
 <div class="place"><h3>Moving to Singapore from India</h3><p>Job hunting from India, how the Employment Pass and Dependant's Pass work, what the first month looks like, and what we'd do differently. Sanket found his job on LinkedIn, so we can talk through how that went.</p></div>
