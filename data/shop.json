@@ -4,7 +4,7 @@
   "checkout": "standard",
   "apiBase": "https://loveandlayover-pay.manesanket811.workers.dev",
   "razorpayButtonId": "",
-  "bookingUrl": "",
+  "bookingUrl": "https://calendar.app.google/1C5hDN8bERbPsnBc6",
   "priceInr": 999,
   "priceNote": "",
   "minutes": 30,
