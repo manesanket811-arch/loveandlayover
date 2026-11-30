@@ -2,7 +2,7 @@
   "_readme": "Paid 1:1 call (feature/shop branch only, not live). Edit here, then run node scripts/build-shop.cjs (or build-all). razorpayButtonId: the pl_... id of a Payment Button from the Razorpay dashboard (TEST mode while testing; it is not a secret). bookingUrl: your scheduling link (Google Calendar appointment page, Calendly, Cal.com) shown on the thank-you page after payment. testMode: shows a 'test mode' banner on both pages. Price, length and policy confirmed 30 Nov 2026; legal.governingLaw is still DRAFT. legal: details shown on the policy pages (terms, privacy, refund-policy, contact). checkout: \"standard\" uses Razorpay Standard Checkout through our API (api/); apiBase is the deployed Worker URL, or \"\" when testing with node api/dev-server.mjs. Set checkout to \"button\" to use razorpayButtonId instead.",
   "testMode": true,
   "checkout": "standard",
-  "apiBase": "",
+  "apiBase": "https://loveandlayover-pay.manesanket811.workers.dev",
   "razorpayButtonId": "",
   "bookingUrl": "",
   "priceInr": 999,

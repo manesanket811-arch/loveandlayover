@@ -142,7 +142,7 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script>
 (function () {
-  var API = "";
+  var API = "https://loveandlayover-pay.manesanket811.workers.dev";
   var btn = document.getElementById('payBtn'), msg = document.getElementById('payMsg');
   function say(text, bad) { msg.textContent = text; msg.className = 'shop-msg' + (bad ? ' bad' : ''); }
   function busy(on) { btn.disabled = on; btn.textContent = on ? 'Please wait…' : btn.dataset.label; }
