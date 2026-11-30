@@ -38,6 +38,10 @@
   .shop-price b { font-family: var(--serif, serif); font-size: 2.2rem; line-height: 1; }
   .shop-price span { color: #5b6472; }
   .shop-price b.shop-cta-title { font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.15; }
+  .shop-cal { border: 1px solid var(--line, #e8e2d9); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 12px 30px rgba(10,22,40,.08); }
+  .shop-cal iframe { display: block; width: 100%; height: 760px; border: 0; }
+  @media (max-width: 640px) { .shop-cal iframe { height: 900px; } }
+  #calendar { scroll-margin-top: 90px; }
   .shop-cta-sub { margin: 4px 0 0; color: #4a5568; font-size: 1rem; line-height: 1.55; }
   .post-body ul.shop-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; padding: 0; list-style: none; }
   .post-body ul.shop-facts li { display: block; background: #f6f1ea; border-radius: 999px; padding: 6px 12px; font-size: .88rem; margin: 0; }
@@ -97,9 +101,13 @@
   <p class="shop-cta-sub">Need information about moving to Singapore, or help planning your Singapore itinerary? Book a free 30-minute video call and we'll help.</p>
   
   <ul class="shop-facts"><li>30-minute video call</li><li>Google Meet</li><li>English, Hindi or Marathi</li></ul>
-  <div class="shop-pay"><a class="btn btn-primary shop-btn" id="bookBtn" href="https://calendar.app.google/1C5hDN8bERbPsnBc6" target="_blank" rel="noopener">Book your free call →</a></div>
-  <p class="shop-small">Pick a time that suits you in our Google Calendar. You'll get an invite with the Google Meet link.</p>
+  <div class="shop-pay"><a class="btn btn-primary shop-btn" id="bookBtn" href="#calendar">Book your free call ↓</a></div>
+  <p class="shop-small">Pick a time that suits you in the calendar below. You'll get an invite with the Google Meet link.</p>
 </div>
+
+<h2 id="calendar">Pick a time</h2>
+<div class="shop-cal"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3eLHhkzaMGP8CR82aWIiLMAdDx3lCSO8hU59-m_hcJL1xq_Xuvh4LHazcVs-HvC9C7uyHgaYjZ?gv=true" title="Book a free call with Sanket and Nikita" loading="lazy"></iframe></div>
+<p class="shop-small">Choose a slot, add your details and confirm. You'll get a confirmation email and a calendar invite with the Google Meet link. Calendar not loading? <a href="https://calendar.app.google/1C5hDN8bERbPsnBc6" target="_blank" rel="noopener">Open the booking page</a>.</p>
 
 <h2>What you can ask us</h2>
 <div class="place"><h3>Moving to Singapore from India</h3><p>Job hunting from India, how the Employment Pass and Dependant's Pass work, what the first month looks like, and what we'd do differently. Sanket found his job on LinkedIn, so we can talk through how that went.</p></div>
@@ -108,7 +116,7 @@
 
 <h2>How it works</h2>
 <ol class="shop-steps">
-<li><strong>Pick a time</strong> in our booking calendar. You'll get a calendar invite with the Google Meet link.</li>
+<li><strong>Pick a time</strong> in the calendar on this page. You'll get a calendar invite with the Google Meet link.</li>
 <li><strong>Send your questions</strong> in advance if you like, so we can come prepared.</li>
 <li><strong>Talk to us</strong> for 30 minutes and leave with clear next steps.</li>
 </ol>

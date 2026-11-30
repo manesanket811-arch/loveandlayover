@@ -15,6 +15,7 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 if (S.razorpayButtonId && !/^pl_[A-Za-z0-9]+$/.test(S.razorpayButtonId)) throw new Error('shop.json: razorpayButtonId should look like pl_XXXXXXXX');
 if (S.bookingUrl && !/^https:\/\//.test(S.bookingUrl)) throw new Error('shop.json: bookingUrl must start with https://');
+if (S.bookingEmbedUrl && !/^https:\/\/calendar\.google\.com\//.test(S.bookingEmbedUrl)) throw new Error('shop.json: bookingEmbedUrl must be a calendar.google.com appointment link');
 
 const IMG = '/assets/self/slides/couple-8.webp';   // the two of us at Jewel Changi's Rain Vortex (portrait, 760×1350)
 const banner = S.testMode ? '<div class="shop-test" role="note"><b>Test mode</b> This page is private and payments are in Razorpay test mode: no real money is charged.</div>' : '';
@@ -35,6 +36,10 @@ const CSS = `<style>
   .shop-price b { font-family: var(--serif, serif); font-size: 2.2rem; line-height: 1; }
   .shop-price span { color: #5b6472; }
   .shop-price b.shop-cta-title { font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.15; }
+  .shop-cal { border: 1px solid var(--line, #e8e2d9); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 12px 30px rgba(10,22,40,.08); }
+  .shop-cal iframe { display: block; width: 100%; height: 760px; border: 0; }
+  @media (max-width: 640px) { .shop-cal iframe { height: 900px; } }
+  #calendar { scroll-margin-top: 90px; }
   .shop-cta-sub { margin: 4px 0 0; color: #4a5568; font-size: 1rem; line-height: 1.55; }
   .post-body ul.shop-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; padding: 0; list-style: none; }
   .post-body ul.shop-facts li { display: block; background: #f6f1ea; border-radius: 999px; padding: 6px 12px; font-size: .88rem; margin: 0; }
@@ -138,7 +143,9 @@ const standardJs = `<script src="https://checkout.razorpay.com/v1/checkout.js" d
 </script>`;
 
 const FREE = S.checkout === 'free';
-const bookBtn = S.bookingUrl
+const bookBtn = S.bookingEmbedUrl
+  ? `<a class="btn btn-primary shop-btn" id="bookBtn" href="#calendar">Book your free call ↓</a>`
+  : S.bookingUrl
   ? `<a class="btn btn-primary shop-btn" id="bookBtn" href="${esc(S.bookingUrl)}" target="_blank" rel="noopener">Book your free call →</a>`
   : '<p class="shop-missing">Booking link not added yet: add your scheduling link to <code>data/shop.json</code> (bookingUrl).</p>';
 const trackJs = `<script>(function () { var b = document.getElementById('bookBtn'); if (b) b.addEventListener('click', function () { if (window.gtag) gtag('event', 'book_call_click', { call_type: 'free', minutes: ${Number(S.minutes)} }); }); })();</script>`;
@@ -163,17 +170,21 @@ const askBody = `<div class="shop-intro">
   ${S.priceNote ? `<p class="shop-small" style="margin-top:0">${esc(S.priceNote)}</p>` : ''}
   <ul class="shop-facts"><li>${S.minutes}-minute video call</li><li>${esc(S.platform)}</li><li>${esc(S.languages)}</li>${FREE ? '' : '<li>Pay by UPI, card or net banking</li>'}</ul>
   <div class="shop-pay">${pay}</div>
-  <p class="shop-small">${FREE ? `Pick a time that suits you in our Google Calendar. You'll get an invite with the ${esc(S.platform)} link.` : `Secure payment by Razorpay. After paying, you'll pick a time that suits you.`}</p>
+  <p class="shop-small">${FREE ? `Pick a time that suits you in the calendar below. You'll get an invite with the ${esc(S.platform)} link.` : `Secure payment by Razorpay. After paying, you'll pick a time that suits you.`}</p>
 </div>
 
-<h2>What you can ask us</h2>
+${FREE && S.bookingEmbedUrl ? `<h2 id="calendar">Pick a time</h2>
+<div class="shop-cal"><iframe src="${esc(S.bookingEmbedUrl)}" title="Book a free call with Sanket and Nikita" loading="lazy"></iframe></div>
+<p class="shop-small">Choose a slot, add your details and confirm. You'll get a confirmation email and a calendar invite with the ${esc(S.platform)} link. Calendar not loading? <a href="${esc(S.bookingUrl || S.bookingEmbedUrl)}" target="_blank" rel="noopener">Open the booking page</a>.</p>
+
+` : ''}<h2>What you can ask us</h2>
 <div class="place"><h3>Moving to Singapore from India</h3><p>Job hunting from India, how the Employment Pass and Dependant's Pass work, what the first month looks like, and what we'd do differently. Sanket found his job on LinkedIn, so we can talk through how that went.</p></div>
 <div class="place"><h3>Renting and cost of living</h3><p>HDB or condo, which areas to look at, upfront costs, and what a month really costs us as a couple.</p></div>
 <div class="place"><h3>Travel planning</h3><p>Singapore itineraries, weekend trips like Bintan and Malaysia, visas for Indian passport holders, and stretching a budget.</p></div>
 
 <h2>How it works</h2>
 <ol class="shop-steps">
-${FREE ? `<li><strong>Pick a time</strong> in our booking calendar. You'll get a calendar invite with the ${esc(S.platform)} link.</li>` : `<li><strong>Pay securely</strong> with UPI, card or net banking through Razorpay.</li>
+${FREE ? `<li><strong>Pick a time</strong> in the calendar on this page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>` : `<li><strong>Pay securely</strong> with UPI, card or net banking through Razorpay.</li>
 <li><strong>Pick a time</strong> on the next page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>`}
 <li><strong>Send your questions</strong> in advance if you like, so we can come prepared.</li>
 <li><strong>Talk to us</strong> for ${S.minutes} minutes and leave with clear next steps.</li>
