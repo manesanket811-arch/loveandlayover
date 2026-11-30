@@ -1,4 +1,5 @@
 name: Deploy site
+runs-on: self-hosted
 
 # Publishes the site to GitHub Pages. Replaces GitHub's built-in "pages build and
 # deployment" job (which still runs on the deprecated Node.js 20) and needs
