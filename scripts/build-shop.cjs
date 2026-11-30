@@ -208,12 +208,12 @@ const thanksBody = `<p class="lead">Thank you, your payment went through. One la
 
 fs.writeFileSync(path.join(ROOT, 'ask-us.html'), page({
   file: 'ask-us.html',
-  title: `Ask Us Anything: ${FREE ? 'Free ' : ''}1:1 Video Call | Love and Layovers`,
-  description: `Book a ${FREE ? 'free ' : ''}${S.minutes}-minute video call with Sanket and Nikita about moving to Singapore from India or planning your trip.`,
-  crumb: 'Ask us', h1: `Ask Us Anything: ${FREE ? 'Free ' : ''}1:1 Video Call`,
-  h1Html: `Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: ${FREE ? 'Free ' : ''}1:1 Video Call`,
+  title: FREE ? 'Book a Free Call: Moving to Singapore & Trip Help | Love and Layovers' : 'Ask Us Anything: 1:1 Video Call | Love and Layovers',
+  description: `Book a ${FREE ? 'free ' : ''}${S.minutes}-minute video call with Sanket and Nikita about moving to Singapore from India or planning your Singapore trip.`,
+  crumb: FREE ? 'Book a call' : 'Ask us', h1: FREE ? 'Book a Free Call With Us' : 'Ask Us Anything: 1:1 Video Call',
+  h1Html: FREE ? 'Book a <em style="font-style:italic;color:#f0a559">Free Call</em> With Us' : 'Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: 1:1 Video Call',
+  dek: FREE ? 'Moving to Singapore from India or planning a trip here? Get honest answers from an Indian couple living in Singapore.' : 'Moving to Singapore or planning a trip? Get honest answers from an Indian couple living here.',
   indexable: FREE,
-  dek: 'Moving to Singapore or planning a trip? Get honest answers from an Indian couple living here.',
   body: askBody,
   scripts: FREE ? trackJs : S.checkout === 'standard' ? standardJs : '',
 }));
