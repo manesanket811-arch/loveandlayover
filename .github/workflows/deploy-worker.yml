@@ -11,6 +11,11 @@ name: Deploy payment API (Cloudflare Worker)
 
 on:
   workflow_dispatch:
+    inputs:
+      subdomain:
+        description: 'workers.dev subdomain to register if the account has none (letters, digits, hyphens)'
+        required: false
+        default: 'loveandlayover'
   push:
     branches: [main]
     paths:
@@ -54,6 +59,23 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         with:
           node-version: '22'
+
+      # A Worker needs the account's workers.dev subdomain to get a public URL.
+      # Register one on the first run if the account doesn't have it yet.
+      - name: Make sure the account has a workers.dev subdomain
+        if: steps.check.outputs.ready == 'true'
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WANT: ${{ inputs.subdomain || 'loveandlayover' }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$ACC/workers/subdomain"
+          have=$(curl -s -H "Authorization: Bearer $CF" "$api" | jq -r '.result.subdomain // empty')
+          if [ -n "$have" ]; then echo "Subdomain already set: $have.workers.dev"; exit 0; fi
+          echo "No workers.dev subdomain yet, registering: $WANT"
+          res=$(curl -s -X PUT -H "Authorization: Bearer $CF" -H "Content-Type: application/json" --data "{\"subdomain\":\"$WANT\"}" "$api")
+          if [ "$(echo "$res" | jq -r '.success')" = "true" ]; then echo "Registered $WANT.workers.dev"; else
+            echo "::error::Could not register '$WANT': $(echo "$res" | jq -c '.errors')  Run this workflow again with a different subdomain (Run workflow > subdomain)."; exit 1; fi
 
       # Deploy first (creates the Worker on the first run), then set its secrets.
       - name: Deploy Worker
