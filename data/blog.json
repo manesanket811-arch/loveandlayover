@@ -15,7 +15,8 @@
         "/blog/renting-a-flat-in-singapore.html",
         "/blog/first-30-days-in-singapore.html",
         "/blog/dependants-pass-singapore.html",
-        "/blog/singapore-pr-for-indians.html"
+        "/blog/singapore-pr-for-indians.html",
+        "/blog/sgd-to-inr-singapore-dollar-to-rupee.html"
       ]
     },
     {
@@ -675,6 +676,16 @@
       "title": "Singapore School Holidays 2027",
       "desc": "MOE term dates, the four school holidays, extra days off and the best family breaks.",
       "date": "Nov 2026"
+    },
+    "/blog/sgd-to-inr-singapore-dollar-to-rupee.html": {
+      "img": "/images/destinations/thumbs/merlion-hero.webp",
+      "alt": "The Merlion at Marina Bay, Singapore",
+      "chips": [
+        "Money"
+      ],
+      "title": "SGD to INR: Singapore Dollar to Rupee",
+      "desc": "Quick conversion and salary tables in rupees, what things cost, and how to get a better rate.",
+      "date": "Dec 2026"
     }
   },
   "featured": [

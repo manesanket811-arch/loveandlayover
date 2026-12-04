@@ -43,5 +43,6 @@
       "Yes, for festive lights, events and the New Year fireworks, though it's rainy and busy. Book hotels and tickets early."
     ]
   ],
-  "priority": 1
+  "priority": 1,
+  "featureUntil": "2026-12-31"
 }

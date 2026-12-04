@@ -4,6 +4,7 @@
 // A news post is an ordinary post (scripts/build-posts.cjs) with:
 //   "news": true, "newsTopic": "Visas & passes" | "Transport" | "Events" | "Jobs & money" | …
 //   "priority": n (optional; higher comes first among stories updated the same day)
+//   "featureUntil": "YYYY-MM-DD" (optional; keeps the story in the last homepage-strip slot until that date, Singapore time)
 // Usage: node scripts/build-news.cjs   (after build-posts)
 const fs = require('fs');
 const path = require('path');
@@ -236,7 +237,11 @@ ${SCRIPT}
 `;
 fs.writeFileSync(path.join(ROOT, 'singapore-news.html'), page);
 
-// Homepage strip: the three latest stories
+// Homepage strip: the three latest stories, except that a story with a current "featureUntil"
+// date keeps the last slot (e.g. a seasonal guide during its season)
+const todaySG = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const featured = news.find(n => n.featureUntil && n.featureUntil >= todaySG);
+const stripNews = featured ? [...news.filter(n => n !== featured).slice(0, 2), featured] : news.slice(0, 3);
 const INDEX = path.join(ROOT, 'index.html');
 let home = fs.readFileSync(INDEX, 'utf8');
 if (/<!-- news:start -->[\s\S]*?<!-- news:end -->/.test(home)) {
@@ -277,7 +282,7 @@ if (/<!-- news:start -->[\s\S]*?<!-- news:end -->/.test(home)) {
     <div class="hn-head"><h2 id="homeNewsTitle">Latest Singapore news</h2><span><a class="hn-all" href="/singapore-this-month.html">What's on this month</a> · <a class="hn-all" href="/singapore-news.html">All news →</a></span></div>
 ${briefings.length ? `    <a class="hn-brief" href="/singapore-news.html#briefing"><b><i class="hn-live" aria-hidden="true"></i>Daily briefing · ${day(briefings[0].date)}</b><span class="hn-ticker"><span class="hn-track" style="--tick:${briefings[0].items.length * 9}s">${[0, 1].map(k => briefings[0].items.map(i => `<span${k ? ' aria-hidden="true"' : ''}>${esc(i.headline)}</span>`).join('')).join('')}</span></span><em>Read today's briefing →</em></a>
 ` : ''}    <div class="hn-grid">
-${news.slice(0, 3).map(n => `      <a class="hn" href="${n.url}"><small>${esc(n.newsTopic || 'Singapore')}</small><b>${esc(n.h1)}</b><span>${updatedTag(n)}</span></a>`).join('\n')}
+${stripNews.map(n => `      <a class="hn" href="${n.url}"><small>${esc(n.newsTopic || 'Singapore')}</small><b>${esc(n.h1)}</b><span>${updatedTag(n)}</span></a>`).join('\n')}
     </div>
 ${WA_CHANNEL ? `    <a class="hn-wa" href="${WA_CHANNEL}" target="_blank" rel="noopener" data-wa-channel><span aria-hidden="true">💬</span> Get the daily Singapore briefing on our <b>WhatsApp Channel</b> →</a>\n` : ''}  </div>
 </section>
