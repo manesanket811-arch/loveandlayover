@@ -10,6 +10,7 @@ const STEPS = [
   'build-posts',           // blog/*.html from data/posts
   'build-shop',            // ask-us pages from data/shop.json (feature/shop only)
   'apply-affiliates',      // Klook boxes, partner links, WhatsApp Channel buttons
+  'apply-call-cta',        // 'Book a free call' button in each post's follow box (after build-posts)
   'build-news',            // singapore-news.html + homepage news strip
   'build-salary-calc',     // singapore-salary-calculator.html
   'build-month-events',    // singapore-this-month.html + singapore-events/*

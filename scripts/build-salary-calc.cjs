@@ -71,7 +71,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
   { '@type': 'ListItem', position: 2, name: 'Salary & EP calculator', item: URL_ }] })}
 ${GA}
 <link rel="stylesheet" href="/css/site.css?v=1">
-<link rel="stylesheet" href="/css/article.css?v=2">
+<link rel="stylesheet" href="/css/article.css?v=3">
 <style>
   .sh { background: var(--navy) url('/images/destinations/clarke-quay-hero.webp') center / cover; position: relative; color: #fff; }
   .sh::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.94), rgba(10,22,40,.7) 60%, rgba(10,22,40,.45)); }
