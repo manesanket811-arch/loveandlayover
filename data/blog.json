@@ -44,6 +44,7 @@
       "title": "Singapore travel guides",
       "intro": "Itineraries, food, costs and tips for a trip to the city we call home.",
       "posts": [
+        "/blog/best-time-to-visit-singapore-from-india.html",
         "/blog/chinese-new-year-singapore-2027.html",
         "/blog/singapore-first-timer-guide.html",
         "/blog/places-to-visit-in-singapore.html",
@@ -685,6 +686,16 @@
       ],
       "title": "SGD to INR: Singapore Dollar to Rupee",
       "desc": "Quick conversion and salary tables in rupees, what things cost, and how to get a better rate.",
+      "date": "Dec 2026"
+    },
+    "/blog/best-time-to-visit-singapore-from-india.html": {
+      "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",
+      "alt": "Supertree Grove at Gardens by the Bay, Singapore",
+      "chips": [
+        "Planning"
+      ],
+      "title": "Best Time to Visit Singapore from India",
+      "desc": "Weather, flight prices and what's on, month by month.",
       "date": "Dec 2026"
     }
   },
