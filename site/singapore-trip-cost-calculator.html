@@ -118,6 +118,7 @@
   .share .btn { padding: 12px 10px; font-size: .88rem; white-space: normal; }
   .share button.btn-outline-light { background: transparent; font-family: inherit; font-weight: 700; cursor: pointer; }
   .share button.btn-outline-light:hover { background: #fff; color: var(--navy); }
+  .share .share-img { grid-column: 1 / -1; }
   .btn-wa { background: #25d366; color: #0a1628; }
   .btn-wa:hover { background: #1fbb59; }
   .result .fine { margin-top: 14px; font-size: .76rem; color: rgba(255,255,255,.6); line-height: 1.5; }
@@ -236,6 +237,7 @@
     <div class="share">
       <a class="btn btn-wa" id="shareWa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="btn btn-outline-light" id="copyLink" type="button">Copy link</button>
+      <button class="btn btn-primary share-img" id="shareImg" type="button">📸 Save my estimate as an image</button>
     </div>
     <p class="fine">Approximate prices as of October 2026, from our <a href="/blog/singapore-trip-cost-from-india.html" style="color:#f0a559">Singapore trip cost guide</a>. Flights, hotels and tickets change with the season; check before you book.</p>
   </aside>
@@ -298,6 +300,7 @@
   </div>
 </footer>
 
+<script src="/js/share-card.js"></script>
 <script>
 (function () {
   'use strict';
@@ -379,6 +382,20 @@
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);
+  if (window.LLShareCard) window.LLShareCard.attach($('shareImg'), function () {
+    var st = state(), out = calc(st);
+    return {
+      kicker: 'Our Singapore trip from India',
+      title: inr(round(out.total)) + ' for ' + st.p + (st.p > 1 ? ' travellers' : ' traveller'),
+      big: st.n + ' nights · ' + STYLE[st.s].label + ' · ' + inr(round(out.total / st.p)) + ' each',
+      lines: out.rows.map(function (r) { return [inr(round(r[2])), r[0]]; }),
+      url: 'loveandlayover.in/singapore-trip-cost-calculator',
+      file: 'singapore-trip-cost',
+      text: 'Our Singapore trip estimate: ' + inr(round(out.total)) + '. Work out yours: ' + location.href,
+      event: 'trip_cost'
+    };
+  });
+  else $('shareImg').hidden = true;
   $('shareWa').addEventListener('click', function () { if (window.gtag) window.gtag('event', 'calculator_share', { method: 'whatsapp' }); });
   $('copyLink').addEventListener('click', function () {
     var b = this, url = b.dataset.url;

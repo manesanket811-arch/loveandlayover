@@ -257,7 +257,7 @@
       <div><span>Parents (Long-Term Visit Pass)</span><span class="badge" id="ltvpBadge"></span></div>
     </div></div>
     <div class="r"><div class="r-head"><small>Monthly costs</small></div><b class="big" id="costs" style="font-size:1.5rem"></b><p id="costText"></p></div>
-    <div class="share"><button class="btn btn-ghost" type="button" id="copyLink">Copy link to these results</button><a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a></div>
+    <div class="share"><button class="btn btn-ghost" type="button" id="copyLink">Copy link to these results</button><a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><button class="btn btn-primary" type="button" id="shareImg">📸 Save my result as an image</button></div>
     <p class="note-s">Estimates only, as of November 2026. Confirm work pass eligibility with MOM's <a href="https://www.mom.gov.sg/eservices/services/employment-s-pass-self-assessment-tool" target="_blank" rel="noopener">Self-Assessment Tool</a>. Tax uses resident rates before reliefs.</p>
   </div>
 </div>
@@ -317,6 +317,7 @@
 
 <script src="/js/site.js?v=8"></script>
 <script src="/js/datadog.js" defer></script>
+<script src="/js/share-card.js"></script>
 <script>
 (function () {
   var R = {"ep":{"now":{"gen":[5600,10700],"fin":[6200,11800]},"y2027":{"gen":[6000,11500],"fin":[6600,12700]}},"sp":{"now":{"gen":[3300,4800],"fin":[3800,5650]},"y2027":{"gen":[3600,null],"fin":[4000,null]}},"dp":6000,"ltvpParents":12000,"compassExempt":22500,"onePass":30000,"tax":[[20000,0],[30000,0.02],[40000,0.035],[80000,0.07],[120000,0.115],[160000,0.15],[200000,0.18],[240000,0.19],[280000,0.195],[320000,0.2],[500000,0.22],[1000000,0.23],[1000000000000000,0.24]],"inr":70,"rent":{"room":[900,2000],"hdb":[2800,4000],"condo":[3200,5500],"none":[0,0]},"living":{"single":[700,1400],"couple":[1100,2300],"family":[1500,2800]},"extraChild":[400,700],"school":{"none":[0,0],"local":[1000,1000],"intl":[1700,3300]}};
@@ -412,6 +413,20 @@
     var b = this;
     (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { b.textContent = 'Link copied ✓'; setTimeout(function () { b.textContent = 'Copy link to these results'; }, 2000); }, function () { prompt('Copy this link:', location.href); });
   });
+  if (window.LLShareCard) window.LLShareCard.attach($('shareImg'), function () {
+    var txt = function (id) { return $(id).textContent; };
+    return {
+      kicker: 'Singapore salary check',
+      title: sgd(+$('salary').value) + '/month: ' + txt('vTitle'),
+      big: 'Take-home ' + txt('takeHome') + ' a month',
+      lines: [['Save', txt('save') + ' a month'], ['Costs', txt('costs') + ' a month'], ['EP', txt('epMin')], ['Family', 'Dependant’s Pass: ' + txt('dpBadge')]],
+      url: 'loveandlayover.in/singapore-salary-calculator',
+      file: 'singapore-salary-check',
+      text: 'My Singapore salary check: ' + txt('vTitle') + '. Try it: ' + location.href,
+      event: 'salary_calc'
+    };
+  });
+  else $('shareImg').hidden = true;
   calc();
 })();
 </script>

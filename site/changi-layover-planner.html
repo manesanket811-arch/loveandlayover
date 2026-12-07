@@ -169,6 +169,7 @@
   .share .btn { padding: 12px 10px; font-size: .88rem; white-space: normal; }
   .share button.btn-outline-light { background: transparent; font-family: inherit; font-weight: 700; cursor: pointer; }
   .share button.btn-outline-light:hover { background: #fff; color: var(--navy); }
+  .share .share-img { grid-column: 1 / -1; }
   .btn-wa { background: #25d366; color: #0a1628; }
   .btn-wa:hover { background: #1fbb59; }
   .result .fine { margin-top: 14px; font-size: .76rem; color: rgba(255,255,255,.6); line-height: 1.5; }
@@ -270,6 +271,7 @@
     <div class="share">
       <a class="btn btn-wa" id="shareWa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="btn btn-outline-light" id="copyLink" type="button">Copy link</button>
+      <button class="btn btn-primary share-img" id="shareImg" type="button">📸 Save my plan as an image</button>
     </div>
     <p class="fine">Times are estimates and assume an on-time arrival. Visa rules, tour times and prices change, so check the official ICA and Changi Airport pages before you fly. Rupee amounts at S$1 ≈ ₹70.</p>
   </aside>
@@ -332,6 +334,7 @@
   </div>
 </footer>
 
+<script src="/js/share-card.js"></script>
 <script>
 (function () {
   'use strict';
@@ -552,8 +555,10 @@
     return '?h=' + st.h + '&t=' + encodeURIComponent(st.tStr) + '&b=' + (st.b ? 1 : 0) + '&v=' + st.v + '&i=' + st.i.join('.');
   }
 
+  var last = null;
   function render() {
     var st = state(), P = plan(st);
+    last = { st: st, P: P };
     $('hoursOut').textContent = hrs(st.h);
     $('verdict').textContent = P.verdict;
     $('mVerdict').textContent = P.verdict;
@@ -597,6 +602,20 @@
     else prompt('Copy this link:', url);
     if (window.gtag) window.gtag('event', 'layover_plan', { action: 'share_copy' });
   });
+  if (window.LLShareCard) window.LLShareCard.attach($('shareImg'), function () {
+    var P = last.P, st = last.st;
+    return {
+      kicker: 'My ' + (Math.round(st.h * 2) / 2) + '-hour layover at Changi',
+      title: P.verdict,
+      big: P.pills[0] + (P.pills[1] ? ' · ' + P.pills[1] : ''),
+      lines: P.tl.filter(function (x, i) { return x.s != null && (i === 0 || x.key); }).slice(0, 7).map(function (x) { return [clock(x.s), x.title]; }),
+      url: 'loveandlayover.in/changi-layover-planner',
+      file: 'my-changi-layover-plan',
+      text: 'My Singapore layover plan: ' + P.verdict + '. Make yours: ' + location.href,
+      event: 'layover_plan'
+    };
+  });
+  else $('shareImg').hidden = true;
   render();
 })();
 </script>

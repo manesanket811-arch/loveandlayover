@@ -194,7 +194,7 @@ ${header('')}
       <div><span>Parents (Long-Term Visit Pass)</span><span class="badge" id="ltvpBadge"></span></div>
     </div></div>
     <div class="r"><div class="r-head"><small>Monthly costs</small></div><b class="big" id="costs" style="font-size:1.5rem"></b><p id="costText"></p></div>
-    <div class="share"><button class="btn btn-ghost" type="button" id="copyLink">Copy link to these results</button><a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a></div>
+    <div class="share"><button class="btn btn-ghost" type="button" id="copyLink">Copy link to these results</button><a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><button class="btn btn-primary" type="button" id="shareImg">📸 Save my result as an image</button></div>
     <p class="note-s">Estimates only, as of November 2026. Confirm work pass eligibility with MOM's <a href="https://www.mom.gov.sg/eservices/services/employment-s-pass-self-assessment-tool" target="_blank" rel="noopener">Self-Assessment Tool</a>. Tax uses resident rates before reliefs.</p>
   </div>
 </div>
@@ -230,6 +230,7 @@ ${faq.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}
 ${footer()}
 
 ${SCRIPT}
+<script src="/js/share-card.js"></script>
 <script>
 (function () {
   var R = ${JSON.stringify(RULES)};
@@ -325,6 +326,20 @@ ${SCRIPT}
     var b = this;
     (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { b.textContent = 'Link copied ✓'; setTimeout(function () { b.textContent = 'Copy link to these results'; }, 2000); }, function () { prompt('Copy this link:', location.href); });
   });
+  if (window.LLShareCard) window.LLShareCard.attach($('shareImg'), function () {
+    var txt = function (id) { return $(id).textContent; };
+    return {
+      kicker: 'Singapore salary check',
+      title: sgd(+$('salary').value) + '/month: ' + txt('vTitle'),
+      big: 'Take-home ' + txt('takeHome') + ' a month',
+      lines: [['Save', txt('save') + ' a month'], ['Costs', txt('costs') + ' a month'], ['EP', txt('epMin')], ['Family', 'Dependant\u2019s Pass: ' + txt('dpBadge')]],
+      url: 'loveandlayover.in/singapore-salary-calculator',
+      file: 'singapore-salary-check',
+      text: 'My Singapore salary check: ' + txt('vTitle') + '. Try it: ' + location.href,
+      event: 'salary_calc'
+    };
+  });
+  else $('shareImg').hidden = true;
   calc();
 })();
 </script>
