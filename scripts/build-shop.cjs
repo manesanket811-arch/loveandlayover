@@ -58,7 +58,7 @@ const CSS = `<style>
   .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #0a1628; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
 </style>`;
 
-function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '', showBanner = true, indexable = false }) {
+function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '', showBanner = true, indexable = false, head = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,7 +74,7 @@ ${FONTS}
 <link rel="stylesheet" href="/css/site.css?v=1">
 <link rel="stylesheet" href="/css/article.css?v=3">
 ${CSS}
-${HEAD_LINKS}
+${head}${HEAD_LINKS}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -172,6 +172,15 @@ const pay = FREE ? bookBtn : S.checkout === 'standard'
 
 const LEGAL_LINKS = '<a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · ' + (S.checkout === 'free' ? '' : '<a href="/refund-policy.html">Cancellation &amp; refunds</a> · ') + '<a href="/contact.html">Contact</a>';
 
+// "Questions we get asked" on the Ask Us page, from data/shop.json (faq: [[question, answer HTML]])
+const FAQ = S.faq || [];
+const stripTags = (h) => String(h).replace(/<[^>]+>/g, '');
+const FAQ_HTML = FAQ.length ? `<h2 id="faq">Questions we get asked</h2>
+<div class="post-faq">
+${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n')}
+</div>` : '';
+const FAQ_LD = FAQ.length ? `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: stripTags(a) } })) }, null, 2)}\n</script>\n` : '';
+
 const askBody = `<div class="shop-intro">
 <figure><img src="${IMG}" alt="Sanket and Nikita at the Rain Vortex in Jewel Changi Airport, Singapore" width="760" height="1350" fetchpriority="high"><figcaption>Sanket &amp; Nikita, at Jewel Changi</figcaption></figure>
 <p class="lead">Thinking of moving to Singapore from India, or planning a trip and stuck on the details? Book a ${FREE ? 'free ' : ''}${S.minutes}-minute video call with us and ask anything. We'll share what we've learnt from living here: honest answers, no sales pitch.</p>
@@ -211,6 +220,7 @@ ${FREE ? `<li>Can't make it? Reschedule or cancel from your calendar invite, so 
 <li>We share our own experience. It isn't legal, immigration, tax or financial advice, so confirm important decisions with official sources.</li>
 <li>Questions before booking? Email <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>.</li>
 </ul>
+${FAQ_HTML}
 <p class="shop-small">${LEGAL_LINKS}</p>`;
 
 const booking = S.bookingUrl
@@ -240,6 +250,7 @@ fs.writeFileSync(path.join(ROOT, 'ask-us.html'), page({
   h1Html: FREE ? 'Book a <em style="font-style:italic;color:#f0a559">Free Call</em> With Us' : 'Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: 1:1 Video Call',
   dek: FREE ? 'Moving to Singapore from India or planning a trip here? Get honest answers from an Indian couple living in Singapore.' : 'Moving to Singapore or planning a trip? Get honest answers from an Indian couple living here.',
   indexable: FREE,
+  head: FREE ? FAQ_LD : '',
   body: askBody,
   scripts: FREE ? trackJs : S.checkout === 'standard' ? standardJs : '',
 }));

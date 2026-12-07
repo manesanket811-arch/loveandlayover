@@ -22,5 +22,43 @@
     "based": "Singapore",
     "governingLaw": "the laws of India",
     "updated": "30 November 2026"
-  }
+  },
+  "faq": [
+    [
+      "Is the call really free?",
+      "Yes. It's a free 30-minute video call with both of us. There's nothing to buy and no follow-up sales pitch."
+    ],
+    [
+      "Which language can we talk in?",
+      "English, Hindi or Marathi, whichever you're most comfortable with."
+    ],
+    [
+      "How do we meet?",
+      "On Google Meet. After you pick a slot you'll get a calendar invite with the link."
+    ],
+    [
+      "Can you get me a job or a visa?",
+      "No. We're not recruiters, visa agents or advisers. We share what worked for us and point you to the right official sources and guides."
+    ],
+    [
+      "What salary do I need to live in Singapore?",
+      "It depends on your household and housing. Try our <a href=\"/singapore-salary-calculator.html\">salary and EP calculator</a> for take-home pay, likely savings and work pass eligibility, and read <a href=\"/blog/good-salary-in-singapore.html\">what counts as a good salary in Singapore</a>."
+    ],
+    [
+      "Can my spouse and children join me in Singapore?",
+      "On an Employment Pass, your spouse and children can usually join on a Dependant's Pass if you earn at least S$6,000 a month. Our <a href=\"/blog/dependants-pass-singapore.html\">Dependant's Pass guide</a> covers the details."
+    ],
+    [
+      "How much does a Singapore trip cost from India?",
+      "A 5-day mid-range trip is roughly ₹85,000–1.1 lakh per person including flights. See our <a href=\"/blog/singapore-trip-cost-from-india.html\">trip cost guide</a> (also <a href=\"/blog/singapore-trip-cost-hindi.html\">in Hindi</a>) or the <a href=\"/singapore-trip-cost-calculator.html\">trip cost calculator</a>."
+    ],
+    [
+      "Do Indians need a visa to visit Malaysia from Singapore?",
+      "From 1 January 2027, yes: Indian passport holders need a Malaysia visa approved before entry. Our <a href=\"/blog/malaysia-visa-for-indians-2027.html\">Malaysia visa guide</a> explains how to apply."
+    ],
+    [
+      "What's the cheapest way to send money home to India?",
+      "Usually a licensed remittance app rather than a bank, but compare how many rupees will arrive. Our <a href=\"/blog/send-money-from-singapore-to-india.html\">money transfer guide</a> shows how."
+    ]
+  ]
 }
