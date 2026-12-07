@@ -36,6 +36,10 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
+      # Tag Datadog RUM and logs with this commit, so errors can be traced to a deploy
+      - name: Stamp build version
+        run: sed -i "s/__BUILD_VERSION__/$(git rev-parse --short HEAD)/g" site/js/datadog.js
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site   # only the site/ folder is published
