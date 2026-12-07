@@ -27,6 +27,16 @@ const unesc = (s = '') => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace
 const strip = (h = '') => unesc(h.replace(/<[^>]+>/g, '')).trim();
 const slugify = (t) => strip(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
+// Interface text for posts in other languages ("lang": "hi" in the post JSON)
+const UI = {
+  en: { faq: 'FAQs', read: 'min read', updated: 'Updated', by: 'By Sanket &amp; Nikita, living in Singapore', follow: 'Follow our life in Singapore',
+        followText: 'We live here and film it: new food finds, travel films and our Life in Singapore vlog series.', sub: 'Subscribe on YouTube', ig: 'Follow on Instagram',
+        toc: 'On this page', more: 'Keep planning', note: (d) => `Prices and opening details change often. Figures here are approximate as of ${d}, so please check official websites before you book.` },
+  hi: { faq: 'अक्सर पूछे जाने वाले सवाल', read: 'मिनट में पढ़ें', updated: 'अपडेट', by: 'संकेत और निकिता, सिंगापुर से', follow: 'सिंगापुर में हमारी ज़िंदगी देखें',
+        followText: 'हम सिंगापुर में रहते हैं और यहाँ की ज़िंदगी, खाना और घूमने की जगहें फ़िल्म करते हैं।', sub: 'YouTube पर सब्सक्राइब करें', ig: 'Instagram पर फ़ॉलो करें',
+        toc: 'इस पेज पर', more: 'आगे की प्लानिंग', note: (d) => `दाम और समय बदलते रहते हैं। ये आँकड़े ${d} के अनुमान हैं, बुकिंग से पहले ऑफ़िशियल वेबसाइट ज़रूर देखें।` },
+};
+const u0 = (p) => `/blog/${p.slug}.html`;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const posts = {};
@@ -69,16 +79,19 @@ function build(p) {
   const modified = p.modified || p.published;
   const [y, mo] = modified.split('-');
   const faq = p.faq || [];
+  const lang = p.lang || 'en', T = UI[lang] || UI.en;
+  // hreflang links between language versions: "alternates": { "en": "/blog/x.html", "hi": "/blog/y.html" }
+  const alt = p.alternates ? Object.entries(p.alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${p.alternates.en || u0(p)}">\n` : '';
 
   // ids on headings and the contents list
   const toc = [];
   const seen = new Set();
-  const body = p.body.trim().replace(/<h2>([\s\S]*?)<\/h2>/g, (m, t) => {
-    let id = slugify(t); while (seen.has(id)) id += '-2'; seen.add(id);
+  const body = p.body.trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
+    let id = given || slugify(t) || 'section'; while (seen.has(id)) id += '-2'; seen.add(id);
     toc.push([id, strip(t)]);
     return `<h2 id="${id}">${t}</h2>`;
   });
-  if (faq.length) toc.push(['faq', 'FAQs']);
+  if (faq.length) toc.push(['faq', T.faq]);
 
   let bodyV = p.video ? body.replace('{{video}}', `{{video:${p.video}}}`) : body;
   if (p.video && bodyV === body) throw new Error(`${p.slug}: has a video but no {{video}} in the body`);
@@ -93,7 +106,7 @@ function build(p) {
     datePublished: p.published, dateModified: modified,
     author: [{ '@type': 'Person', '@id': `${SITE}/#sanket`, name: 'Sanket Mane' }, { '@type': 'Person', '@id': `${SITE}/#nikita`, name: 'Nikita' }],
     publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Love and Layovers', logo: { '@type': 'ImageObject', url: `${SITE}/public/images/brand/logo-512.png` } },
-    mainEntityOfPage: url, inLanguage: 'en', ...(p.about ? { about: p.about } : {}),
+    mainEntityOfPage: url, inLanguage: lang, ...(p.about ? { about: p.about } : {}),
   };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
@@ -102,14 +115,14 @@ function build(p) {
   const faqLd = faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) }) + '\n' : '';
 
   const page = `<!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+${alt}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
@@ -157,7 +170,7 @@ ${header(p.news ? 'news' : 'blog')}
     <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${p.news ? '<a href="/singapore-news.html">Singapore News</a>' : '<a href="/blog.html">Blog</a>'} › ${esc(p.crumb || p.h1)}</nav>
     <h1>${p.h1Html || esc(p.h1)}</h1>
     <p class="dek">${p.dek}</p>
-    <div class="post-meta-row">${p.news ? `<span>News · ${esc(p.newsTopic || 'Singapore')}</span>` : ''}<span>${p.read || 5} min read</span><span>Updated ${p.news ? `${+modified.split('-')[2]} ` : ''}${MONTHS[+mo - 1]} ${y}</span><span>By Sanket &amp; Nikita, living in Singapore</span></div>
+    <div class="post-meta-row">${p.news ? `<span>News · ${esc(p.newsTopic || 'Singapore')}</span>` : ''}<span>${p.read || 5} ${T.read}</span><span>${T.updated} ${p.news ? `${+modified.split('-')[2]} ` : ''}${MONTHS[+mo - 1]} ${y}</span><span>${T.by}</span></div>
   </div>
   <span class="post-photo-credit">Photo: <a href="${esc(c.page)}" rel="noopener" target="_blank">${esc(String(c.artist).slice(0, 40))}</a>, ${esc(c.license)}</span>
 </section>
@@ -166,7 +179,7 @@ ${header(p.news ? 'news' : 'blog')}
   <article class="post-body">
 ${bodyV}
 ${faq.length ? `
-<h2 id="faq">FAQs</h2>
+<h2 id="faq">${T.faq}</h2>
 <div class="post-faq">
 ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n')}
 </div>
@@ -174,24 +187,24 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details
 ${hasVid ? '' : `<aside class="ll-video" data-keywords="${esc(p.videoKeywords || '')}" aria-label="Related video"></aside>`}
 
 <div class="post-follow">
-  <h2>Follow our life in Singapore</h2>
-  <p>We live here and film it: new food finds, travel films and our Life in Singapore vlog series.</p>
+  <h2>${T.follow}</h2>
+  <p>${T.followText}</p>
   <div class="row">
-    <a class="btn btn-yt" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Subscribe on YouTube</a>
-    <a class="btn btn-ig" href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener">Follow on Instagram</a>
+    <a class="btn btn-yt" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> ${T.sub}</a>
+    <a class="btn btn-ig" href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener">${T.ig}</a>
 ${waChannelBtn() ? `    ${waChannelBtn()}\n` : ''}  </div>
 </div>
-<p class="updated">Prices and opening details change often. Figures here are approximate as of ${MONTHS[+mo - 1]} ${y}, so please check official websites before you book.</p>
+<p class="updated">${T.note(`${MONTHS[+mo - 1]} ${y}`)}</p>
   </article>
   <aside class="toc" aria-label="On this page">
-    <h2>On this page</h2>
+    <h2>${T.toc}</h2>
     <ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol>
   </aside>
 </div>
 
 <section class="related">
   <div class="wrap">
-    <h2>Keep planning</h2>
+    <h2>${T.more}</h2>
     <div class="posts">${p.related.map(card).join('')}</div>
   </div>
 </section>
