@@ -264,6 +264,14 @@ const series = videos.filter(v => seriesDay(v) !== null).sort((a, b) => seriesDa
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+// Drop pages for videos that left the data (deleted or made private on YouTube)
+{
+  const keep = new Set(videos.map(v => `${v.id}.html`));
+  for (const f of fs.readdirSync(OUT_DIR)) {
+    if (/^[A-Za-z0-9_-]{11}\.html$/.test(f) && !keep.has(f)) fs.unlinkSync(path.join(OUT_DIR, f));
+  }
+}
+
 for (const v of videos) {
   const title = cleanTitle(v.title);
   const lines = descriptionLines(v);

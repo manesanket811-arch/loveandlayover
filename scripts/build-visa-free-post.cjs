@@ -56,7 +56,7 @@ description:'Which countries can Indians visit without a visa, with a visa on ar
 h1:'Visa-Free and Visa-on-Arrival Countries for Indians',h1Html:'<em style="font-style:italic;color:#f0a559">Visa-Free</em> and Visa-on-Arrival Countries for Indians',
 crumb:'Visa-free countries',dek:'Where an Indian passport can take you with little or no paperwork, with entry rules, the best months and costs in rupees.',
 read:9,hero:'maldives-hero',videoKeywords:'travel,trip,visa,thailand,malaysia',about:[{'@type':'Thing',name:'Visa requirements for Indian citizens'}],
-related:['singapore-visa-for-indians','bali-vs-thailand','southeast-asia-budget-tips'],published:'2026-11-16',modified:'2026-11-19',body,
+related:['singapore-visa-for-indians','bali-vs-thailand','dubai-with-family'],published:'2026-11-16',modified:'2026-11-19',body,
 faq:[['Which countries can Indians visit without a visa?',`From the countries we cover, Indians can currently visit ${list(free)} without arranging a visa in advance. Some ask for a free online registration or a permit, so check each country's details.`],
 ['Which countries give Indians a visa on arrival?',`${list(arr)} offer a visa on arrival for Indian tourists, usually for a fee paid when you land.`],
 ['Which countries offer Indians an online e-visa?',`${list(ev)} offer an online e-visa or travel authorisation. Requirements vary: some are quick, while Japan needs full documents and Turkey's e-visa depends on holding another visa. Always apply on the official government website.`],

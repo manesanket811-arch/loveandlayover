@@ -369,11 +369,16 @@ async function main() {
   // the other videos from YouTube's public oEmbed endpoint (title only, no key).
   const inFeed = new Set(entries.map(e => e.id));
   let renamed = 0;
+  const gone = [];
+  let answered = 0;
   if (!process.env.FEED_FILE) {
     for (const v of byId.values()) {
       if (inFeed.has(v.id)) continue;
       try {
         const { status, body } = await get(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + v.id)}`);
+        if (status === 200) answered++;
+        // 404 = deleted, 401 = made private: the page and thumbnail would be dead
+        else if (status === 404 || status === 401) gone.push(v.id);
         const t = status === 200 ? (JSON.parse(body).title || '').trim() : '';
         if (t && t !== v.title) {
           console.log(`Renamed on YouTube: ${v.id} "${v.title}" → "${t}"`);
@@ -383,6 +388,11 @@ async function main() {
       } catch (e) { /* keep the stored title */ }
       await sleep(150);
     }
+  }
+
+  // Only trust "gone" when oEmbed answered normally for other videos in this run (not an outage)
+  if (gone.length && answered > 0) {
+    for (const id of gone) { console.log(`Removed from YouTube (deleted or private): ${id} "${byId.get(id).title}"`); byId.delete(id); }
   }
 
   // Older uploads the feed never carried (see backfill above)
