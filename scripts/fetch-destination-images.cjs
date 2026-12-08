@@ -195,4 +195,4 @@ async function main() {
   if (missing.length) console.log(`Missing: ${missing.join(', ')}`);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+main().then(() => require('./make-mobile-heroes.cjs')()).catch(err => { console.error(err); process.exit(1); });

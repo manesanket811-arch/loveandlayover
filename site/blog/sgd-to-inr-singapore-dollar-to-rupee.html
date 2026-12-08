@@ -24,7 +24,6 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/images/destinations/merlion-hero.webp" type="image/webp">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=1">
@@ -169,7 +168,12 @@
   .posts .post-body h3 { font-family: var(--sans); font-size: 1.02rem; font-weight: 700; line-height: 1.35; }
   @media (max-width: 860px) { .posts { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="/css/chrome.css?v=8">
+<link rel="stylesheet" href="/css/chrome.css?v=9">
+<!-- mobile-hero --><!-- orig: <link rel="preload" as="image" href="/images/destinations/merlion-hero.webp" type="image/webp"> -->
+<link rel="preload" as="image" href="/images/destinations/m/merlion-hero.webp" type="image/webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="/images/destinations/merlion-hero.webp" type="image/webp" media="(min-width: 761px)">
+<style>.post-hero { background-image: var(--hero-img) !important; } @media (max-width: 760px) { .post-hero { background-image: url('/images/destinations/m/merlion-hero.webp') !important; } }</style>
+<!-- /mobile-hero -->
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -191,7 +195,7 @@
 </header>
 
 <main id="main">
-<section class="post-hero" style="background-image: url('/images/destinations/merlion-hero.webp')">
+<section class="post-hero" style="--hero-img: url('/images/destinations/merlion-hero.webp')">
   <div class="wrap">
     <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog.html">Blog</a> › SGD to INR</nav>
     <h1>SGD to INR: What <em style="font-style:italic;color:#f0a559">Singapore Dollars</em> Are Worth in Rupees</h1>

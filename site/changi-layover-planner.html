@@ -146,7 +146,7 @@
   .result { position: sticky; top: 92px; background: var(--navy); color: #fff; border-radius: 22px; padding: 26px; box-shadow: var(--shadow-lg); overflow: hidden; }
   .result::before { content: ''; position: absolute; width: 360px; height: 360px; right: -160px; top: -180px; background: radial-gradient(closest-side, rgba(212,105,29,.4), transparent); pointer-events: none; }
   .result > * { position: relative; }
-  .result a { color: #f0a559; }
+  .result a { color: #f0a559; text-decoration: underline; text-underline-offset: 2px; }
   .result .k { font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f0a559; }
   .result .verdict { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 900; line-height: 1.1; margin: 6px 0 8px; }
   .result .sub { color: rgba(255,255,255,.82); font-size: .95rem; }
@@ -194,7 +194,7 @@
   .links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-weight: 700; color: var(--ink) !important; text-decoration: none !important; }
   .links a:hover { border-color: var(--accent); color: var(--accent) !important; }
 </style>
-<link rel="stylesheet" href="/css/chrome.css?v=8">
+<link rel="stylesheet" href="/css/chrome.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -277,7 +277,7 @@
   </aside>
 </form>
 
-<div class="mbar" aria-hidden="true"><div><small>Your layover plan</small><b id="mVerdict">…</b></div><a href="#result">See plan ↓</a></div>
+<div class="mbar" aria-hidden="true"><div><small>Your layover plan</small><b id="mVerdict">…</b></div><a href="#result" tabindex="-1">See plan ↓</a></div>
 
 <section class="more">
   <div class="wrap">

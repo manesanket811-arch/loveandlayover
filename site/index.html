@@ -203,7 +203,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .hero-photo img { transition-duration: .01s; } .hero-photo img.on { animation: none; } .story-bars i.cur::after { animation: none; width: 100%; } }
 </style>
-<link rel="stylesheet" href="/css/chrome.css?v=8">
+<link rel="stylesheet" href="/css/chrome.css?v=9">
 <style>
   .start-here { padding: 8px 0 8px; }
   .start-here h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 14px; }
@@ -451,10 +451,10 @@
       </div>
       <div class="trust">
         <div class="trust-logos" aria-hidden="true">
-          <span style="background-image:url('/assets/brands/komowellness.png')"></span>
-          <span style="background-image:url('/assets/brands/sunnystep.png')"></span>
-          <span style="background-image:url('/assets/brands/funvee.png')"></span>
-          <span style="background-image:url('/assets/brands/imagica-logo.png')"></span>
+          <span style="background-image:url('/assets/brands/komowellness.webp')"></span>
+          <span style="background-image:url('/assets/brands/sunnystep.webp')"></span>
+          <span style="background-image:url('/assets/brands/funvee.webp')"></span>
+          <span style="background-image:url('/assets/brands/imagica-logo.webp')"></span>
         </div>
         <p>Trusted by <strong>KOMO Wellness, Sunnystep, Funvee</strong><br>and 11 more brands</p>
       </div>
@@ -808,14 +808,14 @@
         <p class="brand-channels">Our channels: <a href="https://www.youtube.com/@LoveAndLayover" target="_blank" rel="noopener">YouTube @LoveAndLayover</a> · <a href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener">@loveandlayover</a> · <a href="https://www.instagram.com/nikita.lagaskar" target="_blank" rel="noopener">@nikita.lagaskar</a> · <a href="https://www.instagram.com/mi.punekar_" target="_blank" rel="noopener">@mi.punekar_</a></p>
       </div>
       <div class="logo-wall" aria-label="Brands we've worked with">
-        <div class="logo-tile"><img width="447" height="447" src="/assets/brands/komowellness.png" alt="KOMO Wellness" loading="lazy"></div>
-        <div class="logo-tile"><img width="1800" height="1354" src="/assets/brands/sunnystep.png" alt="Sunnystep" loading="lazy"></div>
-        <div class="logo-tile"><img width="600" height="397" src="/assets/brands/funvee.png" alt="Funvee City Tour" loading="lazy"></div>
-        <div class="logo-tile"><img width="490" height="625" src="/assets/brands/scentopia-logo.png" alt="Scentopia" loading="lazy"></div>
-        <div class="logo-tile"><img width="800" height="415" src="/assets/brands/imagica-logo.png" alt="Imagica" loading="lazy"></div>
-        <div class="logo-tile"><img width="447" height="447" src="/assets/brands/tomacado.png" alt="Tomacado" loading="lazy"></div>
-        <div class="logo-tile"><img width="447" height="447" src="/assets/brands/serrano.png" alt="Serrano Resort" loading="lazy"></div>
-        <div class="logo-tile"><img width="447" height="447" src="/assets/brands/bikanerwala.png" alt="Bikanerwala" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="400" src="/assets/brands/komowellness.webp" alt="KOMO Wellness" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="301" src="/assets/brands/sunnystep.webp" alt="Sunnystep" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="265" src="/assets/brands/funvee.webp" alt="Funvee City Tour" loading="lazy"></div>
+        <div class="logo-tile"><img width="314" height="400" src="/assets/brands/scentopia-logo.webp" alt="Scentopia" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="208" src="/assets/brands/imagica-logo.webp" alt="Imagica" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="400" src="/assets/brands/tomacado.webp" alt="Tomacado" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="400" src="/assets/brands/serrano.webp" alt="Serrano Resort" loading="lazy"></div>
+        <div class="logo-tile"><img width="400" height="400" src="/assets/brands/bikanerwala.webp" alt="Bikanerwala" loading="lazy"></div>
         <a class="logo-more" href="/about.html#brands">+6 more<br>partners →</a>
       </div>
     </div>
@@ -897,7 +897,10 @@
       var player = document.getElementById('featurePlayer');
       player.classList.remove('skeleton');
       player.style.backgroundImage = 'url("' + thumb(feature) + '")';
-      upgrade(player, feature, ['maxresdefault', 'sddefault']);
+      if ('IntersectionObserver' in window) {
+        var pio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pio.disconnect(); upgrade(player, feature, ['maxresdefault', 'sddefault']); } }, { rootMargin: '300px' });
+        pio.observe(player);
+      } else upgrade(player, feature, ['maxresdefault', 'sddefault']);
       player.setAttribute('aria-label', 'Play video: ' + clean(feature.title));
       player.addEventListener('click', function () {
         var iframe = document.createElement('iframe');
