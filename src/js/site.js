@@ -392,6 +392,22 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
+  // ---------- Contents list on guides: collapsed on phones and tablets, tap to open ----------
+  [].forEach.call(document.querySelectorAll('.toc'), function (toc) {
+    var h = toc.querySelector('h2');
+    if (!h) return;
+    h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', 'false');
+    var toggle = function () {
+      var open = toc.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    // close again after jumping to a section
+    toc.addEventListener('click', function (e) { if (e.target.closest('a')) { toc.classList.remove('open'); h.setAttribute('aria-expanded', 'false'); } });
+  });
+
+
   if (!fine) return;
 
   // Cards tilt gently towards the cursor
@@ -435,4 +451,5 @@
     });
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
+
 })();

@@ -83,7 +83,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
   { '@type': 'ListItem', position: 3, name: `Singapore in ${name}`, item: canonicalUrl }] })}
 ${GA}
 <link rel="stylesheet" href="/css/site.css?v=1">
-<link rel="stylesheet" href="/css/article.css?v=3">
+<link rel="stylesheet" href="/css/article.css?v=4">
 <style>
   .mh { background: var(--navy) url('/images/destinations/merlion-hero.webp') center / cover; position: relative; color: #fff; }
   .mh::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.93), rgba(10,22,40,.6)); }

@@ -78,7 +78,7 @@ const GA = `<script defer src="https://www.googletagmanager.com/gtag/js?id=${GA_
   gtag('js', new Date());
   gtag('config', '${GA_ID}');
 </script>`;
-const SCRIPT = '<script src="/js/site.js?v=8"></script>\n<script src="/js/datadog.js" defer></script>';
+const SCRIPT = '<script src="/js/site.js?v=9"></script>\n<script src="/js/datadog.js" defer></script>';
 
 module.exports = { header, footer, HEAD_LINKS, SCRIPT, WHATSAPP, WA_CHANNEL, waChannelBtn, GA, GA_ID, FONTS, GOOGLE_FONTS };
 
