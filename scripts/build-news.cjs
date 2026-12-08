@@ -273,9 +273,12 @@ if (/<!-- news:start -->[\s\S]*?<!-- news:end -->/.test(home)) {
     @keyframes hnTick { to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) { .home-news .hn-track { animation: none; flex-wrap: wrap; width: auto; } .home-news .hn-track span[aria-hidden] { display: none; } .home-news .hn-live { animation: none; } }
     .home-news .hn-brief em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .9rem; }
-    .home-news .hn-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
-    .home-news .hn-wa b { color: #128c4b; }
+    .home-news .hn-wa { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 18px; border-radius: 16px; background: #e8f7ee; border: 1px solid #bfe6cf; font-size: .95rem; font-weight: 600; color: var(--ink); transition: transform .2s ease, box-shadow .2s ease; }
+    .home-news .hn-wa > span { font-size: 1.4rem; }
+    .home-news .hn-wa b { color: #0b6b36; }
+    .home-news .hn-wa:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .home-news .hn-wa:hover b { text-decoration: underline; }
+    .home-news .hn-wa:active { transform: scale(.99); }
     @media (max-width: 860px) { .home-news .hn-grid { grid-template-columns: 1fr; } }
   </style>
   <div class="wrap">

@@ -270,3 +270,9 @@ time.fresh::before { content: ''; width: 7px; height: 7px; border-radius: 50%; b
   time.fresh::before { animation: none; }
   .nlist .nitem:not([hidden]), .nlead:not([hidden]), .tf-res { animation: none; }
 }
+
+/* Tap feedback: buttons and cards dip slightly when pressed (also on phones) */
+.btn { transition: transform .15s ease, background .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(.97); }
+a.post:active, .card:active, .vcard:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .btn:active, a.post:active, .card:active, .vcard:active { transform: none; } }

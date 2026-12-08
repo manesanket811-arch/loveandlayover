@@ -158,6 +158,8 @@ ${GA}
   .tabs { position: sticky; top: 72px; z-index: 20; background: rgba(254,250,245,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .tabs .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
   .tabs .wrap::-webkit-scrollbar { display: none; }
+  .tabs .wrap { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); padding-right: 44px; }
+  .tab:active { transform: scale(.97); }
   .tab { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
   .tab small { font-size: .75rem; padding: 1px 7px; border-radius: 999px; background: var(--sand); color: var(--muted); }
   .tab:hover { border-color: var(--ink-soft); }
