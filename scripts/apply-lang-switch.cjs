@@ -9,7 +9,7 @@ const { SITE_DIR: ROOT } = require('./paths.cjs');
 const DIR = path.join(ROOT, 'blog');
 const SITE = 'https://www.loveandlayover.in';
 const OLD_LINE = /\n?<p lang="hi" style="margin-top:-8px"><a href="[^"]+">यह गाइड हिंदी में पढ़ें →<\/a><\/p>/g;
-const BLOCK = /\n?<!-- lang-switch -->[\s\S]*?<!-- \/lang-switch -->/g;
+const BLOCK = /\n?[ \t]*<!-- lang-switch -->[\s\S]*?<!-- \/lang-switch -->/g;  // with its indent
 const STYLE = '<style>.lang-switch{display:inline-flex;margin-top:14px;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}.lang-switch a{padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:700;color:#fff;text-decoration:none}.lang-switch a[aria-current]{background:#fff;color:#0a1628}.lang-switch a:not([aria-current]):hover{background:rgba(255,255,255,.18)}</style>';
 
 let pages = 0, changed = 0;
