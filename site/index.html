@@ -875,9 +875,11 @@
     (function next(i) {
       if (i >= sizes.length) return;
       var img = new Image();
-      img.onload = function () { if (img.naturalWidth > 120) el.style.backgroundImage = 'url("' + img.src + '")'; else next(i + 1); };
-      img.onerror = function () { next(i + 1); };
-      img.src = thumb(v, sizes[i]);
+      // try YouTube's smaller WebP copy first, then the JPEG
+      var jpg = thumb(v, sizes[i]), webp = jpg.replace('/vi/', '/vi_webp/').replace(/\.jpg$/, '.webp');
+      img.onload = function () { if (img.naturalWidth > 120) el.style.backgroundImage = 'url("' + img.src + '")'; else if (img.src === webp) img.src = jpg; else next(i + 1); };
+      img.onerror = function () { if (img.src === webp) img.src = jpg; else next(i + 1); };
+      img.src = webp;
     })(0);
   };
   var page = function (v) { return '/videos/' + encodeURIComponent(v.id) + '.html'; };
@@ -898,9 +900,9 @@
       player.classList.remove('skeleton');
       player.style.backgroundImage = 'url("' + thumb(feature) + '")';
       if ('IntersectionObserver' in window) {
-        var pio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pio.disconnect(); upgrade(player, feature, ['maxresdefault', 'sddefault']); } }, { rootMargin: '300px' });
+        var pio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pio.disconnect(); upgrade(player, feature, window.innerWidth <= 760 ? ['sddefault', 'hqdefault'] : ['maxresdefault', 'sddefault']); } }, { rootMargin: '300px' });
         pio.observe(player);
-      } else upgrade(player, feature, ['maxresdefault', 'sddefault']);
+      } else upgrade(player, feature, window.innerWidth <= 760 ? ['sddefault', 'hqdefault'] : ['maxresdefault', 'sddefault']);
       player.setAttribute('aria-label', 'Play video: ' + clean(feature.title));
       player.addEventListener('click', function () {
         var iframe = document.createElement('iframe');
