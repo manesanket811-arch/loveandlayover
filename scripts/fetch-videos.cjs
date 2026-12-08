@@ -1,6 +1,7 @@
 // Refresh videos-data.json from the channel's YouTube RSS feed.
 // The feed only carries the latest 15 uploads, so new entries are merged into
-// the existing file (keyed by video id) to keep the full history on the site.
+// the existing file (keyed by video id) to keep the full history on the site,
+// and older uploads are backfilled from the channel's uploads playlist page.
 // Run by .github/workflows/update-videos.yml; FEED_FILE=<path> reads a local
 // feed instead of fetching it (for testing).
 const https = require('https');
@@ -207,7 +208,49 @@ async function watchDetails(id) {
     title: vd.title,
     published: date ? new Date(date).toISOString() : null,
     description: vd.shortDescription || '',
+    seconds: Number(vd.lengthSeconds) || null,
   };
+}
+
+// The RSS feed only ever carries the latest 15 uploads, so older videos never reached the
+// site. The channel's public uploads playlist page lists up to 100 of them; any we don't
+// have are filled in from their watch pages (exact date, full description, length).
+async function uploadsPlaylist() {
+  const { status, body } = await getPage(`https://www.youtube.com/playlist?list=UU${CHANNEL_ID.slice(2)}`);
+  if (status !== 200) { console.log(`Uploads playlist page: HTTP ${status}`); return []; }
+  const data = extractJson(body, 'ytInitialData');
+  if (!data) { console.log('Uploads playlist page: no ytInitialData'); return []; }
+  const ids = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    // older layout: playlistVideoRenderer.videoId; current layout: lockupViewModel.contentId
+    const id = (o.playlistVideoRenderer && o.playlistVideoRenderer.videoId) || (o.lockupViewModel && o.lockupViewModel.contentId);
+    if (id && /^[\w-]{11}$/.test(id)) { if (!ids.includes(id)) ids.push(id); return; }
+    Object.values(o).forEach(walk);
+  })(data);
+  return ids;
+}
+
+async function backfill(byId) {
+  const ids = await uploadsPlaylist().catch(e => { console.log(`Uploads playlist failed: ${e.message}`); return []; });
+  const missing = ids.filter(id => !byId.has(id));
+  let added = 0;
+  for (const id of missing) {
+    const d = await watchDetails(id).catch(e => ({ why: e.message }));
+    if (d.why || !d.title || !d.published) { console.log(`Backfill skipped ${id}: ${d.why || 'no title/date'}`); continue; }
+    const series = determineSeries(d.title);
+    const isShort = d.seconds != null ? d.seconds <= 60 : /#?shorts?\b/i.test(d.title);
+    byId.set(id, {
+      id, title: d.title, category: 'Travel', type: series, published: d.published,
+      description: d.description.substring(0, 150), fullDescription: d.description,
+      duration: isShort ? '< 1 min' : '5-15 min', keywords: extractKeywords(d.title), series,
+    });
+    added++;
+    await sleep(400);
+  }
+  console.log(`Uploads playlist lists ${ids.length} videos; ${missing.length} were missing, ${added} added`);
+  return added;
 }
 
 // Only what's listed above the newest video we already have is new.
@@ -313,6 +356,9 @@ async function main() {
       await sleep(150);
     }
   }
+
+  // Older uploads the feed never carried (see backfill above)
+  if (!process.env.FEED_FILE && !process.env.NO_BACKFILL) await backfill(byId);
 
   const videos = [...byId.values()].sort((a, b) => b.published.localeCompare(a.published));
   // Our channel handle changed: older descriptions still mention the old one, so store the new one
