@@ -868,7 +868,18 @@
   // Latest videos from the YouTube sync (videos-data.json)
   var isShort = function (v) { return v.duration === '< 1 min'; };
   var clean = function (t) { return t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s*\|\s*$/, '').replace(/\s{2,}/g, ' ').trim() || t; };
-  var thumb = function (v) { return 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg'; };
+  var thumb = function (v, size) { return 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/' + (size || 'hqdefault') + '.jpg'; };
+  // Swap in a sharper thumbnail once it loads (maxres/sd don't exist for every video; a missing
+  // one comes back as a 120px placeholder or an error, so fall through to the next size)
+  var upgrade = function (el, v, sizes) {
+    (function next(i) {
+      if (i >= sizes.length) return;
+      var img = new Image();
+      img.onload = function () { if (img.naturalWidth > 120) el.style.backgroundImage = 'url("' + img.src + '")'; else next(i + 1); };
+      img.onerror = function () { next(i + 1); };
+      img.src = thumb(v, sizes[i]);
+    })(0);
+  };
   var page = function (v) { return '/videos/' + encodeURIComponent(v.id) + '.html'; };
   var seriesDay = function (v) {
     var m = v.title.match(/(?:^|\D)(\d{1,2})\s*\/\s*30\b/) || String(v.fullDescription || v.description || '').match(/\bday (\d{1,2}) of (?:my|our) daily vlog series/i);
@@ -886,6 +897,7 @@
       var player = document.getElementById('featurePlayer');
       player.classList.remove('skeleton');
       player.style.backgroundImage = 'url("' + thumb(feature) + '")';
+      upgrade(player, feature, ['maxresdefault', 'sddefault']);
       player.setAttribute('aria-label', 'Play video: ' + clean(feature.title));
       player.addEventListener('click', function () {
         var iframe = document.createElement('iframe');
@@ -910,6 +922,7 @@
           a.className = 'short';
           a.href = page(v);
           a.style.backgroundImage = 'url("' + thumb(v) + '")';
+          upgrade(a, v, ['sddefault']);
           var s = document.createElement('span');
           s.textContent = clean(v.title);
           a.appendChild(s);
@@ -930,6 +943,7 @@
       var chip = document.getElementById('heroLatest');
       chip.href = page(newest);
       chip.querySelector('.thumb').style.backgroundImage = 'url("' + thumb(newest) + '")';
+      upgrade(chip.querySelector('.thumb'), newest, ['sddefault']);
       chip.querySelector('b').textContent = clean(newest.title);
     })
     .catch(function () {
