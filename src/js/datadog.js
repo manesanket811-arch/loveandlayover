@@ -10,6 +10,8 @@
  *   mirrored as a RUM action too, so both tools see the same things.
  * - 404 pages log a warning with the missing path and where the visitor came from.
  * - The version is the git commit, stamped in by .github/workflows/deploy-pages.yml.
+ * - Browser profiling is switched on (profilingSampleRate) but needs the
+ *   Document-Policy: js-profiling response header, which GitHub Pages can't send.
  */
 (function () {
   'use strict';
@@ -111,6 +113,11 @@
         version: VERSION,
         sessionSampleRate: 100,
         sessionReplaySampleRate: 20,
+        // Browser profiling (JS call stacks during long tasks) on 20% of sessions. Browsers only
+        // allow it when the HTML is served with the header "Document-Policy: js-profiling";
+        // GitHub Pages can't add headers, so this collects nothing until the site sits behind
+        // something that can (e.g. Cloudflare). Harmless meanwhile: the SDK skips it.
+        profilingSampleRate: 20,
         trackResources: true,
         trackUserInteractions: true,
         trackLongTasks: true,
