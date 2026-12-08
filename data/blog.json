@@ -20,6 +20,19 @@
       ]
     },
     {
+      "id": "hindi",
+      "kicker": "हिंदी गाइड",
+      "title": "Guides in Hindi",
+      "intro": "हमारी सबसे ज़रूरी गाइड, अब हिंदी में।",
+      "posts": [
+        "/blog/moving-to-singapore-hindi.html",
+        "/blog/singapore-trip-cost-hindi.html",
+        "/blog/singapore-visa-hindi.html",
+        "/blog/singapore-salary-hindi.html",
+        "/blog/malaysia-visa-hindi.html"
+      ]
+    },
+    {
       "id": "living",
       "kicker": "Living in Singapore",
       "title": "Life in Singapore as an Indian",
@@ -707,6 +720,61 @@
       ],
       "title": "Best Time to Visit Singapore from India",
       "desc": "Weather, flight prices and what's on, month by month.",
+      "date": "Dec 2026"
+    },
+    "/blog/moving-to-singapore-hindi.html": {
+      "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",
+      "alt": "Supertree Grove at Gardens by the Bay, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "भारत से सिंगापुर कैसे शिफ़्ट हों? स्टेप बाय स्टेप गाइड",
+      "desc": "नौकरी, वर्क पास, सैलरी, घर और परिवार: भारत से सिंगापुर शिफ़्ट होने के सात स्टेप।",
+      "meta": "7 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-trip-cost-hindi.html": {
+      "img": "/images/destinations/thumbs/jewel-changi-hero.webp",
+      "alt": "The Rain Vortex waterfall at Jewel Changi Airport",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर ट्रिप का खर्चा: भारत से कितना लगेगा?",
+      "desc": "फ़्लाइट, वीज़ा, होटल, खाना और टिकट: 4, 5 और 7 दिन की ट्रिप का खर्च रुपये में।",
+      "meta": "7 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-visa-hindi.html": {
+      "img": "/images/destinations/thumbs/merlion-hero.webp",
+      "alt": "The Merlion at Marina Bay, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर वीज़ा कैसे मिलेगा? भारतीयों के लिए पूरी गाइड",
+      "desc": "एजेंट, डॉक्यूमेंट, फ़ोटो, फ़ीस और SG Arrival Card, स्टेप बाय स्टेप।",
+      "meta": "6 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-salary-hindi.html": {
+      "img": "/images/destinations/thumbs/clarke-quay-hero.webp",
+      "alt": "Boat Quay shophouses along the Singapore River",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर में कितनी सैलरी अच्छी है?",
+      "desc": "S$5,000 से S$12,000 तक टेक-होम, किराया और बचत, रुपये में।",
+      "meta": "7 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/malaysia-visa-hindi.html": {
+      "img": "/images/destinations/thumbs/malaysia-hero.webp",
+      "alt": "Petronas Twin Towers in Kuala Lumpur, Malaysia",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "मलेशिया वीज़ा भारतीयों के लिए: 1 जनवरी 2027 से क्या बदलेगा",
+      "desc": "1 जनवरी 2027 से नया नियम: MyVISA पर आवेदन, फ़ीस और JB ट्रिप।",
+      "meta": "6 मिनट",
       "date": "Dec 2026"
     }
   },
