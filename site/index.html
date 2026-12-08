@@ -219,14 +219,15 @@
   .start-head h2 { margin: 0; }
   .start-head > a { font-weight: 700; color: var(--accent); white-space: nowrap; }
   .home-tools { padding-top: 56px; padding-bottom: 8px; }
-  .ht-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .ht-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .ht { display: flex; flex-direction: column; gap: 6px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); transition: transform .2s ease, border-color .2s ease; }
   .ht:hover { transform: translateY(-3px); border-color: var(--accent); }
   .ht:active { transform: scale(.98); }
   .ht span { font-size: 1.6rem; }
   .ht b { font-size: 1.02rem; }
   .ht small { color: var(--ink-soft); font-size: .86rem; line-height: 1.4; }
-  @media (max-width: 900px) { .ht-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .ht-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .ht-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .ht-grid { grid-template-columns: minmax(0, 1fr); } }
   .start-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   .start-grid a { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; transition: transform .2s ease, border-color .2s ease; }
@@ -544,8 +545,8 @@
     <div class="hn-head"><h2 id="homeNewsTitle">Latest Singapore news</h2><span><a class="hn-all" href="/singapore-this-month.html">What's on this month</a> · <a class="hn-all" href="/singapore-news.html">All news →</a></span></div>
     <a class="hn-brief" href="/singapore-news.html#briefing"><b><i class="hn-live" aria-hidden="true"></i>Daily briefing · 8 Dec 2026</b><span class="hn-ticker"><span class="hn-track" style="--tick:27s"><span>Singapore employers more upbeat about hiring in early 2027</span><span>Nearly 35,000 travellers fined for not declaring taxable goods this year</span><span>You can now find and pay for HelloRide bikes in the SimplyGo app</span><span aria-hidden="true">Singapore employers more upbeat about hiring in early 2027</span><span aria-hidden="true">Nearly 35,000 travellers fined for not declaring taxable goods this year</span><span aria-hidden="true">You can now find and pay for HelloRide bikes in the SimplyGo app</span></span></span><em>Read today's briefing →</em></a>
     <div class="hn-grid">
+      <a class="hn" href="/blog/singapore-changes-2027-for-indians.html"><small>Visas &amp; passes</small><b>What's Changing in 2027 for Indians in Singapore</b><span>Updated 9 Dec 2026</span></a>
       <a class="hn" href="/blog/malaysia-visa-for-indians-2027.html"><small>Visas &amp; passes</small><b>Malaysia Visa for Indians from 1 January 2027: What You Need to Know</b><span>Updated 8 Dec 2026</span></a>
-      <a class="hn" href="/blog/singapore-changes-2027-for-indians.html"><small>Visas &amp; passes</small><b>What's Changing in 2027 for Indians in Singapore</b><span>Updated 6 Dec 2026</span></a>
       <a class="hn" href="/blog/christmas-new-year-singapore-2026.html"><small>Events</small><b>Christmas and New Year in Singapore 2026: What's On</b><span>26 Nov 2026</span></a>
     </div>
     <a class="hn-wa" href="https://whatsapp.com/channel/0029VbE9NJG6buMD4hFaTo0E" target="_blank" rel="noopener" data-wa-channel><span aria-hidden="true">💬</span> Get the daily Singapore briefing on our <b>WhatsApp Channel</b> →</a>
@@ -601,6 +602,7 @@
       <a class="ht" href="/changi-layover-planner.html"><span aria-hidden="true">✈️</span><b>Changi layover planner</b><small>A timed plan for your layover: airside, Jewel or the city</small></a>
       <a class="ht" href="/singapore-trip-cost-calculator.html"><span aria-hidden="true">💸</span><b>Trip cost calculator</b><small>Your Singapore trip from India, in rupees</small></a>
       <a class="ht" href="/singapore-salary-calculator.html"><span aria-hidden="true">💰</span><b>Salary &amp; EP calculator</b><small>Take-home, savings and pass eligibility</small></a>
+      <a class="ht" href="/compass-score-calculator.html"><span aria-hidden="true">🎯</span><b>COMPASS calculator</b><small>Estimate your Employment Pass points score</small></a>
       <a class="ht" href="/visa-checker.html"><span aria-hidden="true">🛂</span><b>Visa checker</b><small>Visa-free, on arrival or e-visa for Indians</small></a>
     </div>
   </div>
@@ -878,7 +880,7 @@
     <div class="ftr-top">
       <a href="/" class="site-brand"><img src="/public/images/brand/logo-mark-light.svg" alt="Love and Layovers logo" width="30" height="30">Love &amp; Layovers</a>
       <nav class="ftr-links" aria-label="Footer">
-        <a href="/destinations/">Destinations</a><a href="/blog.html">Blog</a><a href="/singapore-news.html">Singapore news</a><a href="/singapore-this-month.html">This month in Singapore</a><a href="/blog/moving-to-singapore-from-india.html">Moving to Singapore</a><a href="/videos.html">Videos</a><a href="/videos/life-in-singapore.html">Life in Singapore</a><a href="/singapore-salary-calculator.html">Salary &amp; EP calculator</a><a href="/singapore-trip-cost-calculator.html">Trip cost calculator</a><a href="/changi-layover-planner.html">Changi layover planner</a><a href="/tools.html">All free tools</a><a href="/trip-finder.html">Trip finder quiz</a><a href="/visa-checker.html">Visa checker</a><a href="/work-with-us.html">Work with us</a><a href="/about.html">About</a>
+        <a href="/destinations/">Destinations</a><a href="/blog.html">Blog</a><a href="/singapore-news.html">Singapore news</a><a href="/singapore-this-month.html">This month in Singapore</a><a href="/blog/moving-to-singapore-from-india.html">Moving to Singapore</a><a href="/videos.html">Videos</a><a href="/videos/life-in-singapore.html">Life in Singapore</a><a href="/singapore-salary-calculator.html">Salary &amp; EP calculator</a><a href="/compass-score-calculator.html">COMPASS calculator</a><a href="/singapore-trip-cost-calculator.html">Trip cost calculator</a><a href="/changi-layover-planner.html">Changi layover planner</a><a href="/tools.html">All free tools</a><a href="/trip-finder.html">Trip finder quiz</a><a href="/visa-checker.html">Visa checker</a><a href="/work-with-us.html">Work with us</a><a href="/about.html">About</a>
       </nav>
       <div class="ftr-social">
         <a href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube">▶ YouTube</a>

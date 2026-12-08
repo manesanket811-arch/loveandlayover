@@ -195,7 +195,7 @@ ${header('')}
     </div></div>
     <div class="r"><div class="r-head"><small>Monthly costs</small></div><b class="big" id="costs" style="font-size:1.5rem"></b><p id="costText"></p></div>
     <div class="share"><button class="btn btn-ghost" type="button" id="copyLink">Copy link to these results</button><a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><button class="btn btn-primary" type="button" id="shareImg">📸 Save my result as an image</button></div>
-    <p class="note-s">Estimates only, as of November 2026. Confirm work pass eligibility with MOM's <a href="https://www.mom.gov.sg/eservices/services/employment-s-pass-self-assessment-tool" target="_blank" rel="noopener">Self-Assessment Tool</a>. Tax uses resident rates before reliefs.</p>
+    <p class="note-s">Estimates only, as of November 2026. Also estimate the COMPASS points test with our <a href="/compass-score-calculator.html">COMPASS score calculator</a>. Confirm work pass eligibility with MOM's <a href="https://www.mom.gov.sg/eservices/services/employment-s-pass-self-assessment-tool" target="_blank" rel="noopener">Self-Assessment Tool</a>. Tax uses resident rates before reliefs.</p>
   </div>
 </div>
 
