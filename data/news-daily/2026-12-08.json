@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "topic": "Jobs & money",
+      "headline": "Singapore employers more upbeat about hiring in early 2027",
+      "summary": "ManpowerGroup's latest survey of 503 employers puts Singapore's hiring outlook for January to March 2027 at its strongest since mid-2025, with 41% planning to add staff. Hiring plans are strongest in utilities, manufacturing, and construction and real estate, and weakest in the information sector, hospitality and finance. Job hunting from India? The new year could be a good time to apply, but tech and finance roles may stay competitive.",
+      "source": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/singapore-firms-more-upbeat-about-hiring-prospects-manpowergroup",
+      "related": "/blog/how-to-get-a-job-in-singapore.html"
+    },
+    {
+      "topic": "Rules",
+      "headline": "Nearly 35,000 travellers fined for not declaring taxable goods this year",
+      "summary": "Singapore Customs fined 34,936 travellers a total of S$8.3 million between January and October 2026 for evading tax at the checkpoints, up from 23,742 in the same period last year. Cases ranged from luxury items claimed as gifts to ceiling fans, cigarettes and skincare products, and fraud can mean fines of up to 20 times the tax plus jail. Bringing gifts or shopping back from India over the holidays? Check the duty and GST allowances and declare anything above them rather than walking through the green channel.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/nearly-35000-travellers-fined-8-3-million-for-evading-taxes-at-spore-checkpoints",
+      "related": "/blog/singapore-rules-and-fines.html"
+    },
+    {
+      "topic": "Transport",
+      "headline": "You can now find and pay for HelloRide bikes in the SimplyGo app",
+      "summary": "LTA says HelloRide shared bicycles can now be located, unlocked and paid for in the SimplyGo app, after linking your SimplyGo account. In SimplyGo you can only pay with an ez-link or concession card; HelloRide's own app also takes PayNow and Google Pay. Handy for the last stretch from an MRT station if you already use SimplyGo.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/transport/now-you-can-use-simplygo-app-to-search-and-pay-for-helloride-bicycles"
+    }
+  ]
+}
