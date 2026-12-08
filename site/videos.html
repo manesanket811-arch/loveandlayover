@@ -272,6 +272,30 @@
   var isShort = function (v) { return v.duration === '< 1 min'; };
   var clean = function (t) { return t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s*\|\s*$/, '').replace(/\s{2,}/g, ' ').trim() || t; };
   var thumb = function (v, size) { return 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/' + (size || 'hqdefault') + '.jpg'; };
+  // Sharper thumbnails: show the small one at once, then swap in the largest size YouTube has
+  // (maxres 1280px and sd 640px don't exist for every video; a missing one comes back as a
+  // 120px grey placeholder or an error, so fall through to the next size). Cards upgrade
+  // only when they scroll into view, so the page stays light.
+  var upgrade = function (el, v, sizes) {
+    (function next(i) {
+      if (i >= sizes.length) return;
+      var img = new Image();
+      img.onload = function () { if (img.naturalWidth > 120) el.style.backgroundImage = 'url("' + img.src + '")'; else next(i + 1); };
+      img.onerror = function () { next(i + 1); };
+      img.src = thumb(v, sizes[i]);
+    })(0);
+  };
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      upgrade(e.target, e.target._v, e.target._sizes);
+    });
+  }, { rootMargin: '200px' }) : null;
+  var sharpen = function (el, v, sizes) {
+    if (!io) return upgrade(el, v, sizes);
+    el._v = v; el._sizes = sizes; io.observe(el);
+  };
   var page = function (v) { return '/videos/' + encodeURIComponent(v.id) + '.html'; };
   var fmt = function (iso, opts) { return new Date(iso).toLocaleDateString('en-US', opts || { month: 'short', day: 'numeric', year: 'numeric' }); };
   var seriesDay = function (v) {
@@ -286,6 +310,7 @@
     var t = document.createElement('div');
     t.className = 'vthumb';
     t.style.backgroundImage = 'url("' + thumb(v, short ? 'hqdefault' : 'mqdefault') + '")';
+    sharpen(t, v, short ? ['sddefault'] : ['sddefault', 'hqdefault']);
     var info = document.createElement('div');
     info.className = 'vinfo';
     var h = document.createElement('h3');
@@ -313,6 +338,7 @@
         var player = document.getElementById('featurePlayer');
         player.classList.remove('skeleton');
         player.style.backgroundImage = 'url("' + thumb(feature) + '")';
+        upgrade(player, feature, ['maxresdefault', 'sddefault']);
         player.setAttribute('aria-label', 'Play video: ' + clean(feature.title));
         player.addEventListener('click', function () {
           var iframe = document.createElement('iframe');
