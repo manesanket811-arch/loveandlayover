@@ -122,6 +122,8 @@
   @media (max-width: 800px) { .series-band { grid-template-columns: 1fr; padding: 32px 26px; } }
 </style>
 <link rel="stylesheet" href="/css/chrome.css?v=9">
+<!-- feature-video --><link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preload" as="image" href="https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg"><!-- /feature-video -->
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -160,7 +162,7 @@
     </div>
 
     <article class="vfeature">
-      <button class="player skeleton" id="featurePlayer" type="button" aria-label="Play latest video"><span class="play" aria-hidden="true">▶</span></button>
+      <button class="player" id="featurePlayer" style="background-image: url('https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg')" type="button" aria-label="Play latest video"><span class="play" aria-hidden="true">▶</span></button>
       <div class="feature-body">
         <small>Latest video</small>
         <h2 id="featureTitle">Loading our latest video…</h2>

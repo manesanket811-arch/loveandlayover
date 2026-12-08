@@ -23,6 +23,7 @@ const STEPS = [
   'build-photo-credits',   // credits.html
   'fix-alts',              // alt text on images
   'build-video-pages',     // videos/*.html (after fix-alts, as in update-videos.yml)
+  'apply-feature-video',   // latest video's thumbnail baked into videos.html (paints before the JS runs)
   'build-page-videos',     // YouTube players in hand-written blog pages (after videos-data)
   'build-blog',            // blog.html
   'apply-mobile-heroes',   // phone-sized header photos (images/destinations/m, from make-mobile-heroes)
