@@ -16,6 +16,7 @@ const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const POSTS = path.join(REPO, 'data', 'posts');
 const OG = path.join(ROOT, 'images', 'og');
 const EXTRA = [
+  { file: 'tools.jpg', title: 'Free tools for your Singapore plans', kicker: 'Calculators & planners · Free', hero: 'singapore-hero', lang: 'en' },
   { file: 'changi-layover-planner.jpg', title: 'Changi Layover Planner', kicker: 'Free tool · Singapore layovers', hero: 'jewel-changi-hero', lang: 'en' },
 ];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
