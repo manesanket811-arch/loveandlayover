@@ -28,6 +28,9 @@ jobs:
 
       - name: Fetch YouTube Videos
         run: node scripts/fetch-videos.cjs
+        env:
+          # Optional: backfills older uploads through the YouTube Data API (see the script)
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
 
       # Full rebuild: video pages and video sitemap, plus the YouTube players embedded in
       # articles (build-posts / build-page-videos), so titles stay in sync with YouTube.

@@ -21,6 +21,7 @@ const DATA_FILE = path.join(__dirname, '..', 'site', 'videos-data.json');
 function get(url) {
   return new Promise((resolve, reject) => {
     https.get(url, { headers: { 'User-Agent': UA } }, (res) => {
+      res.setEncoding('utf8');   // decode across chunk boundaries (emoji, Hindi, Marathi)
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => resolve({ status: res.statusCode, body: data }));
@@ -114,8 +115,9 @@ function getPage(url) {
     https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', ...PAGE_HEADERS } }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         res.resume();
-        return resolve(getPage(new URL(res.headers.location, url).href));
+        return resolve(getPage(new URL(res.headers.location, url).href.replace(/^http:/, 'https:')));
       }
+      res.setEncoding('utf8');
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => resolve({ status: res.statusCode, body: data }));
@@ -232,24 +234,50 @@ async function uploadsPlaylist() {
   return ids;
 }
 
+// YouTube asks servers to "confirm you're not a bot" on watch pages, so the details of
+// older uploads come from the official YouTube Data API instead. It needs a free API key
+// stored as the YT_API_KEY repository secret (Google Cloud → APIs & Services → enable
+// "YouTube Data API v3" → Credentials → API key). Without one, the backfill is skipped.
+function apiGet(pathAndQuery) {
+  return get(`https://www.googleapis.com/youtube/v3/${pathAndQuery}&key=${encodeURIComponent(process.env.YT_API_KEY)}`)
+    .then(({ status, body }) => { if (status !== 200) throw new Error(`YouTube API HTTP ${status}: ${body.slice(0, 160)}`); return JSON.parse(body); });
+}
+const isoSeconds = (d) => { const m = String(d || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : null; };
+
 async function backfill(byId) {
-  const ids = await uploadsPlaylist().catch(e => { console.log(`Uploads playlist failed: ${e.message}`); return []; });
-  const missing = ids.filter(id => !byId.has(id));
-  let added = 0;
-  for (const id of missing) {
-    const d = await watchDetails(id).catch(e => ({ why: e.message }));
-    if (d.why || !d.title || !d.published) { console.log(`Backfill skipped ${id}: ${d.why || 'no title/date'}`); continue; }
-    const series = determineSeries(d.title);
-    const isShort = d.seconds != null ? d.seconds <= 60 : /#?shorts?\b/i.test(d.title);
-    byId.set(id, {
-      id, title: d.title, category: 'Travel', type: series, published: d.published,
-      description: d.description.substring(0, 150), fullDescription: d.description,
-      duration: isShort ? '< 1 min' : '5-15 min', keywords: extractKeywords(d.title), series,
-    });
-    added++;
-    await sleep(400);
+  if (!process.env.YT_API_KEY) {
+    const ids = await uploadsPlaylist().catch(() => []);
+    const missing = ids.filter(id => !byId.has(id)).length;
+    if (missing) console.log(`::notice::${missing} older uploads aren't on the site yet. Add a YT_API_KEY secret to backfill them (see scripts/fetch-videos.cjs).`);
+    return 0;
   }
-  console.log(`Uploads playlist lists ${ids.length} videos; ${missing.length} were missing, ${added} added`);
+  // Every upload, newest first, from the channel's uploads playlist
+  const items = [];
+  let page = '';
+  do {
+    const r = await apiGet(`playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=UU${CHANNEL_ID.slice(2)}${page ? `&pageToken=${page}` : ''}`);
+    items.push(...r.items);
+    page = r.nextPageToken || '';
+  } while (page && items.length < 1000);
+  const missing = items.filter(it => it.contentDetails && !byId.has(it.contentDetails.videoId));
+  let added = 0;
+  for (let i = 0; i < missing.length; i += 50) {
+    const batch = missing.slice(i, i + 50);
+    const r = await apiGet(`videos?part=snippet,contentDetails&id=${batch.map(it => it.contentDetails.videoId).join(',')}`);
+    for (const v of r.items) {
+      const title = v.snippet.title, desc = v.snippet.description || '';
+      const series = determineSeries(title);
+      const secs = isoSeconds(v.contentDetails.duration);
+      const isShort = secs != null ? secs <= 60 : /#?shorts?\b/i.test(title);
+      byId.set(v.id, {
+        id: v.id, title, category: 'Travel', type: series, published: new Date(v.snippet.publishedAt).toISOString(),
+        description: desc.substring(0, 150), fullDescription: desc,
+        duration: isShort ? '< 1 min' : '5-15 min', keywords: extractKeywords(title), series,
+      });
+      added++;
+    }
+  }
+  console.log(`YouTube API lists ${items.length} uploads; ${missing.length} were missing, ${added} added`);
   return added;
 }
 
