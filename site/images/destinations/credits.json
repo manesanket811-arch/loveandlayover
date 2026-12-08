@@ -662,5 +662,13 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "query": "intitle:\"Masjid Sultan Singapore\" incategory:Quality_images"
+  },
+  "buddha-tooth-relic-hero": {
+    "title": "Buddha Tooth Relic Temple Singapore (25122226768).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Buddha_Tooth_Relic_Temple_Singapore_(25122226768).jpg",
+    "artist": "S Pakhrin from DC, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "query": "intitle:\"Buddha Tooth Relic Temple Singapore\""
   }
 }
