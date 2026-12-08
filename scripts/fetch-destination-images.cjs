@@ -29,6 +29,7 @@ const WANT = {
   'indonesia-hero': ['Borobudur', 'Mount Bromo', 'Prambanan'],
   'indonesia-food': ['Nasi goreng', 'Rendang', 'Gado-gado'],
   'bintan-hero': ['Bintan Island beach', 'Lagoi Bintan', 'Bintan Island', 'Bintan Resorts'],
+  'sultan-mosque-hero': ['Sultan Mosque Singapore', 'Masjid Sultan Singapore', 'Sultan Mosque Kampong Glam', 'Kampong Glam Singapore'],
   'chinatown-cny-hero': ['Chinatown Singapore Chinese New Year', 'Chinese New Year Chinatown Singapore', 'Chinatown Singapore lanterns', 'Chinatown Singapore'],
   'bali-hero': ['Tegallalang rice terrace', 'Pura Ulun Danu Bratan', 'Bali rice terraces'],
   'bali-food': ['Babi guling', 'Balinese cuisine', 'Nasi campur'],

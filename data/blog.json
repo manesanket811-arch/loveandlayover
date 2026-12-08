@@ -46,6 +46,7 @@
       "posts": [
         "/blog/best-time-to-visit-singapore-from-india.html",
         "/blog/chinese-new-year-singapore-2027.html",
+        "/blog/hari-raya-puasa-singapore-2027.html",
         "/blog/singapore-first-timer-guide.html",
         "/blog/places-to-visit-in-singapore.html",
         "/blog/singapore-5-day-itinerary.html",
@@ -647,6 +648,16 @@
       "desc": "Ferry, visa for Indians, Lagoi stay, local taxi, places and total cost.",
       "meta": "9 min read",
       "date": "Nov 2026"
+    },
+    "/blog/hari-raya-puasa-singapore-2027.html": {
+      "img": "/images/destinations/thumbs/sultan-mosque-hero.webp",
+      "alt": "Sultan Mosque in Kampong Glam, Singapore",
+      "chips": [
+        "Events"
+      ],
+      "title": "Hari Raya Puasa 2027 in Singapore",
+      "desc": "The 10 March holiday, Ramadan dates, Geylang Serai and Kampong Glam bazaars, etiquette and a 5-day leave hack.",
+      "date": "Dec 2026"
     },
     "/blog/chinese-new-year-singapore-2027.html": {
       "img": "/images/destinations/thumbs/chinatown-cny-hero.webp",

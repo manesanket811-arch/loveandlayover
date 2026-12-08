@@ -654,5 +654,13 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "query": "intitle:\"Chinatown Singapore\" incategory:Quality_images"
+  },
+  "sultan-mosque-hero": {
+    "title": "Masjid Sultan, Singapore (2023 June) - img 05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Masjid_Sultan,_Singapore_(2023_June)_-_img_05.jpg",
+    "artist": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Masjid Sultan Singapore\" incategory:Quality_images"
   }
 }
