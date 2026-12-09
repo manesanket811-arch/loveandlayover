@@ -11,11 +11,11 @@
   "videoKeywords": "singapore,temple,festival,bintan",
   "about": [
     {
-      "@type": "Event",
+      "@type": "Thing",
       "name": "Vesak Day 2027"
     },
     {
-      "@type": "Event",
+      "@type": "Thing",
       "name": "Hari Raya Haji 2027"
     },
     {

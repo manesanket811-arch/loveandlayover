@@ -13,11 +13,11 @@
   "videoKeywords": "christmas,singapore,gardens by the bay,new year",
   "about": [
     {
-      "@type": "Event",
+      "@type": "Thing",
       "name": "Christmas Wonderland 2026"
     },
     {
-      "@type": "Event",
+      "@type": "Thing",
       "name": "ONE Countdown 2027"
     }
   ],

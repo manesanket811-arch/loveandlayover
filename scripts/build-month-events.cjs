@@ -49,7 +49,7 @@ function body(ym, data, { canonicalUrl, isCurrent }) {
   const desc = data ? `What's on in Singapore in ${name}: ${events.slice(0, 3).map(e => e.name).join(', ')} and more, with dates, costs, weather and tips.`.slice(0, 155)
     : `What to expect in Singapore in ${name}: weather, festivals, school holidays and tips. Full event dates coming soon.`;
   const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
-  const eventLd = events.slice(0, 20).map(e => ({ '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Singapore', addressCountry: 'SG' } }, description: e.desc, ...(e.url ? { url: e.url } : {}) }));
+  const eventLd = events.slice(0, 20).map(e => ({ '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Singapore', addressCountry: 'SG' } }, description: e.desc, image: [`${SITE}/images/og/singapore.jpg`], ...(e.cost === 'Free' ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'SGD', availability: 'https://schema.org/InStock', ...(e.url ? { url: e.url } : {}) } } : {}), ...(e.url ? { url: e.url } : {}) }));
   const archive = files.filter(f => f !== ym).slice(-12).reverse();
 
   return `<!DOCTYPE html>

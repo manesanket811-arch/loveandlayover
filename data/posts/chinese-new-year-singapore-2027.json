@@ -11,7 +11,7 @@
   "videoKeywords": "chinatown,singapore,festival,gardens by the bay",
   "about": [
     {
-      "@type": "Event",
+      "@type": "Thing",
       "name": "Chinese New Year 2027"
     },
     {
