@@ -320,7 +320,7 @@ ${isJobVideo(v) ? '' : planBox(related)}
     description: metaDesc,
     canonical: pageUrl(v),
     image: thumb(v),
-    head: ldScript(videoLd(v, `${SITE}${pageUrl(v)}`)),
+    head: `<link rel="preload" as="image" href="${thumb(v)}" fetchpriority="high">\n` + ldScript(videoLd(v, `${SITE}${pageUrl(v)}`)),
     body,
   });
   fs.writeFileSync(path.join(OUT_DIR, `${v.id}.html`), html);

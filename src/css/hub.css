@@ -396,3 +396,7 @@ p { margin: 0; }
 .vlib-h { font-family: var(--sans); font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .vlib-h span { color: var(--accent); margin-left: 4px; }
 .vh-actions .btn { max-width: 100%; }
+
+/* Performance: phone-sized hub header photo; skip rendering far-below-the-fold homepage sections until needed */
+@media (max-width: 760px) { .hub-hero::before { background-image: var(--img-m, var(--img)); } }
+.home-hero ~ .sec:not(:nth-of-type(-n+3)), .section.journey, .section.month-picks, .section.klook-home { content-visibility: auto; contain-intrinsic-size: auto 900px; }

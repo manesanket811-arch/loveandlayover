@@ -96,7 +96,8 @@ function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color,
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/images/destinations/${img}.webp">
+<link rel="preload" as="image" href="/images/destinations/${img}.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="/images/destinations/m/${img}.webp" media="(max-width: 760px)">
 ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
@@ -107,7 +108,7 @@ ${HEAD_LINKS}
 <a class="skip-link" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 ${header(journey)}
 <main id="main">
-<section class="hub-hero" style="--img:url('/images/destinations/${img}.webp');--c:${color}">
+<section class="hub-hero" style="--img:url('/images/destinations/${img}.webp');--img-m:url('/images/destinations/m/${img}.webp');--c:${color}">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(crumb)}</nav>
     <span class="kicker" style="color:var(--gold)">${esc(kicker)}</span>
