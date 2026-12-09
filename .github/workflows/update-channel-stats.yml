@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: update-channel-stats
+  group: update-videos   # shared with update-videos.yml so the two never push at the same time
   cancel-in-progress: false
 
 jobs:

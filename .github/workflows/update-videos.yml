@@ -48,7 +48,18 @@ jobs:
           git config --local user.name "GitHub Action"
           git commit -m "chore: update YouTube videos"
           for i in 1 2 3; do
-            git pull --rebase && git push && exit 0
+            git push && exit 0
+            # Someone else pushed meanwhile (often generated pages that would conflict).
+            # Keep our new video list, start again from the latest main and rebuild on top.
+            cp site/videos-data.json "$RUNNER_TEMP/videos-data.json"
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/videos-data.json" site/videos-data.json
+            node scripts/build-all.cjs
+            git add -A
+            if git diff --staged --quiet; then echo "Nothing left to push"; exit 0; fi
+            git commit -m "chore: update YouTube videos"
             sleep 5
           done
           exit 1
