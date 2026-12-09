@@ -27,7 +27,7 @@ const posts = fs.readdirSync(path.join(REPO, 'data', 'posts')).map((f) => JSON.p
 const guides = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html')).length;
 const hindi = posts.filter((p) => p.lang === 'hi').length;
 const destinations = fs.readdirSync(path.join(ROOT, 'destinations')).filter((f) => f.endsWith('.html') && f !== 'index.html').length;
-const tools = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool" href="\/(?!ask-us)[^"]+"/g) || []).length;
+const tools = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;
 
 // ---- YouTube ----
 let yt = null, updated = null, geo = null;

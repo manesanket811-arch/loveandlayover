@@ -20,7 +20,7 @@ const { esc, card, row, sgNow, tools, news, videos, blog } = H;
 const old = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
 const keep = (name) => { const m = old.match(new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)); return m ? m[0] : `<!-- ${name}:start --><!-- ${name}:end -->`; };
 
-const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool" href="\/(?!ask-us)[^"]+"/g) || []).length;
+const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 const SLIDES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/assets/self/slides/couple-${i}.webp`);
 const shorts = videos.filter((v) => v.duration === '< 1 min').sort((a, b) => b.published.localeCompare(a.published)).slice(0, 6);
@@ -134,7 +134,7 @@ const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 ${head}<link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp">
-<link rel="stylesheet" href="/css/hub.css?v=2">
+<link rel="stylesheet" href="/css/hub.css?v=3">
 ${HEAD_LINKS}
 </head>
 <body>

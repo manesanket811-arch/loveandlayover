@@ -113,7 +113,8 @@ function relatedGuides(v, limit = 4) {
   // Series episodes are filmed in Singapore even when the title doesn't say so
   const text = `${v.title} ${v.fullDescription || v.description || ''} ${seriesDay(v) !== null ? 'singapore' : ''}`.toLowerCase();
   return guides
-    .map(g => ({ g, score: g.terms.filter(t => text.includes(t)).length + (g.isDestination ? 0.5 : 0) }))
+    // Whole words only, so "Indian couple" doesn't count as a mention of India
+    .map(g => ({ g, score: g.terms.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)).length + (g.isDestination ? 0.5 : 0) }))
     .filter(x => x.score >= 1)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
@@ -144,7 +145,7 @@ ${picks.length ? '    <p class="vp-plan-note"><a class="partner-tag" href="/abou
 </section>`;
 }
 
-// ---------- shared layout ----------
+// ---------- shared layout (v2 design system: css/hub.css + css/chrome.css) ----------
 function layout({ title, description, canonical, image, head = '', body }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -165,60 +166,17 @@ function layout({ title, description, canonical, image, head = '', body }) {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/modern-theme.css?v=2">
-${chrome.HEAD_LINKS}
+<link rel="preconnect" href="https://i.ytimg.com">
 ${chrome.FONTS}
-<script defer src="https://www.googletagmanager.com/gtag/js?id=G-5D7GNE6JQL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-5D7GNE6JQL');
-</script>
-<style>
-  .vp { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
-  .vp-crumbs { font-size: .85rem; color: var(--grey-500, #6b7280); margin-bottom: 16px; }
-  .vp-crumbs a { color: inherit; }
-  .vp h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin: 0 0 8px; }
-  .vp-meta { color: var(--grey-500, #6b7280); font-size: .9rem; margin-bottom: 20px; }
-  .vp-player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 12px 32px rgba(10,22,40,.18); }
-  .vp-player.is-short { aspect-ratio: 9 / 16; max-width: 380px; margin: 0 auto; }
-  .vp-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .vp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
-  .vp-desc p { margin: 0 0 12px; line-height: 1.7; overflow-wrap: anywhere; }
-  .vp h2 { font-size: 1.3rem; margin: 36px 0 14px; }
-  .vp-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
-  .vp-guides a { display: block; padding: 14px 16px; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 10px; background: #fff; font-weight: 600; color: var(--primary, #0a1628); }
-  .vp-guides a:hover { border-color: var(--accent); color: var(--accent); }
-  .vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-  .vp-card { display: block; background: #fff; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 12px; overflow: hidden; color: var(--primary, #0a1628); transition: transform .2s, border-color .2s; }
-  .vp-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .vp-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #eee; }
-  .vp-card span { display: block; padding: 10px 12px 12px; font-size: .88rem; font-weight: 600; line-height: 1.35; }
-  .vp-card small { display: block; color: var(--grey-500, #6b7280); font-weight: 500; margin-top: 4px; }
-  .vp-plan { display: grid; grid-template-columns: 240px minmax(0, 1fr); margin: 28px 0 8px; background: #fff; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(10,22,40,.06); }
-  .vp-plan-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 180px; }
-  .vp-plan-body { padding: 20px 22px; }
-  .vp-plan-kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-  .vp-plan-body h2 { margin: 4px 0 10px; font-size: 1.35rem; }
-  .vp-plan-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 0 0 14px; font-size: .9rem; }
-  .vp-plan-facts b { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-500, #6b7280); }
-  .vp-plan-cta { display: flex; flex-wrap: wrap; gap: 8px; }
-  .vp-plan-cta .btn { padding: 11px 16px; font-size: .86rem; white-space: normal; text-align: center; }
-  .vp-plan-note { margin: 10px 0 0; font-size: .76rem; color: var(--grey-500, #6b7280); }
-  @media (max-width: 640px) { .vp-plan { grid-template-columns: minmax(0, 1fr); } .vp-plan-img img { min-height: 0; aspect-ratio: 16 / 9; } .vp-plan-cta .btn { flex: 1 1 100%; justify-content: center; } }
-  .vp-chapters { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
-  .vp-chapters a { display: flex; gap: 14px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 10px; background: #fff; color: var(--primary, #0a1628); font-weight: 600; font-size: .95rem; }
-  .vp-chapters a:hover { border-color: var(--accent); color: var(--accent); }
-  .vp-stamp { flex: none; min-width: 52px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
-  .vp-series-note { background: var(--sky, #fff4ea); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 8px; margin-bottom: 24px; }
-</style>
+<link rel="stylesheet" href="/css/hub.css?v=3">
+${chrome.HEAD_LINKS}
+${chrome.GA}
 ${head}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 ${chrome.header('videos')}
-<main id="main" class="vp">
+<main id="main">
 ${body}
 </main>
 ${chrome.footer()}
@@ -228,9 +186,18 @@ ${chrome.SCRIPT}
 `;
 }
 
-function card(v) {
-  return `<a class="vp-card" href="${pageUrl(v)}"><img src="${thumb(v)}" alt="${esc(cleanTitle(v.title))}" loading="lazy" width="480" height="270"><span>${esc(cleanTitle(v.title))}<small>${isShort(v) ? 'Short' : 'Video'} · ${esc(fmtDate(v.published))}</small></span></a>`;
+// Video card (grid) and compact row ("Up next")
+function card(v, label) {
+  return `<a class="vcard2${isShort(v) ? ' is-short' : ''}" href="${pageUrl(v)}"><span class="vc-thumb"><img src="${thumb(v)}" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>${esc(cleanTitle(v.title))}</b><small>${label || (isShort(v) ? 'Short' : 'Video')} · ${esc(fmtDate(v.published))}</small></span></a>`;
 }
+function rowCard(v, label) {
+  return `<a class="vrow" href="${pageUrl(v)}"><span class="vr-thumb${isShort(v) ? ' is-short' : ''}"><img src="${thumb(v)}" alt="" loading="lazy" width="480" height="360"></span><span><b>${esc(cleanTitle(v.title))}</b><small>${label || esc(fmtDate(v.published))}</small></span></a>`;
+}
+// Click-to-play player: a poster with a play button; the YouTube iframe loads only when pressed
+function lite(v, { cls = '' } = {}) {
+  return `<button type="button" class="lite${isShort(v) ? ' is-short' : ''}${cls ? ' ' + cls : ''}" data-yt="${esc(v.id)}" data-short="${isShort(v) ? 1 : 0}" style="background-image:url('${thumb(v)}')" aria-label="Play video: ${esc(cleanTitle(v.title))}"><span class="lite-play" aria-hidden="true"></span><span class="lite-label">${isShort(v) ? 'Play Short' : 'Play video'}</span></button>`;
+}
+const WA_SHARE = (v) => `https://wa.me/?text=${encodeURIComponent(`${cleanTitle(v.title)} ${SITE}${pageUrl(v)}`)}`;
 
 function videoLd(v, url) {
   return {
@@ -278,41 +245,74 @@ for (const v of videos) {
   const fullDesc = lines.join(' ') || `Watch "${title}" by Love and Layovers.`;
   const metaDesc = fullDesc.length <= 155 ? fullDesc : fullDesc.slice(0, 154).replace(/\s+\S*$/, '').replace(/[\s,;:—-]+$/, '') + '…';
   const related = relatedGuides(v);
-  const more = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v)).slice(0, 6);
+  const more = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v)).slice(0, isShort(v) ? 6 : 8);
   const day = seriesDay(v);
 
+  // Up next: the next episodes in the series, else videos about the same place, then the latest
+  let upNext;
+  if (day !== null) {
+    const i = series.findIndex(o => o.id === v.id);
+    upNext = [...series.slice(i + 1), ...series.slice(0, i)].slice(0, 6);
+  } else {
+    const terms = related.flatMap(g => g.terms);
+    const same = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v));
+    const near = same.filter(o => terms.some(t => o.title.toLowerCase().includes(t)));
+    upNext = [...new Set([...near, ...same])].slice(0, 6);
+  }
+  const prev = day !== null ? series.find(o => seriesDay(o) === day - 1) : null;
+  const next = day !== null ? series.find(o => seriesDay(o) === day + 1) : null;
+  const chs = chapters(v);
+  const kicker = day !== null ? `Life in Singapore · Day ${day} of 30` : isShort(v) ? 'YouTube Short' : esc(v.type);
+
   const body = `
-<nav class="vp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › ${esc(title)}</nav>
-<h1>${esc(title)}</h1>
-<p class="vp-meta">${isShort(v) ? 'YouTube Short' : esc(v.type)} · ${esc(fmtDate(v.published))}</p>
-${day !== null ? `<p class="vp-series-note">Day ${day} of our 30-day <a href="/videos/${SERIES_SLUG}.html">Life in Singapore</a> vlog series — watch every episode in order.</p>` : ''}
-<div class="vp-player${isShort(v) ? ' is-short' : ''}">
-  <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
-<div class="vp-actions">
-  <a class="btn btn-primary" href="${SUBSCRIBE}" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
-  <a class="btn btn-secondary" href="${watchUrl(v)}" target="_blank" rel="noopener">Watch on YouTube</a>
-</div>
-${chapters(v).length ? `<h2>Chapters</h2>
-<ol class="vp-chapters">${chapters(v).map(c => `<li><a href="https://www.youtube.com/watch?v=${v.id}&amp;t=${c.start}s" data-t="${c.start}" target="_blank" rel="noopener"><span class="vp-stamp">${esc(c.stamp)}</span>${esc(c.label)}</a></li>`).join('')}</ol>
-<script>
-  // Jump the embedded player to a chapter instead of leaving the page
-  document.querySelector('.vp-chapters').addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-t]'); if (!a) return;
-    var f = document.querySelector('.vp-player iframe'); if (!f) return;
-    e.preventDefault();
-    f.src = f.src.split('?')[0] + '?start=' + a.dataset.t + '&autoplay=1';
-    f.closest('.vp-player').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (window.gtag) window.gtag('event', 'chapter_click', { video_id: '${v.id}', start: +a.dataset.t });
-  });
-</script>` : ''}
-${lines.length ? `<div class="vp-desc">${lines.map(l => `<p>${esc(l)}</p>`).join('\n')}</div>` : ''}
+<section class="vh${isShort(v) ? ' is-short' : ''}" style="--bg:url('${thumb(v)}')">
+  <div class="wrap vh-grid">
+    <div class="vh-player">${lite(v)}</div>
+    <div class="vh-info">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a>${day !== null ? ` › <a href="/videos/${SERIES_SLUG}.html">Life in Singapore</a>` : ''}</nav>
+      <span class="kicker">${kicker}</span>
+      <h1>${esc(title)}</h1>
+      <div class="vh-chips"><span>${esc(fmtDate(v.published))}</span>${chs.length ? `<span>${chs.length} chapters</span>` : ''}${isShort(v) ? '<span>Under a minute</span>' : ''}</div>
+      <div class="vh-actions">
+        <a class="btn btn-yt" href="${watchUrl(v)}" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+        <a class="btn btn-glass" href="${SUBSCRIBE}" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+      <div class="vh-share"><span>Share</span><a href="${WA_SHARE(v)}" target="_blank" rel="noopener" data-share="whatsapp">WhatsApp</a><button type="button" data-copy="${SITE}${pageUrl(v)}">Copy link</button></div>
+${day !== null ? `      <div class="vh-series">
+        <div class="vh-series-bar"><i style="width:${Math.round(day / 30 * 100)}%"></i></div>
+        <div class="vh-series-nav">${prev ? `<a href="${pageUrl(prev)}">← Day ${day - 1}</a>` : '<span></span>'}<a href="/videos/${SERIES_SLUG}.html">All episodes</a>${next ? `<a href="${pageUrl(next)}">Day ${day + 1} →</a>` : '<span></span>'}</div>
+      </div>` : ''}
+    </div>
+  </div>
+</section>
+
+<section class="sec vbody">
+  <div class="wrap vgrid">
+    <div class="vmain">
+${chs.length ? `      <h2 class="vh2">Chapters</h2>
+      <ol class="vp-chapters" data-chapters>${chs.map(c => `<li><a href="https://www.youtube.com/watch?v=${v.id}&amp;t=${c.start}s" data-t="${c.start}" target="_blank" rel="noopener"><span class="vp-stamp">${esc(c.stamp)}</span><span>${esc(c.label)}</span></a></li>`).join('')}</ol>` : ''}
+${lines.length ? `      <h2 class="vh2">About this video</h2>
+      <div class="vp-desc">${lines.map(l => `<p>${esc(l)}</p>`).join('\n')}</div>` : ''}
 ${isJobVideo(v) ? '' : planBox(related)}
-${related.length ? `<h2>Plan your own trip</h2>
-<ul class="vp-guides">${related.map(g => `<li><a href="${g.url}">${esc(g.title)} →</a></li>`).join('')}</ul>` : `<h2>Plan your own trip</h2>
-<ul class="vp-guides"><li><a href="/destinations/">Browse all destination guides →</a></li><li><a href="/trip-finder.html">Take the trip finder quiz →</a></li><li><a href="/blog.html">Read the travel blog →</a></li></ul>`}
-${more.length ? `<h2>More ${isShort(v) ? 'Shorts' : 'videos'}</h2>
-<div class="vp-grid">${more.map(card).join('\n')}</div>` : ''}
+      <h2 class="vh2">${isJobVideo(v) ? 'Read next' : 'Plan your own trip'}</h2>
+      <div class="vp-guides">${(related.length ? related.map(g => [g.title, g.url, g.isDestination ? 'Destination guide' : 'Guide']) : [['Browse all destination guides', '/destinations/', 'Destinations'], ['Take the trip finder quiz', '/trip-finder.html', 'Free tool'], ['Read the blog', '/blog.html', 'Guides']]).map(([t, u, k]) => `<a href="${u}"><small>${k}</small><b>${esc(t)}</b><i aria-hidden="true">→</i></a>`).join('')}</div>
+    </div>
+    <aside class="vside">
+      <div class="vside-in">
+        <h2 class="vh2">${day !== null ? 'Next episodes' : 'Up next'}</h2>
+        <div class="vrows">${upNext.map(o => rowCard(o, seriesDay(o) !== null && day !== null ? `Day ${seriesDay(o)}` : null)).join('')}</div>
+        <a class="vside-sub" href="${SUBSCRIBE}" target="_blank" rel="noopener"><b>New videos every week</b><span>Subscribe to Love and Layovers on YouTube →</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec sec-sand">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">Keep watching</span><h2>More ${isShort(v) ? 'Shorts' : 'videos'}</h2></div><a class="more" href="/videos.html">All videos →</a></div>
+    <div class="vgrid2${isShort(v) ? ' shorts' : ''}">${more.map(o => card(o)).join('')}</div>
+  </div>
+</section>
 `;
 
   const html = layout({
@@ -329,22 +329,35 @@ ${more.length ? `<h2>More ${isShort(v) ? 'Shorts' : 'videos'}</h2>
 // ---------- series page ----------
 {
   const latest = series[series.length - 1];
+  const first = series[0];
   const body = `
-<nav class="vp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › Life in Singapore</nav>
-<h1>Life in Singapore — Our 30-Day Vlog Series</h1>
-<p class="vp-meta">${series.some(v => seriesDay(v) === 30) ? `Series complete · ${series.length} episodes on the site` : `${series.length} episode${series.length === 1 ? '' : 's'} so far`}</p>
-<p>Our everyday life as an Indian couple living in Singapore — morning routines, small dates, rainy chai evenings, festivals and weekend plans. Start from the latest episode or binge them in order below.</p>
-${latest ? `<div class="vp-player${isShort(latest) ? ' is-short' : ''}" style="margin-top:20px">
-  <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(latest.id)}" title="${esc(latest.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>` : ''}
-<div class="vp-actions">
-  <a class="btn btn-primary" href="${SUBSCRIBE}" target="_blank" rel="noopener">▶ Subscribe for daily episodes</a>
-  <a class="btn btn-secondary" href="/destinations/singapore.html">Singapore travel guide</a>
-</div>
-<h2>All episodes</h2>
-<div class="vp-grid">${series.map(v => card(v).replace('<small>', `<small>Day ${seriesDay(v)} · `)).join('\n')}</div>
-<h2>Visiting Singapore?</h2>
-<ul class="vp-guides">${guides.filter(g => g.place === 'singapore').map(g => `<li><a href="${g.url}">${esc(g.title)} →</a></li>`).join('')}</ul>
+<section class="vh${latest && isShort(latest) ? ' is-short' : ''}" style="--bg:url('${latest ? thumb(latest) : ''}')">
+  <div class="wrap vh-grid">
+    <div class="vh-player">${latest ? lite(latest) : ''}</div>
+    <div class="vh-info">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › Life in Singapore</nav>
+      <span class="kicker">${series.some(v => seriesDay(v) === 30) ? `Series complete · ${series.length} episodes` : `${series.length} episodes so far`}</span>
+      <h1>Life in Singapore: our 30-day vlog series</h1>
+      <p class="vh-lead">Our everyday life as an Indian couple living in Singapore: morning routines, small dates, rainy chai evenings, festivals and weekend plans.</p>
+      <div class="vh-actions">
+        ${first ? `<a class="btn btn-primary" href="${pageUrl(first)}">Start from day 1 →</a>` : ''}
+        <a class="btn btn-glass" href="${SUBSCRIBE}" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">All episodes</span><h2>Watch in order</h2></div></div>
+    <div class="vgrid2 shorts-mix">${series.map(v => card(v, `Day ${seriesDay(v)}`)).join('')}</div>
+  </div>
+</section>
+<section class="sec sec-sand">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">Visiting Singapore?</span><h2>Our Singapore guides</h2></div></div>
+    <div class="vp-guides">${guides.filter(g => g.place === 'singapore').map(g => `<a href="${g.url}"><small>${g.isDestination ? 'Destination guide' : 'Guide'}</small><b>${esc(g.title)}</b><i aria-hidden="true">→</i></a>`).join('')}</div>
+  </div>
+</section>
 `;
   const ld = {
     '@context': 'https://schema.org',

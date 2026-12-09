@@ -17,11 +17,12 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/modern-theme.css?v=2">
-<link rel="stylesheet" href="/css/chrome.css?v=11">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=1">
+<link rel="stylesheet" href="/css/hub.css?v=3">
+<link rel="stylesheet" href="/css/chrome.css?v=11">
 <script defer src="https://www.googletagmanager.com/gtag/js?id=G-5D7GNE6JQL"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -29,48 +30,10 @@
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-<style>
-  .vp { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
-  .vp-crumbs { font-size: .85rem; color: var(--grey-500, #6b7280); margin-bottom: 16px; }
-  .vp-crumbs a { color: inherit; }
-  .vp h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin: 0 0 8px; }
-  .vp-meta { color: var(--grey-500, #6b7280); font-size: .9rem; margin-bottom: 20px; }
-  .vp-player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 12px 32px rgba(10,22,40,.18); }
-  .vp-player.is-short { aspect-ratio: 9 / 16; max-width: 380px; margin: 0 auto; }
-  .vp-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .vp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
-  .vp-desc p { margin: 0 0 12px; line-height: 1.7; overflow-wrap: anywhere; }
-  .vp h2 { font-size: 1.3rem; margin: 36px 0 14px; }
-  .vp-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
-  .vp-guides a { display: block; padding: 14px 16px; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 10px; background: #fff; font-weight: 600; color: var(--primary, #0a1628); }
-  .vp-guides a:hover { border-color: var(--accent); color: var(--accent); }
-  .vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-  .vp-card { display: block; background: #fff; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 12px; overflow: hidden; color: var(--primary, #0a1628); transition: transform .2s, border-color .2s; }
-  .vp-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .vp-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #eee; }
-  .vp-card span { display: block; padding: 10px 12px 12px; font-size: .88rem; font-weight: 600; line-height: 1.35; }
-  .vp-card small { display: block; color: var(--grey-500, #6b7280); font-weight: 500; margin-top: 4px; }
-  .vp-plan { display: grid; grid-template-columns: 240px minmax(0, 1fr); margin: 28px 0 8px; background: #fff; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(10,22,40,.06); }
-  .vp-plan-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 180px; }
-  .vp-plan-body { padding: 20px 22px; }
-  .vp-plan-kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-  .vp-plan-body h2 { margin: 4px 0 10px; font-size: 1.35rem; }
-  .vp-plan-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 0 0 14px; font-size: .9rem; }
-  .vp-plan-facts b { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-500, #6b7280); }
-  .vp-plan-cta { display: flex; flex-wrap: wrap; gap: 8px; }
-  .vp-plan-cta .btn { padding: 11px 16px; font-size: .86rem; white-space: normal; text-align: center; }
-  .vp-plan-note { margin: 10px 0 0; font-size: .76rem; color: var(--grey-500, #6b7280); }
-  @media (max-width: 640px) { .vp-plan { grid-template-columns: minmax(0, 1fr); } .vp-plan-img img { min-height: 0; aspect-ratio: 16 / 9; } .vp-plan-cta .btn { flex: 1 1 100%; justify-content: center; } }
-  .vp-chapters { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
-  .vp-chapters a { display: flex; gap: 14px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 10px; background: #fff; color: var(--primary, #0a1628); font-weight: 600; font-size: .95rem; }
-  .vp-chapters a:hover { border-color: var(--accent); color: var(--accent); }
-  .vp-stamp { flex: none; min-width: 52px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
-  .vp-series-note { background: var(--sky, #fff4ea); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 8px; margin-bottom: 24px; }
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji","description":"Nagpur vs Pune 😂 a Marathi couple roasting each other while making Mumbai-style pav bhaji at home in Singapore! Who wins the Puneri vs Nagpuri debate, and whose pav bhaji is better? Watch till the end for the final verdict. पुणे की नागपूर? 😂 पाव भाजी बनवताना आमची जोरदार जुगलबंदी — तुम्ही कोणत्या टीममध्ये आहात? From the great Pune vs Nagpur roast to chopping, cooking, mashing and tasting a homemade pav bhaji, this is our most \"bhaitad\" cooking vlog yet. 🍛 🗣️ This vlog is in Marathi. 🍛 OUR HO","thumbnailUrl":["https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg"],"uploadDate":"2026-12-05T14:07:46+00:00","contentUrl":"https://www.youtube.com/watch?v=PT6v9pt-vMM","embedUrl":"https://www.youtube.com/embed/PT6v9pt-vMM","url":"https://www.loveandlayover.in/videos/PT6v9pt-vMM.html","hasPart":[{"@type":"Clip","name":"In this vlog…","startOffset":0,"endOffset":17,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=0s"},{"@type":"Clip","name":"Intro: Let's make pav bhaji!","startOffset":17,"endOffset":180,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=17s"},{"@type":"Clip","name":"Nagpur vs Pune Marathi words (Ganj vs Patela) 😂","startOffset":180,"endOffset":263,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=180s"},{"@type":"Clip","name":"The Nagpur vs Pune food debate begins","startOffset":263,"endOffset":367,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=263s"},{"@type":"Clip","name":"Dolly Chaiwala vs Yewale Amruttulya","startOffset":367,"endOffset":628,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=367s"},{"@type":"Clip","name":"Chopping the veggies","startOffset":628,"endOffset":721,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=628s"},{"@type":"Clip","name":"The \"Bhaitad\" story 😂","startOffset":721,"endOffset":904,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=721s"},{"@type":"Clip","name":"Aloo Bonda, Metro & Puran Poli debate","startOffset":904,"endOffset":1022,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=904s"},{"@type":"Clip","name":"Cooking the bhaji in the cooker","startOffset":1022,"endOffset":1206,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=1022s"},{"@type":"Clip","name":"Mashing & adding masala","startOffset":1206,"endOffset":1255,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=1206s"},{"@type":"Clip","name":"Toasting the pav & final plating","startOffset":1255,"endOffset":1301,"url":"https://www.youtube.com/watch?v=PT6v9pt-vMM&t=1255s"}],"publisher":{"@type":"Organization","name":"Love and Layovers","logo":{"@type":"ImageObject","url":"https://www.loveandlayover.in/public/images/brand/logo-512.png"}}}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="hdr-wrap hdr-in">
     <a href="/" class="site-brand" aria-label="Love and Layovers home"><img src="/public/images/brand/logo-mark.svg" alt="Love and Layovers logo" width="36" height="36">Love &amp; Layovers</a>
@@ -107,33 +70,33 @@
     </nav>
   </div>
 </header>
-<main id="main" class="vp">
+<main id="main">
 
-<nav class="vp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji</nav>
-<h1>Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji</h1>
-<p class="vp-meta">Travel · December 5, 2026</p>
+<section class="vh" style="--bg:url('https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg')">
+  <div class="wrap vh-grid">
+    <div class="vh-player"><button type="button" class="lite" data-yt="PT6v9pt-vMM" data-short="0" style="background-image:url('https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg')" aria-label="Play video: Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji"><span class="lite-play" aria-hidden="true"></span><span class="lite-label">Play video</span></button></div>
+    <div class="vh-info">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a></nav>
+      <span class="kicker">Travel</span>
+      <h1>Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji</h1>
+      <div class="vh-chips"><span>December 5, 2026</span><span>12 chapters</span></div>
+      <div class="vh-actions">
+        <a class="btn btn-yt" href="https://www.youtube.com/watch?v=PT6v9pt-vMM" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+        <a class="btn btn-glass" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+      <div class="vh-share"><span>Share</span><a href="https://wa.me/?text=Nagpur%20vs%20Pune%20%F0%9F%98%82%20Roasting%20Each%20Other%20While%20Making%20Pav%20Bhaji%20https%3A%2F%2Fwww.loveandlayover.in%2Fvideos%2FPT6v9pt-vMM.html" target="_blank" rel="noopener" data-share="whatsapp">WhatsApp</a><button type="button" data-copy="https://www.loveandlayover.in/videos/PT6v9pt-vMM.html">Copy link</button></div>
 
-<div class="vp-player">
-  <iframe src="https://www.youtube-nocookie.com/embed/PT6v9pt-vMM" title="Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
-<div class="vp-actions">
-  <a class="btn btn-primary" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
-  <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=PT6v9pt-vMM" target="_blank" rel="noopener">Watch on YouTube</a>
-</div>
-<h2>Chapters</h2>
-<ol class="vp-chapters"><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=0s" data-t="0" target="_blank" rel="noopener"><span class="vp-stamp">00:00</span>In this vlog…</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=17s" data-t="17" target="_blank" rel="noopener"><span class="vp-stamp">00:17</span>Intro: Let&#39;s make pav bhaji!</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=180s" data-t="180" target="_blank" rel="noopener"><span class="vp-stamp">03:00</span>Nagpur vs Pune Marathi words (Ganj vs Patela) 😂</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=263s" data-t="263" target="_blank" rel="noopener"><span class="vp-stamp">04:23</span>The Nagpur vs Pune food debate begins</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=367s" data-t="367" target="_blank" rel="noopener"><span class="vp-stamp">06:07</span>Dolly Chaiwala vs Yewale Amruttulya</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=628s" data-t="628" target="_blank" rel="noopener"><span class="vp-stamp">10:28</span>Chopping the veggies</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=721s" data-t="721" target="_blank" rel="noopener"><span class="vp-stamp">12:01</span>The &quot;Bhaitad&quot; story 😂</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=904s" data-t="904" target="_blank" rel="noopener"><span class="vp-stamp">15:04</span>Aloo Bonda, Metro &amp; Puran Poli debate</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1022s" data-t="1022" target="_blank" rel="noopener"><span class="vp-stamp">17:02</span>Cooking the bhaji in the cooker</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1206s" data-t="1206" target="_blank" rel="noopener"><span class="vp-stamp">20:06</span>Mashing &amp; adding masala</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1255s" data-t="1255" target="_blank" rel="noopener"><span class="vp-stamp">20:55</span>Toasting the pav &amp; final plating</a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1301s" data-t="1301" target="_blank" rel="noopener"><span class="vp-stamp">21:41</span>Final verdict &amp; tasting 🍛</a></li></ol>
-<script>
-  // Jump the embedded player to a chapter instead of leaving the page
-  document.querySelector('.vp-chapters').addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-t]'); if (!a) return;
-    var f = document.querySelector('.vp-player iframe'); if (!f) return;
-    e.preventDefault();
-    f.src = f.src.split('?')[0] + '?start=' + a.dataset.t + '&autoplay=1';
-    f.closest('.vp-player').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (window.gtag) window.gtag('event', 'chapter_click', { video_id: 'PT6v9pt-vMM', start: +a.dataset.t });
-  });
-</script>
-<div class="vp-desc"><p>Nagpur vs Pune 😂 a Marathi couple roasting each other while making Mumbai-style pav bhaji at home in Singapore! Who wins the Puneri vs Nagpuri debate, and whose pav bhaji is better? Watch till the end for the final verdict.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec vbody">
+  <div class="wrap vgrid">
+    <div class="vmain">
+      <h2 class="vh2">Chapters</h2>
+      <ol class="vp-chapters" data-chapters><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=0s" data-t="0" target="_blank" rel="noopener"><span class="vp-stamp">00:00</span><span>In this vlog…</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=17s" data-t="17" target="_blank" rel="noopener"><span class="vp-stamp">00:17</span><span>Intro: Let&#39;s make pav bhaji!</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=180s" data-t="180" target="_blank" rel="noopener"><span class="vp-stamp">03:00</span><span>Nagpur vs Pune Marathi words (Ganj vs Patela) 😂</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=263s" data-t="263" target="_blank" rel="noopener"><span class="vp-stamp">04:23</span><span>The Nagpur vs Pune food debate begins</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=367s" data-t="367" target="_blank" rel="noopener"><span class="vp-stamp">06:07</span><span>Dolly Chaiwala vs Yewale Amruttulya</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=628s" data-t="628" target="_blank" rel="noopener"><span class="vp-stamp">10:28</span><span>Chopping the veggies</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=721s" data-t="721" target="_blank" rel="noopener"><span class="vp-stamp">12:01</span><span>The &quot;Bhaitad&quot; story 😂</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=904s" data-t="904" target="_blank" rel="noopener"><span class="vp-stamp">15:04</span><span>Aloo Bonda, Metro &amp; Puran Poli debate</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1022s" data-t="1022" target="_blank" rel="noopener"><span class="vp-stamp">17:02</span><span>Cooking the bhaji in the cooker</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1206s" data-t="1206" target="_blank" rel="noopener"><span class="vp-stamp">20:06</span><span>Mashing &amp; adding masala</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1255s" data-t="1255" target="_blank" rel="noopener"><span class="vp-stamp">20:55</span><span>Toasting the pav &amp; final plating</span></a></li><li><a href="https://www.youtube.com/watch?v=PT6v9pt-vMM&amp;t=1301s" data-t="1301" target="_blank" rel="noopener"><span class="vp-stamp">21:41</span><span>Final verdict &amp; tasting 🍛</span></a></li></ol>
+      <h2 class="vh2">About this video</h2>
+      <div class="vp-desc"><p>Nagpur vs Pune 😂 a Marathi couple roasting each other while making Mumbai-style pav bhaji at home in Singapore! Who wins the Puneri vs Nagpuri debate, and whose pav bhaji is better? Watch till the end for the final verdict.</p>
 <p>पुणे की नागपूर? 😂 पाव भाजी बनवताना आमची जोरदार जुगलबंदी — तुम्ही कोणत्या टीममध्ये आहात?</p>
 <p>From the great Pune vs Nagpur roast to chopping, cooking, mashing and tasting a homemade pav bhaji, this is our most &quot;bhaitad&quot; cooking vlog yet. 🍛</p>
 <p>🗣️ This vlog is in Marathi.</p>
@@ -170,15 +133,25 @@
 
   </div>
 </section>
-<h2>Plan your own trip</h2>
-<ul class="vp-guides"><li><a href="/destinations/india.html">India Travel Guide 2026: 3, 5 &amp; 7-Day Rajasthan Itineraries →</a></li><li><a href="/destinations/singapore.html">Singapore Travel Guide 2026: 3, 5 &amp; 7-Day Itineraries →</a></li><li><a href="/blog/singapore-5-day-itinerary.html">Complete 5-Day Singapore Itinerary →</a></li><li><a href="/blog/singapore-budget-travel.html">Budget Singapore Travel Guide →</a></li></ul>
-<h2>More videos</h2>
-<div class="vp-grid"><a class="vp-card" href="/videos/6irl1Bz9CHQ.html"><img src="https://i.ytimg.com/vi/6irl1Bz9CHQ/hqdefault.jpg" alt="Bintan Travel Guide from Singapore 🏝️ Visa, Budget &amp; Itinerary" loading="lazy" width="480" height="270"><span>Bintan Travel Guide from Singapore 🏝️ Visa, Budget &amp; Itinerary<small>Video · November 28, 2026</small></span></a>
-<a class="vp-card" href="/videos/ZBvxPdJmPtg.html"><img src="https://i.ytimg.com/vi/ZBvxPdJmPtg/hqdefault.jpg" alt="On HIS Birthday, He Surprised ME 🥹 MacBook Pro Padwa Gift" loading="lazy" width="480" height="270"><span>On HIS Birthday, He Surprised ME 🥹 MacBook Pro Padwa Gift<small>Video · November 20, 2026</small></span></a>
-<a class="vp-card" href="/videos/d2-wNdUNFJI.html"><img src="https://i.ytimg.com/vi/d2-wNdUNFJI/hqdefault.jpg" alt="12 AM Surprise for His First Birthday in Singapore 🎂" loading="lazy" width="480" height="270"><span>12 AM Surprise for His First Birthday in Singapore 🎂<small>Video · November 17, 2026</small></span></a>
-<a class="vp-card" href="/videos/Cj678RsOeWg.html"><img src="https://i.ytimg.com/vi/Cj678RsOeWg/hqdefault.jpg" alt="Our First Diwali Away From Family 🥹 Indian Couple in Singapore" loading="lazy" width="480" height="270"><span>Our First Diwali Away From Family 🥹 Indian Couple in Singapore<small>Video · November 13, 2026</small></span></a>
-<a class="vp-card" href="/videos/ZeGnnENHk5g.html"><img src="https://i.ytimg.com/vi/ZeGnnENHk5g/hqdefault.jpg" alt="Our S$3000 Singapore Condo Tour 🇸🇬 | Indian Couple Home Tour" loading="lazy" width="480" height="270"><span>Our S$3000 Singapore Condo Tour 🇸🇬 | Indian Couple Home Tour<small>Video · November 7, 2026</small></span></a>
-<a class="vp-card" href="/videos/n1s2eLY7A7A.html"><img src="https://i.ytimg.com/vi/n1s2eLY7A7A/hqdefault.jpg" alt="We Stayed Awake ALL NIGHT in Singapore 😱 | Couple Challenge | Marathi Vlog" loading="lazy" width="480" height="270"><span>We Stayed Awake ALL NIGHT in Singapore 😱 | Couple Challenge | Marathi Vlog<small>Video · November 3, 2026</small></span></a></div>
+      <h2 class="vh2">Plan your own trip</h2>
+      <div class="vp-guides"><a href="/destinations/india.html"><small>Destination guide</small><b>India Travel Guide 2026: 3, 5 &amp; 7-Day Rajasthan Itineraries</b><i aria-hidden="true">→</i></a><a href="/destinations/singapore.html"><small>Destination guide</small><b>Singapore Travel Guide 2026: 3, 5 &amp; 7-Day Itineraries</b><i aria-hidden="true">→</i></a><a href="/blog/singapore-5-day-itinerary.html"><small>Guide</small><b>Complete 5-Day Singapore Itinerary</b><i aria-hidden="true">→</i></a><a href="/blog/singapore-budget-travel.html"><small>Guide</small><b>Budget Singapore Travel Guide</b><i aria-hidden="true">→</i></a></div>
+    </div>
+    <aside class="vside">
+      <div class="vside-in">
+        <h2 class="vh2">Up next</h2>
+        <div class="vrows"><a class="vrow" href="/videos/6irl1Bz9CHQ.html"><span class="vr-thumb"><img src="https://i.ytimg.com/vi/6irl1Bz9CHQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>Bintan Travel Guide from Singapore 🏝️ Visa, Budget &amp; Itinerary</b><small>November 28, 2026</small></span></a><a class="vrow" href="/videos/d2-wNdUNFJI.html"><span class="vr-thumb"><img src="https://i.ytimg.com/vi/d2-wNdUNFJI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>12 AM Surprise for His First Birthday in Singapore 🎂</b><small>November 17, 2026</small></span></a><a class="vrow" href="/videos/Cj678RsOeWg.html"><span class="vr-thumb"><img src="https://i.ytimg.com/vi/Cj678RsOeWg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>Our First Diwali Away From Family 🥹 Indian Couple in Singapore</b><small>November 13, 2026</small></span></a><a class="vrow" href="/videos/ZeGnnENHk5g.html"><span class="vr-thumb"><img src="https://i.ytimg.com/vi/ZeGnnENHk5g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>Our S$3000 Singapore Condo Tour 🇸🇬 | Indian Couple Home Tour</b><small>November 7, 2026</small></span></a><a class="vrow" href="/videos/n1s2eLY7A7A.html"><span class="vr-thumb"><img src="https://i.ytimg.com/vi/n1s2eLY7A7A/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>We Stayed Awake ALL NIGHT in Singapore 😱 | Couple Challenge | Marathi Vlog</b><small>November 3, 2026</small></span></a><a class="vrow" href="/videos/3ty3Mv5qGQs.html"><span class="vr-thumb"><img src="https://i.ytimg.com/vi/3ty3Mv5qGQs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>Singapore Work Visa Changes 2027 😱 New S$6,000 EP Rule</b><small>October 28, 2026</small></span></a></div>
+        <a class="vside-sub" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener"><b>New videos every week</b><span>Subscribe to Love and Layovers on YouTube →</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec sec-sand">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">Keep watching</span><h2>More videos</h2></div><a class="more" href="/videos.html">All videos →</a></div>
+    <div class="vgrid2"><a class="vcard2" href="/videos/6irl1Bz9CHQ.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/6irl1Bz9CHQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Bintan Travel Guide from Singapore 🏝️ Visa, Budget &amp; Itinerary</b><small>Video · November 28, 2026</small></span></a><a class="vcard2" href="/videos/ZBvxPdJmPtg.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ZBvxPdJmPtg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>On HIS Birthday, He Surprised ME 🥹 MacBook Pro Padwa Gift</b><small>Video · November 20, 2026</small></span></a><a class="vcard2" href="/videos/d2-wNdUNFJI.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/d2-wNdUNFJI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>12 AM Surprise for His First Birthday in Singapore 🎂</b><small>Video · November 17, 2026</small></span></a><a class="vcard2" href="/videos/Cj678RsOeWg.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/Cj678RsOeWg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Our First Diwali Away From Family 🥹 Indian Couple in Singapore</b><small>Video · November 13, 2026</small></span></a><a class="vcard2" href="/videos/ZeGnnENHk5g.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ZeGnnENHk5g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Our S$3000 Singapore Condo Tour 🇸🇬 | Indian Couple Home Tour</b><small>Video · November 7, 2026</small></span></a><a class="vcard2" href="/videos/n1s2eLY7A7A.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/n1s2eLY7A7A/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>We Stayed Awake ALL NIGHT in Singapore 😱 | Couple Challenge | Marathi Vlog</b><small>Video · November 3, 2026</small></span></a><a class="vcard2" href="/videos/3ty3Mv5qGQs.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/3ty3Mv5qGQs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore Work Visa Changes 2027 😱 New S$6,000 EP Rule</b><small>Video · October 28, 2026</small></span></a><a class="vcard2" href="/videos/ltKE9hrigj0.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ltKE9hrigj0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>From Call Center to Singapore Tech Job: Step-by-Step</b><small>Video · October 24, 2026</small></span></a></div>
+  </div>
+</section>
 
 </main>
 <footer class="ftr">

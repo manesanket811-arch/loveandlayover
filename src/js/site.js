@@ -724,3 +724,48 @@
   b.addEventListener('click', function () { var open = d.classList.toggle('ll-fold') === false; b.textContent = open ? 'Show less ↑' : 'Show full description ↓'; b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
   d.parentNode.insertBefore(b, d.nextSibling);
 })();
+
+/* ---------- Video pages: click-to-play player, sharper posters, chapters, copy links ---------- */
+(function () {
+  'use strict';
+  var track = function (n, p) { if (window.gtag) window.gtag('event', n, p || {}); };
+  var play = function (btn, start) {
+    var id = btn.getAttribute('data-yt'), f = btn.querySelector('iframe');
+    var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1' + (start ? '&start=' + start : '');
+    if (f) { f.src = src; return; }
+    f = document.createElement('iframe');
+    f.src = src; f.title = btn.getAttribute('aria-label') || 'Video'; f.allowFullscreen = true;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    btn.classList.add('on'); btn.textContent = ''; btn.appendChild(f);
+    track('video_play', { video_id: id, placement: 'video_page' });
+  };
+  [].forEach.call(document.querySelectorAll('.lite[data-yt]'), function (btn) {
+    // Swap in a sharper poster when YouTube has one (the 120x90 grey placeholder means "none")
+    var id = btn.getAttribute('data-yt'), sizes = btn.getAttribute('data-short') === '1' ? ['sddefault'] : (window.innerWidth <= 760 ? ['sddefault'] : ['maxresdefault', 'sddefault']);
+    (function tryNext(i) {
+      if (i >= sizes.length) return;
+      var im = new Image();
+      im.onload = function () { if (im.naturalWidth > 120 && !btn.classList.contains('on')) btn.style.backgroundImage = 'url("' + im.src + '")'; else tryNext(i + 1); };
+      im.onerror = function () { tryNext(i + 1); };
+      im.src = 'https://i.ytimg.com/vi/' + id + '/' + sizes[i] + '.jpg';
+    })(0);
+    btn.addEventListener('click', function () { if (!btn.classList.contains('on')) play(btn); });
+  });
+  var chs = document.querySelector('[data-chapters]'), player = document.querySelector('.vh .lite[data-yt]');
+  if (chs && player) chs.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-t]'); if (!a) return;
+    e.preventDefault();
+    [].forEach.call(chs.querySelectorAll('a'), function (x) { x.classList.toggle('playing', x === a); });
+    play(player, +a.getAttribute('data-t'));
+    player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    track('chapter_click', { video_id: player.getAttribute('data-yt'), start: +a.getAttribute('data-t') });
+  });
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var t = b.textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(b.getAttribute('data-copy')) : Promise.reject()).then(function () { b.textContent = 'Copied ✓'; }, function () { b.textContent = 'Copy failed'; });
+      setTimeout(function () { b.textContent = t; }, 1800); track('share', { method: 'copy', page_path: location.pathname });
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-share="whatsapp"]'), function (a) { a.addEventListener('click', function () { track('share', { method: 'whatsapp', page_path: location.pathname }); }); });
+})();

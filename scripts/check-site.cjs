@@ -40,7 +40,8 @@ for (const page of pages) {
   for (const m of html.matchAll(/\s(href|src)="([^"]+)"/g)) {
     const [, attr, ref] = m;
     if (/^(mailto:|tel:|data:|javascript:)/.test(ref) || ref.startsWith('#') && attr === 'href' && ref.length === 1) continue;
-    if (/^https?:\/\//.test(ref) && !ref.includes(SITE)) {
+    // External unless the link itself points at our site (share links can mention our URL in their text)
+    if (/^https?:\/\//.test(ref) && !/^https?:\/\/(www\.)?loveandlayover\.in(\/|$)/.test(ref)) {
       if (/klook\.com|wise\.com|whatsapp\.com\/channel|youtube\.com\/@|instagram\.com\/loveandlayover/.test(ref)) {
         if (!external.has(ref)) external.set(ref, page);
       }

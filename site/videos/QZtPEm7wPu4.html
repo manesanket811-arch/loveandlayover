@@ -17,11 +17,12 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/modern-theme.css?v=2">
-<link rel="stylesheet" href="/css/chrome.css?v=11">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=1">
+<link rel="stylesheet" href="/css/hub.css?v=3">
+<link rel="stylesheet" href="/css/chrome.css?v=11">
 <script defer src="https://www.googletagmanager.com/gtag/js?id=G-5D7GNE6JQL"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -29,48 +30,10 @@
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-<style>
-  .vp { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
-  .vp-crumbs { font-size: .85rem; color: var(--grey-500, #6b7280); margin-bottom: 16px; }
-  .vp-crumbs a { color: inherit; }
-  .vp h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin: 0 0 8px; }
-  .vp-meta { color: var(--grey-500, #6b7280); font-size: .9rem; margin-bottom: 20px; }
-  .vp-player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 12px 32px rgba(10,22,40,.18); }
-  .vp-player.is-short { aspect-ratio: 9 / 16; max-width: 380px; margin: 0 auto; }
-  .vp-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .vp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
-  .vp-desc p { margin: 0 0 12px; line-height: 1.7; overflow-wrap: anywhere; }
-  .vp h2 { font-size: 1.3rem; margin: 36px 0 14px; }
-  .vp-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
-  .vp-guides a { display: block; padding: 14px 16px; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 10px; background: #fff; font-weight: 600; color: var(--primary, #0a1628); }
-  .vp-guides a:hover { border-color: var(--accent); color: var(--accent); }
-  .vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-  .vp-card { display: block; background: #fff; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 12px; overflow: hidden; color: var(--primary, #0a1628); transition: transform .2s, border-color .2s; }
-  .vp-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .vp-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #eee; }
-  .vp-card span { display: block; padding: 10px 12px 12px; font-size: .88rem; font-weight: 600; line-height: 1.35; }
-  .vp-card small { display: block; color: var(--grey-500, #6b7280); font-weight: 500; margin-top: 4px; }
-  .vp-plan { display: grid; grid-template-columns: 240px minmax(0, 1fr); margin: 28px 0 8px; background: #fff; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(10,22,40,.06); }
-  .vp-plan-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 180px; }
-  .vp-plan-body { padding: 20px 22px; }
-  .vp-plan-kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-  .vp-plan-body h2 { margin: 4px 0 10px; font-size: 1.35rem; }
-  .vp-plan-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 0 0 14px; font-size: .9rem; }
-  .vp-plan-facts b { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-500, #6b7280); }
-  .vp-plan-cta { display: flex; flex-wrap: wrap; gap: 8px; }
-  .vp-plan-cta .btn { padding: 11px 16px; font-size: .86rem; white-space: normal; text-align: center; }
-  .vp-plan-note { margin: 10px 0 0; font-size: .76rem; color: var(--grey-500, #6b7280); }
-  @media (max-width: 640px) { .vp-plan { grid-template-columns: minmax(0, 1fr); } .vp-plan-img img { min-height: 0; aspect-ratio: 16 / 9; } .vp-plan-cta .btn { flex: 1 1 100%; justify-content: center; } }
-  .vp-chapters { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
-  .vp-chapters a { display: flex; gap: 14px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--grey-200, #e5e7eb); border-radius: 10px; background: #fff; color: var(--primary, #0a1628); font-weight: 600; font-size: .95rem; }
-  .vp-chapters a:hover { border-color: var(--accent); color: var(--accent); }
-  .vp-stamp { flex: none; min-width: 52px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
-  .vp-series-note { background: var(--sky, #fff4ea); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 8px; margin-bottom: 24px; }
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"#trendingshorts #couple #oldsong #90s #evergreenhits #relatable","description":"#trendingshorts #couple #oldsong #90s #evergreenhits #relatable","thumbnailUrl":["https://i.ytimg.com/vi/QZtPEm7wPu4/hqdefault.jpg"],"uploadDate":"2026-10-15T15:29:28+00:00","contentUrl":"https://www.youtube.com/shorts/QZtPEm7wPu4","embedUrl":"https://www.youtube.com/embed/QZtPEm7wPu4","url":"https://www.loveandlayover.in/videos/QZtPEm7wPu4.html","publisher":{"@type":"Organization","name":"Love and Layovers","logo":{"@type":"ImageObject","url":"https://www.loveandlayover.in/public/images/brand/logo-512.png"}}}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="hdr-wrap hdr-in">
     <a href="/" class="site-brand" aria-label="Love and Layovers home"><img src="/public/images/brand/logo-mark.svg" alt="Love and Layovers logo" width="36" height="36">Love &amp; Layovers</a>
@@ -107,31 +70,51 @@
     </nav>
   </div>
 </header>
-<main id="main" class="vp">
+<main id="main">
 
-<nav class="vp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › #trendingshorts #couple #oldsong #90s #evergreenhits #relatable</nav>
-<h1>#trendingshorts #couple #oldsong #90s #evergreenhits #relatable</h1>
-<p class="vp-meta">YouTube Short · October 15, 2026</p>
+<section class="vh is-short" style="--bg:url('https://i.ytimg.com/vi/QZtPEm7wPu4/hqdefault.jpg')">
+  <div class="wrap vh-grid">
+    <div class="vh-player"><button type="button" class="lite is-short" data-yt="QZtPEm7wPu4" data-short="1" style="background-image:url('https://i.ytimg.com/vi/QZtPEm7wPu4/hqdefault.jpg')" aria-label="Play video: #trendingshorts #couple #oldsong #90s #evergreenhits #relatable"><span class="lite-play" aria-hidden="true"></span><span class="lite-label">Play Short</span></button></div>
+    <div class="vh-info">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a></nav>
+      <span class="kicker">YouTube Short</span>
+      <h1>#trendingshorts #couple #oldsong #90s #evergreenhits #relatable</h1>
+      <div class="vh-chips"><span>October 15, 2026</span><span>Under a minute</span></div>
+      <div class="vh-actions">
+        <a class="btn btn-yt" href="https://www.youtube.com/shorts/QZtPEm7wPu4" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+        <a class="btn btn-glass" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+      <div class="vh-share"><span>Share</span><a href="https://wa.me/?text=%23trendingshorts%20%23couple%20%23oldsong%20%2390s%20%23evergreenhits%20%23relatable%20https%3A%2F%2Fwww.loveandlayover.in%2Fvideos%2FQZtPEm7wPu4.html" target="_blank" rel="noopener" data-share="whatsapp">WhatsApp</a><button type="button" data-copy="https://www.loveandlayover.in/videos/QZtPEm7wPu4.html">Copy link</button></div>
 
-<div class="vp-player is-short">
-  <iframe src="https://www.youtube-nocookie.com/embed/QZtPEm7wPu4" title="#trendingshorts #couple #oldsong #90s #evergreenhits #relatable" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
-<div class="vp-actions">
-  <a class="btn btn-primary" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
-  <a class="btn btn-secondary" href="https://www.youtube.com/shorts/QZtPEm7wPu4" target="_blank" rel="noopener">Watch on YouTube</a>
-</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec vbody">
+  <div class="wrap vgrid">
+    <div class="vmain">
 
 
 
-<h2>Plan your own trip</h2>
-<ul class="vp-guides"><li><a href="/destinations/">Browse all destination guides →</a></li><li><a href="/trip-finder.html">Take the trip finder quiz →</a></li><li><a href="/blog.html">Read the travel blog →</a></li></ul>
-<h2>More Shorts</h2>
-<div class="vp-grid"><a class="vp-card" href="/videos/CS-q9K_G2xg.html"><img src="https://i.ytimg.com/vi/CS-q9K_G2xg/hqdefault.jpg" alt="POV: His Love Language? Roasting Me 24/7 😂 | Couple Comedy" loading="lazy" width="480" height="270"><span>POV: His Love Language? Roasting Me 24/7 😂 | Couple Comedy<small>Short · December 9, 2026</small></span></a>
-<a class="vp-card" href="/videos/yUUXamokvaQ.html"><img src="https://i.ytimg.com/vi/yUUXamokvaQ/hqdefault.jpg" alt="My Real Santa Is My Husband ❤️" loading="lazy" width="480" height="270"><span>My Real Santa Is My Husband ❤️<small>Short · December 8, 2026</small></span></a>
-<a class="vp-card" href="/videos/hGB8zGhl2dY.html"><img src="https://i.ytimg.com/vi/hGB8zGhl2dY/hqdefault.jpg" alt="POV: a boat date through the jungle 🌴" loading="lazy" width="480" height="270"><span>POV: a boat date through the jungle 🌴<small>Short · December 4, 2026</small></span></a>
-<a class="vp-card" href="/videos/LPVKhefh7Ps.html"><img src="https://i.ytimg.com/vi/LPVKhefh7Ps/hqdefault.jpg" alt="POV: he&#39;s still my favourite place💖" loading="lazy" width="480" height="270"><span>POV: he&#39;s still my favourite place💖<small>Short · December 3, 2026</small></span></a>
-<a class="vp-card" href="/videos/pPKVfBNKpio.html"><img src="https://i.ytimg.com/vi/pPKVfBNKpio/hqdefault.jpg" alt="Day in my life" loading="lazy" width="480" height="270"><span>Day in my life<small>Short · December 2, 2026</small></span></a>
-<a class="vp-card" href="/videos/4Q7LS3P4vRo.html"><img src="https://i.ytimg.com/vi/4Q7LS3P4vRo/hqdefault.jpg" alt="💙 Blue Hour Photo Dump" loading="lazy" width="480" height="270"><span>💙 Blue Hour Photo Dump<small>Short · December 1, 2026</small></span></a></div>
+      <h2 class="vh2">Plan your own trip</h2>
+      <div class="vp-guides"><a href="/destinations/"><small>Destinations</small><b>Browse all destination guides</b><i aria-hidden="true">→</i></a><a href="/trip-finder.html"><small>Free tool</small><b>Take the trip finder quiz</b><i aria-hidden="true">→</i></a><a href="/blog.html"><small>Guides</small><b>Read the blog</b><i aria-hidden="true">→</i></a></div>
+    </div>
+    <aside class="vside">
+      <div class="vside-in">
+        <h2 class="vh2">Up next</h2>
+        <div class="vrows"><a class="vrow" href="/videos/CS-q9K_G2xg.html"><span class="vr-thumb is-short"><img src="https://i.ytimg.com/vi/CS-q9K_G2xg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>POV: His Love Language? Roasting Me 24/7 😂 | Couple Comedy</b><small>December 9, 2026</small></span></a><a class="vrow" href="/videos/yUUXamokvaQ.html"><span class="vr-thumb is-short"><img src="https://i.ytimg.com/vi/yUUXamokvaQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>My Real Santa Is My Husband ❤️</b><small>December 8, 2026</small></span></a><a class="vrow" href="/videos/hGB8zGhl2dY.html"><span class="vr-thumb is-short"><img src="https://i.ytimg.com/vi/hGB8zGhl2dY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>POV: a boat date through the jungle 🌴</b><small>December 4, 2026</small></span></a><a class="vrow" href="/videos/LPVKhefh7Ps.html"><span class="vr-thumb is-short"><img src="https://i.ytimg.com/vi/LPVKhefh7Ps/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>POV: he&#39;s still my favourite place💖</b><small>December 3, 2026</small></span></a><a class="vrow" href="/videos/pPKVfBNKpio.html"><span class="vr-thumb is-short"><img src="https://i.ytimg.com/vi/pPKVfBNKpio/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>Day in my life</b><small>December 2, 2026</small></span></a><a class="vrow" href="/videos/4Q7LS3P4vRo.html"><span class="vr-thumb is-short"><img src="https://i.ytimg.com/vi/4Q7LS3P4vRo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><span><b>💙 Blue Hour Photo Dump</b><small>December 1, 2026</small></span></a></div>
+        <a class="vside-sub" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener"><b>New videos every week</b><span>Subscribe to Love and Layovers on YouTube →</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec sec-sand">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">Keep watching</span><h2>More Shorts</h2></div><a class="more" href="/videos.html">All videos →</a></div>
+    <div class="vgrid2 shorts"><a class="vcard2 is-short" href="/videos/CS-q9K_G2xg.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/CS-q9K_G2xg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: His Love Language? Roasting Me 24/7 😂 | Couple Comedy</b><small>Short · December 9, 2026</small></span></a><a class="vcard2 is-short" href="/videos/yUUXamokvaQ.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/yUUXamokvaQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>My Real Santa Is My Husband ❤️</b><small>Short · December 8, 2026</small></span></a><a class="vcard2 is-short" href="/videos/hGB8zGhl2dY.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/hGB8zGhl2dY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: a boat date through the jungle 🌴</b><small>Short · December 4, 2026</small></span></a><a class="vcard2 is-short" href="/videos/LPVKhefh7Ps.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/LPVKhefh7Ps/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: he&#39;s still my favourite place💖</b><small>Short · December 3, 2026</small></span></a><a class="vcard2 is-short" href="/videos/pPKVfBNKpio.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/pPKVfBNKpio/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in my life</b><small>Short · December 2, 2026</small></span></a><a class="vcard2 is-short" href="/videos/4Q7LS3P4vRo.html"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/4Q7LS3P4vRo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>💙 Blue Hour Photo Dump</b><small>Short · December 1, 2026</small></span></a></div>
+  </div>
+</section>
 
 </main>
 <footer class="ftr">
