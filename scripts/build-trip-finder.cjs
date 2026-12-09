@@ -66,7 +66,8 @@ ${FONTS}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Trip Finder Quiz', url: URL_, description: desc, applicationCategory: 'TravelApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, creator: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Love and Layovers' } })}
 ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${SITE}/destinations/` }, { '@type': 'ListItem', position: 3, name: 'Trip finder quiz', item: URL_ }] })}
 ${GA}
-<link rel="stylesheet" href="/css/site.css?v=2">
+<link rel="stylesheet" href="/css/core.css?v=1">
+<link rel="stylesheet" href="/css/content.css?v=1">
 ${HEAD_LINKS}
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

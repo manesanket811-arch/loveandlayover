@@ -37,7 +37,8 @@ const html = `<!DOCTYPE html>
 <link rel="canonical" href="https://www.loveandlayover.in/credits.html">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/hub.css?v=4">
+<link rel="stylesheet" href="/css/core.css?v=1">
+<link rel="stylesheet" href="/css/hub.css?v=5">
 ${chrome.HEAD_LINKS}
 ${chrome.GA}
 ${chrome.FONTS}

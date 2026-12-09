@@ -9,7 +9,7 @@ const { header, footer, HEAD_LINKS, SCRIPT, GA, GA_ID, FONTS, GOOGLE_FONTS } = r
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 const REFRESH = '';
-// Pages already built on css/site.css don't need the refresh layer
+// Pages already built on the v2 design system don't need the refresh layer
 const MODERN = new Set(['index.html', 'about.html', 'videos.html', 'blog.html', 'work-with-us.html', 'singapore-trip-cost-calculator.html', 'changi-layover-planner.html', 'tools.html', 'compass-score-calculator.html', 'media-kit.html', 'indian-creators-singapore.html', 'sgd-to-inr-transfer-calculator.html']);
 
 function defaultFiles() {

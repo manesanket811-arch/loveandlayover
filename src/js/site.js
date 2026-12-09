@@ -1,5 +1,5 @@
 /**
- * Site-wide behaviour for pages using css/site.css:
+ * Site-wide behaviour for every page:
  * header shadow, mobile menu, scroll reveal, footer year.
  */
 (function () {
