@@ -100,7 +100,7 @@ function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color,
 ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
-<link rel="stylesheet" href="/css/hub.css?v=1">
+<link rel="stylesheet" href="/css/hub.css?v=2">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -233,5 +233,8 @@ const travel = page({
   ],
 });
 
-for (const [slug, html] of [['move', move], ['live', live], ['travel', travel]]) fs.writeFileSync(path.join(ROOT, `${slug}.html`), html);
-console.log('hubs: move.html, live.html, travel.html');
+if (require.main === module) {
+  for (const [slug, html] of [['move', move], ['live', live], ['travel', travel]]) fs.writeFileSync(path.join(ROOT, `${slug}.html`), html);
+  console.log('hubs: move.html, live.html, travel.html');
+}
+module.exports = { esc, post, B, TOOLS, toolCard, card, row, sgNow, sec, tools, latestVideo, videoBand, news, videos, blog };

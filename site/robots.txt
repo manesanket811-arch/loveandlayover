@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /preview/
 
 Sitemap: https://www.loveandlayover.in/sitemap.xml
 Sitemap: https://www.loveandlayover.in/sitemap_videos.xml
