@@ -151,7 +151,7 @@
       '<a class="btn btn-wa" data-share="whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Our trip match is ' + top[0].d.n + '! 🌏 Find yours in 6 quick questions: ' + shareUrl()) + '">Share on WhatsApp</a>' +
       '<button type="button" class="btn btn-light2" data-share="copy">Copy link</button></div></div>' +
       '<div class="tf-more"><h3>Also worth a look</h3><ul>' + rest.map(function (r) { return '<li><a href="/destinations/' + esc(r.d.s) + '.html" data-tf="more" data-d="' + esc(r.d.s) + '">' + esc(r.d.n) + '</a></li>'; }).join('') + '</ul></div>' +
-      '<p class="tf-note">Costs are rough per-person estimates for a mid-range trip: return economy flights from a major Indian city, a hotel shared by two, food, transport and a few paid sights. Prices and visa rules change, so check before you book. Some links are affiliate links; we may earn a small commission at no extra cost to you.</p></div>';
+      '<p class="tf-note">Costs are rough per-person estimates for a mid-range trip: return economy flights from a major Indian city, a hotel shared by two, food, transport and a few paid sights. Prices and visa rules change, so check before you book. <a class="partner-tag" href="/about.html#affiliate-disclosure" style="font-size:.72rem;font-weight:600;color:#6b7280;text-decoration:none">Partner links</a></p></div>';
     box.innerHTML = html;
     if (!fromLink) celebrate();
     try { history.replaceState(null, '', shareUrl()); } catch (e) {}

@@ -57,7 +57,7 @@ ${WA_CHANNEL ? `        <a href="${WA_CHANNEL}" target="_blank" rel="noopener" d
       </div>
     </div>
     <div class="ftr-bottom">
-      <span>&copy; <span id="year">${new Date().getUTCFullYear()}</span> Love and Layovers · Sanket &amp; Nikita · <a href="/credits.html">Photo credits</a></span>
+      <span>&copy; <span id="year">${new Date().getUTCFullYear()}</span> Love and Layovers · Sanket &amp; Nikita · <a href="/credits.html">Photo credits</a> · <a href="/about.html#affiliate-disclosure">Partner links</a></span>
       <a class="mail" href="mailto:theloveandlayover@gmail.com">theloveandlayover@gmail.com</a>
     </div>
   </div>
