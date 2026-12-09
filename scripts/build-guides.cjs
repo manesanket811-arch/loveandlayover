@@ -7,7 +7,7 @@ const path = require('path');
 const { header, footer, HEAD_LINKS, SCRIPT, FONTS, waChannelBtn } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 const { DATA: KLOOK, klookBox } = require('./affiliates.cjs');
-const { rupees, CITY } = require('./guide-data.cjs');
+const { rupees, rupeeRange, CITY } = require('./guide-data.cjs');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 const SITE = 'https://www.loveandlayover.in';
@@ -95,6 +95,20 @@ function build(g) {
   <div class="live-r" hidden><small>Rupee rate today</small><b data-r></b><span data-r2></span></div>
   <p class="live-src">Live weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span data-fx-src hidden> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a></span></p>
 </div>`);
+
+  // Trip budget calculator: days x travellers x daily budget (per person, in rupees), excluding flights
+  const rr = g.badges.budget ? rupeeRange(g.badges.budget) : null;
+  if (rr && rr.lo > 0 && rr.hi >= rr.lo) {
+    const d0 = days && days.plans ? days.plans[Math.floor((days.plans.length - 1) / 2)] : 5;
+    body.push(`<div class="tbc" data-tbc data-lo="${rr.lo}" data-hi="${rr.hi}" data-country="${esc(g.country)}">
+  <div class="tbc-head"><small>Trip budget calculator</small><b>How much will ${esc(g.country)} cost you?</b></div>
+  <div class="tbc-ctrls">
+    <label>Days <output data-o="d">${d0}</output><input type="range" min="2" max="14" value="${d0}" data-i="d" aria-label="Number of days"></label>
+    <label>Travellers <output data-o="p">2</output><input type="range" min="1" max="6" value="2" data-i="p" aria-label="Number of travellers"></label>
+  </div>
+  <div class="tbc-out"><span>Estimated spend on the ground</span><b data-total>…</b><small>Hotel, food, local transport and sightseeing at our mid-range daily budget. Flights and visa not included.</small></div>
+</div>`);
+  }
 
   for (const s of g.sections) {
     if (s.id === 'itineraries') {

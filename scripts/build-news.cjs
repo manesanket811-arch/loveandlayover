@@ -179,6 +179,7 @@ ${header('news')}
     <span class="live">Latest updates</span>
     <h1>Singapore <em>news</em> for Indians</h1>
     <p>Visa and work pass changes, Malaysia and Johor Bahru travel, transport and events: what's new in Singapore, and what it means for you. Updated as things change.</p>
+    <div style="margin:26px 0 22px">${require('./build-hubs.cjs').sgNow()}</div>
 ${briefingHtml}
     <a class="nlead" href="${lead.url}">
       <span class="nlead-img"><img src="${lead.big}" alt="${esc(altFor(lead.thumb))}" width="1200" height="760" fetchpriority="high"></span>

@@ -684,3 +684,43 @@
     hs.querySelector('input').addEventListener('focus', function () { if (!this.value) { this.blur(); open(''); } });
   }
 })();
+
+/* ---------- Destination guides: trip budget calculator. Tools page: journey filter ---------- */
+(function () {
+  'use strict';
+  [].forEach.call(document.querySelectorAll('[data-tbc]'), function (box) {
+    var lo = +box.getAttribute('data-lo'), hi = +box.getAttribute('data-hi'), used = false;
+    var d = box.querySelector('[data-i="d"]'), p = box.querySelector('[data-i="p"]'), out = box.querySelector('[data-total]');
+    var inr = function (n) { n = Math.round(n / 1000) * 1000; return n >= 100000 ? '₹' + (n / 100000).toFixed(n >= 1000000 ? 1 : 2).replace(/\.?0+$/, '') + ' lakh' : '₹' + n.toLocaleString('en-IN'); };
+    var run = function () {
+      var days = +d.value, ppl = +p.value;
+      box.querySelector('[data-o="d"]').textContent = days; box.querySelector('[data-o="p"]').textContent = ppl;
+      out.textContent = inr(lo * days * ppl) + ' – ' + inr(hi * days * ppl);
+    };
+    box.addEventListener('input', function () { run(); if (!used && window.gtag) { used = true; window.gtag('event', 'trip_budget_use', { country: box.getAttribute('data-country') }); } });
+    run();
+  });
+  var bar = document.querySelector('[data-tfilter]');
+  if (bar) {
+    var grid = document.querySelector('.tools');
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !grid) return;
+      var j = b.getAttribute('data-j');
+      [].forEach.call(bar.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      grid.classList.add('filtering');
+      [].forEach.call(grid.querySelectorAll('a.tool'), function (t) { var tj = t.getAttribute('data-j'); t.hidden = j !== 'all' && tj !== j && tj !== 'ask'; });
+      if (window.gtag) window.gtag('event', 'tools_filter', { journey: j });
+    });
+  }
+})();
+
+/* ---------- Video pages: fold long descriptions ---------- */
+(function () {
+  'use strict';
+  var d = document.querySelector('.vp-desc');
+  if (!d || d.scrollHeight < 260) return;
+  d.classList.add('ll-fold');
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'll-more'; b.textContent = 'Show full description ↓'; b.setAttribute('aria-expanded', 'false');
+  b.addEventListener('click', function () { var open = d.classList.toggle('ll-fold') === false; b.textContent = open ? 'Show less ↑' : 'Show full description ↓'; b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  d.parentNode.insertBefore(b, d.nextSibling);
+})();
