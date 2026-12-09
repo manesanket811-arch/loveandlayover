@@ -16,6 +16,7 @@ const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const POSTS = path.join(REPO, 'data', 'posts');
 const OG = path.join(ROOT, 'images', 'og');
 const EXTRA = [
+  { file: 'sgd-to-inr-transfer-calculator.jpg', title: 'SGD to INR Transfer Calculator', kicker: 'Sending money to India · Free tool', hero: 'singapore-hero', lang: 'en' },
   { file: 'indian-creators-singapore.jpg', title: 'Indian creators in Singapore', kicker: 'For brands & agencies', hero: 'singapore-hero', lang: 'en' },
   { file: 'media-kit.jpg', title: 'Love & Layovers media kit', kicker: 'For brands · Singapore creators', hero: 'singapore-hero', lang: 'en' },
   { file: 'compass-score-calculator.jpg', title: 'COMPASS Score Calculator', kicker: 'Singapore Employment Pass · Free tool', hero: 'singapore-hero', lang: 'en' },
