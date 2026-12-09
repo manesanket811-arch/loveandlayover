@@ -134,7 +134,7 @@ const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 ${head}<link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp">
-<link rel="stylesheet" href="/css/hub.css?v=3">
+<link rel="stylesheet" href="/css/hub.css?v=4">
 ${HEAD_LINKS}
 </head>
 <body>

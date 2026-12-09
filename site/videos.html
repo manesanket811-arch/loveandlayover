@@ -72,62 +72,14 @@
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-
-
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
-  /* ---------- Videos page ---------- */
-  .vhero { padding: 64px 0 72px; }
-  .vhero .sec-head { margin-bottom: 36px; }
-  .vhero h1 { font-size: clamp(2.3rem, 4.8vw, 3.6rem); font-weight: 900; }
-  .vhero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
-  .vhero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .vfeature { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0; border-radius: var(--radius); overflow: hidden; background: var(--navy-2); box-shadow: var(--shadow-lg); }
-  .vfeature .player { border-radius: 0; }
-  .vfeature .feature-body { display: flex; flex-direction: column; justify-content: center; padding: 32px; }
-  .vfeature .feature-body h2 { font-family: var(--sans); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; margin: 8px 0 12px; line-height: 1.3; }
-  .vfeature .feature-body p { -webkit-line-clamp: 5; margin-bottom: 8px; }
-  .vfeature .meta { color: rgba(255,255,255,.55); font-size: .85rem; margin-bottom: 14px; }
-  @media (max-width: 900px) { .vfeature { grid-template-columns: 1fr; } .vfeature .feature-body { padding: 22px 24px 26px; } }
-
-  .vcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-  .vcol-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
-  .vcol-head h2 { font-size: 1.7rem; font-weight: 900; }
-  .vcol-head a { font-weight: 600; font-size: .9rem; color: var(--accent); }
-  .vlist { display: grid; gap: 18px; }
-  .vlist.shorts-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .vcard { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-  .vcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
-  .vthumb { position: relative; aspect-ratio: 16 / 9; background: var(--sand) center / cover; }
-  .shorts-list .vthumb { aspect-ratio: 9 / 16; }
-  .vthumb::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.9); width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--accent); display: grid; place-items: center; font-size: 1.1rem; padding-left: 4px; box-shadow: 0 8px 22px rgba(0,0,0,.3); opacity: 0; transition: opacity .2s ease, transform .2s ease; }
-  .vcard:hover .vthumb::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  .shorts-list .vthumb::after { width: 40px; height: 40px; font-size: .85rem; }
-  .vinfo { padding: 16px 18px 18px; }
-  .shorts-list .vinfo { padding: 10px 12px 12px; }
-  .vinfo h3 { font-family: var(--sans); font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .shorts-list .vinfo h3 { font-size: .84rem; -webkit-line-clamp: 3; }
-  .vinfo small { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); }
-  .vempty { padding: 40px 20px; text-align: center; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); grid-column: 1 / -1; }
-  .vskel { background: linear-gradient(90deg, var(--sand), #fff, var(--sand)); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: var(--radius); }
-  @media (max-width: 900px) { .vcols { grid-template-columns: 1fr; gap: 48px; } }
-  @media (max-width: 420px) { .vlist.shorts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-  .series-band { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding: 40px 44px; border-radius: 28px; color: #fff; background: linear-gradient(135deg, #d4691d, #f0a559); box-shadow: var(--shadow); }
-  .series-band h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; margin: 6px 0 10px; }
-  .series-band p { opacity: .92; }
-  .series-band .kicker { color: #fff; opacity: .9; margin: 0; }
-  .series-band .bar { height: 10px; background: rgba(255,255,255,.3); }
-  .series-band .series-meta { font-size: .9rem; margin: 10px 0 18px; }
-  @media (max-width: 800px) { .series-band { grid-template-columns: 1fr; padding: 32px 26px; } }
-</style>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preload" as="image" href="https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg">
+<link rel="stylesheet" href="/css/hub.css?v=4">
 <link rel="stylesheet" href="/css/chrome.css?v=11">
-<!-- feature-video --><link rel="preconnect" href="https://i.ytimg.com">
-<link rel="preload" as="image" href="https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg"><!-- /feature-video -->
+
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-
+<a class="skip-link" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="hdr-wrap hdr-in">
     <a href="/" class="site-brand" aria-label="Love and Layovers home"><img src="/public/images/brand/logo-mark.svg" alt="Love and Layovers logo" width="36" height="36">Love &amp; Layovers</a>
@@ -164,108 +116,63 @@
     </nav>
   </div>
 </header>
-
 <main id="main">
 
-<!-- ===== Hero + latest video ===== -->
-<section class="videos vhero">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">YouTube · Instagram</span>
-        <h1>Travel films, vlogs &amp; <em>Shorts</em></h1>
-        <p>Honest trip films, day trips and our everyday life in Singapore — new videos every week.</p>
-      </div>
-      <div class="actions">
-        <a href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" class="btn btn-yt" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Subscribe</a>
-        <a href="https://www.instagram.com/loveandlayover" class="btn btn-outline-light" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-
-    <article class="vfeature">
-      <button class="player" id="featurePlayer" style="background-image: url('https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg')" type="button" aria-label="Play latest video"><span class="play" aria-hidden="true">▶</span></button>
-      <div class="feature-body">
-        <small>Latest video</small>
-        <h2 id="featureTitle">Loading our latest video…</h2>
-        <div class="meta" id="featureMeta"></div>
-        <p id="featureDesc"></p>
-        <a href="/videos.html" id="featureLink" class="link-arrow">Watch &amp; read more <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ===== Videos | Shorts ===== -->
-<section class="section" id="latest">
-  <div class="wrap">
-    <div class="vcols">
-      <div>
-        <div class="vcol-head"><h2>Videos</h2><a href="https://www.youtube.com/@LoveAndLayover/videos" target="_blank" rel="noopener">All videos →</a></div>
-        <div class="vlist" id="videosGrid">
-          <div class="vskel" style="aspect-ratio:16/10"></div>
-        </div>
-      </div>
-      <div>
-        <div class="vcol-head"><h2>Shorts</h2><a href="https://www.youtube.com/@LoveAndLayover/shorts" target="_blank" rel="noopener">All Shorts →</a></div>
-        <div class="vlist shorts-list" id="shortsGrid">
-          <div class="vskel" style="aspect-ratio:9/16"></div><div class="vskel" style="aspect-ratio:9/16"></div><div class="vskel" style="aspect-ratio:9/16"></div>
-        </div>
-      </div>
+<section class="vh" style="--bg:url('https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg')">
+  <div class="wrap vh-grid">
+    <div class="vh-player"><button type="button" class="lite" data-yt="PT6v9pt-vMM" data-short="0" style="background-image:url('https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg')" aria-label="Play video: Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji"><span class="lite-play" aria-hidden="true"></span><span class="lite-label">Latest video</span></button></div>
+    <div class="vh-info">
+      <span class="kicker">YouTube · Love and Layovers</span>
+      <h1>Travel films, vlogs &amp; Shorts</h1>
+      <p class="vh-lead">Honest trips, day trips and our everyday life in Singapore, from an Indian couple. New videos every week.</p>
+      <div class="vh-stats"><div><b data-count>151K+</b><span>views</span></div><div><b data-count>103</b><span>videos</span></div><div><b data-count>68</b><span>Shorts</span></div></div>
+      <div class="vh-actions"><a class="btn btn-yt" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a><a class="btn btn-glass" href="/videos/PT6v9pt-vMM.html">Watch the latest →</a></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Series ===== -->
-<section class="section section-sand">
+<section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    <div class="series-band reveal">
-      <div>
-        <span class="kicker"><img src="/images/flags/sg.svg" alt="Flag of Singapore" width="20" height="15" style="display:inline-block; vertical-align:-2px; border-radius:2px; margin-right:6px;">Vlog series</span>
-        <h2>Life in Singapore · 30 days</h2>
-        <p>Our everyday life as an Indian couple in Singapore — morning routines, small dates, rainy chai evenings and weekend plans. One episode a day.</p>
-      </div>
-      <div>
-        <div class="bar"><i id="seriesBar"></i></div>
-        <div class="series-meta" id="seriesDay">Follow along</div>
-        <a href="/videos/life-in-singapore.html" class="btn btn-light">Binge the series <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
+    <a class="vseries" href="/videos/life-in-singapore.html">
+      <span class="vs-strip"><img src="https://i.ytimg.com/vi/LAg8J7LnsKg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/d2n9aolnzUY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/9XiKjFTdCbM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/it2cQ81tILI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/xZRGOSVNggw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/fgZwIkHApmU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/zTIOsCpcEJQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><img src="https://i.ytimg.com/vi/dqtamE1EGXc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+      <span class="vs-body"><small>Series</small><b>Life in Singapore: our 30-day vlog</b><span class="vs-bar"><i style="width:100%"></i></span><em>Complete: all 30 days · Watch from day 1 →</em></span>
+    </a>
   </div>
 </section>
 
-<!-- ===== Channels ===== -->
-<section class="section" id="channels">
+<section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="kicker">Follow along</span>
-        <h2>Find us everywhere we create</h2>
-        <p>Travel films on YouTube, lifestyle and food on Instagram — and the stories behind them.</p>
-      </div>
-    </div>
-    <div class="channels reveal" style="margin-top:0">
-      <a class="channel" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">
-        <span class="channel-icon yt" aria-hidden="true">▶</span>
-        <span><b>@LoveAndLayover</b><small>YouTube · travel films &amp; vlogs</small></span>
-      </a>
-      <a class="channel" href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener">
-        <span class="channel-icon ig" aria-hidden="true">◎</span>
-        <span><b>@loveandlayover</b><small>Instagram · travel together</small></span>
-      </a>
-      <a class="channel" href="https://www.instagram.com/nikita.lagaskar" target="_blank" rel="noopener">
-        <span class="channel-icon ig" aria-hidden="true">◎</span>
-        <span><b>@nikita.lagaskar</b><small>Instagram · lifestyle &amp; dining</small></span>
-      </a>
-      <a class="channel" href="https://www.instagram.com/mi.punekar_" target="_blank" rel="noopener">
-        <span class="channel-icon ig" aria-hidden="true">◎</span>
-        <span><b>@mi.punekar_</b><small>Instagram · culture &amp; roots</small></span>
-      </a>
-    </div>
+    <div class="sec-h"><div><span class="kicker">Quick watches</span><h2>Latest Shorts</h2></div></div>
+    <div class="shorts-row"><a class="short-card" href="/videos/CS-q9K_G2xg.html"><img src="https://i.ytimg.com/vi/CS-q9K_G2xg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>POV: His Love Language? Roasting Me 24/7 😂 | Couple Comedy</span></a><a class="short-card" href="/videos/yUUXamokvaQ.html"><img src="https://i.ytimg.com/vi/yUUXamokvaQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>My Real Santa Is My Husband ❤️</span></a><a class="short-card" href="/videos/hGB8zGhl2dY.html"><img src="https://i.ytimg.com/vi/hGB8zGhl2dY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>POV: a boat date through the jungle 🌴</span></a><a class="short-card" href="/videos/LPVKhefh7Ps.html"><img src="https://i.ytimg.com/vi/LPVKhefh7Ps/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>POV: he's still my favourite place💖</span></a><a class="short-card" href="/videos/pPKVfBNKpio.html"><img src="https://i.ytimg.com/vi/pPKVfBNKpio/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>Day in my life</span></a><a class="short-card" href="/videos/4Q7LS3P4vRo.html"><img src="https://i.ytimg.com/vi/4Q7LS3P4vRo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>💙 Blue Hour Photo Dump</span></a></div>
   </div>
 </section>
 
+<section class="sec" id="all">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">Library</span><h2>All videos</h2></div></div>
+    <div class="vfilters" data-vfilters>
+      <div class="vf-chips" role="toolbar" aria-label="Filter videos">
+        <button type="button" aria-pressed="true" data-t="all">All <span>103</span></button>
+        <button type="button" aria-pressed="false" data-t="series">Life in Singapore <span>29</span></button><button type="button" aria-pressed="false" data-t="singapore">Singapore <span>46</span></button><button type="button" aria-pressed="false" data-t="trips">Trips <span>32</span></button><button type="button" aria-pressed="false" data-t="food">Food <span>13</span></button><button type="button" aria-pressed="false" data-t="festivals">Festivals <span>12</span></button><button type="button" aria-pressed="false" data-t="shorts">Shorts <span>68</span></button>
+      </div>
+      <label class="vf-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search videos" aria-label="Search videos" data-vq></label>
+    </div>
+    <div class="vlib" data-vlib><h3 class="vlib-h">Videos <span data-vcount>35</span></h3><div class="vgrid2" data-vgrid><a class="vcard2" href="/videos/PT6v9pt-vMM.html" data-tags="trips food" data-q="nagpur vs pune 😂 roasting each other while making pav bhaji"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/PT6v9pt-vMM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Nagpur vs Pune 😂 Roasting Each Other While Making Pav Bhaji</b><small>Video · Dec 5, 2026</small></span></a><a class="vcard2" href="/videos/6irl1Bz9CHQ.html" data-tags="singapore trips" data-q="bintan travel guide from singapore 🏝️ visa, budget &amp; itinerary"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/6irl1Bz9CHQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Bintan Travel Guide from Singapore 🏝️ Visa, Budget &amp; Itinerary</b><small>Video · Nov 28, 2026</small></span></a><a class="vcard2" href="/videos/ZBvxPdJmPtg.html" data-tags="trips festivals" data-q="on his birthday, he surprised me 🥹 macbook pro padwa gift"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ZBvxPdJmPtg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>On HIS Birthday, He Surprised ME 🥹 MacBook Pro Padwa Gift</b><small>Video · Nov 20, 2026</small></span></a><a class="vcard2" href="/videos/d2-wNdUNFJI.html" data-tags="singapore trips festivals" data-q="12 am surprise for his first birthday in singapore 🎂"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/d2-wNdUNFJI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>12 AM Surprise for His First Birthday in Singapore 🎂</b><small>Video · Nov 17, 2026</small></span></a><a class="vcard2" href="/videos/Cj678RsOeWg.html" data-tags="singapore trips festivals" data-q="our first diwali away from family 🥹 indian couple in singapore"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/Cj678RsOeWg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Our First Diwali Away From Family 🥹 Indian Couple in Singapore</b><small>Video · Nov 13, 2026</small></span></a><a class="vcard2" href="/videos/ZeGnnENHk5g.html" data-tags="singapore trips" data-q="our s$3000 singapore condo tour 🇸🇬 | indian couple home tour"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ZeGnnENHk5g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Our S$3000 Singapore Condo Tour 🇸🇬 | Indian Couple Home Tour</b><small>Video · Nov 7, 2026</small></span></a><a class="vcard2" href="/videos/n1s2eLY7A7A.html" data-tags="singapore" data-q="we stayed awake all night in singapore 😱 | couple challenge | marathi vlog"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/n1s2eLY7A7A/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>We Stayed Awake ALL NIGHT in Singapore 😱 | Couple Challenge | Marathi Vlog</b><small>Video · Nov 3, 2026</small></span></a><a class="vcard2" href="/videos/3ty3Mv5qGQs.html" data-tags="singapore" data-q="singapore work visa changes 2027 😱 new s$6,000 ep rule"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/3ty3Mv5qGQs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore Work Visa Changes 2027 😱 New S$6,000 EP Rule</b><small>Video · Oct 28, 2026</small></span></a><a class="vcard2" href="/videos/ltKE9hrigj0.html" data-tags="singapore" data-q="from call center to singapore tech job: step-by-step"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ltKE9hrigj0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>From Call Center to Singapore Tech Job: Step-by-Step</b><small>Video · Oct 24, 2026</small></span></a><a class="vcard2" href="/videos/dmKJWk_Czkw.html" data-tags="singapore" data-q="halloween horror nights 14 singapore 😱 was it too scary?"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/dmKJWk_Czkw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Halloween Horror Nights 14 Singapore 😱 Was It Too Scary?</b><small>Video · Oct 21, 2026</small></span></a><a class="vcard2" href="/videos/2DB5GgR9MHA.html" data-tags="singapore trips" data-q="how he got a job in singapore from india | no referral, no agent 🇸🇬 | part 1"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/2DB5GgR9MHA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>How He Got a Job in Singapore from India | No Referral, No Agent 🇸🇬 | Part 1</b><small>Video · Oct 17, 2026</small></span></a><a class="vcard2" href="/videos/rMDfbVHHZyc.html" data-tags="singapore" data-q="cheapest shopping in singapore? 🛍️ bugis street market &amp; prices"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/rMDfbVHHZyc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Cheapest Shopping in Singapore? 🛍️ Bugis Street Market &amp; Prices</b><small>Video · Oct 14, 2026</small></span></a><a class="vcard2" href="/videos/muWPdR0IXa0.html" data-tags="food" data-q="cooking vlog turns into roasting vlog 😂 | marathi couple"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/muWPdR0IXa0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Cooking Vlog Turns Into Roasting Vlog 😂 | Marathi Couple</b><small>Video · Oct 9, 2026</small></span></a><a class="vcard2" href="/videos/y-SjCYGPm3w.html" data-tags="singapore" data-q="singapore cost of living 🇸🇬 our real monthly expenses as a couple"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/y-SjCYGPm3w/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore Cost of Living 🇸🇬 Our REAL Monthly Expenses as a Couple</b><small>Video · Oct 2, 2026</small></span></a><a class="vcard2" href="/videos/fr4FHPe3_KQ.html" data-tags="trips" data-q="genting skyway cable car: worth the hype?"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/fr4FHPe3_KQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Genting SkyWay Cable Car: Worth the Hype?</b><small>Video · Sep 29, 2026</small></span></a><a class="vcard2" href="/videos/Nr4B-JpjLWQ.html" data-tags="" data-q="he gifted me iphone 18 pro! ♥️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/Nr4B-JpjLWQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>He Gifted me iPhone 18 Pro! ♥️</b><small>Video · Sep 25, 2026</small></span></a><a class="vcard2" href="/videos/7Etis73p15U.html" data-tags="singapore" data-q="iphone 18 pro at the world’s coolest apple store! (apple marina bay sands)"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/7Etis73p15U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>iPhone 18 Pro at the World’s Coolest Apple Store! (Apple Marina Bay Sands)</b><small>Video · Sep 20, 2026</small></span></a><a class="vcard2" href="/videos/m_DoyFUxNiA.html" data-tags="singapore festivals" data-q="ganeshotsav in singapore 🇸🇬 | maharashtra mandal pandal tour"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/m_DoyFUxNiA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Ganeshotsav in Singapore 🇸🇬 | Maharashtra Mandal Pandal Tour</b><small>Video · Sep 15, 2026</small></span></a><a class="vcard2" href="/videos/CO_eA-L-McA.html" data-tags="trips" data-q="malaysia's giant indoor theme park 🎢 skytropolis, genting"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/CO_eA-L-McA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Malaysia's Giant Indoor Theme Park 🎢 Skytropolis, Genting</b><small>Video · Sep 11, 2026</small></span></a><a class="vcard2" href="/videos/bQThThv_GjQ.html" data-tags="trips" data-q="a hindu temple inside a cave?! batu caves, malaysia | day 2 | marathi couple travel vlog"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/bQThThv_GjQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>A Hindu Temple Inside a CAVE?! Batu Caves, Malaysia | Day 2 | Marathi Couple Travel Vlog</b><small>Video · Sep 8, 2026</small></span></a><a class="vcard2" href="/videos/3tBmUOTjOSc.html" data-tags="singapore trips" data-q="singapore to kuala lumpur + his first marathon 🏃 kl trip day 1"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/3tBmUOTjOSc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore to Kuala Lumpur + His First Marathon 🏃 KL Trip Day 1</b><small>Video · Sep 4, 2026</small></span></a><a class="vcard2" href="/videos/bdW5V1HNOBw.html" data-tags="" data-q="how well do we really know each other? 😳 couple quiz ❤️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/bdW5V1HNOBw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>How Well Do We REALLY Know Each Other? 😳 Couple Quiz ❤️</b><small>Video · Aug 27, 2026</small></span></a><a class="vcard2" href="/videos/gGgsgnf12TQ.html" data-tags="singapore" data-q="see singapore in just 2 hours! 🚌 funvee open-top bus tour"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/gGgsgnf12TQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>See Singapore in Just 2 Hours! 🚌 FunVee Open-Top Bus Tour</b><small>Video · Aug 22, 2026</small></span></a><a class="vcard2" href="/videos/w7bmYgIgKMM.html" data-tags="singapore trips festivals" data-q="🇮🇳 independence day celebration in singapore! | high commission of india | 15 august 2026"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/w7bmYgIgKMM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>🇮🇳 Independence Day Celebration in Singapore! | High Commission of India | 15 August 2026</b><small>Video · Aug 15, 2026</small></span></a><a class="vcard2" href="/videos/ptQYHndTdic.html" data-tags="singapore trips" data-q="hidden island in singapore? 🚲 coney island cycling guide"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ptQYHndTdic/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Hidden Island in Singapore? 🚲 Coney Island Cycling Guide</b><small>Video · Aug 14, 2026</small></span></a><a class="vcard2" href="/videos/y_zQnVHNPgQ.html" data-tags="" data-q="6 months of marriage ❤️ handmade surprise for my husband"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/y_zQnVHNPgQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>6 Months of Marriage ❤️ Handmade Surprise for My Husband</b><small>Video · Aug 8, 2026</small></span></a><a class="vcard2" href="/videos/RFB4bFz76ls.html" data-tags="singapore" data-q="singapore nightlife you can’t miss! | clarke quay, boat quay"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/RFB4bFz76ls/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore Nightlife You Can’t Miss! | Clarke Quay, Boat Quay</b><small>Video · Aug 2, 2026</small></span></a><a class="vcard2" href="/videos/vQKp9ExMqdc.html" data-tags="singapore trips" data-q="why i moved to singapore from india 🇸🇬 job &amp; life update"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/vQKp9ExMqdc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Why I Moved to Singapore from India 🇸🇬 Job &amp; Life Update</b><small>Video · Jul 29, 2026</small></span></a><a class="vcard2" href="/videos/9Qx3jV_aMKY.html" data-tags="food" data-q="sometimes the hardest step isn't creating—it's having the courage to be seen. 🤍"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/9Qx3jV_aMKY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Sometimes the hardest step isn't creating—it's having the courage to be seen. 🤍</b><small>Video · Jul 27, 2026</small></span></a><a class="vcard2" href="/videos/exc0zP9q_Ig.html" data-tags="" data-q="i never thought i could run a marathon… 🥹 our first marathon"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/exc0zP9q_Ig/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>I Never Thought I Could Run a Marathon… 🥹 Our First Marathon</b><small>Video · Jul 24, 2026</small></span></a><a class="vcard2" href="/videos/7VXheUWFG3U.html" data-tags="singapore trips food" data-q="best indian food at changi airport? 🇮🇳 bikanervala singapore"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/7VXheUWFG3U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Best Indian Food at Changi Airport? 🇮🇳 Bikanervala Singapore</b><small>Video · Jul 18, 2026</small></span></a><a class="vcard2" href="/videos/SognX0ReEVo.html" data-tags="singapore trips food" data-q="chinatown singapore guide 🇸🇬 food, temples &amp; hidden gems"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/SognX0ReEVo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Chinatown Singapore Guide 🇸🇬 Food, Temples &amp; Hidden Gems</b><small>Video · Jul 15, 2026</small></span></a><a class="vcard2" href="/videos/E5gpzyhN8lE.html" data-tags="singapore food" data-q="vegetarian food at bangalore cafe singapore 😋 worth it?"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/E5gpzyhN8lE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Vegetarian Food at Bangalore Cafe Singapore 😋 Worth It?</b><small>Video · Jul 10, 2026</small></span></a><a class="vcard2" href="/videos/H82FkJ-0Dp8.html" data-tags="singapore" data-q="we made our own perfume in singapore! 🧪 scentopia experience"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/H82FkJ-0Dp8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>We Made Our Own Perfume in Singapore! 🧪 Scentopia Experience</b><small>Video · Jul 6, 2026</small></span></a><a class="vcard2" href="/videos/4LFDoZuc8zw.html" data-tags="singapore" data-q="vatsavitri in singapore"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/4LFDoZuc8zw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Vatsavitri in Singapore</b><small>Video · Jun 30, 2026</small></span></a></div></div>
+    <div class="vlib" data-vlib><h3 class="vlib-h">Shorts <span data-vcount>68</span></h3><div class="vgrid2 shorts" data-vgrid><a class="vcard2 is-short" href="/videos/CS-q9K_G2xg.html" data-tags="shorts" data-q="pov: his love language? roasting me 24/7 😂 | couple comedy"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/CS-q9K_G2xg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: His Love Language? Roasting Me 24/7 😂 | Couple Comedy</b><small>Short · Dec 9, 2026</small></span></a><a class="vcard2 is-short" href="/videos/yUUXamokvaQ.html" data-tags="trips shorts" data-q="my real santa is my husband ❤️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/yUUXamokvaQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>My Real Santa Is My Husband ❤️</b><small>Short · Dec 8, 2026</small></span></a><a class="vcard2 is-short" href="/videos/hGB8zGhl2dY.html" data-tags="shorts" data-q="pov: a boat date through the jungle 🌴"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/hGB8zGhl2dY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: a boat date through the jungle 🌴</b><small>Short · Dec 4, 2026</small></span></a><a class="vcard2 is-short" href="/videos/LPVKhefh7Ps.html" data-tags="shorts" data-q="pov: he's still my favourite place💖"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/LPVKhefh7Ps/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: he's still my favourite place💖</b><small>Short · Dec 3, 2026</small></span></a><a class="vcard2 is-short" href="/videos/pPKVfBNKpio.html" data-tags="shorts" data-q="day in my life"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/pPKVfBNKpio/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in my life</b><small>Short · Dec 2, 2026</small></span></a><a class="vcard2 is-short" href="/videos/4Q7LS3P4vRo.html" data-tags="shorts" data-q="💙 blue hour photo dump"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/4Q7LS3P4vRo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>💙 Blue Hour Photo Dump</b><small>Short · Dec 1, 2026</small></span></a><a class="vcard2 is-short" href="/videos/GmT2FSszzrc.html" data-tags="singapore shorts" data-q="tulsi vivah in singapore 🌿 | marathi couple abroad"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/GmT2FSszzrc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Tulsi Vivah in Singapore 🌿 | Marathi Couple Abroad</b><small>Short · Nov 25, 2026</small></span></a><a class="vcard2 is-short" href="/videos/nAlUv1h_uQ0.html" data-tags="shorts" data-q="she knows nothing about gta 6 😛😂"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/nAlUv1h_uQ0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>She knows NOTHING about GTA 6 😛😂</b><small>Short · Nov 18, 2026</small></span></a><a class="vcard2 is-short" href="/videos/ufCxjhCt0XU.html" data-tags="trips festivals shorts" data-q="happy birthday my man ❤️🫶🏻"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ufCxjhCt0XU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Happy Birthday My Man ❤️🫶🏻</b><small>Short · Nov 11, 2026</small></span></a><a class="vcard2 is-short" href="/videos/cXsL_Paec8c.html" data-tags="shorts" data-q="pahila padwa ❤️ पहिला पाडवा | first padwa after marriage"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/cXsL_Paec8c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Pahila Padwa ❤️ पहिला पाडवा | First Padwa After Marriage</b><small>Short · Nov 10, 2026</small></span></a><a class="vcard2 is-short" href="/videos/dJP4wqMCQhE.html" data-tags="singapore trips festivals shorts" data-q="little india singapore deepavali 2026 light-up 🪔"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/dJP4wqMCQhE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Little India Singapore Deepavali 2026 Light-Up 🪔</b><small>Short · Nov 4, 2026</small></span></a><a class="vcard2 is-short" href="/videos/-v1EAQXe6Wk.html" data-tags="singapore shorts" data-q="the big group❤️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/-v1EAQXe6Wk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>The big group❤️</b><small>Short · Oct 31, 2026</small></span></a><a class="vcard2 is-short" href="/videos/Vj5dlKeSzHM.html" data-tags="series singapore trips shorts" data-q="day 30/30 just singapore weekend things🇸🇬"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/Vj5dlKeSzHM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day 30/30 Just Singapore weekend things🇸🇬</b><small>Day 30 · Short · Oct 27, 2026</small></span></a><a class="vcard2 is-short" href="/videos/mnlZXkYnIRo.html" data-tags="singapore shorts" data-q="call centre to it job in singapore | full video is out"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/mnlZXkYnIRo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Call centre To IT Job in Singapore | Full Video is out</b><small>Short · Oct 26, 2026</small></span></a><a class="vcard2 is-short" href="/videos/4ifnnWl_m0o.html" data-tags="singapore food shorts" data-q="have you tried tutu coconut cake in singapore?"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/4ifnnWl_m0o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Have you tried tutu coconut cake in Singapore?</b><small>Short · Oct 25, 2026</small></span></a><a class="vcard2 is-short" href="/videos/QZtPEm7wPu4.html" data-tags="shorts" data-q="#trendingshorts #couple #oldsong #90s #evergreenhits #relatable"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/QZtPEm7wPu4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>#trendingshorts #couple #oldsong #90s #evergreenhits #relatable</b><small>Short · Oct 15, 2026</small></span></a><a class="vcard2 is-short" href="/videos/fAd-TbxX8ho.html" data-tags="series trips shorts" data-q="day 29/30 small efforts matter🥰🧿"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/fAd-TbxX8ho/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day 29/30 Small efforts matter🥰🧿</b><small>Day 29 · Short · Oct 14, 2026</small></span></a><a class="vcard2 is-short" href="/videos/z_VgRejwfEE.html" data-tags="shorts" data-q="sabke samne sher, mere samne dher😂"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/z_VgRejwfEE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Sabke samne sher, mere samne dher😂</b><small>Short · Oct 13, 2026</small></span></a><a class="vcard2 is-short" href="/videos/tgklqEu83qQ.html" data-tags="shorts" data-q="quality time send krne gye the ..kalesh ho gya🥲"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/tgklqEu83qQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Quality time send krne gye the ..kalesh ho gya🥲</b><small>Short · Oct 12, 2026</small></span></a><a class="vcard2 is-short" href="/videos/gJ4H40MfAGI.html" data-tags="series trips shorts" data-q="always husband’s girl |day 28/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/gJ4H40MfAGI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Always husband’s girl |day 28/30</b><small>Day 28 · Short · Oct 11, 2026</small></span></a><a class="vcard2 is-short" href="/videos/x6wVGH5PBsM.html" data-tags="series shorts" data-q="shopping day 27/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/x6wVGH5PBsM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Shopping day 27/30</b><small>Day 27 · Short · Oct 9, 2026</small></span></a><a class="vcard2 is-short" href="/videos/YJs6WA2Obk0.html" data-tags="series trips shorts" data-q="tum tak transition🫠 | day 26/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/YJs6WA2Obk0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Tum tak transition🫠 | day 26/30</b><small>Day 26 · Short · Oct 8, 2026</small></span></a><a class="vcard2 is-short" href="/videos/SUOFVrXciSo.html" data-tags="singapore trips festivals shorts" data-q="little india singapore turned into magical wonderland of deepavali ✨.."><span class="vc-thumb"><img src="https://i.ytimg.com/vi/SUOFVrXciSo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Little India Singapore turned into Magical wonderland of Deepavali ✨..</b><small>Short · Oct 7, 2026</small></span></a><a class="vcard2 is-short" href="/videos/LANr7DmwmYY.html" data-tags="series trips shorts" data-q="predict your future😉| day24/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/LANr7DmwmYY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Predict your future😉| day24/30</b><small>Day 24 · Short · Oct 6, 2026</small></span></a><a class="vcard2 is-short" href="/videos/fikk735N3Oc.html" data-tags="singapore trips shorts" data-q="gardens by the bay singapore."><span class="vc-thumb"><img src="https://i.ytimg.com/vi/fikk735N3Oc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Gardens by the bay Singapore.</b><small>Short · Oct 6, 2026</small></span></a><a class="vcard2 is-short" href="/videos/yRBMYYhUHWc.html" data-tags="series trips shorts" data-q="movie date with him🫶🏻 day 22/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/yRBMYYhUHWc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Movie date with him🫶🏻 day 22/30</b><small>Day 22 · Short · Oct 4, 2026</small></span></a><a class="vcard2 is-short" href="/videos/T2hQY5ugOzc.html" data-tags="series shorts" data-q="life lately🫶🏻 |day 21/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/T2hQY5ugOzc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Life lately🫶🏻 |day 21/30</b><small>Day 21 · Short · Oct 3, 2026</small></span></a><a class="vcard2 is-short" href="/videos/pcQJ9Q0yhRQ.html" data-tags="series food shorts" data-q="quick date be ❤️ | day 21/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/pcQJ9Q0yhRQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Quick date be ❤️ | day 21/30</b><small>Day 21 · Short · Oct 2, 2026</small></span></a><a class="vcard2 is-short" href="/videos/1Wu0mhnc79U.html" data-tags="series singapore shorts" data-q="our realistic morning routine in singapore (couple vlog) | day 20/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/1Wu0mhnc79U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Our Realistic Morning Routine in Singapore (Couple Vlog) | day 20/30</b><small>Day 20 · Short · Oct 1, 2026</small></span></a><a class="vcard2 is-short" href="/videos/D20HzTx1fbM.html" data-tags="series shorts" data-q="small date be like🫠| day 19/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/D20HzTx1fbM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Small date be like🫠| day 19/30</b><small>Day 19 · Short · Sep 30, 2026</small></span></a><a class="vcard2 is-short" href="/videos/OJXk4m9QQuc.html" data-tags="series shorts" data-q="tag him♥️ | day 18/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/OJXk4m9QQuc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Tag him♥️ | day 18/30</b><small>Day 18 · Short · Sep 28, 2026</small></span></a><a class="vcard2 is-short" href="/videos/ZDVOwCCBrOI.html" data-tags="series shorts" data-q="weekend morning | vlog 17/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ZDVOwCCBrOI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Weekend Morning | Vlog 17/30</b><small>Day 17 · Short · Sep 27, 2026</small></span></a><a class="vcard2 is-short" href="/videos/xhdHym3T-PM.html" data-tags="series shorts" data-q="happiness can be this simple🫠| vlog 16/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/xhdHym3T-PM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Happiness can be this Simple🫠| vlog 16/30</b><small>Day 16 · Short · Sep 26, 2026</small></span></a><a class="vcard2 is-short" href="/videos/gg7GBfZs1mU.html" data-tags="series shorts" data-q="evening like this. ✨| vlog 15/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/gg7GBfZs1mU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Evening like this. ✨| Vlog 15/30</b><small>Day 15 · Short · Sep 24, 2026</small></span></a><a class="vcard2 is-short" href="/videos/MmiSD_jHG5s.html" data-tags="series shorts" data-q="started with faith, growing with love♥️🧿 | vlog 14/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/MmiSD_jHG5s/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Started with faith, Growing with love♥️🧿 | Vlog 14/30</b><small>Day 14 · Short · Sep 23, 2026</small></span></a><a class="vcard2 is-short" href="/videos/FrV3v756ZvA.html" data-tags="series food shorts" data-q="chai aur baarish🤌"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/FrV3v756ZvA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Chai aur Baarish🤌</b><small>Day 13 · Short · Sep 22, 2026</small></span></a><a class="vcard2 is-short" href="/videos/SdIuGsMp5f0.html" data-tags="series shorts" data-q="day in my life | vlog 12/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/SdIuGsMp5f0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 12/30</b><small>Day 12 · Short · Sep 21, 2026</small></span></a><a class="vcard2 is-short" href="/videos/ZO8SaY7JyhQ.html" data-tags="series singapore shorts" data-q="singapore life in marathi | आमचा daily routine | day 11/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/ZO8SaY7JyhQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore Life in Marathi | आमचा Daily Routine | Day 11/30</b><small>Day 11 · Short · Sep 21, 2026</small></span></a><a class="vcard2 is-short" href="/videos/KBaE3qqzQMw.html" data-tags="series shorts" data-q="nature at its peak✨"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/KBaE3qqzQMw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Nature at its peak✨</b><small>Day 10 · Short · Sep 19, 2026</small></span></a><a class="vcard2 is-short" href="/videos/rEIP5tjiqnI.html" data-tags="series festivals shorts" data-q="day in my life🫶| 9/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/rEIP5tjiqnI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in my life🫶| 9/30</b><small>Day 9 · Short · Sep 18, 2026</small></span></a><a class="vcard2 is-short" href="/videos/dqtamE1EGXc.html" data-tags="series shorts" data-q="day in my life| vlog 8/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/dqtamE1EGXc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in my life| vlog 8/30</b><small>Day 8 · Short · Sep 17, 2026</small></span></a><a class="vcard2 is-short" href="/videos/zTIOsCpcEJQ.html" data-tags="series shorts" data-q="day in my life | vlog 7/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/zTIOsCpcEJQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 7/30</b><small>Day 7 · Short · Sep 16, 2026</small></span></a><a class="vcard2 is-short" href="/videos/fgZwIkHApmU.html" data-tags="series shorts" data-q="day in my life | vlog 6/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/fgZwIkHApmU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 6/30</b><small>Day 6 · Short · Sep 15, 2026</small></span></a><a class="vcard2 is-short" href="/videos/x8we2H9s24I.html" data-tags="singapore festivals shorts" data-q="ganeshotsav in singapore 🌺🇸🇬"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/x8we2H9s24I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Ganeshotsav in Singapore 🌺🇸🇬</b><small>Short · Sep 14, 2026</small></span></a><a class="vcard2 is-short" href="/videos/xZRGOSVNggw.html" data-tags="series festivals shorts" data-q="day in my life | vlog 5/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/xZRGOSVNggw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 5/30</b><small>Day 5 · Short · Sep 14, 2026</small></span></a><a class="vcard2 is-short" href="/videos/it2cQ81tILI.html" data-tags="series shorts" data-q="day in my life | vlog 4/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/it2cQ81tILI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 4/30</b><small>Day 4 · Short · Sep 13, 2026</small></span></a><a class="vcard2 is-short" href="/videos/9XiKjFTdCbM.html" data-tags="series shorts" data-q="day in my life | vlog 3/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/9XiKjFTdCbM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 3/30</b><small>Day 3 · Short · Sep 12, 2026</small></span></a><a class="vcard2 is-short" href="/videos/d2n9aolnzUY.html" data-tags="series shorts" data-q="day in my life | vlog 2/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/d2n9aolnzUY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Day in My Life | Vlog 2/30</b><small>Day 2 · Short · Sep 11, 2026</small></span></a><a class="vcard2 is-short" href="/videos/LAg8J7LnsKg.html" data-tags="series singapore shorts" data-q="marathi couple in singapore | day 1/30"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/LAg8J7LnsKg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Marathi Couple in Singapore | Day 1/30</b><small>Day 1 · Short · Sep 10, 2026</small></span></a><a class="vcard2 is-short" href="/videos/1u88WeK1IJM.html" data-tags="shorts" data-q="what ai thinks we looked like in the 80s…"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/1u88WeK1IJM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>What AI thinks we looked like in the 80s…</b><small>Short · Sep 9, 2026</small></span></a><a class="vcard2 is-short" href="/videos/5W1ZBoF4hrQ.html" data-tags="trips shorts" data-q="pov: your last night in kuala lumpur with your favorite person ♥️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/5W1ZBoF4hrQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: Your last night in Kuala Lumpur with your favorite person ♥️</b><small>Short · Sep 7, 2026</small></span></a><a class="vcard2 is-short" href="/videos/MzFVCi1pCII.html" data-tags="singapore shorts" data-q="janmashtami celebrations at home in singapore 🦚🪷✨ in"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/MzFVCi1pCII/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Janmashtami celebrations at home in Singapore 🦚🪷✨ in</b><small>Short · Sep 5, 2026</small></span></a><a class="vcard2 is-short" href="/videos/rVnx0DQk6Fw.html" data-tags="trips shorts" data-q="grwm &amp; the outfit i actually wore ✨"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/rVnx0DQk6Fw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>GRWM &amp; The Outfit I Actually Wore ✨</b><small>Short · Sep 3, 2026</small></span></a><a class="vcard2 is-short" href="/videos/3uQ6wvllP-E.html" data-tags="singapore food shorts" data-q="i tried an advanced scalp treatment in singapore 🖤✨ | komo wellness in singapore"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/3uQ6wvllP-E/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>I Tried an Advanced Scalp Treatment in Singapore 🖤✨ | Komo Wellness in Singapore</b><small>Short · Aug 21, 2026</small></span></a><a class="vcard2 is-short" href="/videos/OibrdmJin8M.html" data-tags="shorts" data-q="shravan somvar with him ❤️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/OibrdmJin8M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Shravan somvar with him ❤️</b><small>Short · Aug 18, 2026</small></span></a><a class="vcard2 is-short" href="/videos/R-VFAZWmA8w.html" data-tags="singapore food festivals shorts" data-q="6 months of us ❤️ | anniversary dinner date in singapore date"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/R-VFAZWmA8w/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>6 Months of Us ❤️ | Anniversary Dinner Date in Singapore date</b><small>Short · Aug 16, 2026</small></span></a><a class="vcard2 is-short" href="/videos/1oH2of1Y4KI.html" data-tags="singapore shorts" data-q="singapore in 2 hours! 🇸🇬🚌 | funvee hop-on hop-off city tour"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/1oH2of1Y4KI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Singapore in 2 Hours! 🇸🇬🚌 | FunVee Hop-On Hop-Off City Tour</b><small>Short · Aug 12, 2026</small></span></a><a class="vcard2 is-short" href="/videos/9_6kqpIy84o.html" data-tags="shorts" data-q="moment of us🤌🏻"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/9_6kqpIy84o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Moment of us🤌🏻</b><small>Short · Aug 3, 2026</small></span></a><a class="vcard2 is-short" href="/videos/02cviQP6md4.html" data-tags="singapore trips food shorts" data-q="bikanervala singapore 🇸🇬 | authentic indian food at changi airport terminal 3"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/02cviQP6md4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Bikanervala Singapore 🇸🇬 | Authentic Indian Food at Changi Airport Terminal 3</b><small>Short · Jul 17, 2026</small></span></a><a class="vcard2 is-short" href="/videos/rM79obwqbuk.html" data-tags="shorts" data-q="tries this new look 😍"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/rM79obwqbuk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Tries this new look 😍</b><small>Short · Jul 16, 2026</small></span></a><a class="vcard2 is-short" href="/videos/vpHoDZgJhRw.html" data-tags="singapore trips food shorts" data-q="tried the best indian street food in singapore 🇸🇬😍 | bangalore cafe"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/vpHoDZgJhRw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Tried the BEST Indian Street Food in Singapore 🇸🇬😍 | Bangalore Cafe</b><small>Short · Jul 12, 2026</small></span></a><a class="vcard2 is-short" href="/videos/SZGu0SVgKws.html" data-tags="shorts" data-q="@dji osmo pocket 4 pro - first look✨."><span class="vc-thumb"><img src="https://i.ytimg.com/vi/SZGu0SVgKws/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>@DJI Osmo Pocket 4 Pro - first look✨.</b><small>Short · Jul 3, 2026</small></span></a><a class="vcard2 is-short" href="/videos/AMZeTzkZ-Io.html" data-tags="singapore shorts" data-q="its june 🦢"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/AMZeTzkZ-Io/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Its June 🦢</b><small>Short · Jun 24, 2026</small></span></a><a class="vcard2 is-short" href="/videos/yRuRPK84-C0.html" data-tags="shorts" data-q="lost in waves 🌊"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/yRuRPK84-C0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Lost in Waves 🌊</b><small>Short · Jun 11, 2026</small></span></a><a class="vcard2 is-short" href="/videos/LmZdCyqEWI8.html" data-tags="singapore shorts" data-q="our kind of date : trees, trails, and togetherness ✨"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/LmZdCyqEWI8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Our Kind of Date : trees, trails, and togetherness ✨</b><small>Short · Jun 9, 2026</small></span></a><a class="vcard2 is-short" href="/videos/Qw5N2_YKZwY.html" data-tags="singapore trips shorts" data-q="welcome to singapore’s most iconic apple store. 🚀🇸🇬"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/Qw5N2_YKZwY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Welcome to Singapore’s most iconic Apple Store. 🚀🇸🇬</b><small>Short · Jun 9, 2026</small></span></a><a class="vcard2 is-short" href="/videos/1h-4pUZcaF4.html" data-tags="singapore shorts" data-q="pov: singapore turned into a glowing dream ✨💡🌃"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/1h-4pUZcaF4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>POV: Singapore turned into a glowing dream ✨💡🌃</b><small>Short · Jun 7, 2026</small></span></a><a class="vcard2 is-short" href="/videos/3ZuyHb8lAYg.html" data-tags="shorts" data-q="welcome to love and layover! ❤️"><span class="vc-thumb"><img src="https://i.ytimg.com/vi/3ZuyHb8lAYg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>Welcome to Love and Layover! ❤️</b><small>Short · May 30, 2026</small></span></a></div></div>
+    <p class="vf-empty" data-vempty hidden>No videos match. Try another word or filter.</p>
+  </div>
+</section>
+
+<section class="sec sec-sand">
+  <div class="wrap">
+    <div class="brand-panel" style="grid-template-columns:1.2fr 1fr">
+      <div><span class="kicker">Follow along</span><h2>New videos every week</h2><p>Subscribe on YouTube for vlogs and trip films, and follow on Instagram for daily Reels and Stories.</p>
+        <div class="row-btns" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-yt" href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a><a class="btn btn-ig" href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener">Instagram</a></div></div>
+      <div class="stats" style="justify-content:flex-start"><div><b data-count>151K+</b><span>YouTube views</span></div><div><b data-count>45K+</b><span>Community</span></div></div>
+    </div>
+  </div>
+</section>
 </main>
-
 <footer class="ftr">
   <div class="ftr-wrap">
     <div class="ftr-grid">
@@ -291,119 +198,7 @@
     </div>
   </div>
 </footer>
-
 <script src="/js/site.js?v=10"></script>
 <script src="/js/datadog.js" defer></script>
-<script>
-(function () {
-  'use strict';
-  var isShort = function (v) { return v.duration === '< 1 min'; };
-  var clean = function (t) { return t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s*\|\s*$/, '').replace(/\s{2,}/g, ' ').trim() || t; };
-  var thumb = function (v, size) { return 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/' + (size || 'hqdefault') + '.jpg'; };
-  // Sharper thumbnails: show the small one at once, then swap in the largest size YouTube has
-  // (maxres 1280px and sd 640px don't exist for every video; a missing one comes back as a
-  // 120px grey placeholder or an error, so fall through to the next size). Cards upgrade
-  // only when they scroll into view, so the page stays light.
-  var upgrade = function (el, v, sizes) {
-    (function next(i) {
-      if (i >= sizes.length) return;
-      var img = new Image();
-      // try YouTube's smaller WebP copy first, then the JPEG
-      var jpg = thumb(v, sizes[i]), webp = jpg.replace('/vi/', '/vi_webp/').replace(/\.jpg$/, '.webp');
-      img.onload = function () { if (img.naturalWidth > 120) el.style.backgroundImage = 'url("' + img.src + '")'; else if (img.src === webp) img.src = jpg; else next(i + 1); };
-      img.onerror = function () { if (img.src === webp) img.src = jpg; else next(i + 1); };
-      img.src = webp;
-    })(0);
-  };
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      upgrade(e.target, e.target._v, e.target._sizes);
-    });
-  }, { rootMargin: '200px' }) : null;
-  var sharpen = function (el, v, sizes) {
-    if (!io) return upgrade(el, v, sizes);
-    el._v = v; el._sizes = sizes; io.observe(el);
-  };
-  var page = function (v) { return '/videos/' + encodeURIComponent(v.id) + '.html'; };
-  var fmt = function (iso, opts) { return new Date(iso).toLocaleDateString('en-US', opts || { month: 'short', day: 'numeric', year: 'numeric' }); };
-  var seriesDay = function (v) {
-    var m = v.title.match(/\b(\d{1,2})\s*\/\s*30\b/) || String(v.fullDescription || v.description || '').match(/\bday (\d{1,2}) of (?:my|our) daily vlog series/i);
-    return m ? parseInt(m[1], 10) : null;
-  };
-
-  var card = function (v, short) {
-    var a = document.createElement('a');
-    a.className = 'vcard';
-    a.href = page(v);
-    var t = document.createElement('div');
-    t.className = 'vthumb';
-    t.style.backgroundImage = 'url("' + thumb(v, short ? 'hqdefault' : 'mqdefault') + '")';
-    sharpen(t, v, short ? ['sddefault'] : ['sddefault', 'hqdefault']);
-    var info = document.createElement('div');
-    info.className = 'vinfo';
-    var h = document.createElement('h3');
-    h.textContent = clean(v.title);
-    var s = document.createElement('small');
-    s.textContent = short ? fmt(v.published, { month: 'short', day: 'numeric' }) : v.type + ' · ' + fmt(v.published);
-    info.appendChild(h); info.appendChild(s);
-    a.appendChild(t); a.appendChild(info);
-    return a;
-  };
-
-  var fill = function (el, list, short, empty) {
-    el.textContent = '';
-    if (!list.length) {
-      var d = document.createElement('div'); d.className = 'vempty'; d.textContent = empty; el.appendChild(d); return;
-    }
-    list.forEach(function (v) { el.appendChild(card(v, short)); });
-  };
-
-  fetch('/videos-data.json')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (videos) {
-      var feature = videos.filter(function (v) { return !isShort(v); })[0] || videos[0];
-      if (feature) {
-        var player = document.getElementById('featurePlayer');
-        player.classList.remove('skeleton');
-        player.style.backgroundImage = 'url("' + thumb(feature) + '")';
-        upgrade(player, feature, window.innerWidth <= 760 ? ['sddefault', 'hqdefault'] : ['maxresdefault', 'sddefault']);
-        player.setAttribute('aria-label', 'Play video: ' + clean(feature.title));
-        player.addEventListener('click', function () {
-          var iframe = document.createElement('iframe');
-          iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(feature.id) + '?autoplay=1';
-          iframe.title = feature.title;
-          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-          iframe.allowFullscreen = true;
-          player.textContent = '';
-          player.appendChild(iframe);
-          if (window.gtag) window.gtag('event', 'video_play', { video_id: feature.id, placement: 'videos_feature' });
-        }, { once: true });
-        document.getElementById('featureTitle').textContent = clean(feature.title);
-        document.getElementById('featureMeta').textContent = feature.type + ' · ' + fmt(feature.published);
-        document.getElementById('featureDesc').textContent = String(feature.fullDescription || feature.description || '').split('\n')[0];
-        document.getElementById('featureLink').href = page(feature);
-      }
-
-      fill(document.getElementById('videosGrid'), videos.filter(function (v) { return !isShort(v) && v !== feature; }), false, 'More videos coming soon.');
-      fill(document.getElementById('shortsGrid'), videos.filter(isShort), true, 'No Shorts yet.');
-
-      var days = videos.map(seriesDay).filter(function (d) { return d !== null; });
-      if (days.length) {
-        var latest = Math.max.apply(null, days);
-        document.getElementById('seriesDay').textContent = 'Day ' + latest + ' of 30 · ' + days.length + ' episodes so far';
-        requestAnimationFrame(function () { document.getElementById('seriesBar').style.width = Math.min(100, latest / 30 * 100) + '%'; });
-      }
-    })
-    .catch(function () {
-      var msg = 'Unable to load videos right now — watch them on YouTube.';
-      document.getElementById('featureTitle').textContent = msg;
-      document.getElementById('featurePlayer').classList.remove('skeleton');
-      fill(document.getElementById('videosGrid'), [], false, msg);
-      fill(document.getElementById('shortsGrid'), [], true, '');
-    });
-})();
-</script>
 </body>
 </html>
