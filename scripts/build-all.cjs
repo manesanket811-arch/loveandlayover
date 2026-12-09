@@ -27,10 +27,12 @@ const STEPS = [
   'build-page-videos',     // YouTube players in hand-written blog pages (after videos-data)
   'build-blog',            // blog.html
   'build-transfer-calc',   // SGD→INR rate (data/fx.json) baked into the transfer calculator
+  'build-hubs',            // move.html, live.html, travel.html (journey hubs)
   'build-media-kit',       // numbers block on media-kit.html (data/channel-stats.json + site counts)
   'apply-author-box',      // 'About the authors' box above the follow box on every post
   'apply-lang-switch',     // EN | हिंदी switch on guides that have a translation
   'apply-mobile-heroes',   // phone-sized header photos (images/destinations/m, from make-mobile-heroes)
+  'apply-journey',         // journey tag on every header (colours + menu highlight), after all builders
   'build-sitemap',         // sitemap.xml
   'build-search-index',    // search-index.json
 ];

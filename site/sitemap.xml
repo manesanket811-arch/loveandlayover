@@ -531,7 +531,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.loveandlayover.in/live.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.loveandlayover.in/media-kit.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.loveandlayover.in/move.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
@@ -567,6 +577,11 @@
   </url>
   <url>
     <loc>https://www.loveandlayover.in/tools.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.loveandlayover.in/travel.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>

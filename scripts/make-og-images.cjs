@@ -16,6 +16,9 @@ const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const POSTS = path.join(REPO, 'data', 'posts');
 const OG = path.join(ROOT, 'images', 'og');
 const EXTRA = [
+  { file: 'move.jpg', title: 'Your move to Singapore, step by step', kicker: 'Moving to Singapore from India', hero: 'singapore-hdb-hero', lang: 'en' },
+  { file: 'live.jpg', title: 'Life in Singapore, made easier', kicker: 'Living in Singapore as an Indian', hero: 'little-india-hero', lang: 'en' },
+  { file: 'travel.jpg', title: 'Singapore and beyond, planned for you', kicker: 'Travel guides for Indians', hero: 'gardens-by-the-bay-hero', lang: 'en' },
   { file: 'sgd-to-inr-transfer-calculator.jpg', title: 'SGD to INR Transfer Calculator', kicker: 'Sending money to India · Free tool', hero: 'singapore-hero', lang: 'en' },
   { file: 'indian-creators-singapore.jpg', title: 'Indian creators in Singapore', kicker: 'For brands & agencies', hero: 'singapore-hero', lang: 'en' },
   { file: 'media-kit.jpg', title: 'Love & Layovers media kit', kicker: 'For brands · Singapore creators', hero: 'singapore-hero', lang: 'en' },

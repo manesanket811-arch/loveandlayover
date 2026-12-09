@@ -1,0 +1,237 @@
+// Journey hubs (issue #29): move.html, live.html and travel.html, built from the site's data on
+// the v2 design system (css/hub.css). Each hub leads with its tools and best guides, plus a live
+// "Singapore now" strip (exchange rate, next public holiday, weather, latest news).
+// Usage: node scripts/build-hubs.cjs
+const fs = require('fs');
+const path = require('path');
+const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS } = require('./site-chrome.cjs');
+
+const SITE = 'https://www.loveandlayover.in';
+const blog = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'blog.json'), 'utf8'));
+const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos-data.json'), 'utf8'));
+const fx = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'fx.json'), 'utf8'));
+const newsDir = path.join(REPO, 'data', 'news-daily');
+const news = JSON.parse(fs.readFileSync(path.join(newsDir, fs.readdirSync(newsDir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().pop()), 'utf8'));
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const post = (url) => blog.posts[url];
+
+// Public holidays for the countdown: read from the 2027 holidays guide's table, plus Christmas 2026
+function holidays() {
+  const MON = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+  const out = [{ n: 'Christmas Day', d: '2026-12-25' }];
+  try {
+    const body = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'posts', 'singapore-public-holidays-2027.json'), 'utf8')).body;
+    for (const m of body.matchAll(/<tr><td>(.*?)<\/td><td>\w{3} (\d{1,2}) (\w{3})\*?<\/td><\/tr>/g)) {
+      out.push({ n: m[1].replace(/<[^>]+>/g, ''), d: `2027-${MON[m[3]]}-${m[2].padStart(2, '0')}` });
+    }
+  } catch (e) { /* the strip falls back to the holidays link */ }
+  return out;
+}
+
+const TOOLS = {
+  salary: { j: 'move', ic: '💼', name: 'Salary & EP calculator', d: 'Take-home pay, EP eligibility and savings, in S$ and rupees.', url: '/singapore-salary-calculator.html', cta: 'Check my offer' },
+  compass: { j: 'move', ic: '🎯', name: 'COMPASS score calculator', d: 'Estimate your Employment Pass points. 40 to pass.', url: '/compass-score-calculator.html', cta: 'Estimate my score' },
+  transfer: { j: 'live', ic: '💸', name: 'SGD to INR transfer calculator', d: "Today's rate and the hidden cost of any transfer quote.", url: '/sgd-to-inr-transfer-calculator.html', cta: 'Check my transfer' },
+  month: { j: 'live', ic: '📅', name: 'Things to do this month', d: 'Events, festivals and free things to do in Singapore.', url: '/singapore-this-month.html', cta: "See what's on" },
+  news: { j: 'live', ic: '🗞️', name: 'Daily Singapore briefing', d: 'The news that matters to Indians in Singapore, every morning.', url: '/singapore-news.html', cta: 'Read today' },
+  trip: { j: 'travel', ic: '🧮', name: 'Singapore trip cost', d: 'Your trip budget from India, in rupees.', url: '/singapore-trip-cost-calculator.html', cta: 'Plan my budget' },
+  layover: { j: 'travel', ic: '✈️', name: 'Changi layover planner', d: 'Airside, Jewel or the city: a plan for your layover.', url: '/changi-layover-planner.html', cta: 'Plan my layover' },
+  visa: { j: 'travel', ic: '🛂', name: 'Visa checker for Indians', d: 'Visa-free, on arrival or e-visa, for any country.', url: '/visa-checker.html', cta: 'Check a visa' },
+  finder: { j: 'travel', ic: '🧭', name: 'Trip finder quiz', d: 'Six questions, destination ideas that fit.', url: '/trip-finder.html', cta: 'Find my trip' },
+};
+const J = { move: 'Move', live: 'Live', travel: 'Travel' };
+const toolCard = (t) => `<a class="tool" href="${t.url}"><span class="ic" aria-hidden="true">${t.ic}</span><span class="t t-${t.j}">${J[t.j]}</span><h3>${esc(t.name)}</h3><p>${esc(t.d)}</p><span class="cta">${esc(t.cta)} →</span></a>`;
+const card = (url, topic) => { const p = post(url); if (!p) return ''; return `<a class="card" href="${url}"${topic ? ` data-topic="${topic}"` : ''}><div class="img" style="background-image:url('${p.img}')" role="img" aria-label="${esc(p.alt || '')}"></div><div class="body">${p.chips && p.chips[0] ? `<span class="chip">${esc(p.chips[0])}</span>` : ''}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div></a>`; };
+const row = (url) => { const p = post(url); if (!p) return ''; return `<a class="row" href="${url}"><img src="${p.img}" alt="" loading="lazy" width="76" height="54"><span><b>${esc(p.title)}</b><small>${esc(p.meta || p.date || '')}</small></span></a>`; };
+const B = (slug) => `/blog/${slug}.html`;
+
+function sgNow() {
+  const lead = news.items[0];
+  const hol = holidays();
+  return `<div class="sg-now" data-sg-now data-fx="${fx.sgdInr}" data-holidays='${JSON.stringify(hol).replace(/'/g, '&#39;')}'>
+      <div data-now="weather"><small><i class="pulse" aria-hidden="true"></i>Singapore now</small><b>${new Date().getUTCFullYear()}</b><span>Live weather loads here</span></div>
+      <a href="/sgd-to-inr-transfer-calculator.html" data-now="fx"><small>S$1 in rupees</small><b>₹${Number(fx.sgdInr).toFixed(2)}</b><span>Check a transfer quote →</span></a>
+      <a href="/blog/singapore-public-holidays-2027.html" data-now="holiday"><small>Next public holiday</small><b>See the dates</b><span>Singapore public holidays</span></a>
+      <a href="/singapore-news.html#briefing" data-now="news"><small>Today's briefing</small><b style="font-size:1rem;font-family:var(--sans);font-weight:800">${esc(lead.headline)}</b><span>${esc(lead.source)}</span></a>
+    </div>`;
+}
+
+function topicCards(groups, color) {
+  const tabs = `<div class="htabs" data-htabs style="--c:${color}" role="toolbar" aria-label="Filter guides"><button type="button" aria-pressed="true" data-t="all">All</button>${groups.map((g) => `<button type="button" aria-pressed="false" data-t="${g.id}">${g.label}</button>`).join('')}</div>`;
+  const seen = new Set();
+  const cards = groups.flatMap((g) => g.urls.filter((u) => { if (seen.has(u)) return false; seen.add(u); return true; }).map((u) => card(u, g.id))).join('');
+  return `${tabs}<div class="cards" data-hcards>${cards}</div>`;
+}
+
+function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color, chips, body, faqs }) {
+  const url = `${SITE}/${slug}.html`;
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, about: { '@id': `${SITE}/#organization` }, inLanguage: 'en' },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: crumb, item: url }] },
+  ];
+  if (faqs) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Love and Layovers">
+<meta property="og:image" content="${SITE}/images/og/${slug}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}/images/og/${slug}.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/images/destinations/${img}.webp">
+${FONTS}
+${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
+${GA}
+<link rel="stylesheet" href="/css/hub.css?v=1">
+${HEAD_LINKS}
+</head>
+<body>
+<a class="skip-link" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+${header(journey)}
+<main id="main">
+<section class="hub-hero" style="--img:url('/images/destinations/${img}.webp');--c:${color}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(crumb)}</nav>
+    <span class="kicker" style="color:var(--gold)">${esc(kicker)}</span>
+    <h1>${h1}</h1>
+    <p class="lead">${esc(lead)}</p>
+    <div class="chips">${chips.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>
+  </div>
+</section>
+<section class="sec" style="padding-top:28px;padding-bottom:0">
+  <div class="wrap">${sgNow()}</div>
+</section>
+${body}
+${faqs ? `<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">FAQs</span><h2>Questions we get asked</h2></div></div>
+    <div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+    <div class="callout" style="margin-top:28px;background:var(--teal-soft);border-color:rgba(18,117,107,.25)"><div><b>Still have questions?</b><p>Book a free 30-minute video call with us, in English, Hindi or Marathi.</p></div><a class="btn btn-primary" href="/ask-us.html">Book a free call →</a></div>
+  </div>
+</section>` : ''}
+</main>
+${footer()}
+${SCRIPT}
+</body>
+</html>
+`;
+}
+
+const sec = (cls, kicker, h2, inner, more, sub) => `<section class="sec${cls ? ' ' + cls : ''}">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kicker">${kicker}</span><h2>${h2}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${more ? `<a class="more" href="${more[1]}">${more[0]} →</a>` : ''}</div>
+    ${inner}
+  </div>
+</section>`;
+const tools = (keys, cols) => `<div class="tools"${cols ? ` style="grid-template-columns:repeat(${cols},minmax(0,1fr))"` : ''}>${keys.map((k) => toolCard(TOOLS[k])).join('')}</div>`;
+const latestVideo = (filter) => videos.filter((v) => v.duration !== '< 1 min' && (!filter || filter.test(v.title))).sort((a, b) => b.published.localeCompare(a.published))[0];
+const videoBand = (v, kicker, text) => v ? `<section class="sec sec-ink">
+  <div class="wrap vid">
+    <a class="player" href="/videos/${v.id}.html" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" aria-label="Watch ${esc(v.title)}"></a>
+    <div><span class="kicker">${kicker}</span><h3>${esc(v.title.replace(/\s*[|#].*$/, ''))}</h3><p>${text}</p>
+      <a class="series" href="/videos/life-in-singapore.html"><small>Series</small><b>Life in Singapore: 30-day vlog</b>Watch from day 1 →</a></div>
+  </div>
+</section>` : '';
+
+// ---------- Move ----------
+const STEPS = [
+  ['Get a job offer', 'How Indians find jobs in Singapore, interviews and work culture.', [['Getting a job', B('how-to-get-a-job-in-singapore')], ['Interview tips', B('singapore-work-culture-and-interview-tips')]]],
+  ['Check your pass', 'Salary minimums and COMPASS points for the Employment Pass in 2027.', [['COMPASS calculator', '/compass-score-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')]]],
+  ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')]]],
+  ['Find a home', 'Renting a flat or room as an Indian professional.', [['Renting guide', B('renting-a-flat-in-singapore')]]],
+  ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
+];
+const move = page({
+  slug: 'move', journey: 'move', color: 'var(--move)', img: 'singapore-hdb-hero',
+  title: 'Moving to Singapore from India: Step-by-Step Hub', desc: 'Moving to Singapore from India: jobs, Employment Pass and COMPASS, salary, renting and your first month, with free calculators. From an Indian couple.',
+  h1: 'Your move to Singapore, <em>step by step</em>', crumb: 'Move', kicker: 'Moving to Singapore from India',
+  lead: 'Jobs, work passes, salary, renting and your first month, from an Indian couple who made the move. Free tools to check every number.',
+  chips: [['COMPASS calculator', '/compass-score-calculator.html'], ['Salary &amp; EP', '/singapore-salary-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')], ['हिंदी गाइड', B('moving-to-singapore-hindi')]],
+  body: [
+    sec('', 'The journey', 'Five steps to your move', `<div class="steps" style="--c:var(--move)">${STEPS.map(([h, p, links]) => `<div class="step"><h3>${h}</h3><p>${p}</p><div class="links">${links.map(([n, u]) => `<a href="${u}">${n} →</a>`).join('')}</div></div>`).join('')}</div>`),
+    sec('sec-sand', 'Free tools', 'Check your numbers', tools(['salary', 'compass', 'transfer'], 3), ['All tools', '/tools.html']),
+    `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start next year.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
+    sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
+    videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
+    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),
+  ].join('\n'),
+  faqs: [
+    ['What salary do I need for an Employment Pass in 2027?', 'From 1 January 2027 the minimum is S$6,000 a month for new applications (S$6,600 in financial services), rising with age. You also need 40 COMPASS points.'],
+    ['Can my family join me in Singapore?', "Employment Pass holders earning at least S$6,000 a month can apply for Dependant's Passes for a spouse and children. Our Dependant's Pass guide has the details."],
+    ['How much does it cost to live in Singapore?', 'Rent is the biggest cost. Our salary calculator shows take-home pay, typical rent and what you could save, in S$ and rupees.'],
+  ],
+});
+
+// ---------- Live ----------
+const live = page({
+  slug: 'live', journey: 'live', color: 'var(--live)', img: 'little-india-hero',
+  title: 'Living in Singapore as an Indian: Money, Family, Life', desc: 'Living in Singapore as an Indian: sending money home, groceries, schools, healthcare, festivals, rules and daily news. Guides and free tools.',
+  h1: 'Life in Singapore, <em>made easier</em>', crumb: 'Live', kicker: 'Living in Singapore as an Indian',
+  lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
+  chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['Public holidays 2027', B('singapore-public-holidays-2027')], ['Today\'s news', '/singapore-news.html']],
+  body: [
+    sec('', 'Free tools', 'Handy every week', tools(['transfer', 'news', 'month'], 3)),
+    sec('sec-sand', 'Guides', 'Find what you need', topicCards([
+      { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
+      { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('singapore-school-holidays-2027')] },
+      { id: 'food', label: 'Food & groceries', urls: [B('indian-groceries-in-singapore'), B('indian-restaurants-singapore'), B('singapore-food-guide')] },
+      { id: 'festivals', label: 'Festivals & holidays', urls: [B('singapore-public-holidays-2027'), B('thaipusam-singapore-2027'), B('chinese-new-year-singapore-2027'), B('hari-raya-puasa-singapore-2027'), B('may-2027-long-weekend-singapore'), B('christmas-new-year-singapore-2026')] },
+      { id: 'rules', label: 'Rules & changes', urls: [B('singapore-changes-2027-for-indians'), B('singapore-rules-and-fines'), B('driving-in-singapore'), B('rts-link-johor-bahru-singapore')] },
+    ], 'var(--live)')),
+    sec('', 'Updated every morning', 'Today in Singapore', `<div class="brief">${news.items.slice(0, 3).map((i) => `<a href="/singapore-news.html#briefing"><small>${esc(i.topic)}</small><b>${esc(i.headline)}</b><span>${esc(i.source)}</span></a>`).join('')}</div>`, ['All news', '/singapore-news.html']),
+    videoBand(latestVideo(), 'Latest video', 'Our everyday life in Singapore, the good and the expensive.'),
+  ].join('\n'),
+  faqs: [
+    ['What is the cheapest way to send money from Singapore to India?', 'For most transfers, a licensed remittance app gives more rupees than a bank. Compare any quote against today\'s mid-market rate with our SGD to INR transfer calculator.'],
+    ['Where can I buy Indian groceries in Singapore?', 'Little India and Mustafa Centre have the widest range, and many Indian grocers deliver. Our Indian groceries guide lists where we shop.'],
+    ['What are the public holidays in Singapore in 2027?', 'Singapore has 11 public holidays in 2027, including Deepavali on Thursday 28 October. Our 2027 holidays guide lists every date and the long weekends.'],
+  ],
+});
+
+// ---------- Travel ----------
+const asia = (blog.sections.find((s) => s.id === 'asia') || { posts: [] }).posts;
+const destCount = fs.readdirSync(path.join(ROOT, 'destinations')).filter((f) => f.endsWith('.html') && f !== 'index.html').length;
+const travel = page({
+  slug: 'travel', journey: 'travel', color: 'var(--travel)', img: 'gardens-by-the-bay-hero',
+  title: 'Singapore and Asia Travel Guides for Indians', desc: 'Singapore trips from India and getaways across Asia: trip costs in rupees, visas, itineraries, layovers and free planning tools from an Indian couple.',
+  h1: 'Singapore and beyond, <em>planned for you</em>', crumb: 'Travel', kicker: 'Travel guides for Indians',
+  lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and itineraries we have actually done.',
+  chips: [['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
+  body: [
+    sec('', 'Free tools', 'Plan your trip', tools(['trip', 'layover', 'visa', 'finder'])),
+    sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
+      { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
+      { id: 'near', label: 'Trips from Singapore', urls: [B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },
+      { id: 'asia', label: 'Asia & beyond', urls: [...asia, B('visa-free-countries-for-indians')] },
+      { id: 'hindi', label: 'हिंदी', urls: [B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
+    ], 'var(--travel)')),
+    `<section class="sec"><div class="wrap"><div class="callout" style="background:#e6ecfb;border-color:rgba(53,87,196,.25)"><div><b>${destCount} destination guides</b><p>Visas, budgets and itineraries for Indian travellers, from Bali to Japan.</p></div><a class="btn btn-primary" style="background:var(--travel);box-shadow:none" href="/destinations/">Browse destinations →</a></div></div></section>`,
+    videoBand(latestVideo(/trip|travel|bali|japan|malaysia|thailand|vietnam|dubai|bintan|day \d/i), 'Watch our trips', 'Real trips, real costs: what we spent and what we would do again.'),
+  ].join('\n'),
+  faqs: [
+    ['How much does a Singapore trip cost from India?', 'It depends on flights, hotel and how many days you stay. Our free trip cost calculator builds a budget in rupees, and our guide breaks down 4, 5 and 7-day trips.'],
+    ['Do Indians need a visa for Singapore?', 'Yes. Indian passport holders apply through an authorised agent, usually with a quick turnaround. Our Singapore visa guide has the documents and fees.'],
+    ['Can I leave Changi Airport during a layover?', 'If your passport and visa allow it and you have enough time, yes. Our Changi layover planner tells you whether to stay airside, visit Jewel or see the city.'],
+  ],
+});
+
+for (const [slug, html] of [['move', move], ['live', live], ['travel', travel]]) fs.writeFileSync(path.join(ROOT, `${slug}.html`), html);
+console.log('hubs: move.html, live.html, travel.html');

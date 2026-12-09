@@ -453,3 +453,194 @@
   });
 
 })();
+
+/* ============================================================
+ * v2 interactions (issue #30): menu sheet, heading links, contents tracking,
+ * "Read next", "Was this helpful?", photo lightbox and "Jump to section".
+ * Runs on every device; motion respects "reduce motion".
+ * ============================================================ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var track = function (name, p) { if (window.gtag) window.gtag('event', name, p || {}); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // Menu sheet on phones: tap outside to close
+  var nav = document.getElementById('siteNav'), mbtn = document.getElementById('menuBtn');
+  if (nav && mbtn) document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !mbtn.contains(e.target)) mbtn.click();
+  });
+
+  var body = document.querySelector('.post-body');
+  if (!body) return;
+
+  // Heading links (hover a heading to copy a link to that section)
+  [].forEach.call(body.querySelectorAll('h2[id], h3[id]'), function (h) {
+    if (h.querySelector('.ll-anchor')) return;
+    var a = document.createElement('a'); a.className = 'll-anchor'; a.href = '#' + h.id; a.textContent = '#'; a.setAttribute('aria-label', 'Link to this section');
+    a.addEventListener('click', function () { try { navigator.clipboard.writeText(location.href.split('#')[0] + '#' + h.id); } catch (e) {} });
+    h.appendChild(a);
+  });
+
+  // Contents: highlight the section you're reading
+  var tocLinks = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var heads = tocLinks.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  var current = -1;
+  var jumpBtn = null, jumpLabel = null;
+  var setActive = function (i) {
+    if (i === current) return; current = i;
+    tocLinks.forEach(function (a, k) { a.classList.toggle('active', k === i); });
+    if (jumpLabel) jumpLabel.textContent = i >= 0 ? tocLinks[i].textContent.replace(/^\d+\s*/, '') : 'Jump to section';
+  };
+  if (tocLinks.length >= 3) {
+    var tick = false;
+    var onScroll = function () {
+      tick = false;
+      var mark = window.innerHeight * 0.28, idx = -1;
+      heads.forEach(function (h, k) { if (h && h.getBoundingClientRect().top < mark) idx = k; });
+      setActive(idx);
+      if (jumpBtn) {
+        var toc = document.querySelector('.toc'), past = toc && toc.getBoundingClientRect().bottom < 0;
+        var end = body.getBoundingClientRect().bottom < window.innerHeight * 0.6;
+        jumpBtn.classList.toggle('show', !!past && !end);
+      }
+    };
+    // Phones: floating "Jump to section" with a sheet of the contents
+    jumpBtn = document.createElement('button'); jumpBtn.type = 'button'; jumpBtn.className = 'll-jump';
+    jumpLabel = document.createElement('span'); jumpLabel.textContent = 'Jump to section'; jumpBtn.appendChild(jumpLabel);
+    document.body.appendChild(jumpBtn);
+    jumpBtn.addEventListener('click', function () {
+      var scrim = document.createElement('div'); scrim.className = 'll-jscrim';
+      var sheet = document.createElement('div'); sheet.className = 'll-jsheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Contents');
+      sheet.innerHTML = '<h3>Contents</h3>' + tocLinks.map(function (a, k) { return '<a href="' + a.getAttribute('href') + '"' + (k === current ? ' class="active"' : '') + '>' + a.textContent.replace(/^\d+\s*/, '') + '</a>'; }).join('');
+      var close = function () { scrim.remove(); sheet.remove(); };
+      scrim.addEventListener('click', close); sheet.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+      document.body.appendChild(scrim); document.body.appendChild(sheet);
+      track('jump_to_section');
+    });
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  }
+
+  // Photo lightbox
+  body.addEventListener('click', function (e) {
+    var img = e.target.closest('img');
+    if (!img || img.closest('a') || img.naturalWidth < 300) return;
+    var box = document.createElement('div'); box.className = 'll-lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Photo');
+    var big = new Image(); big.src = img.currentSrc || img.src; big.alt = img.alt || '';
+    box.appendChild(big);
+    if (img.alt) { var p = document.createElement('p'); p.textContent = img.alt; box.appendChild(p); }
+    var close = function () { box.remove(); document.removeEventListener('keydown', esc); };
+    var esc = function (ev) { if (ev.key === 'Escape') close(); };
+    box.addEventListener('click', function (ev) { if (ev.target !== big) close(); });
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(box);
+    track('photo_open');
+  });
+
+  // "Was this helpful?" at the end of the guide
+  var key = 'll-helpful:' + location.pathname;
+  var helpful = document.createElement('div'); helpful.className = 'll-helpful';
+  var done = store.get(key);
+  var thanks = function (ans) { helpful.classList.add('done'); helpful.innerHTML = '<span class="ll-h-thanks">' + (ans === 'yes' ? 'Thanks! Glad it helped 🙌 Share it with someone planning the same.' : 'Thanks for telling us. Message us on WhatsApp and we\'ll answer your question.') + '</span>'; };
+  if (done) thanks(done);
+  else {
+    helpful.innerHTML = '<b>Was this guide helpful?</b><div class="ll-h-btns"><button type="button" data-a="yes">👍 Yes</button><button type="button" data-a="no">👎 Not really</button></div>';
+    helpful.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var ans = b.getAttribute('data-a'); store.set(key, ans); track('guide_helpful', { answer: ans, page_path: location.pathname });
+      if (ans === 'yes' && !reduce) {
+        var r = b.getBoundingClientRect();
+        for (var i = 0; i < 10; i++) {
+          var s = document.createElement('span'); s.className = 'll-burst'; s.textContent = ['🎉', '✨', '❤️', '🙌'][i % 4];
+          s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = r.top + 'px';
+          s.style.setProperty('--bx', (Math.random() * 160 - 80) + 'px'); s.style.setProperty('--by', (-60 - Math.random() * 110) + 'px'); s.style.setProperty('--br', (Math.random() * 120 - 60) + 'deg');
+          document.body.appendChild(s); setTimeout(function (el) { el.remove(); }.bind(null, s), 950);
+        }
+      }
+      thanks(ans);
+    });
+  }
+  var follow = document.querySelector('.post-follow, .author-box, .ll-author');
+  if (follow && follow.parentNode) follow.parentNode.insertBefore(helpful, follow); else body.appendChild(helpful);
+
+  // "Read next": the first related guide slides in near the end
+  var rel = document.querySelector('.related a[href], .related-posts a[href]');
+  if (rel && !sessionStorage.getItem('ll-next-off')) {
+    var title = (rel.querySelector('h3, h4, b, strong') || rel).textContent.trim();
+    var im = rel.querySelector('img');
+    var bg = !im && rel.querySelector('[style*="background-image"]');
+    var src = im ? (im.currentSrc || im.src) : bg ? (bg.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1] : '';
+    if (title) {
+      var card = document.createElement('a'); card.className = 'll-next'; card.href = rel.getAttribute('href');
+      card.innerHTML = (src ? '<img src="' + src + '" alt="" loading="lazy">' : '') + '<span><small>Read next</small><b></b></span><button type="button" aria-label="Close">×</button>';
+      card.querySelector('b').textContent = title.slice(0, 120);
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button')) { e.preventDefault(); card.classList.remove('show'); try { sessionStorage.setItem('ll-next-off', '1'); } catch (er) {} return; }
+        track('read_next_click', { to: card.getAttribute('href') });
+      });
+      document.body.appendChild(card);
+      var nt = false;
+      window.addEventListener('scroll', function () {
+        if (nt) return; nt = true;
+        requestAnimationFrame(function () {
+          nt = false;
+          var max = document.documentElement.scrollHeight - window.innerHeight, k = max > 0 ? window.scrollY / max : 0;
+          var footerTop = (document.querySelector('footer.ftr') || document.body).getBoundingClientRect().top;
+          card.classList.toggle('show', k > 0.62 && footerTop > window.innerHeight * 0.9 && !card.dataset.off);
+        });
+      }, { passive: true });
+    }
+  }
+})();
+
+/* ---------- Hubs and homepage: "Singapore now" strip and topic tabs ---------- */
+(function () {
+  'use strict';
+  var now = document.querySelector('[data-sg-now]');
+  if (now) {
+    var set = function (key, b, span) {
+      var el = now.querySelector('[data-now="' + key + '"]'); if (!el) return;
+      if (b != null) el.querySelector('b').textContent = b;
+      if (span != null) el.querySelector('span').textContent = span;
+    };
+    // Next public holiday, counted in Singapore time
+    try {
+      var hol = JSON.parse(now.getAttribute('data-holidays') || '[]');
+      var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+      var next = hol.filter(function (h) { return h.d >= today; }).sort(function (a, b) { return a.d.localeCompare(b.d); })[0];
+      if (next) {
+        var days = Math.round((Date.parse(next.d) - Date.parse(today)) / 864e5);
+        set('holiday', days === 0 ? 'Today!' : days === 1 ? 'Tomorrow' : 'In ' + days + ' days', next.n + ' · ' + new Date(next.d + 'T00:00:00Z').toLocaleDateString('en-SG', { day: 'numeric', month: 'short', timeZone: 'UTC' }));
+      }
+    } catch (e) {}
+    // Weather: NEA 2-hour forecast for the city area (data.gov.sg)
+    var wIcon = function (t) { t = t.toLowerCase(); return /thunder/.test(t) ? '⛈️' : /heavy|showers|rain/.test(t) ? '🌧️' : /cloudy/.test(t) && /partly/.test(t) ? '⛅' : /cloud|overcast|hazy|haze|mist/.test(t) ? '☁️' : /night/.test(t) ? '🌙' : '☀️'; };
+    var weatherFail = function () { set('weather', 'Singapore', 'Weather unavailable right now'); };
+    if (window.fetch) {
+      fetch('https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var items = d && d.data && d.data.items, f = items && items[0] && items[0].forecasts;
+        var city = f && (f.filter(function (x) { return x.area === 'City'; })[0] || f[0]);
+        if (!city) return weatherFail();
+        set('weather', wIcon(city.forecast) + ' ' + city.forecast, 'Next 2 hours in the city · NEA');
+      }).catch(weatherFail);
+      // Fresher exchange rate when available (same ECB source as the calculator)
+      fetch('https://api.frankfurter.dev/v1/latest?base=SGD&symbols=INR').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && d.rates && d.rates.INR > 0) set('fx', '₹' + d.rates.INR.toFixed(2), 'ECB rate, ' + new Date(d.date + 'T00:00:00Z').toLocaleDateString('en-SG', { day: 'numeric', month: 'short', timeZone: 'UTC' }) + ' · check a transfer →');
+      }).catch(function () {});
+    } else weatherFail();
+  }
+
+  // Topic tabs on hubs: filter the guide cards
+  [].forEach.call(document.querySelectorAll('[data-htabs]'), function (bar) {
+    var grid = bar.nextElementSibling; if (!grid) return;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var t = b.getAttribute('data-t');
+      [].forEach.call(bar.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      grid.classList.add('filtering');
+      [].forEach.call(grid.children, function (c) { c.hidden = t !== 'all' && c.getAttribute('data-topic') !== t; c.classList.remove('m-rv'); c.classList.add('m-in'); });
+      if (window.gtag) window.gtag('event', 'hub_filter', { topic: t, page_path: location.pathname });
+    });
+  });
+})();

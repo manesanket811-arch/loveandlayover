@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/modern-theme.css">
-<link rel="stylesheet" href="/css/chrome.css?v=10">
+<link rel="stylesheet" href="/css/chrome.css?v=11">
 <link rel="stylesheet" href="/css/refresh.css?v=5">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,12 +78,33 @@
     <button class="search-btn" id="searchBtn" type="button" aria-label="Search guides, posts and videos" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="search-btn-label">Search</span></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-      <a href="/destinations/">Destinations</a>
-      <a href="/videos.html" aria-current="page">Videos</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/singapore-news.html">News</a>
-      <a href="/about.html">About</a>
-      <a href="/work-with-us.html" class="site-cta">Work with us</a>
+      <span class="nv-grab" aria-hidden="true"></span>
+      <div class="nv nv-move">
+        <a class="nv-a" href="/move.html"><i class="nv-dot" aria-hidden="true"></i>Move<small>Jobs, passes, salary</small></a>
+        <div class="nv-mega" role="group" aria-label="Move">
+          <div class="nv-links"><a class="nv-all" href="/move.html">All of Move →</a><a href="/blog/moving-to-singapore-from-india.html">Moving to Singapore from India</a><a href="/blog/how-to-get-a-job-in-singapore.html">Getting a job</a><a href="/blog/singapore-changes-2027-for-indians.html">What changes in 2027</a><a href="/blog/renting-a-flat-in-singapore.html">Renting a flat</a><a href="/blog/first-30-days-in-singapore.html">First 30 days</a><a href="/blog/dependants-pass-singapore.html">Dependant's Pass</a></div>
+          <a class="nv-tool" href="/compass-score-calculator.html"><span class="nv-ic" aria-hidden="true">🎯</span><b>COMPASS score calculator</b><span>Will your Employment Pass pass? Estimate your points.</span><em>Try it free →</em></a>
+        </div>
+      </div>
+      <div class="nv nv-live">
+        <a class="nv-a" href="/live.html"><i class="nv-dot" aria-hidden="true"></i>Live<small>Money, family, life</small></a>
+        <div class="nv-mega" role="group" aria-label="Live">
+          <div class="nv-links"><a class="nv-all" href="/live.html">All of Live →</a><a href="/blog/send-money-from-singapore-to-india.html">Send money to India</a><a href="/blog/indian-groceries-in-singapore.html">Indian groceries</a><a href="/blog/schools-for-indian-kids-in-singapore.html">Schools for Indian kids</a><a href="/blog/healthcare-in-singapore-for-expats.html">Healthcare</a><a href="/blog/singapore-public-holidays-2027.html">Public holidays 2027</a><a href="/singapore-this-month.html">Things to do this month</a></div>
+          <a class="nv-tool" href="/sgd-to-inr-transfer-calculator.html"><span class="nv-ic" aria-hidden="true">💸</span><b>SGD to INR transfer calculator</b><span>Today's rate and the hidden cost of any transfer quote.</span><em>Try it free →</em></a>
+        </div>
+      </div>
+      <div class="nv nv-travel">
+        <a class="nv-a" href="/travel.html"><i class="nv-dot" aria-hidden="true"></i>Travel<small>Singapore & beyond</small></a>
+        <div class="nv-mega" role="group" aria-label="Travel">
+          <div class="nv-links"><a class="nv-all" href="/travel.html">All of Travel →</a><a href="/blog/singapore-trip-cost-from-india.html">Singapore trip cost</a><a href="/blog/singapore-visa-for-indians.html">Singapore visa for Indians</a><a href="/blog/singapore-5-day-itinerary.html">5-day itinerary</a><a href="/blog/places-to-visit-in-singapore.html">Places to visit</a><a href="/destinations/">All destinations</a><a href="/blog/visa-free-countries-for-indians.html">Visa-free countries</a></div>
+          <a class="nv-tool" href="/changi-layover-planner.html"><span class="nv-ic" aria-hidden="true">✈️</span><b>Changi layover planner</b><span>Airside, Jewel or the city: a plan for your layover.</span><em>Try it free →</em></a>
+        </div>
+      </div>
+      <a class="nv-a nv-plain" href="/tools.html">Tools</a>
+      <a class="nv-a nv-plain" href="/singapore-news.html">News</a>
+      <a class="nv-a nv-plain nv-more" href="/videos.html" aria-current="page">Videos</a>
+      <a class="nv-a nv-plain nv-more" href="/about.html">About us</a>
+      <a href="/media-kit.html" class="site-cta">For brands</a>
     </nav>
   </div>
 </header>
@@ -139,17 +160,22 @@
 </main>
 <footer class="ftr">
   <div class="ftr-wrap">
-    <div class="ftr-top">
-      <a href="/" class="site-brand"><img src="/public/images/brand/logo-mark-light.svg" alt="Love and Layovers logo" width="30" height="30">Love &amp; Layovers</a>
-      <nav class="ftr-links" aria-label="Footer">
-        <a href="/destinations/">Destinations</a><a href="/blog.html">Blog</a><a href="/singapore-news.html">Singapore news</a><a href="/singapore-this-month.html">This month in Singapore</a><a href="/blog/moving-to-singapore-from-india.html">Moving to Singapore</a><a href="/videos.html">Videos</a><a href="/videos/life-in-singapore.html">Life in Singapore</a><a href="/singapore-salary-calculator.html">Salary &amp; EP calculator</a><a href="/compass-score-calculator.html">COMPASS calculator</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR calculator</a><a href="/singapore-trip-cost-calculator.html">Trip cost calculator</a><a href="/changi-layover-planner.html">Changi layover planner</a><a href="/tools.html">All free tools</a><a href="/trip-finder.html">Trip finder quiz</a><a href="/visa-checker.html">Visa checker</a><a href="/work-with-us.html">Work with us</a><a href="/media-kit.html">Media kit</a><a href="/about.html">About</a>
-      </nav>
-      <div class="ftr-social">
-        <a href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube">▶ YouTube</a>
-        <a href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener" aria-label="Instagram">◎ Instagram</a>
-        <a href="https://whatsapp.com/channel/0029VbE9NJG6buMD4hFaTo0E" target="_blank" rel="noopener" data-wa-channel aria-label="Follow our WhatsApp Channel"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.5"/></svg> Channel</a>
-        <a href="https://wa.me/6588964156?text=Hi%20Sanket%20%26%20Nikita%21%20I%20found%20you%20on%20loveandlayover.in%20and%20wanted%20to%20get%20in%20touch." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.5"/></svg> WhatsApp</a>
+    <div class="ftr-grid">
+      <div class="ftr-about">
+        <a href="/" class="site-brand"><img src="/public/images/brand/logo-mark-light.svg" alt="Love and Layovers logo" width="30" height="30">Love &amp; Layovers</a>
+        <p>Sanket &amp; Nikita, an Indian couple in Singapore. Honest guides, free tools and vlogs for Indians moving to, living in and visiting Singapore.</p>
+        <div class="ftr-social">
+          <a href="https://www.youtube.com/@LoveAndLayover?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube">▶ YouTube</a>
+          <a href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener" aria-label="Instagram">◎ Instagram</a>
+          <a href="https://whatsapp.com/channel/0029VbE9NJG6buMD4hFaTo0E" target="_blank" rel="noopener" data-wa-channel aria-label="Follow our WhatsApp Channel"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.5"/></svg> Channel</a>
+          <a href="https://wa.me/6588964156?text=Hi%20Sanket%20%26%20Nikita%21%20I%20found%20you%20on%20loveandlayover.in%20and%20wanted%20to%20get%20in%20touch." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.5"/></svg> WhatsApp</a>
+        </div>
       </div>
+      <div class="ftr-col"><h4>Move</h4><a href="/move.html">Moving to Singapore</a><a href="/blog/how-to-get-a-job-in-singapore.html">Getting a job</a><a href="/singapore-salary-calculator.html">Salary &amp; EP calculator</a><a href="/compass-score-calculator.html">COMPASS calculator</a><a href="/blog/singapore-changes-2027-for-indians.html">What changes in 2027</a></div>
+      <div class="ftr-col"><h4>Live</h4><a href="/live.html">Living in Singapore</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR calculator</a><a href="/singapore-news.html">Singapore news</a><a href="/singapore-this-month.html">This month in Singapore</a><a href="/blog/indian-groceries-in-singapore.html">Indian groceries</a></div>
+      <div class="ftr-col"><h4>Travel</h4><a href="/travel.html">Travel guides</a><a href="/singapore-trip-cost-calculator.html">Trip cost calculator</a><a href="/changi-layover-planner.html">Changi layover planner</a><a href="/destinations/">Destinations</a><a href="/visa-checker.html">Visa checker</a><a href="/trip-finder.html">Trip finder quiz</a></div>
+      <div class="ftr-col"><h4>More</h4><a href="/tools.html">All free tools</a><a href="/videos.html">Videos</a><a href="/videos/life-in-singapore.html">Life in Singapore series</a><a href="/blog.html">Blog</a><a href="/about.html">About us</a></div>
+      <div class="ftr-col"><h4>Brands</h4><a href="/media-kit.html">Media kit</a><a href="/indian-creators-singapore.html">Indian creators in Singapore</a><a href="/work-with-us.html">Work with us</a></div>
     </div>
     <div class="ftr-bottom">
       <span>&copy; <span id="year">2026</span> Love and Layovers · Sanket &amp; Nikita · <a href="/credits.html">Photo credits</a> · <a href="/about.html#affiliate-disclosure">Partner links</a></span>
@@ -157,7 +183,7 @@
     </div>
   </div>
 </footer>
-<script src="/js/site.js?v=9"></script>
+<script src="/js/site.js?v=10"></script>
 <script src="/js/datadog.js" defer></script>
 </body>
 </html>
