@@ -58,6 +58,7 @@
       "intro": "Itineraries, food, costs and tips for a trip to the city we call home.",
       "posts": [
         "/blog/best-time-to-visit-singapore-from-india.html",
+        "/blog/thaipusam-singapore-2027.html",
         "/blog/chinese-new-year-singapore-2027.html",
         "/blog/hari-raya-puasa-singapore-2027.html",
         "/blog/may-2027-long-weekend-singapore.html",
@@ -662,6 +663,16 @@
       "desc": "Ferry, visa for Indians, Lagoi stay, local taxi, places and total cost.",
       "meta": "9 min read",
       "date": "Nov 2026"
+    },
+    "/blog/thaipusam-singapore-2027.html": {
+      "img": "/images/destinations/thumbs/little-india-hero.webp",
+      "alt": "Little India, Singapore",
+      "chips": [
+        "Events"
+      ],
+      "title": "Thaipusam 2027 in Singapore",
+      "desc": "Friday 22 January: the procession route from Serangoon Road to Tank Road, when to watch and etiquette.",
+      "date": "Dec 2026"
     },
     "/blog/hari-raya-puasa-singapore-2027.html": {
       "img": "/images/destinations/thumbs/sultan-mosque-hero.webp",
