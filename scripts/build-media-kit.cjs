@@ -30,16 +30,26 @@ const destinations = fs.readdirSync(path.join(ROOT, 'destinations')).filter((f) 
 const tools = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool" href="\/(?!ask-us)[^"]+"/g) || []).length;
 
 // ---- YouTube ----
-let yt = null, updated = null;
+let yt = null, updated = null, geo = null;
 if (fs.existsSync(STATS)) {
   const s = JSON.parse(fs.readFileSync(STATS, 'utf8'));
   if (s.youtube && s.updated) { yt = s.youtube; updated = s.updated; }
+  // "geo": { "asOf": "YYYY-MM-DD", "period": "last 90 days", "top": [{ "country": "India", "share": 52.3 }, ...] }
+  if (s.geo && s.geo.asOf && Array.isArray(s.geo.top) && s.geo.top.length) geo = s.geo;
 }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const geoBlock = geo ? `
+    <div class="kit-group">
+      <h3>Where our YouTube viewers are</h3>
+      <div class="kit-geo">
+${geo.top.slice(0, 6).map((g) => `        <div class="geo-row"><span>${esc(g.country)}</span><i style="--w:${Math.max(2, Math.min(100, g.share))}%"></i><b>${Math.floor(g.share)}%</b></div>`).join('\n')}
+      </div>
+      <p class="kit-asof">Share of views by country from YouTube Analytics${geo.period ? `, ${esc(geo.period)}` : ''} · as of ${longDate(geo.asOf)}</p>
+    </div>` : '';
 
 const tile = (value, label, sub) => `      <div class="kit-stat"><b>${value}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
 
 const ytTiles = yt ? [
-  yt.subscribers != null && tile(floorFmt(yt.subscribers), 'YouTube subscribers'),
   yt.views != null && tile(floorFmt(yt.views), 'YouTube views, all time'),
   yt.videos != null && tile(floorFmt(yt.videos), 'Videos and Shorts published'),
   yt.recentAvgViews != null && tile(floorFmt(yt.recentAvgViews), 'Average views per video', `last ${yt.recentCount} long videos`),
@@ -52,7 +62,7 @@ const block = `<!-- KIT-STATS -->
 ${ytTiles.join('\n')}
       </div>
       <p class="kit-asof">${updated ? `Live from YouTube · as of ${longDate(updated)}` : 'Channel numbers are being connected. Ask us for current figures.'}</p>
-    </div>
+    </div>${geoBlock}
     <div class="kit-group">
       <h3>Community</h3>
       <div class="kit-stats">

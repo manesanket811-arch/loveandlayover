@@ -48,7 +48,10 @@ async function main() {
   }
 
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // Singapore date
+  // Keep anything else in the file (e.g. "geo" added from YouTube Studio)
+  const existing = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
   const data = {
+    ...existing,
     updated: today,
     youtube: {
       subscribers: s.hiddenSubscriberCount ? null : Number(s.subscriberCount),

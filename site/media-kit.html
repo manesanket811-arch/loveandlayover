@@ -79,6 +79,11 @@
   .kit-stat span { display: block; margin-top: 10px; font-weight: 600; font-size: .92rem; }
   .kit-stat small { display: block; margin-top: 4px; font-size: .8rem; color: var(--muted); }
   .kit-asof { margin-top: 10px; font-size: .82rem; color: var(--muted); }
+  .kit-geo { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 12px; max-width: 720px; }
+  .geo-row { display: grid; grid-template-columns: 140px 1fr 48px; gap: 12px; align-items: center; font-size: .92rem; font-weight: 600; }
+  .geo-row i { display: block; height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--w), var(--sand) var(--w)); }
+  .geo-row b { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .geo-row { grid-template-columns: 96px 1fr 40px; } }
   @media (max-width: 900px) { .kit-stats { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 400px) { .kit-stat b { font-size: 1.9rem; } }
 
@@ -176,7 +181,6 @@
     <div class="kit-group">
       <h3>YouTube <a href="https://www.youtube.com/@LoveAndLayover" target="_blank" rel="noopener">@LoveAndLayover</a></h3>
       <div class="kit-stats">
-      <div class="kit-stat"><b>519</b><span>YouTube subscribers</span></div>
       <div class="kit-stat"><b>151K+</b><span>YouTube views, all time</span></div>
       <div class="kit-stat"><b>103</b><span>Videos and Shorts published</span></div>
       <div class="kit-stat"><b>5.5K+</b><span>Average views per video</span><small>last 10 long videos</small></div>
