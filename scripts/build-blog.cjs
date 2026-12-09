@@ -135,7 +135,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'Blog', '@id': `${SITE}/blog.h
   publisher: { '@id': `${SITE}/#organization` },
   blogPost: all.filter(h => h.startsWith('/blog/')).map(h => ({ '@type': 'BlogPosting', headline: data.posts[h].title, url: SITE + h, datePublished: dateOf(h) })) })}
 ${GA}
-<link rel="stylesheet" href="/css/site.css?v=1">
+<link rel="stylesheet" href="/css/site.css?v=2">
 <style>
   /* ---------- Hero ---------- */
   .bh { padding: 44px 0 26px; position: relative; overflow: hidden; }

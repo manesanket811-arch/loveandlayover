@@ -1,6 +1,6 @@
 // Put the shared site header/footer (scripts/site-chrome.cjs) on hand-written pages.
 // Replaces each page's <header>…</header> and <footer>…</footer>, links
-// css/chrome.css (and css/refresh.css on older-style pages), and swaps the old
+// css/chrome.css, and swaps the old
 // nav-toggle.js for js/site.js. Idempotent — safe to re-run after editing the chrome.
 // Usage: node scripts/apply-site-chrome.cjs [files…]   (default: all hand-written pages)
 const fs = require('fs');
@@ -8,7 +8,7 @@ const path = require('path');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, GA_ID, FONTS, GOOGLE_FONTS } = require('./site-chrome.cjs');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
-const REFRESH = '<link rel="stylesheet" href="/css/refresh.css?v=5">';
+const REFRESH = '';
 // Pages already built on css/site.css don't need the refresh layer
 const MODERN = new Set(['index.html', 'about.html', 'videos.html', 'blog.html', 'work-with-us.html', 'singapore-trip-cost-calculator.html', 'changi-layover-planner.html', 'tools.html', 'compass-score-calculator.html', 'media-kit.html', 'indian-creators-singapore.html', 'sgd-to-inr-transfer-calculator.html']);
 
@@ -42,7 +42,7 @@ function apply(file) {
   if (/<footer\b/.test(s)) s = s.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/, footer());
   else s = s.replace(/<\/main>/, `</main>\n\n${footer()}`);
 
-  const links = (MODERN.has(file) || s.includes('/css/site.css')) ? HEAD_LINKS : `${HEAD_LINKS}\n${REFRESH}`;
+  const links = HEAD_LINKS;
   s = s.replace(/<link rel="stylesheet" href="\/css\/chrome\.css(\?v=\d+)?">/, HEAD_LINKS);
   if (!s.includes('/css/chrome.css')) s = s.replace(/<\/head>/, `${links}\n</head>`);
   // Self-hosted fonts instead of Google Fonts

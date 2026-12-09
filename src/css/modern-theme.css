@@ -172,40 +172,6 @@ header {
   transform: translateY(-2px);
 }
 
-.nav-menu {
-  display: flex;
-  gap: var(--spacing-xl);
-  align-items: center;
-  list-style: none;
-}
-
-.nav-menu a {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--grey-700);
-  position: relative;
-  transition: color var(--transition-fast);
-}
-
-.nav-menu a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  transition: width var(--transition-fast);
-}
-
-.nav-menu a:hover {
-  color: var(--accent);
-}
-
-.nav-menu a:hover::after {
-  width: 100%;
-}
-
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -258,12 +224,6 @@ header {
   background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
   border-radius: 50%;
   animation: float 8s ease-in-out infinite reverse;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 700px;
 }
 
 .hero h1 {
@@ -372,39 +332,6 @@ header {
   box-shadow: var(--shadow-lg);
 }
 
-.btn--ghost {
-  border: 2px solid var(--ink);
-  color: var(--ink);
-  background: transparent;
-  border-radius: var(--radius-pill);
-}
-
-.btn--ghost:hover {
-  background: var(--ink);
-  color: white;
-}
-
-.btn--yt {
-  background: var(--yt-red);
-  color: #fff;
-  box-shadow: var(--shadow);
-  border-radius: var(--radius-pill);
-}
-
-.btn--yt::before {
-  content: '▶';
-  font-size: 0.9em;
-  position: static;
-  background: none;
-  transform: none;
-}
-
-.btn--yt:hover {
-  background: #e00000;
-  color: #fff;
-  transform: translateY(-2px);
-}
-
 /* ============================================
    CARD COMPONENTS
    ============================================ */
@@ -422,26 +349,6 @@ header {
   transform: translateY(-8px);
   box-shadow: var(--shadow-xl);
   border-color: var(--accent);
-}
-
-.card-image {
-  width: 100%;
-  height: 200px;
-  background: linear-gradient(135deg, var(--grey-100) 0%, var(--grey-200) 100%);
-  border-radius: 8px;
-  margin-bottom: var(--spacing-lg);
-  overflow: hidden;
-}
-
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-base);
-}
-
-.card:hover .card-image img {
-  transform: scale(1.05);
 }
 
 /* ============================================
@@ -462,20 +369,6 @@ section.alt {
   background: var(--grey-100);
 }
 
-.section-header {
-  max-width: 800px;
-  margin-bottom: clamp(40px, 6vw, 60px);
-}
-
-.section-header h2 {
-  margin-bottom: var(--spacing-md);
-}
-
-.section-header p {
-  font-size: 1.125rem;
-  color: var(--grey-600);
-}
-
 /* ============================================
    GRID LAYOUTS
    ============================================ */
@@ -485,180 +378,13 @@ section.alt {
   gap: var(--spacing-lg);
 }
 
-.grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-@media (min-width: 768px) {
-  .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-}
-
-@media (min-width: 768px) {
-  .grid-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.grid-4 {
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-}
-
-@media (min-width: 1024px) {
-  .grid-4 {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 /* ============================================
    BRAND SHOWCASE
    ============================================ */
 
-.brand-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xl);
-  background: white;
-  border-radius: 12px;
-  border: 1px solid var(--grey-200);
-  text-align: center;
-  transition: all var(--transition-base);
-  height: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
-.brand-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, var(--accent), var(--secondary));
-  opacity: 0;
-  transition: opacity var(--transition-base);
-  z-index: -1;
-}
-
-.brand-card:hover {
-  transform: translateY(-12px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--accent);
-}
-
-.brand-card:hover::before {
-  opacity: 0.05;
-}
-
-.brand-logo {
-  width: 120px;
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--grey-100);
-  border-radius: 8px;
-  margin-bottom: var(--spacing-lg);
-  transition: all var(--transition-base);
-}
-
-.brand-card:hover .brand-logo {
-  background: linear-gradient(135deg, var(--grey-100), var(--grey-200));
-  transform: scale(1.1);
-}
-
-.brand-logo img {
-  max-width: 90%;
-  max-height: 90%;
-  object-fit: contain;
-}
-
-.brand-card h3 {
-  font-size: 1.125rem;
-  margin-bottom: var(--spacing-sm);
-  color: var(--primary);
-}
-
-.brand-card p {
-  font-size: 0.95rem;
-  color: var(--grey-600);
-  line-height: 1.6;
-}
-
 /* ============================================
    DESTINATION CARDS
    ============================================ */
-
-.destination-card {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  height: 280px;
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.destination-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(15, 23, 46, 0.7) 0%, rgba(255, 107, 53, 0.3) 100%);
-  opacity: 0;
-  transition: opacity var(--transition-base);
-  z-index: 2;
-}
-
-.destination-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-base);
-}
-
-.destination-card:hover img {
-  transform: scale(1.1);
-}
-
-.destination-card:hover::before {
-  opacity: 1;
-}
-
-.destination-info {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: var(--spacing-xl);
-  color: white;
-  z-index: 3;
-  transform: translateY(20px);
-  opacity: 0;
-  transition: all var(--transition-base);
-}
-
-.destination-card:hover .destination-info {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.destination-info h3 {
-  font-size: 1.5rem;
-  margin-bottom: var(--spacing-sm);
-  color: white;
-}
-
-.destination-info p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.95rem;
-}
 
 /* ============================================
    FOOTER
@@ -675,37 +401,6 @@ footer .wrap {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: var(--spacing-3xl);
   margin-bottom: var(--spacing-3xl);
-}
-
-.footer-col h3 {
-  color: white;
-  margin-bottom: var(--spacing-lg);
-  font-size: 1.125rem;
-}
-
-.footer-col ul {
-  list-style: none;
-}
-
-.footer-col ul li {
-  margin-bottom: var(--spacing-md);
-}
-
-.footer-col a {
-  color: rgba(255, 255, 255, 0.7);
-  transition: color var(--transition-fast);
-}
-
-.footer-col a:hover {
-  color: var(--accent);
-}
-
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: var(--spacing-2xl);
-  text-align: center;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.95rem;
 }
 
 /* ============================================
@@ -746,43 +441,9 @@ footer .wrap {
    ============================================ */
 
 @media (max-width: 768px) {
-  .nav-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    background: white;
-    padding: var(--spacing-lg);
-    gap: var(--spacing-md);
-    border-bottom: 1px solid var(--grey-200);
-    display: none;
-  }
-
-  .nav-menu.active {
-    display: flex;
-  }
 
   /* Destination guides / blog index / 404 page use .nav-links instead
      of .nav-menu; mirror the same mobile collapse/toggle behavior here. */
-  .nav-links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    background: white;
-    padding: var(--spacing-lg);
-    gap: var(--spacing-md);
-    border-bottom: 1px solid var(--grey-200);
-    box-shadow: var(--shadow-md);
-    display: none;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
 
   .nav-toggle {
     display: flex;
@@ -821,38 +482,6 @@ footer .wrap {
 /* ============================================
    UTILITIES
    ============================================ */
-
-.text-center {
-  text-align: center;
-}
-
-.text-white {
-  color: white;
-}
-
-.text-muted {
-  color: var(--grey-600);
-}
-
-.mt-xs { margin-top: var(--spacing-xs); }
-.mt-sm { margin-top: var(--spacing-sm); }
-.mt-md { margin-top: var(--spacing-md); }
-.mt-lg { margin-top: var(--spacing-lg); }
-.mt-xl { margin-top: var(--spacing-xl); }
-.mt-2xl { margin-top: var(--spacing-2xl); }
-
-.mb-xs { margin-bottom: var(--spacing-xs); }
-.mb-sm { margin-bottom: var(--spacing-sm); }
-.mb-md { margin-bottom: var(--spacing-md); }
-.mb-lg { margin-bottom: var(--spacing-lg); }
-.mb-xl { margin-bottom: var(--spacing-xl); }
-.mb-2xl { margin-bottom: var(--spacing-2xl); }
-
-.gap-xs { gap: var(--spacing-xs); }
-.gap-sm { gap: var(--spacing-sm); }
-.gap-md { gap: var(--spacing-md); }
-.gap-lg { gap: var(--spacing-lg); }
-.gap-xl { gap: var(--spacing-xl); }
 
 /* ============================================
    ACCESSIBILITY
@@ -899,54 +528,71 @@ button:focus-visible,
 /* ============================================
    Breadcrumb (guide headers)
    ============================================ */
-.breadcrumb {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.breadcrumb li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.breadcrumb li + li::before {
-  content: '›';
-  opacity: 0.7;
-}
-
-.breadcrumb a {
-  text-decoration: none;
-}
-
-.breadcrumb a:hover {
-  text-decoration: underline;
-}
-
-.breadcrumb li:last-child {
-  font-weight: 600;
-}
 
 /* ============================================
    Card grid (guide "Read Next" / related destinations)
    ============================================ */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--spacing-lg, 24px);
+
+/* ---- Older-page refresh layer (formerly css/refresh.css) ---- */
+/* Love & Layovers — refresh layer for the older page templates (destination
+   guides, blog posts, destinations index, 404). Loaded after each page's own
+   styles; brings colours, type and spacing in line with css/site.css without
+   touching page content. */
+
+:root {
+  --r-navy: #0a1628;
+  --r-ink-soft: #4a5568;
+  --r-accent: #d4691d;
+  --r-cream: #fefaf5;
+  --r-sand: #f6efe6;
+  --r-line: #ece4d9;
 }
 
-.card-grid > a.card {
-  display: block;
-  color: inherit;
-  padding: 0;
-  overflow: hidden;
+body { background: var(--r-cream); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+::selection { background: rgba(212, 105, 29, .18); }
+
+/* ---------- Destination guides ---------- */
+/* Article sub-sections are <section>s; the theme pads every section like a full page band */
+
+/* Full-width bands after the article (Read Next, related destinations, newsletter) */
+main > section.section { padding-top: 72px; padding-bottom: 72px; }
+section.alt { background: var(--r-sand); }
+
+/* Floating "Watch on YouTube" button on guides: phones only, never covers the footer */
+@media (max-width: 860px) {
+  body:has(.sticky-action-bar) footer.ftr { padding-bottom: 96px; }
 }
+
+/* ---------- Blog posts ---------- */
+/* The old header was position:fixed, so posts padded their tops to clear it */
+.article-content { font-size: 1.04rem; line-height: 1.75; }
+.article-content h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 900; }
+.article-content h3 { font-weight: 700; }
+.toc { background: #fff; border: 1px solid var(--r-line); border-radius: 18px; box-shadow: 0 2px 8px rgba(10,22,40,.05); top: 96px; }
+
+/* Posts with a plain <div class="hero"> title block get the same navy band */
+main > div.hero { position: relative; overflow: hidden; padding: 56px 0 60px; margin: 0; background: var(--r-navy); color: #fff; text-align: left; }
+main > div.hero::before { content: ''; position: absolute; width: 620px; height: 620px; right: -200px; top: -280px; background: radial-gradient(closest-side, rgba(212,105,29,.38), transparent); pointer-events: none; }
+main > div.hero .wrap { position: relative; }
+main > div.hero h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 900; margin: 0 0 14px; max-width: 900px; }
+main > div.hero .meta { color: rgba(255,255,255,.7); font-size: .9rem; margin-bottom: 12px; }
+main > div.hero p, main > div.hero p[style] { color: rgba(255,255,255,.8) !important; max-width: 720px; }
+/* Posts whose title opens the article */
+section.article { padding-top: 48px; }
+section.article > .wrap > h1:first-child { font-size: clamp(2.1rem, 4.6vw, 3.2rem); font-weight: 900; margin-bottom: 18px; }
+
+/* ---------- Destinations index ---------- */
+section.hero { background: radial-gradient(70% 120% at 85% 0%, rgba(240,165,89,.22), transparent 60%), var(--r-cream); }
+
+/* Wide tables scroll inside the article on small screens instead of widening the page */
+.article-wrapper > * { min-width: 0; }
+@media (max-width: 700px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Follow buttons (replaced the unconnected newsletter forms) */
+
+/* Older posts set "padding: 50px 0" on the content wrapper, which removed the side margin on phones */
+.wrap.article-wrapper { padding-left: 24px; padding-right: 24px; }
+@media (max-width: 560px) { .wrap.article-wrapper { padding-left: 20px; padding-right: 20px; } }

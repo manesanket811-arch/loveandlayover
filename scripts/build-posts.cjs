@@ -145,8 +145,7 @@ ${FONTS}
 ${ld(posting)}
 ${faqLd}${videoLd}${ld(crumbs)}
 ${GA}
-<link rel="stylesheet" href="/css/site.css?v=1">
-<link rel="stylesheet" href="/css/article.css?v=4">
+<link rel="stylesheet" href="/css/site.css?v=2">
 <style>
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .posts .post { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }

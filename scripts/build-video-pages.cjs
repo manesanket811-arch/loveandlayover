@@ -165,9 +165,8 @@ function layout({ title, description, canonical, image, head = '', body }) {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/modern-theme.css">
+<link rel="stylesheet" href="/css/modern-theme.css?v=2">
 ${chrome.HEAD_LINKS}
-<link rel="stylesheet" href="/css/refresh.css?v=5">
 ${chrome.FONTS}
 <script defer src="https://www.googletagmanager.com/gtag/js?id=G-5D7GNE6JQL"></script>
 <script>

@@ -37,10 +37,9 @@ const html = `<!DOCTYPE html>
 <link rel="canonical" href="https://www.loveandlayover.in/credits.html">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/modern-theme.css">
+<link rel="stylesheet" href="/css/modern-theme.css?v=2">
 ${chrome.HEAD_LINKS}
 ${chrome.GA}
-<link rel="stylesheet" href="/css/refresh.css?v=5">
 ${chrome.FONTS}
 <style>
   .credits { max-width: 900px; margin: 0 auto; padding: 40px 24px 72px; }

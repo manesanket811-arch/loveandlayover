@@ -45,7 +45,7 @@ ${ROBOTS}
 ${FONTS}
 ${extra}
 ${GA}
-<link rel="stylesheet" href="/css/site.css?v=1">
+<link rel="stylesheet" href="/css/site.css?v=2">
 ${HEAD_LINKS}`;
 }
 
