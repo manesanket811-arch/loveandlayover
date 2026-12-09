@@ -84,7 +84,8 @@
   }
 }
 </script>
-<script defer src="https://www.googletagmanager.com/gtag/js?id=G-5D7GNE6JQL"></script>
+<!-- GA loads on first interaction or 3 s after load, so it never slows the first paint; hits queue in dataLayer until then -->
+<script>(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-5D7GNE6JQL';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,3000)})})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}

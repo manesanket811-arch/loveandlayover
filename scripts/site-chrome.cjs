@@ -103,7 +103,8 @@ const FONTS = '<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" a
 const GOOGLE_FONTS = /(<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\n?)?(<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>\n?)?<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/;
 // Google Analytics 4 (every page must have this, or its visits and clicks aren't counted)
 const GA_ID = 'G-5D7GNE6JQL';
-const GA = `<script defer src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+const GA = `<!-- GA loads on first interaction or 3 s after load, so it never slows the first paint; hits queue in dataLayer until then -->
+<script>(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,3000)})})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
