@@ -10,10 +10,10 @@ const { header, footer, HEAD_LINKS, SCRIPT, GA, GA_ID, FONTS, GOOGLE_FONTS } = r
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 const REFRESH = '<link rel="stylesheet" href="/css/refresh.css?v=5">';
 // Pages already built on css/site.css don't need the refresh layer
-const MODERN = new Set(['index.html', 'about.html', 'videos.html', 'blog.html', 'work-with-us.html', 'singapore-trip-cost-calculator.html', 'changi-layover-planner.html', 'tools.html', 'compass-score-calculator.html']);
+const MODERN = new Set(['index.html', 'about.html', 'videos.html', 'blog.html', 'work-with-us.html', 'singapore-trip-cost-calculator.html', 'changi-layover-planner.html', 'tools.html', 'compass-score-calculator.html', 'media-kit.html']);
 
 function defaultFiles() {
-  const list = ['index.html', 'about.html', 'videos.html', 'blog.html', 'singapore-news.html', 'work-with-us.html', '404.html', 'singapore-trip-cost-calculator.html', 'changi-layover-planner.html', 'tools.html', 'compass-score-calculator.html', 'credits.html'];
+  const list = ['index.html', 'about.html', 'videos.html', 'blog.html', 'singapore-news.html', 'work-with-us.html', '404.html', 'singapore-trip-cost-calculator.html', 'changi-layover-planner.html', 'tools.html', 'compass-score-calculator.html', 'media-kit.html', 'credits.html'];
   for (const dir of ['destinations', 'blog']) {
     for (const f of fs.readdirSync(path.join(ROOT, dir))) if (f.endsWith('.html')) list.push(`${dir}/${f}`);
   }
@@ -26,7 +26,7 @@ function section(file) {
   if (file.startsWith('videos')) return 'videos';
   if (file === 'about.html') return 'about';
   if (file === 'singapore-news.html') return 'news';
-  if (file === 'work-with-us.html') return 'work';
+  if (file === 'work-with-us.html' || file === 'media-kit.html') return 'work';
   return '';
 }
 

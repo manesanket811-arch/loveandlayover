@@ -1,0 +1,49 @@
+name: Update media kit numbers
+
+on:
+  schedule:
+    # Daily at 6:40 AM Singapore time (22:40 UTC the day before)
+    - cron: '40 22 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-channel-stats
+  cancel-in-progress: false
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      # Skips quietly (keeps the last numbers) until the YT_API_KEY secret is added
+      - name: Fetch YouTube channel numbers
+        run: node scripts/fetch-channel-stats.cjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+
+      - name: Rebuild the media kit numbers
+        run: node scripts/build-media-kit.cjs
+
+      - name: Commit and push changes
+        run: |
+          git add data/channel-stats.json site/media-kit.html 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git commit -m "chore: update media kit numbers"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

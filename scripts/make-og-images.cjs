@@ -16,6 +16,7 @@ const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const POSTS = path.join(REPO, 'data', 'posts');
 const OG = path.join(ROOT, 'images', 'og');
 const EXTRA = [
+  { file: 'media-kit.jpg', title: 'Love & Layovers media kit', kicker: 'For brands · Singapore creators', hero: 'singapore-hero', lang: 'en' },
   { file: 'compass-score-calculator.jpg', title: 'COMPASS Score Calculator', kicker: 'Singapore Employment Pass · Free tool', hero: 'singapore-hero', lang: 'en' },
   { file: 'tools.jpg', title: 'Free tools for your Singapore plans', kicker: 'Calculators & planners · Free', hero: 'singapore-hero', lang: 'en' },
   { file: 'changi-layover-planner.jpg', title: 'Changi Layover Planner', kicker: 'Free tool · Singapore layovers', hero: 'jewel-changi-hero', lang: 'en' },

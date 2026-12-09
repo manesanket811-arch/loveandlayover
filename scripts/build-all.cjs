@@ -26,6 +26,7 @@ const STEPS = [
   'apply-feature-video',   // latest video's thumbnail baked into videos.html (paints before the JS runs)
   'build-page-videos',     // YouTube players in hand-written blog pages (after videos-data)
   'build-blog',            // blog.html
+  'build-media-kit',       // numbers block on media-kit.html (data/channel-stats.json + site counts)
   'apply-author-box',      // 'About the authors' box above the follow box on every post
   'apply-lang-switch',     // EN | हिंदी switch on guides that have a translation
   'apply-mobile-heroes',   // phone-sized header photos (images/destinations/m, from make-mobile-heroes)
