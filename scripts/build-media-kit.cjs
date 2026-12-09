@@ -40,11 +40,11 @@ if (fs.existsSync(STATS)) {
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const geoBlock = geo ? `
     <div class="kit-group">
-      <h3>Where our YouTube viewers are</h3>
+      <h3>Where our audience is</h3>
       <div class="kit-geo">
 ${geo.top.slice(0, 6).map((g) => `        <div class="geo-row"><span>${esc(g.country)}</span><i style="--w:${Math.max(2, Math.min(100, g.share))}%"></i><b>${Math.floor(g.share)}%</b></div>`).join('\n')}
       </div>
-      <p class="kit-asof">Share of views by country from YouTube Analytics${geo.period ? `, ${esc(geo.period)}` : ''} · as of ${longDate(geo.asOf)}</p>
+      <p class="kit-asof">${geo.approximate ? 'Approximate share of our audience' : `Share of views by country from YouTube Analytics${geo.period ? `, ${esc(geo.period)}` : ''}`} · ${longDate(geo.asOf)}</p>
     </div>` : '';
 
 const tile = (value, label, sub) => `      <div class="kit-stat"><b>${value}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
@@ -61,7 +61,7 @@ const block = `<!-- KIT-STATS -->
       <div class="kit-stats">
 ${ytTiles.join('\n')}
       </div>
-      <p class="kit-asof">${updated ? `Live from YouTube · as of ${longDate(updated)}` : 'Channel numbers are being connected. Ask us for current figures.'}</p>
+${updated ? `      <p class="kit-asof">Updated ${longDate(updated)}</p>` : ''}
     </div>${geoBlock}
     <div class="kit-group">
       <h3>Community</h3>
@@ -79,7 +79,6 @@ ${tile(destinations, 'Destination guides')}
 ${tile(tools, 'Free tools', 'salary, COMPASS, trip cost, layovers')}
 ${tile('Daily', 'Singapore news briefing')}
       </div>
-      <p class="kit-asof">Counted from the site itself every time it is rebuilt.</p>
     </div>
     <!-- /KIT-STATS -->`;
 

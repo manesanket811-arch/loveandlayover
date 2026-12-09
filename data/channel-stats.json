@@ -6,5 +6,23 @@
     "videos": 103,
     "recentAvgViews": 5588,
     "recentCount": 10
+  },
+  "geo": {
+    "asOf": "2026-12-09",
+    "approximate": true,
+    "top": [
+      {
+        "country": "India",
+        "share": 55
+      },
+      {
+        "country": "Singapore",
+        "share": 35
+      },
+      {
+        "country": "Other countries",
+        "share": 10
+      }
+    ]
   }
 }
