@@ -44,7 +44,7 @@ const body = `
       <form class="search" action="/blog.html" role="search" data-home-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Try: EP salary, rent, send money, trip cost…" aria-label="Search the site" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>
       <div class="hero-pop"><span>Popular:</span><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
     </div>
-    <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" fetchpriority="high"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption></figure></div>
+    <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><picture><source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" fetchpriority="high"></picture><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption></figure></div>
     <div class="journeys">
       <a class="jc" href="/move.html" style="--img:url('/images/destinations/thumbs/singapore-hdb-hero.webp');--c:#7a3a12"><span class="go">→</span><span class="tag">I'm moving</span><h2>Move</h2><p>Jobs, Employment Pass, salary, renting and your first month.</p><ul><li>COMPASS calculator</li><li>Is my salary enough?</li><li>First 30 days checklist</li></ul></a>
       <a class="jc" href="/live.html" style="--img:url('/images/destinations/thumbs/little-india-hero.webp');--c:#0c524b"><span class="go">→</span><span class="tag">I live here</span><h2>Live</h2><p>Money, family, festivals and everything that changes in 2027.</p><ul><li>Send money to India</li><li>Indian groceries &amp; schools</li><li>Daily Singapore news</li></ul></a>
@@ -133,9 +133,9 @@ ${keep('klook')}
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
-${head}<link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)">
-<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)">
-<link rel="stylesheet" href="/css/core.css?v=1">
+${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
+<link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=1">
 <link rel="stylesheet" href="/css/hub.css?v=5">
 ${HEAD_LINKS}
 </head>
@@ -146,7 +146,7 @@ ${header('')}
 ${body}
 </main>
 ${footer()}
-${SCRIPT}
+${SCRIPT.replace(/(site\.js\?v=\d+")>/, "$1 defer>")}
 </body>
 </html>
 `;

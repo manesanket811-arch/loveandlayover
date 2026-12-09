@@ -663,7 +663,7 @@
     try {
       var slides = JSON.parse(pic.getAttribute('data-slides')), k = slides.length - 1, base = pic.querySelector('img');
       setInterval(function () {
-        if (document.hidden) return;
+        if (document.hidden || !pic.offsetWidth) return;   // hidden on phones: don't download slides
         k = (k + 1) % slides.length;
         var n = new Image(); n.className = 'next'; n.alt = base.alt; n.src = slides[k];
         n.onload = function () {
