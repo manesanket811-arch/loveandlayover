@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.channelnewsasia.com)",
+      "WebFetch(domain:www.straitstimes.com)",
+      "WebFetch(domain:mothership.sg)",
+      "WebFetch(domain:www.businesstimes.com.sg)",
+      "WebFetch(domain:www.mom.gov.sg)",
+      "WebFetch(domain:www.ica.gov.sg)",
+      "WebFetch(domain:malaysiavisa.imi.gov.my)",
+      "WebFetch(domain:newdelhi.thaiembassy.org)"
+    ]
+  }
+}
