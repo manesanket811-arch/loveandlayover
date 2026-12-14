@@ -102,7 +102,7 @@ ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=1">
-<link rel="stylesheet" href="/css/hub.css?v=5">
+<link rel="stylesheet" href="/css/hub.css?v=6">
 ${HEAD_LINKS}
 </head>
 <body>

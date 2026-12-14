@@ -169,7 +169,7 @@ function layout({ title, description, canonical, image, head = '', body }) {
 <link rel="preconnect" href="https://i.ytimg.com">
 ${chrome.FONTS}
 <link rel="stylesheet" href="/css/core.css?v=1">
-<link rel="stylesheet" href="/css/hub.css?v=5">
+<link rel="stylesheet" href="/css/hub.css?v=6">
 ${chrome.HEAD_LINKS}
 ${chrome.GA}
 ${head}
