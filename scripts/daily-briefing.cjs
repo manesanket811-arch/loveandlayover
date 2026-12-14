@@ -11,7 +11,7 @@ const { execFile } = require('child_process');
 const { REPO, SITE_DIR } = require('./paths.cjs');
 
 const DIR = path.join(REPO, 'data', 'news-daily');
-const MODEL = process.env.BRIEFING_MODEL || 'claude-sonnet-5-5';
+const MODEL = process.env.BRIEFING_MODEL || 'claude-haiku-5-5';   // cheapest model: keeps the daily cost to a few cents
 const TOPICS = ['Visas & passes', 'Transport', 'Events', 'Jobs & money', 'Travel', 'Rules', 'Singapore'];
 const FEEDS = [
   ['CNA', 'https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416'],
@@ -46,7 +46,7 @@ async function articleText(url) {
   try {
     const html = (await get(url)).replace(/<(script|style|noscript|figure)[\s\S]*?<\/\1>/gi, '');
     const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => decode(m[1])).filter(p => p.length > 60);
-    return paras.join('\n').slice(0, 5000);
+    return paras.join('\n').slice(0, 2500);   // enough for the facts; keeps the input small
   } catch (e) { return ''; }
 }
 
@@ -61,7 +61,7 @@ Reply with JSON only, no other text, in this shape:
 
 async function writeItems(articles) {
   const body = {
-    model: MODEL, max_tokens: 3000, system: SYSTEM,
+    model: MODEL, max_tokens: 1200, system: SYSTEM,
     messages: [{ role: 'user', content: 'Articles (JSON):\n' + JSON.stringify(articles.map(a => ({ url: a.url, source: a.source, title: a.title, text: a.text }))) }],
   };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -89,7 +89,7 @@ function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSy
   const cutoff = Date.now() - 30 * 36e5;
   const leads = (await Promise.all(FEEDS.map(feed))).flat()
     .filter(s => s.title && s.link && s.date > cutoff && !BAD.test(s.title) && !haveUrls.has(s.link))
-    .sort((a, b) => b.date - a.date).slice(0, 14);
+    .sort((a, b) => b.date - a.date).slice(0, 10);
   console.log(`leads: ${leads.length}`);
 
   // 2. Read each article; drop any we cannot read (we never publish from headlines alone)
