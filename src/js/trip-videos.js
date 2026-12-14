@@ -43,7 +43,7 @@
     thumb.className = 'trip-video-thumb';
     var img = document.createElement('img');
     img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
-    img.alt = cleanTitle(v.title);
+    img.alt = '';   // title is shown next to it, so the image is decorative
     img.loading = 'lazy';
     thumb.appendChild(img);
     var play = document.createElement('span');

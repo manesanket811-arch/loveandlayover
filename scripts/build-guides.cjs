@@ -150,6 +150,16 @@ function build(g) {
     toc.push(['faq', 'FAQs']);
     body.push(`<h2 id="faq">${esc(g.country)} FAQs</h2>\n<div class="post-faq">\n${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}\n</div>`);
   }
+  body.push(`<aside class="start-here" aria-label="Start here">
+  <small>Start here</small>
+  <b>Planning ${esc(g.country)}? Work out your numbers first.</b>
+  <nav class="sh-links">
+    <a href="/singapore-trip-cost-calculator.html">Trip cost calculator</a>
+    <a href="/visa-checker.html">Visa checker</a>
+    <a href="/trip-finder.html">Where should I go?</a>
+    <a href="/ask-us.html">Ask us a question</a>
+  </nav>
+</aside>`);
   body.push(`<div class="post-follow">
   <h2>Never miss a trip</h2>
   <p>New travel films every week on YouTube, plus stories, Reels and food finds on Instagram.</p>
@@ -223,7 +233,7 @@ ${schema}
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-<link rel="stylesheet" href="/css/core.css?v=1">
+<link rel="stylesheet" href="/css/core.css?v=2">
 <link rel="stylesheet" href="/css/content.css?v=1">
 ${HEAD_LINKS}
 </head>

@@ -112,7 +112,7 @@ footer.ftr a:hover { color: #fff; }
 footer.ftr a.site-brand { color: #fff; font-size: 1.1rem; gap: 8px; margin: 0; }
 footer.ftr a.site-brand img { width: 30px; height: 30px; }
 .ftr-col { display: flex; flex-direction: column; gap: 9px; }
-.ftr-col h4 { margin: 0 0 4px; color: #fff; font-family: var(--c-sans); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.ftr-col h3 { margin: 0 0 4px; color: #fff; font-family: var(--c-sans); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .ftr-col a { font-size: .88rem; }
 .ftr-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .ftr-social a { padding: 7px 13px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; font-size: .8rem; font-weight: 600; line-height: 1; white-space: nowrap; }
