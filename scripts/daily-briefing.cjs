@@ -61,7 +61,7 @@ Reply with JSON only, no other text, in this shape:
 
 async function writeItems(articles) {
   const body = {
-    model: MODEL, max_tokens: 1200, system: SYSTEM,
+    model: MODEL, max_tokens: 1500, system: SYSTEM,
     messages: [{ role: 'user', content: 'Articles (JSON):\n' + JSON.stringify(articles.map(a => ({ url: a.url, source: a.source, title: a.title, text: a.text }))) }],
   };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -73,6 +73,7 @@ async function writeItems(articles) {
   const data = await res.json();
   const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+  if (!json) throw new Error(`model reply had no JSON (stop_reason ${data.stop_reason}): ${text.slice(0, 200)}`);
   return JSON.parse(json).items || [];
 }
 
