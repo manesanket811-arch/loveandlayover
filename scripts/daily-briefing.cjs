@@ -53,7 +53,7 @@ async function articleText(url) {
 const SYSTEM = `You write the daily "Singapore briefing" for Love and Layovers, a site for Indians living in, moving to or visiting Singapore.
 Use ONLY facts stated in the article text you are given. Never invent numbers, dates, names or quotes. Never copy sentences; write in your own words.
 Plain, friendly British English. No em dashes (—) and no en dashes. Each summary is 2 or 3 sentences, and where relevant one practical line for Indian readers.
-Choose the 3 to 5 most useful stories for Indian readers. Skip crime, court cases, celebrity gossip and politics unless they change something practical.
+You MUST return between 3 and 5 items, choosing the most useful stories for Indian readers. Skip crime, court cases, celebrity gossip and politics unless they change something practical.
 Topics must be one of: ${TOPICS.map(t => `"${t}"`).join(', ')}.
 Headline: our own words, at most 90 characters.
 Reply with JSON only, no other text, in this shape:
@@ -105,6 +105,7 @@ function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSy
 
   // 3. Draft, then check every item
   const drafted = await writeItems(articles);
+  console.log(`drafted: ${drafted.length} items`);
   const readUrls = new Map(articles.map(a => [a.url, a]));
   const kept = [];
   for (const it of drafted) {
