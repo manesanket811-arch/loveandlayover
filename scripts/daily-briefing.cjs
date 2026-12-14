@@ -53,7 +53,7 @@ async function articleText(url) {
 const SYSTEM = `You write the daily "Singapore briefing" for Love and Layovers, a site for Indians living in, moving to or visiting Singapore.
 Use ONLY facts stated in the article text you are given. Never invent numbers, dates, names or quotes. Never copy sentences; write in your own words.
 Plain, friendly British English. No em dashes (—) and no en dashes. Each summary is 2 or 3 sentences, and where relevant one practical line for Indian readers.
-Choose the 3 to 6 most useful stories for Indian readers. Skip crime, court cases, celebrity gossip and politics unless they change something practical.
+Choose the 3 to 5 most useful stories for Indian readers. Skip crime, court cases, celebrity gossip and politics unless they change something practical.
 Topics must be one of: ${TOPICS.map(t => `"${t}"`).join(', ')}.
 Headline: our own words, at most 90 characters.
 Reply with JSON only, no other text, in this shape:
@@ -61,7 +61,7 @@ Reply with JSON only, no other text, in this shape:
 
 async function writeItems(articles) {
   const body = {
-    model: MODEL, max_tokens: 1500, system: SYSTEM,
+    model: MODEL, max_tokens: 2500, system: SYSTEM,
     messages: [{ role: 'user', content: 'Articles (JSON):\n' + JSON.stringify(articles.map(a => ({ url: a.url, source: a.source, title: a.title, text: a.text }))) }],
   };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
