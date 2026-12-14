@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images']
+    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images', 'Daily Singapore briefing']
     types: [completed]
     branches: [main]
   workflow_dispatch:
