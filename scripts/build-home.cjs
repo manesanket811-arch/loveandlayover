@@ -39,7 +39,7 @@ const body = `
   <div class="wrap">
     <div class="hero-top"><div>
       <span class="kicker">Sanket &amp; Nikita · Indians in Singapore</span>
-      <h1>Your Indian guide to <span class="rot" data-rot="moving to|living in|exploring"><em>moving to</em></span> <em class="plain">Singapore</em></h1>
+      <h1>Your Indian guide to <span class="rot" data-rot="moving to|living in|exploring"><em>moving to</em><i class="rot-sizer" aria-hidden="true">moving to</i><i class="rot-sizer" aria-hidden="true">living in</i><i class="rot-sizer" aria-hidden="true">exploring</i></span> <em class="plain">Singapore</em></h1>
       <p class="lead">Moving here, living here or just visiting: honest guides, free tools and vlogs from an Indian couple who made the move.</p>
       <form class="search" action="/blog.html" role="search" data-home-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Try: EP salary, rent, send money, trip cost…" aria-label="Search the site" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>
       <div class="hero-pop"><span>Popular:</span><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
@@ -80,7 +80,7 @@ const body = `
 
 <section class="sec sec-ink">
   <div class="wrap vid">
-    <a class="player" href="/videos/${latest.id}.html" style="background-image:url('https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg')" aria-label="Watch ${esc(latest.title)}"></a>
+    <a class="player" href="/videos/${latest.id}.html" aria-label="Watch ${esc(latest.title)}"><img src="https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg'"></a>
     <div>
       <span class="kicker">Latest video</span>
       <h3>${esc(latest.title.replace(/\s*[|#].*$/, ''))}</h3>

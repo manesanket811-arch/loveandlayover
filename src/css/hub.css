@@ -93,6 +93,7 @@
 /* Video band */
 .vid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
 .vid .player { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; background: #000 center / cover; box-shadow: var(--sh-3); }
+.vid .player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vid .player::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--accent); display: grid; place-items: center; font-size: 1.5rem; padding-left: 5px; }
 .vid h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 900; margin: 6px 0 10px; }
 .vid p { color: rgba(255,255,255,.78); }
@@ -167,7 +168,9 @@
 .brand-panel > div { min-width: 0; }
 
 /* Homepage */
-.home-hero h1 .rot { display: inline-grid; vertical-align: bottom; overflow: hidden; }
+.home-hero h1 .rot { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .26em; margin-bottom: -.26em; }
+.home-hero h1 .rot > * { grid-area: 1 / 1; }
+.home-hero h1 .rot-sizer { visibility: hidden; font-style: italic; font-weight: 600; white-space: nowrap; }
 .home-hero h1 .rot em, .home-hero h1 em.plain { font-style: italic; font-weight: 600; color: var(--accent); }
 .home-hero h1 em.plain { color: var(--ink); font-style: normal; font-weight: 900; }
 .rot em { display: inline-block; }
