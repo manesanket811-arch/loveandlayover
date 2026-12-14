@@ -1,0 +1,51 @@
+name: Daily Singapore briefing
+
+on:
+  schedule:
+    # Every day at 8:00 AM Singapore time (00:00 UTC)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-videos   # shared with the other daily jobs so they never push at the same time
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      # Writes data/news-daily/<today>.json only if every item passes the checks; otherwise fails with a reason
+      - name: Write today's briefing
+        run: node scripts/daily-briefing.cjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Rebuild the site and run the checks
+        run: |
+          node scripts/build-all.cjs
+          node scripts/check-site.cjs
+
+      - name: Commit and push
+        run: |
+          git add data/news-daily site
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git commit -m "Daily briefing $(date -d '+8 hours' +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --no-rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
