@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "topic": "Singapore",
+      "headline": "WhatsApp and Meta apps hit by outage, photos and documents failing",
+      "summary": "Thousands of people reported trouble with WhatsApp around midday on 14 December, with reports peaking at 4,005 before easing. The Straits Times found that photos and documents would not send, though text messages still did. Instagram, Facebook and Muse also showed problems, so if you use WhatsApp to reach family back home, try plain text while it settles.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/whatsapp-users-report-service-outage-facebook-instagram-muse-reportedly-affected-too"
+    },
+    {
+      "topic": "Singapore",
+      "headline": "SingPost to upgrade street posting boxes for shoebox-sized parcels",
+      "summary": "SingPost is upgrading its street posting boxes so they can take shoebox-sized parcels. If you often send small parcels, keep an eye out for the upgraded boxes near you.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/singpost-street-posting-box-upgrade-shoebox-sized-parcels-6714201"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "EDB and AWS sign deal for 100 MW more data centre capacity",
+      "summary": "The Economic Development Board and Amazon Web Services signed an MOU on 14 December for a proposed 100 megawatts of extra data centre capacity in Singapore. It is meant to meet rising demand for cloud and AI services. The two sides will also look at ways to speed up AI adoption and develop AI talent, which may be worth watching if you work in tech.",
+      "source": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/edb-aws-ink-mou-proposed-100-mw-new-data-centre-capacity-singapore"
+    },
+    {
+      "topic": "Transport",
+      "headline": "Road accidents and injuries on the rise in Singapore, say Traffic Police",
+      "summary": "Traffic Police mid-year figures show injury accidents rising from 3,748 in the first half of 2025 to 3,869 in the same period of 2026. Injuries went up from 4,894 to 5,090. If you drive, ride or cycle here, it is a good reminder to take extra care on the roads.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/car-driver-under-the-influence-of-intoxicating-substance-arrested-after-accident-in-bugis"
+    },
+    {
+      "topic": "Events",
+      "headline": "Singapore hosts its first Counter-Strike Major, Furia take the trophy",
+      "summary": "The four-day PGL Major Singapore ran from 10 to 13 December at the Singapore Indoor Stadium, and Brazil's Furia won. CNA describes it as feeling like a non-stop party, with lively fans, though ticket prices stung. Esports fans may want to watch for big tournaments returning here.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/lifestyle/living/pgl-major-2026-counter-strike-2-fans-shooeys-proposals-6714016"
+    }
+  ]
+}
