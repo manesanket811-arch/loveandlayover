@@ -24,7 +24,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Calculator, content and browser smoke tests (tests/). A failing test stops the deploy,
+  # so a broken change never reaches the live site.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Run the tests
+        run: node --test tests/*.test.cjs
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages

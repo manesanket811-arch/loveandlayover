@@ -1,0 +1,112 @@
+// Calculator checks: known inputs and the answers worked out by hand from the published rules.
+// If a calculator's maths or a rule table changes by accident, these fail.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { serve, browser, openPage } = require('./helpers.cjs');
+
+let srv, b, base;
+test.before(async () => { srv = await serve(); base = srv.base; b = await browser(); });
+test.after(async () => { await b.close(); srv.server.close(); });
+const text = (page, sel) => page.locator(sel).first().innerText().then((t) => t.trim());
+
+test('trip cost calculator', async (t) => {
+  const page = await openPage(b, base);
+  await t.test('mid-range, 2 people, 4 nights, flights, visa, USS + Gardens at ₹70', async () => {
+    // flights 2×23,000 + visa 2×3,000 + hotel 220×4×70 + food 50×5×2×70 + transport 15×5×2×70
+    // + tickets (88+50)×2×70 + extras 2×8,000 = ₹1,94,420, shown rounded to ₹1,94,400
+    await page.goto(base + '/singapore-trip-cost-calculator.html?n=4&p=2&s=mid&f=early&fl=1&v=1&a=uss.gardens&r=70');
+    assert.equal(await text(page, '#total'), '₹1,94,400');
+    assert.equal(await text(page, '#perPerson'), '₹97,200 per person');
+  });
+  await t.test('budget, 1 person, 3 nights, no flights or visa, at ₹60', async () => {
+    // hostel 45×3×60 + food 30×4×60 + transport 10×4×60 + extras 4,000 = ₹21,700
+    await page.goto(base + '/singapore-trip-cost-calculator.html?n=3&p=1&s=budget&f=peak&fl=0&v=0&a=&r=60');
+    assert.equal(await text(page, '#total'), '₹21,700');
+  });
+  assert.deepEqual(page.errors, []);
+});
+
+test('salary and Employment Pass calculator', async (t) => {
+  const page = await openPage(b, base);
+  const fill = async ({ salary, age, when = 'now', sec = 'gen', bonus = '0' }) => {
+    await page.goto(base + '/singapore-salary-calculator.html');
+    await page.selectOption('#bonus', bonus);
+    await page.selectOption('#when', when);
+    await page.check(`input[name="sec"][value="${sec}"]`);
+    await page.fill('#age', String(age));
+    await page.fill('#salary', String(salary));
+    await page.locator('#salary').dispatchEvent('change');
+  };
+  await t.test('S$6,000 at 30, current rules: below the EP minimum, take-home S$5,768', async () => {
+    // EP minimum at 30: 5,600 + (10,700 − 5,600) × 7/22 ≈ 7,220. Tax on 72,000 = 2,790, so (72,000 − 2,790)/12 = 5,767.5
+    await fill({ salary: 6000, age: 30 });
+    assert.equal(await text(page, '#epMin'), '≈ S$7,220 minimum');
+    assert.equal(await text(page, '#epBadge'), 'Below EP minimum');
+    assert.equal(await text(page, '#takeHome'), 'S$5,768');
+    assert.equal(await text(page, '#dpBadge'), 'Eligible');
+    assert.equal(await text(page, '#ltvpBadge'), 'Needs S$12,000');
+  });
+  await t.test('S$12,000 at 50: meets the EP minimum, family passes eligible', async () => {
+    await fill({ salary: 12000, age: 50 });
+    assert.equal(await text(page, '#epMin'), 'S$10,700 minimum');
+    assert.equal(await text(page, '#epBadge'), 'Meets EP minimum');
+    assert.equal(await text(page, '#ltvpBadge'), 'Eligible');
+  });
+  await t.test('S$5,800 at 23: meets the current minimum (S$5,600) but not the 2027 one (S$6,000)', async () => {
+    await fill({ salary: 5800, age: 23, when: 'now' });
+    assert.equal(await text(page, '#epMin'), 'S$5,600 minimum');
+    assert.equal(await text(page, '#epBadge'), 'Meets EP minimum');
+    await fill({ salary: 5800, age: 23, when: 'y2027' });
+    assert.equal(await text(page, '#epMin'), 'S$6,000 minimum');
+    assert.equal(await text(page, '#epBadge'), 'Below EP minimum');
+  });
+  await t.test('S$10,000 take-home after tax is S$9,338', async () => {
+    // Tax on 120,000 = 200 + 350 + 2,800 + 4,600 = 7,950, so (120,000 − 7,950)/12 = 9,337.5
+    await fill({ salary: 10000, age: 30 });
+    assert.equal(await text(page, '#takeHome'), 'S$9,338');
+  });
+  assert.deepEqual(page.errors, []);
+});
+
+test('COMPASS score calculator', async (t) => {
+  const page = await openPage(b, base);
+  const go = (q) => page.goto(base + '/compass-score-calculator.html?' + q);
+  await t.test('20 + 10 + 10 + 0 = 40 points passes', async () => {
+    await go('ex=0&sm=0&c1=20&c2=10&c3=10&c4=0&c5=0&c6=0');
+    assert.equal(await text(page, '#verdict'), 'Passes: 40 points');
+  });
+  await t.test('10 + 10 + 10 + 0 = 30 points is 10 short', async () => {
+    await go('ex=0&sm=0&c1=10&c2=10&c3=10&c4=0&c5=0&c6=0');
+    assert.equal(await text(page, '#verdict'), '30 points: 10 short');
+  });
+  await t.test('small employer: C3 and C4 count as 10 each', async () => {
+    await go('ex=0&sm=1&c1=20&c2=0&c3=0&c4=0&c5=0&c6=0');
+    assert.equal(await text(page, '#verdict'), 'Passes: 40 points');
+  });
+  await t.test('exempt', async () => {
+    await go('ex=1&sm=0&c1=0&c2=0&c3=0&c4=0&c5=0&c6=0');
+    assert.equal(await text(page, '#verdict'), 'Exempt from COMPASS');
+  });
+  assert.deepEqual(page.errors, []);
+});
+
+test('SGD to INR transfer calculator', async () => {
+  // S$1,000: Bank at ₹70 with a S$5 fee gives 995 × 70 = ₹69,650; App at ₹71, no fee, gives ₹71,000
+  const page = await openPage(b, base);
+  await page.goto(base + '/sgd-to-inr-transfer-calculator.html');
+  await page.fill('#amt', '1000');
+  await page.fill('#q1n', 'Bank'); await page.fill('#q1r', '70'); await page.fill('#q1f', '5');
+  await page.fill('#q2n', 'App'); await page.fill('#q2r', '71'); await page.fill('#q2f', '0');
+  await page.locator('#q2f').dispatchEvent('change');
+  assert.equal(await text(page, '#verdict'), 'App: ₹71,000');
+  assert.equal(await text(page, '#sub'), 'Gives you ₹1,350 more than Bank.');
+  assert.deepEqual(page.errors, []);
+});
+
+test('trip budget calculator on a destination guide (Japan)', async () => {
+  // Japan: ₹8,000 to ₹12,500 per person per day; default 5 days × 2 people
+  const page = await openPage(b, base);
+  await page.goto(base + '/destinations/japan.html');
+  assert.equal(await text(page, '.tbc [data-total]'), '₹80,000 – ₹1.25 lakh');
+  assert.deepEqual(page.errors, []);
+});

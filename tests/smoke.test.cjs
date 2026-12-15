@@ -1,0 +1,83 @@
+// Smoke tests in a real browser: key pages at phone and desktop width load with no JavaScript
+// errors and no sideways scrolling, and the main interactive parts work.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { serve, browser, openPage, SITE } = require('./helpers.cjs');
+
+const videoPage = '/videos/' + fs.readdirSync(path.join(SITE, 'videos')).find((f) => /^[\w-]{11}\.html$/.test(f));
+const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html', videoPage, '/tools.html', '/blog.html',
+  '/blog/send-money-from-singapore-to-india.html', '/blog/bintan-trip-from-singapore.html', '/destinations/',
+  '/destinations/japan.html', '/singapore-news.html', '/about.html', '/work-with-us.html', '/links.html',
+  '/singapore-trip-cost-calculator.html', '/singapore-salary-calculator.html', '/compass-score-calculator.html',
+  '/sgd-to-inr-transfer-calculator.html', '/404.html'];
+
+let srv, b, base;
+test.before(async () => { srv = await serve(); base = srv.base; b = await browser(); });
+test.after(async () => { await b.close(); srv.server.close(); });
+
+for (const width of [390, 1280]) {
+  test(`key pages at ${width}px`, async (t) => {
+    const page = await openPage(b, base, width);
+    for (const p of PAGES) {
+      await t.test(p, async () => {
+        page.errors.length = 0;
+        const res = await page.goto(base + p, { waitUntil: 'load' });
+        assert.equal(res.status(), 200, 'page loads');
+        await page.waitForTimeout(150);
+        assert.deepEqual(page.errors, [], 'no JavaScript errors');
+        const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+        assert.ok(sw <= width, `no sideways scrolling (page is ${sw}px wide)`);
+        assert.ok(await page.locator('h1').count() >= 1, 'has a main heading');
+        assert.ok((await page.title()).length > 5, 'has a title');
+      });
+    }
+  });
+}
+
+test('interactive parts', async (t) => {
+  await t.test('homepage headline shows one line, not hidden helper text', async () => {
+    const page = await openPage(b, base);
+    await page.goto(base + '/');
+    const h1 = (await page.locator('h1').first().innerText()).replace(/\s+/g, ' ').trim();
+    assert.match(h1, /without the guesswork/i);
+    assert.ok(h1.length < 90, `headline is short (${h1.length} characters): "${h1}"`);
+  });
+  await t.test('phone menu opens and stays on screen', async () => {
+    const page = await openPage(b, base, 390);
+    await page.goto(base + '/');
+    await page.click('#menuBtn');
+    await page.waitForTimeout(400);
+    assert.ok(await page.locator('#siteNav').evaluate((n) => n.classList.contains('open')), 'menu is open');
+    const box = await page.locator('#siteNav').boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 391, 'menu fits the screen');
+  });
+  await t.test('videos filter narrows the list', async () => {
+    const page = await openPage(b, base);
+    await page.goto(base + '/videos.html');
+    const visible = () => page.locator('[data-vlib] .vcard2:visible').count();
+    const before = await visible();
+    await page.locator('[data-vfilters] button').filter({ hasText: /shorts/i }).first().click();
+    await page.waitForTimeout(300);
+    const after = await visible();
+    assert.ok(before > 0 && after > 0 && after < before, `filter changes the list (${before} → ${after})`);
+  });
+  await t.test('tools filter narrows the list', async () => {
+    const page = await openPage(b, base);
+    await page.goto(base + '/tools.html');
+    const visible = () => page.locator('a.tool:visible').count();
+    const before = await visible();
+    await page.locator('[data-tfilter] button').nth(1).click();
+    await page.waitForTimeout(300);
+    const after = await visible();
+    assert.ok(before > 0 && after > 0 && after < before, `filter changes the list (${before} → ${after})`);
+  });
+  await t.test('search opens', async () => {
+    const page = await openPage(b, base);
+    await page.goto(base + '/');
+    await page.click('#searchBtn');
+    await page.waitForTimeout(400);
+    assert.ok(await page.locator('input[type="search"]:visible').count() >= 1, 'a search box is visible');
+  });
+});
