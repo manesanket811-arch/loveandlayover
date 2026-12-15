@@ -1,0 +1,28 @@
+name: Weekly Lighthouse check
+
+on:
+  schedule:
+    # Mondays at 9:37 AM Singapore time (01:37 UTC). Not on the hour: GitHub drops many top-of-hour schedules.
+    - cron: '37 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      # Opens (or updates) one issue if a key page drops below 90 for performance or accessibility
+      - name: Run Lighthouse on the key pages
+        run: node scripts/lighthouse-check.cjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHROME_PATH: /usr/bin/google-chrome

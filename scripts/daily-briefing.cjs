@@ -20,6 +20,8 @@ const FEEDS = [
   ['The Business Times', 'https://www.businesstimes.com.sg/rss/singapore'],
 ];
 const BAD = /\bcourt|jail|sentenc|charged|accused|murder|molest|remanded|trial|convicted|obituary|dies\b|died\b|stabb|assault|drug|sexual|voyeur/i;
+// Politics, diplomacy and celebrity stories rarely change anything practical for our readers
+const OFFTOPIC = /\bG20\b|summit|bilateral|state visit|diplomat|foreign minister|prime minister .*(meets|visit|talks)|\bPM \w+ (meets|seeks|visits|says)|election|opposition|parliament(ary)? debate|celebrity|k-pop|kardashian|skims/i;
 
 const sgDate = () => new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
 const decode = (s = '') => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
@@ -53,11 +55,11 @@ async function articleText(url) {
 const SYSTEM = `You write the daily "Singapore briefing" for Love and Layovers, a site for Indians living in, moving to or visiting Singapore.
 Use ONLY facts stated in the article text you are given. Never invent numbers, dates, names or quotes. Never copy sentences; write in your own words.
 Plain, friendly British English. No em dashes (—) and no en dashes. Each summary is 2 or 3 sentences, and where relevant one practical line for Indian readers.
-You MUST return between 3 and 5 items, choosing the most useful stories for Indian readers. Skip crime, court cases, celebrity gossip and politics unless they change something practical.
+You MUST return between 3 and 5 items, choosing the most useful stories for Indian readers. Skip crime, court cases, celebrity and brand launches, diplomacy, summits and politics. Only include a story if it changes something practical for someone living in, moving to or visiting Singapore (costs, jobs, visas, transport, rules, safety, events, travel). For each item add a field "why" with one short reason it matters to Indian readers in Singapore.
 Topics must be one of: ${TOPICS.map(t => `"${t}"`).join(', ')}.
 Headline: our own words, at most 90 characters.
 Reply with JSON only, no other text, in this shape:
-{"items":[{"topic":"...","headline":"...","summary":"...","source":"outlet name","url":"exact article url from the list"}]}`;
+{"items":[{"topic":"...","headline":"...","summary":"...","source":"outlet name","url":"exact article url from the list","why":"..."}]}`;
 
 async function writeItems(articles) {
   const body = {
@@ -89,7 +91,7 @@ function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSy
   // 1. Leads: last ~30 hours, newest first, no duplicates, skip court and crime stories
   const cutoff = Date.now() - 30 * 36e5;
   const leads = (await Promise.all(FEEDS.map(feed))).flat()
-    .filter(s => s.title && s.link && s.date > cutoff && !BAD.test(s.title) && !haveUrls.has(s.link))
+    .filter(s => s.title && s.link && s.date > cutoff && !BAD.test(s.title) && !OFFTOPIC.test(s.title) && !haveUrls.has(s.link))
     .sort((a, b) => b.date - a.date).slice(0, 10);
   console.log(`leads: ${leads.length}`);
 
@@ -114,6 +116,8 @@ function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSy
       : !it.headline || it.headline.length > 90 ? 'headline too long'
       : !it.summary || /[—–]/.test(it.summary + it.headline) ? 'dash in text'
       : haveUrls.has(it.url) ? 'already published'
+      : !it.why || it.why.trim().length < 10 ? 'no practical reason given'
+      : OFFTOPIC.test(it.headline) ? 'off-topic (politics, diplomacy or celebrity)'
       : null;
     if (why) { console.log(`dropped (${why}): ${it.headline}`); continue; }
     const out = { topic: it.topic, headline: it.headline.trim(), summary: it.summary.trim(), source: it.source || readUrls.get(it.url).source, url: it.url };
