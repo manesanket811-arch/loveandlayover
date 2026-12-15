@@ -96,8 +96,8 @@ function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color,
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/images/destinations/${img}.webp" media="(min-width: 761px)">
-<link rel="preload" as="image" href="/images/destinations/m/${img}.webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="/images/destinations/${img}.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/destinations/m/${img}.webp" media="(max-width: 760px)" fetchpriority="high">
 ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
