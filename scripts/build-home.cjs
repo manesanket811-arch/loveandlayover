@@ -20,6 +20,36 @@ const { esc, card, row, sgNow, tools, news, videos, blog } = H;
 const old = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
 const keep = (name) => { const m = old.match(new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)); return m ? m[0] : `<!-- ${name}:start --><!-- ${name}:end -->`; };
 
+// Departure board (issue #54): every destination guide as a flight, in-season ones first.
+// Facts come from the guides (best time, ₹ per day, visa for Indians); JS flips the rows.
+const { loadGuides, fmt } = require('./guide-data.cjs');
+const VSHORT = { free: ['Visa-free', 'v-free'], arrival: ['On arrival', 'v-arr'], evisa: ['E-visa', 'v-e'], visa: ['Visa needed', 'v-need'] };
+const month = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore', month: 'numeric' });
+const FLIGHTS = loadGuides().filter((d) => d.slug !== 'india').map((d) => ({
+  s: d.slug, n: d.name, f: d.flag,
+  b: String(d.best || '').replace(/\s*\(.*?\)/g, '').replace(/-/g, '–').trim(),
+  c: d.inr ? `${fmt(d.inr.lo)}–${fmt(d.inr.hi).slice(1)}` : '',
+  v: d.visaType, now: (d.months || []).includes(month),
+})).sort((a, b) => (b.now - a.now) || a.n.localeCompare(b.n));
+const TILES = 11;
+const tiles = (name) => name.toUpperCase().padEnd(TILES).slice(0, TILES).split('').map((c) => `<i>${c === ' ' ? '&nbsp;' : esc(c)}</i>`).join('');
+const boardRow = (d) => `<li><a class="db-row" href="/destinations/${d.s}.html"><span class="db-dest"><img src="${d.f}" alt="" width="24" height="18"><span class="db-tiles" aria-hidden="true">${tiles(d.n)}</span><span class="db-sr">${esc(d.n)}</span></span><span class="db-best">${esc(d.b)}</span><span class="db-cost">${esc(d.c)}</span><span class="db-visa ${VSHORT[d.v][1]}">${VSHORT[d.v][0]}</span></a></li>`;
+const inSeason = FLIGHTS.filter((d) => d.now).length;
+const board = `<div class="dboard" data-board='${JSON.stringify(FLIGHTS).replace(/'/g, '&#39;')}'>
+      <div class="db-head"><b><span aria-hidden="true">✈</span> Departures</b><span class="db-sub">${inSeason} destinations in season this month</span><span class="db-clock" data-clock>Singapore</span></div>
+      <div class="db-cols" aria-hidden="true"><span>Destination</span><span>Best time</span><span>₹ per person / day</span><span>Visa for Indians</span></div>
+      <ol class="db-rows">${FLIGHTS.slice(0, 6).map(boardRow).join('')}</ol>
+      <a class="db-all" href="/destinations/">All ${FLIGHTS.length + 1} destination guides →</a>
+    </div>`;
+const boardJs = `<script>(function(){var b=document.querySelector('[data-board]');if(!b)return;var F=JSON.parse(b.getAttribute('data-board')),rows=b.querySelectorAll('.db-row'),N=${TILES};
+var V={free:['Visa-free','v-free'],arrival:['On arrival','v-arr'],evisa:['E-visa','v-e'],visa:['Visa needed','v-need']};
+var clk=b.querySelector('[data-clock]');function tick(){try{clk.textContent='SGT '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'});}catch(e){}}tick();setInterval(tick,20000);
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,shown=[].map.call(rows,function(r){return r.getAttribute('href');}),next=rows.length,r=0,vis=true;
+document.addEventListener('visibilitychange',function(){vis=!document.hidden;});
+function swap(row,d){var t=row.querySelectorAll('.db-tiles i'),w=d.n.toUpperCase();while(w.length<N)w+=' ';
+[].forEach.call(t,function(el,i){var c=w.charAt(i)===' '?'\\u00a0':w.charAt(i);if(el.textContent===c)return;setTimeout(function(){if(still){el.textContent=c;return;}el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');setTimeout(function(){el.textContent=c;},140);},i*45);});
+setTimeout(function(){row.href='/destinations/'+d.s+'.html';row.querySelector('img').src=d.f;row.querySelector('.db-sr').textContent=d.n;row.querySelector('.db-best').textContent=d.b;row.querySelector('.db-cost').textContent=d.c;var v=row.querySelector('.db-visa');v.className='db-visa '+V[d.v][1];v.textContent=V[d.v][0];},still?0:260);}
+setInterval(function(){if(!vis)return;var tries=0;while(shown.indexOf('/destinations/'+F[next%F.length].s+'.html')>-1&&tries++<F.length)next++;var d=F[next++%F.length],row=rows[r];shown[r]='/destinations/'+d.s+'.html';swap(row,d);r=(r+1)%rows.length;},still?6000:2600);})();</script>`;
 const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 const SLIDES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/assets/self/slides/couple-${i}.webp`);
@@ -44,7 +74,8 @@ const body = `
       <form class="search" action="/blog.html" role="search" data-home-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Try: EP salary, rent, send money, trip cost…" aria-label="Search the site" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>
       <div class="hero-pop"><span>Popular:</span><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
     </div>
-    <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" loading="lazy"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption></figure></div>
+    <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" loading="lazy"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
+    ${board}
     <div class="journeys">
       <a class="jc" href="/move.html" style="--img:url('/images/destinations/thumbs/singapore-hdb-hero.webp');--c:#7a3a12"><span class="go">→</span><span class="tag">I'm moving</span><h2>Move</h2><p>Jobs, Employment Pass, salary, renting and your first month.</p><ul><li>COMPASS calculator</li><li>Is my salary enough?</li><li>First 30 days checklist</li></ul></a>
       <a class="jc" href="/live.html" style="--img:url('/images/destinations/thumbs/little-india-hero.webp');--c:#0c524b"><span class="go">→</span><span class="tag">I live here</span><h2>Live</h2><p>Money, family, festivals and everything that changes in 2027.</p><ul><li>Send money to India</li><li>Indian groceries &amp; schools</li><li>Daily Singapore news</li></ul></a>
@@ -138,7 +169,7 @@ const html = `<!DOCTYPE html>
 ${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
 <link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=5">
-<link rel="stylesheet" href="/css/hub.css?v=9">
+<link rel="stylesheet" href="/css/hub.css?v=10">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -149,6 +180,7 @@ ${body}
 </main>
 ${footer()}
 ${SCRIPT.replace(/(site\.js\?v=\d+")>/, "$1 defer>")}
+${boardJs}
 </body>
 </html>
 `;

@@ -102,7 +102,7 @@ const html = `<!DOCTYPE html>
 ${head}<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" as="image" href="${thumb(latest)}">
 <link rel="stylesheet" href="/css/core.css?v=5">
-<link rel="stylesheet" href="/css/hub.css?v=9">
+<link rel="stylesheet" href="/css/hub.css?v=10">
 ${chrome.HEAD_LINKS}
 ${head.includes(chrome.GA_ID) ? '' : chrome.GA}
 </head>
