@@ -8,7 +8,7 @@
 // Usage: node scripts/build-news.cjs   (after build-posts)
 const fs = require('fs');
 const path = require('path');
-const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn, WA_CHANNEL } = require('./site-chrome.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn, WA_CHANNEL, newsletterBox } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
@@ -91,7 +91,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
 ${ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Singapore News', url: `${SITE}/singapore-news.html`, description: desc,
   mainEntity: { '@type': 'ItemList', itemListElement: news.map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + n.url, name: n.h1 })) } })}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=2">
+<link rel="stylesheet" href="/css/core.css?v=3">
 <link rel="stylesheet" href="/css/content.css?v=1">
 <style>
   .nh { padding: 44px 0 20px; position: relative; overflow: hidden; }
@@ -202,6 +202,7 @@ ${rest.map(item).join('\n')}
       <div><h2>Get updates on WhatsApp</h2><p>We post Singapore news, visa changes and new guides on our WhatsApp Channel as they happen.</p></div>
       ${waChannelBtn('Join our WhatsApp Channel') || ''}
     </div>
+    ${newsletterBox()}
   </div>
 </section>
 </main>

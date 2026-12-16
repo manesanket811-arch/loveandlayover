@@ -101,7 +101,7 @@ function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color,
 ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=2">
+<link rel="stylesheet" href="/css/core.css?v=3">
 <link rel="stylesheet" href="/css/hub.css?v=8">
 ${HEAD_LINKS}
 </head>

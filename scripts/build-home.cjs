@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
-const { header, footer, HEAD_LINKS, SCRIPT } = require('./site-chrome.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, newsletterBox } = require('./site-chrome.cjs');
 const H = require('./build-hubs.cjs');
 
 const INDEX = path.join(ROOT, 'index.html');
@@ -122,6 +122,8 @@ ${keep('klook')}
   </div>
 </section>
 
+<section class="sec" style="padding-bottom:0"><div class="wrap">${newsletterBox()}</div></section>
+
 <section class="sec follow">
   <div class="wrap">
     <h2>Follow our life in Singapore</h2>
@@ -135,7 +137,7 @@ const html = `<!DOCTYPE html>
 <head>
 ${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
 <link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=2">
+<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=3">
 <link rel="stylesheet" href="/css/hub.css?v=8">
 ${HEAD_LINKS}
 </head>

@@ -1,5 +1,6 @@
 {
-  "_readme": "Referral/affiliate links other than Klook. Any link on the site with data-partner=\"<key>\" gets its href set from here by scripts/apply-affiliates.cjs. When the Wise affiliate (Partnerize) link arrives, replace the wise url and re-run the script. \"whatsappChannel\": the WhatsApp Channel link (https://whatsapp.com/channel/...). While empty, no channel buttons appear; after setting it, rebuild pages (apply-site-chrome, build-guides, build-posts, build-video-pages, apply-affiliates).",
+  "_readme": "Referral/affiliate links other than Klook. Any link on the site with data-partner=\"<key>\" gets its href set from here by scripts/apply-affiliates.cjs. When the Wise affiliate (Partnerize) link arrives, replace the wise url and re-run the script. \"whatsappChannel\": the WhatsApp Channel link (https://whatsapp.com/channel/...). While empty, no channel buttons appear; after setting it, rebuild pages (apply-site-chrome, build-guides, build-posts, build-video-pages, apply-affiliates). \"newsletter\": the Beehiiv subscribe page used by the sign-up boxes (newsletterBox() in site-chrome.cjs).",
   "wise": "https://wise.com/invite/drhc/sanketgangadharm",
-  "whatsappChannel": "https://whatsapp.com/channel/0029VbE9NJG6buMD4hFaTo0E"
+  "whatsappChannel": "https://whatsapp.com/channel/0029VbE9NJG6buMD4hFaTo0E",
+  "newsletter": "https://sankets-newsletter-36e4f3.beehiiv.com/subscribe"
 }

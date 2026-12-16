@@ -4,7 +4,7 @@
 // Usage: node scripts/build-guides.cjs [slug…]   (default: every data file)
 const fs = require('fs');
 const path = require('path');
-const { header, footer, HEAD_LINKS, SCRIPT, FONTS, waChannelBtn } = require('./site-chrome.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, FONTS, waChannelBtn, newsletterBox } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 const { DATA: KLOOK, klookBox } = require('./affiliates.cjs');
 const { rupees, rupeeRange, CITY } = require('./guide-data.cjs');
@@ -160,6 +160,7 @@ function build(g) {
     <a href="/ask-us.html">Ask us a question</a>
   </nav>
 </aside>`);
+  body.push(newsletterBox());
   body.push(`<div class="post-follow">
   <h2>Never miss a trip</h2>
   <p>New travel films every week on YouTube, plus stories, Reels and food finds on Instagram.</p>
@@ -233,7 +234,7 @@ ${schema}
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-<link rel="stylesheet" href="/css/core.css?v=2">
+<link rel="stylesheet" href="/css/core.css?v=3">
 <link rel="stylesheet" href="/css/content.css?v=1">
 ${HEAD_LINKS}
 </head>

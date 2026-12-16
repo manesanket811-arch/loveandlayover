@@ -10,7 +10,7 @@
 // faq ([question, answer] pairs, optional).
 const fs = require('fs');
 const path = require('path');
-const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn } = require('./site-chrome.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn, newsletterBox } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
@@ -145,7 +145,7 @@ ${FONTS}
 ${ld(posting)}
 ${faqLd}${videoLd}${ld(crumbs)}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=2">
+<link rel="stylesheet" href="/css/core.css?v=3">
 <link rel="stylesheet" href="/css/content.css?v=1">
 <style>
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -186,6 +186,7 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details
 ` : ''}
 ${hasVid ? '' : `<aside class="ll-video" data-keywords="${esc(p.videoKeywords || '')}" aria-label="Related video"></aside>`}
 
+${p.lang === 'hi' ? '' : newsletterBox()}
 <div class="post-follow">
   <h2>${T.follow}</h2>
   <p>${T.followText}</p>

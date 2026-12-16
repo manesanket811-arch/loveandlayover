@@ -40,3 +40,10 @@ test('every Klook link carries our affiliate id', () => {
   assert.ok(all.length > 50, `Klook links found (${all.length})`);
   assert.deepEqual(all.filter(([, h]) => !/[?&]aid=135467\b/.test(h)).map(([u, h]) => u + ' → ' + h), []);
 });
+
+test('newsletter sign-up uses our Beehiiv page and appears where expected', async (t) => {
+  const links = pages.flatMap((p) => [...p.html.matchAll(/<a\b[^>]*data-newsletter[^>]*>/g)].map((m) => [p.url, href(m[0])]));
+  assert.deepEqual(links.filter(([, h]) => h !== PARTNERS.newsletter).map(([u, h]) => u + ' → ' + h), [], 'every sign-up link goes to our Beehiiv page');
+  for (const u of ['/index.html', '/singapore-news.html', '/links.html', '/destinations/japan.html', '/blog/send-money-from-singapore-to-india.html'])
+    await t.test(u, () => assert.ok(links.some(([p]) => p === u), 'has a sign-up link'));
+});
