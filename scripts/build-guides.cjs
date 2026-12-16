@@ -138,6 +138,33 @@ function factCards(html) {
   });
 }
 
+// ---------- New sections (issue #62), from data/guide-extras.json ----------
+const EXTRAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'guide-extras.json'), 'utf8')).guides; } catch (e) { return {}; } })();
+function gettingThere(g, x) {
+  if (!x || !x.fly) return '';
+  const card = (from, t) => t ? `<div class="route"><span class="rt-from">${from}</span><span class="rt-line" aria-hidden="true">${icon('layover', 18)}</span><span class="rt-to">${esc(g.country)}</span><p>${t}</p></div>` : '';
+  return `<div class="routes">${card('Singapore', x.fly.sg)}${card('India', x.fly.in)}</div>${x.fly.note ? `<p>${x.fly.note}</p>` : ''}`;
+}
+function whereToStay(x) {
+  if (!x || !x.stay || !x.stay.length) return '';
+  return `<div class="stays">${x.stay.map(([area, why, who]) => `<div class="stay"><span class="fc-ic">${icon('bed', 20)}</span><div><h3>${area}</h3><p>${why}</p>${who ? `<small>${who}</small>` : ''}</div></div>`).join('')}</div>`;
+}
+function vegBox(x) {
+  return x && x.veg ? `<div class="vegbox"><span class="fc-ic">${icon('leaf', 22)}</span><div><b>Vegetarian and Indian food</b><p>${x.veg}</p></div></div>` : '';
+}
+// Where a mid-range day's budget goes (approximate split of the daily budget in the badge)
+function costSplit(g, x) {
+  if (!x || !x.split) return '';
+  const parts = [['stay', 'Stay', 'bed'], ['food', 'Food', 'food'], ['transport', 'Getting around', 'bus'], ['sights', 'Sights & extras', 'visa']];
+  const tot = parts.reduce((s, [k]) => s + (x.split[k] || 0), 0); if (!tot) return '';
+  const rr = rupeeRange(g.badges.budget || '');
+  const mid = rr ? (rr.lo + rr.hi) / 2 : 0;
+  return `<figure class="csplit"><figcaption><b>Where a day's budget goes</b><span>Mid-range, per person${mid ? `, about ₹${Math.round(mid / 100) * 100 >= 1000 ? (Math.round(mid / 100) * 100).toLocaleString('en-IN') : mid} a day` : ''}</span></figcaption>
+  <div class="cs-bar" aria-hidden="true">${parts.map(([k], i) => x.split[k] ? `<i class="cs-${i}" style="flex:${x.split[k]}"></i>` : '').join('')}</div>
+  <ul>${parts.map(([k, label, ic], i) => x.split[k] ? `<li class="cs-${i}"><span class="fc-ic">${icon(ic, 18)}</span><b>${label}</b><span>${Math.round(100 * x.split[k] / tot)}%${mid ? ` · ≈ ₹${(Math.round(mid * x.split[k] / tot / 100) * 100).toLocaleString('en-IN')}` : ''}</span></li>` : '').join('')}</ul>
+</figure>`;
+}
+
 // Which plan a day first appears in, for guides with several trip lengths (e.g. [3, 5, 7])
 const planOf = (plans, i) => (plans || []).find(n => i < n);
 
@@ -195,6 +222,9 @@ function build(g) {
 </div>`);
   }
 
+  const X = EXTRAS[g.slug];
+  body.push(costSplit(g, X));
+
   for (const s of g.sections) {
     if (s.id === 'itineraries') {
       // Our videos sit just before the itinerary
@@ -221,7 +251,13 @@ function build(g) {
       // Klook tickets & tours, right after the plan (only for guides listed in data/klook.json)
       const book = klookBox(KLOOK.guides[g.slug], { heading: `${g.country} tickets & tours we\u2019d book` });
       if (book) { toc.push(['book', 'Tickets & tours']); body.push(book); }
+      const stays = whereToStay(X);
+      if (stays) { toc.push(['where-to-stay', 'Where to stay']); body.push(`<h2 id="where-to-stay">Where to Stay in ${esc(g.country)}</h2>\n${stays}`); }
       continue;
+    }
+    if (s.id === 'getting-around') {
+      const there = gettingThere(g, X);
+      if (there) { toc.push(['getting-there', 'Getting there']); body.push(`<h2 id="getting-there">Getting to ${esc(g.country)}</h2>\n${there}`); }
     }
     if (s.id === 'getting-around' && !g.sections.some((x) => x.id === 'best-time') && CLIMATE[g.slug]) {
       toc.push(['best-time', 'Best time to visit']);
@@ -232,6 +268,7 @@ function build(g) {
     if (['essentials', 'getting-around', 'best-time'].includes(s.id)) html = factCards(html);
     if (s.id === 'best-time') html = monthStrip(g) + '\n' + html;
     if (s.id === 'food') html = html.replace(/<ul>([\s\S]*?)<\/ul>/, (m, li) => `<ul class="dishes">${li.replace(/<\/strong>\s*[—–-]\s*/g, '</strong>')}</ul>`);
+    if (s.id === 'food') html = vegBox(X) + html;
     if (s.id === 'food' && g.foodImage) {
       html = `<figure class="guide-figure"><img src="${g.foodImage.src}" alt="${esc(g.foodImage.alt)}" width="1000" height="625" loading="lazy">${g.foodImage.caption ? `<figcaption>${esc(g.foodImage.caption)}</figcaption>` : ''}</figure>\n` + html;
     }
@@ -327,7 +364,7 @@ ${schema}
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=10">
+<link rel="stylesheet" href="/css/content.css?v=11">
 ${HEAD_LINKS}
 </head>
 <body>

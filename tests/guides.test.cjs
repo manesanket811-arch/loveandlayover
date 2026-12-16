@@ -31,3 +31,20 @@ test('every guide has the month strip, quick facts and fact cards', () => {
     assert.ok(!/<\/strong>\s*—/.test(dishes), `${s}: stray dash in dishes`);
   }
 });
+
+test('every guide has the new sections: getting there, where to stay, veg food and a budget split', () => {
+  const extras = require('../data/guide-extras.json').guides;
+  for (const s of slugs) {
+    const x = extras[s];
+    assert.ok(x, `${s}: add it to data/guide-extras.json`);
+    assert.ok(x.fly && (x.fly.sg || x.fly.in), `${s}: fly`);
+    assert.ok(Array.isArray(x.stay) && x.stay.length >= 2 && x.stay.every((r) => r.length >= 2 && r[0] && r[1]), `${s}: stay`);
+    assert.ok(x.veg && x.veg.length > 40, `${s}: veg`);
+    const tot = ['stay', 'food', 'transport', 'sights'].reduce((t, k) => t + (x.split[k] || 0), 0);
+    assert.equal(tot, 100, `${s}: split adds to ${tot}`);
+    const html = fs.readFileSync(path.join(SITE, `${s}.html`), 'utf8');
+    for (const id of ['getting-there', 'where-to-stay']) assert.match(html, new RegExp(`id="${id}"`), `${s}: ${id}`);
+    assert.match(html, /class="vegbox"/, `${s}: veg box`);
+    assert.match(html, /class="csplit"/, `${s}: budget split`);
+  }
+});
