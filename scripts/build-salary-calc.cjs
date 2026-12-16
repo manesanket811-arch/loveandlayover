@@ -346,5 +346,8 @@ ${SCRIPT}
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(ROOT, 'singapore-salary-calculator.html'), page);
-console.log('singapore-salary-calculator.html built');
+module.exports = { RULES };
+if (require.main === module) {
+  fs.writeFileSync(path.join(ROOT, 'singapore-salary-calculator.html'), page);
+  console.log('singapore-salary-calculator.html built');
+}

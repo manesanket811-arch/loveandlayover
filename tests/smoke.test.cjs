@@ -10,7 +10,7 @@ const videoPage = '/videos/' + fs.readdirSync(path.join(SITE, 'videos')).find((f
 const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html', videoPage, '/tools.html', '/blog.html',
   '/blog/send-money-from-singapore-to-india.html', '/blog/bintan-trip-from-singapore.html', '/destinations/',
   '/destinations/japan.html', '/singapore-news.html', '/about.html', '/work-with-us.html', '/links.html',
-  '/singapore-trip-cost-calculator.html', '/singapore-salary-calculator.html', '/compass-score-calculator.html',
+  '/singapore-trip-cost-calculator.html', '/singapore-salary-calculator.html', '/singapore-move-planner.html', '/compass-score-calculator.html',
   '/sgd-to-inr-transfer-calculator.html', '/404.html'];
 
 let srv, b, base;

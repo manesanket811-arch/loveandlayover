@@ -35,7 +35,7 @@ const JOURNEYS = [
       ['Moving to Singapore from India', '/blog/moving-to-singapore-from-india.html'], ['Getting a job', '/blog/how-to-get-a-job-in-singapore.html'],
       ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html'], ['Renting a flat', '/blog/renting-a-flat-in-singapore.html'],
       ['First 30 days', '/blog/first-30-days-in-singapore.html'], ['Dependant\'s Pass', '/blog/dependants-pass-singapore.html']],
-    tool: ['🎯', 'COMPASS score calculator', 'Will your Employment Pass pass? Estimate your points.', '/compass-score-calculator.html'] },
+    tool: ['🧳', 'Move planner', 'Your dated checklist from job offer to month 3.', '/singapore-move-planner.html'] },
   { key: 'live', label: 'Live', href: '/live.html', blurb: 'Money, family, life', links: [
       ['Send money to India', '/blog/send-money-from-singapore-to-india.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html'],
       ['Schools for Indian kids', '/blog/schools-for-indian-kids-in-singapore.html'], ['Healthcare', '/blog/healthcare-in-singapore-for-expats.html'],

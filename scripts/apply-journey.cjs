@@ -15,7 +15,7 @@ for (const s of blog.sections) {
 }
 const HINDI = { 'moving-to-singapore-hindi': 'move', 'singapore-salary-hindi': 'move', 'singapore-trip-cost-hindi': 'travel', 'singapore-visa-hindi': 'travel', 'malaysia-visa-hindi': 'travel' };
 const PAGES = {
-  'move.html': 'move', 'singapore-salary-calculator.html': 'move', 'compass-score-calculator.html': 'move',
+  'move.html': 'move', 'singapore-salary-calculator.html': 'move', 'compass-score-calculator.html': 'move', 'singapore-move-planner.html': 'move',
   'live.html': 'live', 'sgd-to-inr-transfer-calculator.html': 'live', 'singapore-news.html': 'live', 'singapore-this-month.html': 'live',
   'travel.html': 'travel', 'singapore-trip-cost-calculator.html': 'travel', 'changi-layover-planner.html': 'travel', 'visa-checker.html': 'travel', 'trip-finder.html': 'travel',
   'media-kit.html': 'brands', 'work-with-us.html': 'brands', 'indian-creators-singapore.html': 'brands',

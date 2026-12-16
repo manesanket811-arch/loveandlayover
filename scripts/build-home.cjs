@@ -60,7 +60,7 @@ const body = `
 <section class="sec sec-sand" style="margin-top:clamp(40px,6vw,72px)">
   <div class="wrap">
     <div class="sec-h"><div><span class="kicker">Free tools</span><h2>Plan it in 30 seconds</h2></div><a class="more" href="/tools.html">All ${toolCount} tools →</a></div>
-    ${tools(['salary', 'compass', 'transfer', 'trip'])}
+    ${tools(['planner', 'salary', 'transfer', 'trip'])}
   </div>
 </section>
 

@@ -14,6 +14,7 @@ const STEPS = [
   'apply-call-cta',        // 'Book a free call' button in each post's follow box (after build-posts)
   'build-news',            // singapore-news.html + homepage news strip
   'build-salary-calc',     // singapore-salary-calculator.html
+  'build-move-planner',    // singapore-move-planner.html (personal move plan, issue #52)
   'build-month-events',    // singapore-this-month.html + singapore-events/*
   'build-redirects',       // forwarding pages for retired URLs
   'apply-site-chrome',     // shared header/footer on hand-written pages
