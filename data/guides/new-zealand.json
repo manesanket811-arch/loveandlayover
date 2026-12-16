@@ -1,0 +1,203 @@
+{
+  "slug": "new-zealand",
+  "title": "New Zealand Travel Guide 2026: 3, 5 & 7-Day Itineraries",
+  "description": "New Zealand in 3, 5 or 7 days: Auckland, Hobbiton, Rotorua, Queenstown and Milford Sound, with an NZ$ budget in rupees and visitor visa rules for Indians.",
+  "h1": "New Zealand Travel Guide 2026",
+  "country": "New Zealand",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "faq": [],
+  "badges": {
+    "budget": "NZ$220–340/day",
+    "best": "Dec–Apr, Jun–Aug for snow",
+    "visa": "Visitor visa needed",
+    "visaType": "visa"
+  },
+  "videoKeywords": "new zealand,queenstown,auckland,milford sound,hobbiton",
+  "related": [
+    "australia",
+    "fiji",
+    "japan",
+    "switzerland"
+  ],
+  "readNext": [],
+  "filmed": false,
+  "foodImage": {
+    "src": "/images/destinations/new-zealand-food.webp",
+    "alt": "Hokey pokey ice cream",
+    "caption": "Hokey pokey: vanilla ice cream with honeycomb toffee"
+  },
+  "sections": [
+    {
+      "id": "why-visit",
+      "title": "Why Visit New Zealand?",
+      "html": "<p><strong>New Zealand</strong> is the long-haul trip people save up for: fjords, glaciers, volcanic lakes, film-set farmland and some of the world's best adventure sports, all in a country that's easy and safe to drive around. If you loved the scenery in Bollywood songs shot in Switzerland, wait until you see Queenstown.</p><p>With a week, focus on two hubs: the North Island around Auckland and Rotorua for Hobbiton, glowworm caves and Māori culture, then fly south to Queenstown for Milford Sound and the lakes. Seasons are the reverse of India's, so December is summer.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "New Zealand Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Auckland harbour city",
+          "cost": "NZ$180–280/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Land in Auckland and take the SkyBus to the city (about 45 minutes). Walk the Viaduct and Wynyard Quarter."
+            ],
+            [
+              "Afternoon",
+              "<strong>Sky Tower</strong> views, or a ferry to Devonport or Waiheke Island."
+            ],
+            [
+              "Evening",
+              "Dinner on Dominion Road or in the city's Indian restaurants."
+            ]
+          ]
+        },
+        {
+          "title": "Hobbiton & the Waitomo glowworms",
+          "cost": "NZ$250–360/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive or tour to the <strong>Hobbiton Movie Set</strong> (about 2 hours from Auckland; book ahead)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Waitomo Glowworm Caves</strong>: a boat ride under thousands of glowing lights."
+            ],
+            [
+              "Evening",
+              "Continue to Rotorua for the night."
+            ]
+          ]
+        },
+        {
+          "title": "Rotorua's geysers & Māori culture",
+          "cost": "NZ$220–320/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Te Puia</strong> for the Pōhutu geyser and bubbling mud pools."
+            ],
+            [
+              "Afternoon",
+              "The Redwoods treewalk or the Skyline luge."
+            ],
+            [
+              "Evening",
+              "A Māori cultural evening with a hāngī feast (vegetarian on request), or fly out from Auckland on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Fly to Queenstown",
+          "cost": "NZ$200–300/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fly Rotorua or Auckland to <strong>Queenstown</strong> (about 2 hours), with views of the Southern Alps."
+            ],
+            [
+              "Afternoon",
+              "Skyline Gondola up Bob's Peak and a lakefront walk."
+            ],
+            [
+              "Evening",
+              "Sunset over Lake Wakatipu."
+            ]
+          ]
+        },
+        {
+          "title": "Milford Sound",
+          "cost": "NZ$250–380/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Coach tour to <strong>Milford Sound</strong> through Fiordland (a long but stunning day; scenic flights are faster)."
+            ],
+            [
+              "Afternoon",
+              "Cruise past Mitre Peak and waterfalls; seals and dolphins are common."
+            ],
+            [
+              "Evening",
+              "Back in Queenstown, late."
+            ]
+          ]
+        },
+        {
+          "title": "Arrowtown & Wanaka",
+          "cost": "NZ$200–300/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Arrowtown</strong>, an old gold-rush village (golden trees in April)."
+            ],
+            [
+              "Afternoon",
+              "Drive the Crown Range to <strong>Wanaka</strong> and its famous lone lake tree."
+            ],
+            [
+              "Evening",
+              "Back to Queenstown, or stay in Wanaka."
+            ]
+          ]
+        },
+        {
+          "title": "Adventure day & departure",
+          "cost": "NZ$250–400/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The world's first bungy at Kawarau Bridge, a jet-boat ride on the Shotover, or a calm lake cruise."
+            ],
+            [
+              "Afternoon",
+              "Fly to Auckland or Christchurch for your connection."
+            ],
+            [
+              "Evening",
+              "Fly home, usually via Singapore or Australia."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in New Zealand",
+      "html": "<p>New Zealand food is about fresh produce, dairy and great cafés. It's expensive to eat out, so supermarkets (Woolworths, Pak'nSave) help on road trips.</p><ul><li><strong>Pavlova</strong> — meringue with cream and fresh fruit. NZ$8–14 a slice.</li><li><strong>Hokey pokey ice cream</strong> — vanilla with honeycomb toffee. NZ$5–8.</li><li><strong>Hāngī</strong> — Māori feast cooked in an earth oven; vegetables and kūmara (sweet potato) are part of it.</li><li><strong>Kiwi café brunch</strong> — flat whites with avocado toast or eggs. NZ$20–30.</li><li><strong>Fergburger</strong> — Queenstown's famous burger shop, with vegetarian options. NZ$15–25.</li><li><strong>Kiwifruit and fresh fruit</strong> — cheap and excellent in season.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit New Zealand",
+      "html": "<p><strong>Summer (December–February):</strong> long, warm days, perfect for hiking and lakes. The busiest and priciest season.</p><p><strong>Autumn (March–May):</strong> settled weather, golden colours around Queenstown and Arrowtown, fewer crowds.</p><p><strong>Winter (June–August):</strong> snow and skiing around Queenstown and Wanaka; some mountain roads need chains.</p><p><strong>Spring (September–November):</strong> blossoms and lambs, but changeable weather.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around New Zealand",
+      "html": "<p><strong>Car hire or campervan:</strong> the most flexible way to see the country. Driving is on the left, like India; you need your Indian licence plus an International Driving Permit (or an approved translation). Roads are winding, so drive times are longer than maps suggest.</p><p><strong>Domestic flights:</strong> Air New Zealand and Jetstar connect Auckland, Rotorua, Queenstown and Christchurch; flying between the islands saves days.</p><p><strong>Coaches and tours:</strong> InterCity buses link the towns, and day tours cover Hobbiton and Milford Sound.</p><p><strong>Scenic trains:</strong> the TranzAlpine across the Southern Alps is one of the world's great train rides.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Indians need a <strong>New Zealand visitor visa</strong>; India isn't on the visa-waiver list, so the NZeTA doesn't apply. Apply online with Immigration New Zealand. Plan for about NZD 441 in total (a NZD 341 application fee plus the NZD 100 International Visitor Conservation and Tourism Levy), plus the visa centre's fee in India. Processing usually takes a few weeks; check the current time on the Immigration New Zealand website and apply early for December–January. Rules as of December 2026; always check the official website before you apply.</p><p><strong>Money:</strong> New Zealand dollar (NZ$). Cards and contactless work almost everywhere, even at small cafés.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel or motel, food, fuel or transport and some activities come to about <strong>NZ$220–340 a day</strong>; adventure activities like Milford Sound flights or bungy cost extra.</p><p><strong>SIM card:</strong> One NZ, Spark and 2degrees sell tourist SIMs at the airport. Coverage drops in the mountains and fjords.</p><p><strong>Plugs:</strong> type I (angled pins, like Australia), 230V. Indian plugs don't fit, so bring an adapter.</p><p><strong>Etiquette and safety:</strong> very safe. Biosecurity is strict: declare all food (including Indian snacks and spices) on arrival or risk an on-the-spot fine. Weather in the mountains changes fast; carry layers.</p>"
+    }
+  ]
+}

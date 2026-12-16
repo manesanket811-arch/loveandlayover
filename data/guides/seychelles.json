@@ -1,0 +1,203 @@
+{
+  "slug": "seychelles",
+  "title": "Seychelles Travel Guide 2026: 3, 5 & 7-Day Itineraries",
+  "description": "Seychelles in 3, 5 or 7 days: Mahé, Praslin, La Digue and giant tortoises, with a budget in rupees and the travel authorisation rules for Indians.",
+  "h1": "Seychelles Travel Guide 2026",
+  "country": "Seychelles",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "faq": [],
+  "badges": {
+    "budget": "EUR 150–250/day",
+    "best": "Apr–May, Oct–Nov",
+    "visa": "No visa; online travel authorisation",
+    "visaType": "free"
+  },
+  "videoKeywords": "seychelles,mahe,praslin,la digue",
+  "related": [
+    "mauritius",
+    "maldives",
+    "sri-lanka",
+    "fiji"
+  ],
+  "readNext": [],
+  "filmed": false,
+  "foodImage": {
+    "src": "/images/destinations/seychelles-food.webp",
+    "alt": "A coco de mer seed, Seychelles",
+    "caption": "Coco de mer, the giant seed of Seychelles' famous palm (not for eating)"
+  },
+  "sections": [
+    {
+      "id": "why-visit",
+      "title": "Why Visit Seychelles?",
+      "html": "<p><strong>Seychelles</strong> has the beaches you've seen on screensavers: powdery sand between giant granite boulders, palm-fringed bays and clear water, spread across islands in the Indian Ocean. It's quieter and wilder than the Maldives, with rainforest hikes, giant tortoises and the famous coco de mer palm.</p><p>Indians don't need a visa, only an online travel authorisation, and Mahé is a short flight from Mumbai. Most trips combine three islands: Mahé for arrival and mountains, Praslin for Anse Lazio and the Vallée de Mai, and La Digue for cycling to Anse Source d'Argent.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "Seychelles Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, not counting inter-island ferries; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Mahé: Victoria & Beau Vallon",
+          "cost": "EUR 120–200/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Land on Mahé. Visit the small capital, <strong>Victoria</strong>: the clock tower, the colourful Hindu temple and Sir Selwyn Selwyn-Clarke Market."
+            ],
+            [
+              "Afternoon",
+              "Swim at <strong>Beau Vallon</strong>, the island's best-known beach."
+            ],
+            [
+              "Evening",
+              "Bazar Labrin, the weekly night market at Beau Vallon, for Creole street food if it's on during your stay."
+            ]
+          ]
+        },
+        {
+          "title": "Mahé's south & the mountains",
+          "cost": "EUR 120–200/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Hike the short <strong>Copolia</strong> or Morne Blanc trail for views over the island."
+            ],
+            [
+              "Afternoon",
+              "Beach-hop down the south coast: <strong>Anse Intendance</strong>, Takamaka and Anse Royale."
+            ],
+            [
+              "Evening",
+              "Sunset dinner by the sea."
+            ]
+          ]
+        },
+        {
+          "title": "Sainte Anne Marine Park",
+          "cost": "EUR 150–230/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Glass-bottom boat and snorkelling in <strong>Sainte Anne Marine Park</strong>."
+            ],
+            [
+              "Afternoon",
+              "Beach time on Moyenne or Cerf island."
+            ],
+            [
+              "Evening",
+              "Back on Mahé, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Ferry to Praslin & Vallée de Mai",
+          "cost": "EUR 140–220/day + ferry",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Cat Cocos ferry to <strong>Praslin</strong> (about 1 hour; book ahead)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Vallée de Mai</strong>, the UNESCO palm forest where the coco de mer grows."
+            ],
+            [
+              "Evening",
+              "Settle in near Anse Volbert."
+            ]
+          ]
+        },
+        {
+          "title": "Anse Lazio & Curieuse",
+          "cost": "EUR 140–220/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Boat trip to <strong>Curieuse Island</strong> to walk among giant Aldabra tortoises, with snorkelling at St Pierre."
+            ],
+            [
+              "Afternoon",
+              "<strong>Anse Lazio</strong>, often called one of the world's most beautiful beaches."
+            ],
+            [
+              "Evening",
+              "Sunset at Anse Lazio."
+            ]
+          ]
+        },
+        {
+          "title": "La Digue by bicycle",
+          "cost": "EUR 120–200/day + ferry",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Short ferry to <strong>La Digue</strong> and rent a bicycle (the island has few cars)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Anse Source d'Argent</strong> via L'Union Estate (entry fee), with its famous granite boulders."
+            ],
+            [
+              "Evening",
+              "Back to Praslin or Mahé, or stay on La Digue."
+            ]
+          ]
+        },
+        {
+          "title": "Back to Mahé & departure",
+          "cost": "EUR 100–180/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Ferry or a short flight back to Mahé."
+            ],
+            [
+              "Afternoon",
+              "Last swim, or shop for spices, vanilla and local tea in Victoria."
+            ],
+            [
+              "Evening",
+              "Fly out from Seychelles International Airport."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in Seychelles",
+      "html": "<p>Seychellois Creole food mixes African, French, Indian and Chinese flavours, with lots of coconut, curry and fresh fish. Eating out is expensive, so 'takeaways' are the budget option.</p><ul><li><strong>Creole curry</strong> — fish, octopus or vegetable curry with coconut milk and rice. SCR 150–350.</li><li><strong>Ladob</strong> — plantain or breadfruit cooked in coconut milk, sweet or savoury. SCR 80–150.</li><li><strong>Grilled fish</strong> — red snapper or jobfish with Creole sauce. SCR 250–450.</li><li><strong>Lentil curry and rice</strong> — a common side, and easy for vegetarians. SCR 100–200.</li><li><strong>Fresh fruit and juices</strong> — mango, papaya, passion fruit and coconut water.</li><li><strong>Takeaway boxes</strong> — cheap lunch boxes of rice and curry from roadside counters. SCR 75–120.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit Seychelles",
+      "html": "<p><strong>April–May and October–November:</strong> the calm months between the trade winds, with the clearest water for snorkelling and diving.</p><p><strong>May–September:</strong> the south-east trade winds bring cooler, drier weather but choppier seas on some coasts.</p><p><strong>December–March:</strong> hot, humid and wetter, with short tropical showers. Seychelles is outside the main cyclone belt.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around Seychelles",
+      "html": "<p><strong>Inter-island ferries:</strong> Cat Cocos runs Mahé–Praslin–La Digue several times a day; book ahead in busy months.</p><p><strong>Domestic flights:</strong> Air Seychelles flies Mahé–Praslin in about 15 minutes.</p><p><strong>Car hire:</strong> driving is on the left; roads on Mahé and Praslin are narrow and steep with sharp bends.</p><p><strong>Buses:</strong> cheap public buses cover Mahé and Praslin. <strong>Bicycles</strong> are the way to get around La Digue.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Indians <strong>don't need a visa</strong>, but everyone must get an approved <strong>Travel Authorisation</strong> online from the official Seychelles portal before flying; there's a processing fee, shown when you apply. A free visitor's permit is then given on arrival. Carry your return ticket, hotel booking and proof of funds. Rules as of December 2026; always check the official portal before you travel.</p><p><strong>Money:</strong> Seychelles rupee (SCR), though hotels and tours often quote in euros. Cards work at hotels and bigger restaurants; carry some cash for buses, takeaways and La Digue.</p><p><strong>Daily budget (per person):</strong> a shared mid-range guesthouse or hotel, food, transport and a boat trip come to about <strong>EUR 150–250 a day</strong>, plus ferries. Seychelles is one of the pricier island trips.</p><p><strong>SIM card:</strong> Airtel and Cable &amp; Wireless sell prepaid SIMs at the airport.</p><p><strong>Plugs:</strong> type G (UK-style three square pins), 240V. Bring an adapter.</p><p><strong>Etiquette and safety:</strong> safe and relaxed. Swim only where it's calm (some beaches have strong currents), don't take shells or coco de mer nuts without a permit, and dress modestly in villages.</p>"
+    }
+  ]
+}

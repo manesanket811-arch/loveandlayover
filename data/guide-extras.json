@@ -241,6 +241,36 @@
         "sights": 30
       }
     },
+    "fiji": {
+      "fly": {
+        "sg": "Fiji Airways has flown Singapore–Nadi non-stop on some days (about 9½ hours); otherwise connect via Australia or New Zealand.",
+        "in": "Usually one stop via Singapore, Hong Kong or Australia; about 15–20 hours in total."
+      },
+      "stay": [
+        [
+          "Denarau, Nadi",
+          "Resorts, the marina and boats to the islands.",
+          "Families"
+        ],
+        [
+          "Mamanuca islands",
+          "Small resort islands 30–90 minutes by boat, with reefs off the beach.",
+          "Couples"
+        ],
+        [
+          "Coral Coast",
+          "Resorts along the main island's south coast, near Sigatoka.",
+          "Families"
+        ]
+      ],
+      "veg": "Very easy: Indo-Fijian food means dal, roti, vegetable curries and Indian restaurants everywhere, especially in Nadi and Suva, and resorts usually have Indian dishes.",
+      "split": {
+        "stay": 50,
+        "food": 20,
+        "transport": 15,
+        "sights": 15
+      }
+    },
     "france": {
       "fly": {
         "sg": "About 13½ hours non-stop to Paris.",
@@ -662,6 +692,36 @@
         "sights": 10
       }
     },
+    "mauritius": {
+      "fly": {
+        "sg": "Usually one stop via Mumbai, Dubai or Kuala Lumpur; about 11–14 hours in total.",
+        "in": "About 6 hours non-stop from Mumbai, with direct flights from Delhi and some other cities."
+      },
+      "stay": [
+        [
+          "Grand Baie & Trou aux Biches",
+          "Calm northern lagoons, restaurants and boat trips.",
+          "Families"
+        ],
+        [
+          "Belle Mare",
+          "Long white east-coast beaches and big resorts.",
+          "Couples"
+        ],
+        [
+          "Flic en Flac & Le Morne",
+          "West-coast sunsets, dolphins and Le Morne mountain.",
+          "Couples"
+        ]
+      ],
+      "veg": "Very easy: about half of Mauritians have Indian roots, so dal, rice, farata, gateaux piments and pure-vegetarian restaurants are everywhere, and most hotels serve Indian food.",
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 15,
+        "sights": 15
+      }
+    },
     "mexico": {
       "fly": {
         "sg": "No non-stop flights. Usually one stop via Tokyo or a US city; about 22–26 hours in total.",
@@ -750,6 +810,36 @@
         "food": 25,
         "transport": 12,
         "sights": 18
+      }
+    },
+    "new-zealand": {
+      "fly": {
+        "sg": "About 10 hours non-stop to Auckland, and about 10½ hours to Christchurch.",
+        "in": "No non-stop flights; usually one stop via Singapore, Kuala Lumpur or Australia, about 16–20 hours in total."
+      },
+      "stay": [
+        [
+          "Auckland CBD & Viaduct",
+          "Walk to the harbour, ferries and Sky Tower.",
+          "First-timers"
+        ],
+        [
+          "Rotorua lakefront",
+          "Close to geothermal parks and Māori cultural evenings.",
+          "Families"
+        ],
+        [
+          "Queenstown centre",
+          "On the lake, with the gondola and adventure tours on your doorstep.",
+          "Couples"
+        ]
+      ],
+      "veg": "Vegetarian is easy in cafés, and Auckland (Dominion Road and Sandringham), Wellington, Rotorua and Queenstown all have Indian restaurants. Declare any food you bring from India at the airport.",
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 20,
+        "sights": 15
       }
     },
     "oman": {
@@ -900,6 +990,36 @@
         "food": 20,
         "transport": 15,
         "sights": 20
+      }
+    },
+    "seychelles": {
+      "fly": {
+        "sg": "Usually one stop via Dubai, Doha or Colombo; about 10–12 hours in total.",
+        "in": "Air Seychelles has flown Mumbai–Mahé non-stop (about 4½ hours); otherwise connect via Dubai or Doha."
+      },
+      "stay": [
+        [
+          "Beau Vallon, Mahé",
+          "The liveliest beach, with restaurants and buses.",
+          "First-timers"
+        ],
+        [
+          "Anse Volbert, Praslin",
+          "Calm water and an easy ride to Anse Lazio and the Vallée de Mai.",
+          "Couples"
+        ],
+        [
+          "La Digue",
+          "Bicycles, guesthouses and quiet evenings.",
+          "Couples"
+        ]
+      ],
+      "veg": "Vegetarian is possible with some planning: lentil curries, vegetable Creole dishes and fresh fruit are common, and Mahé has a few Indian restaurants. Self-catering guesthouses help keep costs down.",
+      "split": {
+        "stay": 50,
+        "food": 25,
+        "transport": 12,
+        "sights": 13
       }
     },
     "singapore": {

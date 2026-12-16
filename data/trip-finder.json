@@ -1310,6 +1310,137 @@
       "visa": "full",
       "reach": "long",
       "line": "Vienna's palaces, Hallstatt, Salzburg and the Tyrol Alps"
+    },
+    "mauritius": {
+      "daily": [
+        10000,
+        16500
+      ],
+      "flights": [
+        40000,
+        65000
+      ],
+      "best": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "avoid": [
+        1,
+        2,
+        3
+      ],
+      "vibes": [
+        "beach",
+        "luxury",
+        "nature",
+        "culture"
+      ],
+      "who": [
+        "couple",
+        "family"
+      ],
+      "visa": "easy",
+      "reach": "medium",
+      "line": "Turquoise lagoons, Indian roots and visa-free beaches"
+    },
+    "new-zealand": {
+      "daily": [
+        11000,
+        17000
+      ],
+      "flights": [
+        90000,
+        150000
+      ],
+      "best": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "avoid": [],
+      "vibes": [
+        "nature",
+        "city"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ],
+      "visa": "full",
+      "reach": "long",
+      "line": "Milford Sound, Hobbiton, Rotorua and Queenstown"
+    },
+    "seychelles": {
+      "daily": [
+        14000,
+        24000
+      ],
+      "flights": [
+        45000,
+        75000
+      ],
+      "best": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "avoid": [],
+      "vibes": [
+        "beach",
+        "luxury",
+        "nature"
+      ],
+      "who": [
+        "couple"
+      ],
+      "visa": "easy",
+      "reach": "medium",
+      "line": "Anse Source d'Argent, Praslin and giant tortoises"
+    },
+    "fiji": {
+      "daily": [
+        11000,
+        18000
+      ],
+      "flights": [
+        90000,
+        150000
+      ],
+      "best": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "avoid": [
+        1,
+        2,
+        3
+      ],
+      "vibes": [
+        "beach",
+        "luxury",
+        "nature"
+      ],
+      "who": [
+        "couple",
+        "family"
+      ],
+      "visa": "easy",
+      "reach": "long",
+      "line": "South Pacific islands, reefs and Indo-Fijian curries"
     }
   }
 }

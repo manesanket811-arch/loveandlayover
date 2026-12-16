@@ -1,0 +1,203 @@
+{
+  "slug": "mauritius",
+  "title": "Mauritius Travel Guide 2026: 3, 5 & 7-Day Itineraries",
+  "description": "Mauritius in 3, 5 or 7 days: beaches, Île aux Cerfs, Chamarel, Grand Bassin and Le Morne, with a rupee budget and visa-free entry rules for Indians.",
+  "h1": "Mauritius Travel Guide 2026",
+  "country": "Mauritius",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "faq": [],
+  "badges": {
+    "budget": "MUR 5,500–9,000/day",
+    "best": "May–Dec",
+    "visa": "Visa-free for Indians",
+    "visaType": "free"
+  },
+  "videoKeywords": "mauritius,ile aux cerfs,port louis",
+  "related": [
+    "seychelles",
+    "maldives",
+    "sri-lanka",
+    "bali"
+  ],
+  "readNext": [],
+  "filmed": false,
+  "foodImage": {
+    "src": "/images/destinations/mauritius-food.webp",
+    "alt": "Dholl puri flatbreads",
+    "caption": "Dholl puri, Mauritius's favourite street food"
+  },
+  "sections": [
+    {
+      "id": "why-visit",
+      "title": "Why Visit Mauritius?",
+      "html": "<p><strong>Mauritius</strong> is the honeymoon island that feels surprisingly close to home: about half the population has Indian roots, Hindi and Bhojpuri are heard in the villages, temples line the roads, and dholl puri is the national street food. Add turquoise lagoons, sugar-cane fields and volcanic mountains, and you have one of the easiest beach trips for Indian travellers.</p><p>It's visa-free for Indians and only about six hours from Mumbai. Stay on one coast and take day trips: catamarans to Île aux Cerfs, the coloured earth at Chamarel, the sacred lake at Grand Bassin, and sunset at Le Morne.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "Mauritius Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Arrival & Grand Baie",
+          "cost": "MUR 4,000–7,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Land at SSR International Airport in the south-east; transfers to the north take about 1¼ hours."
+            ],
+            [
+              "Afternoon",
+              "Settle into <strong>Grand Baie</strong> or Trou aux Biches and swim in the calm lagoon."
+            ],
+            [
+              "Evening",
+              "Sunset at Pereybère beach and dinner in Grand Baie."
+            ]
+          ]
+        },
+        {
+          "title": "Port Louis & Pamplemousses",
+          "cost": "MUR 4,000–7,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Pamplemousses Botanical Garden</strong> for giant water lilies and spice trees."
+            ],
+            [
+              "Afternoon",
+              "Port Louis: the Central Market, Caudan Waterfront and Aapravasi Ghat, where indentured Indian workers first landed (a UNESCO site)."
+            ],
+            [
+              "Evening",
+              "Back to the beach, or dinner at the waterfront."
+            ]
+          ]
+        },
+        {
+          "title": "Île aux Cerfs catamaran",
+          "cost": "MUR 5,000–8,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Full-day <strong>catamaran trip</strong> from the east coast to Île aux Cerfs, with a stop at the Grand River South East waterfall."
+            ],
+            [
+              "Afternoon",
+              "Beach time, snorkelling and a barbecue lunch on board."
+            ],
+            [
+              "Evening",
+              "Relax at your hotel, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "South-west: Grand Bassin & Chamarel",
+          "cost": "MUR 5,000–8,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Grand Bassin (Ganga Talao)</strong>, the sacred crater lake with its giant Shiva and Durga statues."
+            ],
+            [
+              "Afternoon",
+              "Black River Gorges viewpoint, then the <strong>Seven Coloured Earth</strong> and waterfall at Chamarel."
+            ],
+            [
+              "Evening",
+              "Sunset over the west coast at Flic en Flac."
+            ]
+          ]
+        },
+        {
+          "title": "Le Morne & the west coast",
+          "cost": "MUR 4,500–8,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Early boat from Tamarin to see <strong>dolphins</strong> (choose operators that keep their distance)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Le Morne</strong> beach, with the 'underwater waterfall' view on seaplane or helicopter flights if you splurge."
+            ],
+            [
+              "Evening",
+              "Dinner in Flic en Flac or your resort."
+            ]
+          ]
+        },
+        {
+          "title": "Blue Bay & Île aux Aigrettes",
+          "cost": "MUR 4,000–7,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Blue Bay Marine Park</strong> by glass-bottom boat or snorkel."
+            ],
+            [
+              "Afternoon",
+              "Guided visit to Île aux Aigrettes nature reserve, home to giant tortoises."
+            ],
+            [
+              "Evening",
+              "Seafood or Creole dinner in Mahébourg."
+            ]
+          ]
+        },
+        {
+          "title": "Casela or a lazy beach day, then departure",
+          "cost": "MUR 4,000–7,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Casela Nature Parks for families, or a last swim."
+            ],
+            [
+              "Afternoon",
+              "Shop for vanilla, rum and tea in Port Louis or at the airport."
+            ],
+            [
+              "Evening",
+              "Fly out from SSR International Airport."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in Mauritius",
+      "html": "<p>Mauritian food mixes Indian, Creole, Chinese and French cooking, so Indian travellers will find lots that tastes familiar.</p><ul><li><strong>Dholl puri</strong> — soft flatbread stuffed with ground split peas, served with curry and chutney. MUR 25–40 for two.</li><li><strong>Gateaux piments</strong> — crispy chilli lentil fritters, like vada. MUR 5–10 each.</li><li><strong>Farata</strong> — a flaky paratha with curries and pickles. MUR 40–80.</li><li><strong>Rougaille</strong> — a tomato, chilli and herb sauce served with fish, chicken or vegetables. MUR 250–450.</li><li><strong>Bol renversé</strong> — 'upside-down bowl' of rice topped with stir-fried vegetables and egg. MUR 200–350.</li><li><strong>Alouda</strong> — sweet milk drink with basil seeds and agar, sold at markets. MUR 50–80.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit Mauritius",
+      "html": "<p><strong>Winter (May–November):</strong> dry, sunny and pleasant (around 24–27°C), the best time for most travellers. Good for walks and day trips.</p><p><strong>Summer (December–April):</strong> hot and humid, with warm sea for snorkelling. January to March is cyclone season, so buy travel insurance and keep plans flexible.</p><p><strong>Indian festivals:</strong> Maha Shivaratri brings a huge pilgrimage to Grand Bassin, and Diwali is a public holiday, both worth planning around.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around Mauritius",
+      "html": "<p><strong>Taxis and drivers:</strong> the easiest option. Agree a price first, or hire a driver for a full day (often MUR 3,000–4,500 per car).</p><p><strong>Car hire:</strong> driving is on the left, as in India; roads are good but narrow in villages. An Indian licence is usually accepted for short stays; check with the rental company.</p><p><strong>Metro Express:</strong> a light rail links Port Louis with Curepipe and the central towns.</p><p><strong>Buses:</strong> cheap and cover the whole island, but slow; useful for short hops between beach towns.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Indians <strong>don't need a visa in advance</strong> for a holiday. A free visitor permit is given on arrival; most sources say up to 90 days, a few say 60, and the border officer decides. Fill in the Mauritius All-in-One Travel Digital Form online before you fly, and carry your return ticket, hotel booking and proof of funds. Rules as of December 2026; always check the official Mauritius immigration website before you travel.</p><p><strong>Money:</strong> Mauritian rupee (MUR). Cards work in hotels, malls and restaurants; carry cash for markets, buses and street food. ATMs are easy to find.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, transport and a day trip come to about <strong>MUR 5,500–9,000 a day</strong>; all-inclusive resorts cost more.</p><p><strong>SIM card:</strong> my.t and Emtel sell tourist SIMs at the airport with your passport.</p><p><strong>Plugs:</strong> types C and G, 230V. Carry an adapter for UK-style three-pin sockets.</p><p><strong>Etiquette and safety:</strong> safe and relaxed. Dress modestly away from the beach and at temples, use reef-safe sunscreen, and don't touch coral.</p>"
+    }
+  ]
+}

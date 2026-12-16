@@ -18,6 +18,13 @@ const UA = 'LoveAndLayoversSite/1.0 (https://www.loveandlayover.in; theloveandla
 
 // Search terms per image, best first
 const WANT = {
+  'fiji-hero': ["Mamanuca Islands", "Yasawa Islands", "Fiji beach"],
+  'seychelles-hero': ["Anse Source d'Argent", "La Digue", "Anse Lazio"],
+  'seychelles-food': ["Sir Selwyn Selwyn-Clarke Market", "Victoria market Seychelles", "Coco de mer"],
+  'new-zealand-hero': ["Milford Sound", "Lake Wakatipu", "Mitre Peak"],
+  'new-zealand-food': ["Pavlova with fruit", "Pavlova meringue dessert", "Hokey pokey ice cream"],
+  'mauritius-hero': ["Le Morne Brabant", "Mauritius beach", "Chamarel waterfall"],
+  'mauritius-food': ["Dholl puri", "Mauritian cuisine", "Gateau piment"],
   'austria-hero': ["Hallstatt", "Schönbrunn Palace", "Vienna State Opera"],
   'austria-food': ["Apfelstrudel", "Sachertorte", "Wiener Schnitzel"],
   'netherlands-hero': ["Kinderdijk", "Amsterdam canal", "Keukenhof", "Zaanse Schans"],

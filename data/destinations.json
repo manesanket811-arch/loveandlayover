@@ -246,6 +246,30 @@
       "flag": "/images/flags/at.svg",
       "name": "Austria",
       "line": "Vienna's palaces and Alpine lakes"
+    },
+    "mauritius": {
+      "region": "more",
+      "flag": "/images/flags/mu.svg",
+      "name": "Mauritius",
+      "line": "Lagoons, Indian roots and Le Morne sunsets"
+    },
+    "new-zealand": {
+      "region": "more",
+      "flag": "/images/flags/nz.svg",
+      "name": "New Zealand",
+      "line": "Fjords, lakes and Queenstown adventures"
+    },
+    "seychelles": {
+      "region": "more",
+      "flag": "/images/flags/sc.svg",
+      "name": "Seychelles",
+      "line": "Granite beaches, giant tortoises and island hops"
+    },
+    "fiji": {
+      "region": "more",
+      "flag": "/images/flags/fj.svg",
+      "name": "Fiji",
+      "line": "Coral islands with a Hindi-speaking welcome"
     }
   }
 }
