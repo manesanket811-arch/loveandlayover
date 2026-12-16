@@ -1,0 +1,203 @@
+{
+  "slug": "netherlands",
+  "title": "Netherlands Travel Guide 2026: 3, 5 & 7-Day Itineraries",
+  "description": "The Netherlands in 3, 5 or 7 days: Amsterdam, Zaanse Schans, Keukenhof tulips, Rotterdam and Utrecht, with a euro budget in rupees and Schengen visa rules.",
+  "h1": "Netherlands Travel Guide 2026",
+  "country": "Netherlands",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "faq": [],
+  "badges": {
+    "budget": "EUR 110–170/day",
+    "best": "Apr–May for tulips, Jun–Sep",
+    "visa": "Schengen visa needed",
+    "visaType": "visa"
+  },
+  "videoKeywords": "netherlands,amsterdam,holland,keukenhof,rotterdam",
+  "related": [
+    "germany",
+    "france",
+    "united-kingdom",
+    "austria"
+  ],
+  "readNext": [],
+  "filmed": false,
+  "foodImage": {
+    "src": "/images/destinations/netherlands-food.webp",
+    "alt": "Poffertjes, mini Dutch pancakes, cooking in a pan",
+    "caption": "Poffertjes, tiny pancakes sold at Dutch markets"
+  },
+  "sections": [
+    {
+      "id": "why-visit",
+      "title": "Why Visit the Netherlands?",
+      "html": "<p><strong>The Netherlands</strong> packs a lot into a small, flat country: Amsterdam's canals and gabled houses, windmills, cheese markets and, for a few weeks each spring, fields of tulips that look unreal. Distances are short, so you can stay in one city and see most of the country by train.</p><p>It's a great first Europe trip: English is spoken everywhere, cities are safe and easy to walk or cycle, and Amsterdam is a short train ride from Brussels, Paris and Germany if you want to add another country on the same Schengen visa.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "Netherlands Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Amsterdam's canals & Old Centre",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train from Schiphol Airport to Amsterdam Centraal (about 15 minutes). Walk the canal ring and Dam Square."
+            ],
+            [
+              "Afternoon",
+              "<strong>Canal cruise</strong> (about an hour), then the Jordaan neighbourhood's lanes and cafés."
+            ],
+            [
+              "Evening",
+              "Dinner and a walk through the old centre as the canal lights come on."
+            ]
+          ]
+        },
+        {
+          "title": "Museums & Vondelpark",
+          "cost": "EUR 100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Rijksmuseum</strong> for Rembrandt's Night Watch, or the Van Gogh Museum (book timed tickets ahead)."
+            ],
+            [
+              "Afternoon",
+              "Picnic or cycle in <strong>Vondelpark</strong>; visit the Anne Frank House if you booked weeks ahead."
+            ],
+            [
+              "Evening",
+              "Dinner in De Pijp and the Albert Cuyp Market area."
+            ]
+          ]
+        },
+        {
+          "title": "Windmills & cheese villages",
+          "cost": "EUR 80–130/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Bus or train to <strong>Zaanse Schans</strong> for working windmills and clog makers."
+            ],
+            [
+              "Afternoon",
+              "Day tour to Volendam and Marken fishing villages, or Edam's cheese shops."
+            ],
+            [
+              "Evening",
+              "Back in Amsterdam, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Keukenhof or Haarlem",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Keukenhof gardens</strong> in tulip season (mid-March to mid-May; book combi tickets with the bus). Out of season, visit <strong>Haarlem</strong> instead."
+            ],
+            [
+              "Afternoon",
+              "Cycle past the bulb fields around Lisse, or Haarlem's Grote Markt."
+            ],
+            [
+              "Evening",
+              "Back in Amsterdam for dinner."
+            ]
+          ]
+        },
+        {
+          "title": "Rotterdam & Kinderdijk",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Rotterdam</strong> (about 40 minutes): the Cube Houses and Markthal."
+            ],
+            [
+              "Afternoon",
+              "Waterbus to <strong>Kinderdijk</strong>, a UNESCO-listed line of 19 windmills."
+            ],
+            [
+              "Evening",
+              "Erasmus Bridge and the Euromast at sunset, then back to Amsterdam."
+            ]
+          ]
+        },
+        {
+          "title": "The Hague & Delft",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>The Hague</strong>: the Mauritshuis (Girl with a Pearl Earring) and the Peace Palace."
+            ],
+            [
+              "Afternoon",
+              "<strong>Delft</strong>, a small canal town famous for its blue-and-white pottery."
+            ],
+            [
+              "Evening",
+              "Scheveningen beach for sunset, then back by train."
+            ]
+          ]
+        },
+        {
+          "title": "Utrecht & departure",
+          "cost": "EUR 80–130/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Utrecht</strong> (about 30 minutes) and climb the Dom Tower."
+            ],
+            [
+              "Afternoon",
+              "Lunch by the wharf-level canals, then head to Schiphol (direct trains from Utrecht)."
+            ],
+            [
+              "Evening",
+              "Fly out from Amsterdam Schiphol."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in the Netherlands",
+      "html": "<p>Dutch food is simple and snack-friendly: cheese, fries and sweet treats. Amsterdam is very international, so you'll find food from everywhere.</p><ul><li><strong>Stroopwafel</strong> — thin waffles with caramel syrup, best warm at a market. EUR 2–4.</li><li><strong>Poffertjes</strong> — tiny fluffy pancakes with butter and powdered sugar. EUR 5–8.</li><li><strong>Dutch cheese</strong> — Gouda and Edam; try free tastings at cheese shops.</li><li><strong>Patat (Dutch fries)</strong> — thick fries with mayonnaise or peanut sauce. EUR 4–6.</li><li><strong>Bitterballen</strong> — crispy fried balls served with mustard at bars (vegetarian versions exist).</li><li><strong>Rijsttafel</strong> — an Indonesian 'rice table' of many small dishes, a Dutch favourite. EUR 30–45.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit the Netherlands",
+      "html": "<p><strong>Spring (April–May):</strong> tulip season and King's Day (27 April), when the whole country turns orange. Book early.</p><p><strong>Summer (June–September):</strong> the warmest, longest days for cycling and canal life; busy and pricier in Amsterdam.</p><p><strong>Autumn and winter (October–March):</strong> cool, grey and rainy, but fewer crowds, cosy cafés and Amsterdam's Light Festival in December–January.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around the Netherlands",
+      "html": "<p><strong>Trains:</strong> NS trains are frequent and fast; tap in and out with a contactless card or phone (OVpay). No need to book ahead.</p><p><strong>Amsterdam trams and metro:</strong> GVB trams cover the centre; tap in and out with a contactless card, or buy a 1–7 day GVB pass.</p><p><strong>Bikes:</strong> the Dutch way to get around. Rent one for about EUR 12–18 a day, keep right, and watch for trams and fellow cyclists.</p><p><strong>Walking:</strong> Amsterdam's centre is compact; mind the bike lanes, which look like footpaths.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> the Netherlands is in the Schengen area, so Indians need a <strong>Schengen visa</strong>. Apply through the Dutch visa centre in India (VFS Global) if the Netherlands is your main destination, up to 6 months and at least 15 days before travel. The fee is €90 for adults plus the centre's service charge, and you need travel insurance with at least €30,000 medical cover. At the border, the EU's Entry/Exit System now takes fingerprints and a photo instead of a passport stamp. Rules as of December 2026; always check the official website before you apply.</p><p><strong>Money:</strong> euro (EUR). Cards and phone payments are accepted almost everywhere, and some places are card-only; carry a forex card.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, local transport and sights come to about <strong>EUR 110–170 a day</strong>; Amsterdam hotels are the biggest cost.</p><p><strong>SIM card:</strong> KPN, Vodafone and Odido sell prepaid SIMs; eSIMs are easiest.</p><p><strong>Plugs:</strong> types C and F, 230V. Indian two-pin plugs usually fit; bring an adapter for three-pin chargers.</p><p><strong>Etiquette and safety:</strong> safe, but watch for bike thieves and pickpockets near Centraal. Don't walk in bike lanes, and don't photograph people in the red-light district.</p>"
+    }
+  ]
+}

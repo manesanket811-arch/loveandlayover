@@ -2,226 +2,1235 @@
   "_readme": "Extra sections for the destination guides (issue #62), rendered by scripts/build-guides.cjs. fly.sg / fly.in: how you get there from Singapore and from India (approximate flight times; routes change, so wording says 'usually' where flights vary). stay: [area, why, who it suits]. veg: vegetarian and Indian food for Indian travellers. split: rough share of a mid-range day's budget (stay, food, transport, sights); the page turns it into percentages of the guide's daily budget. Written December 2026; check routes and prices before booking.",
   "guides": {
     "australia": {
-      "fly": { "sg": "About 8 hours non-stop to Sydney or Melbourne, and about 5 hours to Perth, with several flights a day.", "in": "Air India flies non-stop from Delhi to Sydney and Melbourne (about 12–13 hours). From other cities you usually connect via Singapore or Kuala Lumpur." },
-      "stay": [["Sydney CBD & The Rocks", "Walk to the Opera House, Circular Quay ferries and trains everywhere.", "First-timers"], ["Darling Harbour & Haymarket", "Cheaper hotels next to Chinatown's food courts and the light rail.", "Budget"], ["Bondi or Manly", "Beach mornings and coastal walks, a bus or ferry ride from the city.", "Couples"]],
+      "fly": {
+        "sg": "About 8 hours non-stop to Sydney or Melbourne, and about 5 hours to Perth, with several flights a day.",
+        "in": "Air India flies non-stop from Delhi to Sydney and Melbourne (about 12–13 hours). From other cities you usually connect via Singapore or Kuala Lumpur."
+      },
+      "stay": [
+        [
+          "Sydney CBD & The Rocks",
+          "Walk to the Opera House, Circular Quay ferries and trains everywhere.",
+          "First-timers"
+        ],
+        [
+          "Darling Harbour & Haymarket",
+          "Cheaper hotels next to Chinatown's food courts and the light rail.",
+          "Budget"
+        ],
+        [
+          "Bondi or Manly",
+          "Beach mornings and coastal walks, a bus or ferry ride from the city.",
+          "Couples"
+        ]
+      ],
       "veg": "Vegetarian is easy: cafés label vegetarian and vegan dishes, and Harris Park in Sydney (Little India) and Dandenong in Melbourne are full of Indian restaurants and sweet shops.",
-      "split": { "stay": 45, "food": 25, "transport": 12, "sights": 18 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 12,
+        "sights": 18
+      }
+    },
+    "austria": {
+      "fly": {
+        "sg": "Usually one stop via the Gulf, Istanbul or a European hub; about 15–17 hours in total.",
+        "in": "Austrian Airlines has flown Delhi–Vienna non-stop (about 8 hours); otherwise one stop via the Gulf or Europe."
+      },
+      "stay": [
+        [
+          "Innere Stadt, Vienna",
+          "Inside the Ring, near St Stephen's, the Opera and coffee houses.",
+          "First-timers"
+        ],
+        [
+          "Near Wien Hauptbahnhof",
+          "Good-value hotels next to trains to Salzburg and beyond.",
+          "Budget"
+        ],
+        [
+          "Hallstatt or Salzburg Old Town",
+          "Stay overnight to enjoy them after the day-trippers leave.",
+          "Couples"
+        ]
+      ],
+      "veg": "Vegetarian is easy in the cities (Vienna has many vegetarian restaurants), and Vienna, Salzburg and Innsbruck all have Indian restaurants. Mountain huts usually offer Käsespätzle and other cheese dishes.",
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "azerbaijan": {
-      "fly": { "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 12–14 hours in total.", "in": "Non-stop flights from Delhi take about 5 hours. From other cities, connect via Delhi or the Gulf." },
-      "stay": [["Old City (Icherisheher)", "Inside the walls, steps from the Maiden Tower and the Boulevard.", "First-timers"], ["Fountain Square & Nizami Street", "Lively, central and full of cafés, with easy metro links.", "Couples"], ["Near 28 May station", "Cheaper hotels next to the main railway and airport bus.", "Budget"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 12–14 hours in total.",
+        "in": "Non-stop flights from Delhi take about 5 hours. From other cities, connect via Delhi or the Gulf."
+      },
+      "stay": [
+        [
+          "Old City (Icherisheher)",
+          "Inside the walls, steps from the Maiden Tower and the Boulevard.",
+          "First-timers"
+        ],
+        [
+          "Fountain Square & Nizami Street",
+          "Lively, central and full of cafés, with easy metro links.",
+          "Couples"
+        ],
+        [
+          "Near 28 May station",
+          "Cheaper hotels next to the main railway and airport bus.",
+          "Budget"
+        ]
+      ],
       "veg": "Vegetarian options are fewer but workable: qutab (thin flatbreads with greens), dolma made with vegetables, salads and plov without meat on request. Baku has a handful of Indian restaurants around the city centre.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "bali": {
-      "fly": { "sg": "About 2½ hours non-stop to Denpasar, with many flights a day.", "in": "There are some non-stop flights from India (about 7–8 hours); otherwise connect via Singapore or Kuala Lumpur." },
-      "stay": [["Ubud", "Rice terraces, temples, yoga and quiet villas with pools.", "Couples"], ["Seminyak & Canggu", "Beach clubs, cafés and sunsets on the west coast.", "Friends"], ["Uluwatu & Nusa Dua", "Cliff-top views and calm, resort-lined beaches.", "Families"]],
+      "fly": {
+        "sg": "About 2½ hours non-stop to Denpasar, with many flights a day.",
+        "in": "There are some non-stop flights from India (about 7–8 hours); otherwise connect via Singapore or Kuala Lumpur."
+      },
+      "stay": [
+        [
+          "Ubud",
+          "Rice terraces, temples, yoga and quiet villas with pools.",
+          "Couples"
+        ],
+        [
+          "Seminyak & Canggu",
+          "Beach clubs, cafés and sunsets on the west coast.",
+          "Friends"
+        ],
+        [
+          "Uluwatu & Nusa Dua",
+          "Cliff-top views and calm, resort-lined beaches.",
+          "Families"
+        ]
+      ],
       "veg": "Bali is one of the easiest places in Asia for vegetarians: Ubud and Canggu are full of vegetarian and vegan cafés, and Indian restaurants are common in Seminyak, Kuta and Ubud.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "bhutan": {
-      "fly": { "sg": "Drukair has flown Singapore–Paro on some days of the week; otherwise connect via Delhi, Kolkata or Bangkok.", "in": "Drukair and Bhutan Airlines fly to Paro from Delhi, Kolkata and other cities (about 1–2½ hours). You can also go overland from Jaigaon in West Bengal to Phuentsholing." },
-      "stay": [["Thimphu", "The capital, with the most hotels, cafés and the weekend market.", "First-timers"], ["Paro", "Close to the airport and the Tiger's Nest trailhead.", "Hikers"], ["Punakha", "Riverside valley stays near the famous dzong.", "Couples"]],
+      "fly": {
+        "sg": "Drukair has flown Singapore–Paro on some days of the week; otherwise connect via Delhi, Kolkata or Bangkok.",
+        "in": "Drukair and Bhutan Airlines fly to Paro from Delhi, Kolkata and other cities (about 1–2½ hours). You can also go overland from Jaigaon in West Bengal to Phuentsholing."
+      },
+      "stay": [
+        [
+          "Thimphu",
+          "The capital, with the most hotels, cafés and the weekend market.",
+          "First-timers"
+        ],
+        [
+          "Paro",
+          "Close to the airport and the Tiger's Nest trailhead.",
+          "Hikers"
+        ],
+        [
+          "Punakha",
+          "Riverside valley stays near the famous dzong.",
+          "Couples"
+        ]
+      ],
       "veg": "Very easy for vegetarians: ema datshi (chillies and cheese), kewa datshi (potatoes and cheese) and red rice are everywhere, and most hotels also cook Indian dal and roti.",
-      "split": { "stay": 45, "food": 20, "transport": 20, "sights": 15 }
+      "split": {
+        "stay": 45,
+        "food": 20,
+        "transport": 20,
+        "sights": 15
+      }
     },
     "cambodia": {
-      "fly": { "sg": "About 2 hours non-stop to Siem Reap or Phnom Penh.", "in": "Usually one stop via Bangkok, Singapore or Kuala Lumpur." },
-      "stay": [["Siem Reap, near Pub Street", "Walk to the night markets and restaurants; tuk-tuks to Angkor.", "First-timers"], ["Siem Reap riverside", "Quieter boutique hotels with pools, still close to town.", "Couples"], ["Phnom Penh riverside", "Near the Royal Palace and the evening riverfront.", "History lovers"]],
+      "fly": {
+        "sg": "About 2 hours non-stop to Siem Reap or Phnom Penh.",
+        "in": "Usually one stop via Bangkok, Singapore or Kuala Lumpur."
+      },
+      "stay": [
+        [
+          "Siem Reap, near Pub Street",
+          "Walk to the night markets and restaurants; tuk-tuks to Angkor.",
+          "First-timers"
+        ],
+        [
+          "Siem Reap riverside",
+          "Quieter boutique hotels with pools, still close to town.",
+          "Couples"
+        ],
+        [
+          "Phnom Penh riverside",
+          "Near the Royal Palace and the evening riverfront.",
+          "History lovers"
+        ]
+      ],
       "veg": "Vegetarian dishes are easy to ask for (curries, stir-fried vegetables, amok made with tofu), and both Siem Reap and Phnom Penh have several Indian restaurants.",
-      "split": { "stay": 35, "food": 25, "transport": 15, "sights": 25 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 15,
+        "sights": 25
+      }
     },
     "dubai": {
-      "fly": { "sg": "About 7½ hours non-stop, with several flights a day.", "in": "3–4 hours non-stop from most big Indian cities, with dozens of flights a day." },
-      "stay": [["Downtown & Business Bay", "Burj Khalifa, Dubai Mall and the fountains on your doorstep.", "First-timers"], ["Dubai Marina & JBR", "Beach, promenade restaurants and the Palm nearby.", "Couples"], ["Bur Dubai & Deira", "Cheaper hotels near the souks, the creek and the metro.", "Budget"]],
+      "fly": {
+        "sg": "About 7½ hours non-stop, with several flights a day.",
+        "in": "3–4 hours non-stop from most big Indian cities, with dozens of flights a day."
+      },
+      "stay": [
+        [
+          "Downtown & Business Bay",
+          "Burj Khalifa, Dubai Mall and the fountains on your doorstep.",
+          "First-timers"
+        ],
+        [
+          "Dubai Marina & JBR",
+          "Beach, promenade restaurants and the Palm nearby.",
+          "Couples"
+        ],
+        [
+          "Bur Dubai & Deira",
+          "Cheaper hotels near the souks, the creek and the metro.",
+          "Budget"
+        ]
+      ],
       "veg": "One of the easiest trips for Indian food: Karama, Bur Dubai and Meena Bazaar are full of Indian restaurants, and pure-vegetarian chains from India have branches across the city.",
-      "split": { "stay": 45, "food": 20, "transport": 10, "sights": 25 }
+      "split": {
+        "stay": 45,
+        "food": 20,
+        "transport": 10,
+        "sights": 25
+      }
     },
     "egypt": {
-      "fly": { "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 13–15 hours in total.", "in": "Non-stop flights from Mumbai and Delhi to Cairo take about 6–7 hours." },
-      "stay": [["Giza", "Hotels with views of the pyramids, close to the Grand Egyptian Museum.", "First-timers"], ["Downtown Cairo & Zamalek", "Central, near the old Egyptian Museum and the Nile.", "City lovers"], ["Luxor East Bank", "Walk to Luxor and Karnak temples; ferries to the West Bank.", "History lovers"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 13–15 hours in total.",
+        "in": "Non-stop flights from Mumbai and Delhi to Cairo take about 6–7 hours."
+      },
+      "stay": [
+        [
+          "Giza",
+          "Hotels with views of the pyramids, close to the Grand Egyptian Museum.",
+          "First-timers"
+        ],
+        [
+          "Downtown Cairo & Zamalek",
+          "Central, near the old Egyptian Museum and the Nile.",
+          "City lovers"
+        ],
+        [
+          "Luxor East Bank",
+          "Walk to Luxor and Karnak temples; ferries to the West Bank.",
+          "History lovers"
+        ]
+      ],
       "veg": "Vegetarian staples are everywhere: koshari (lentils, rice and pasta), ful medames (beans) and falafel. Cairo has Indian restaurants in Zamalek and New Cairo.",
-      "split": { "stay": 35, "food": 20, "transport": 15, "sights": 30 }
+      "split": {
+        "stay": 35,
+        "food": 20,
+        "transport": 15,
+        "sights": 30
+      }
     },
     "france": {
-      "fly": { "sg": "About 13½ hours non-stop to Paris.", "in": "About 9–10 hours non-stop to Paris from Delhi, Mumbai and Bengaluru." },
-      "stay": [["Le Marais (3rd & 4th)", "Walkable, central and full of cafés, near Notre-Dame.", "First-timers"], ["Saint-Germain & Latin Quarter", "Classic Paris streets near the Seine and the Louvre.", "Couples"], ["Near Gare du Nord / Gare de l'Est", "Cheaper hotels with trains to CDG airport and the Indian shops of La Chapelle.", "Budget"]],
+      "fly": {
+        "sg": "About 13½ hours non-stop to Paris.",
+        "in": "About 9–10 hours non-stop to Paris from Delhi, Mumbai and Bengaluru."
+      },
+      "stay": [
+        [
+          "Le Marais (3rd & 4th)",
+          "Walkable, central and full of cafés, near Notre-Dame.",
+          "First-timers"
+        ],
+        [
+          "Saint-Germain & Latin Quarter",
+          "Classic Paris streets near the Seine and the Louvre.",
+          "Couples"
+        ],
+        [
+          "Near Gare du Nord / Gare de l'Est",
+          "Cheaper hotels with trains to CDG airport and the Indian shops of La Chapelle.",
+          "Budget"
+        ]
+      ],
       "veg": "Bakeries, crêpes, cheese and salads make vegetarian easy, and the La Chapelle area near Gare du Nord has many South Indian and Sri Lankan restaurants.",
-      "split": { "stay": 45, "food": 25, "transport": 10, "sights": 20 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 10,
+        "sights": 20
+      }
     },
     "georgia": {
-      "fly": { "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 12–14 hours in total.", "in": "Non-stop flights from Delhi to Tbilisi take about 4½ hours; from other cities connect via Delhi or the Gulf." },
-      "stay": [["Old Tbilisi", "Wooden balconies, sulphur baths and the cable car to Narikala.", "First-timers"], ["Sololaki & Rustaveli", "Central, leafy and close to restaurants and the metro.", "Couples"], ["Stepantsminda (Kazbegi)", "Mountain guesthouses facing Gergeti Trinity Church.", "Nature lovers"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 12–14 hours in total.",
+        "in": "Non-stop flights from Delhi to Tbilisi take about 4½ hours; from other cities connect via Delhi or the Gulf."
+      },
+      "stay": [
+        [
+          "Old Tbilisi",
+          "Wooden balconies, sulphur baths and the cable car to Narikala.",
+          "First-timers"
+        ],
+        [
+          "Sololaki & Rustaveli",
+          "Central, leafy and close to restaurants and the metro.",
+          "Couples"
+        ],
+        [
+          "Stepantsminda (Kazbegi)",
+          "Mountain guesthouses facing Gergeti Trinity Church.",
+          "Nature lovers"
+        ]
+      ],
       "veg": "Georgian food is very vegetarian-friendly: khachapuri (cheese bread), lobio (bean stew), pkhali (vegetable pâtés) and badrijani (aubergine with walnuts). Tbilisi has several Indian restaurants.",
-      "split": { "stay": 35, "food": 25, "transport": 15, "sights": 25 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 15,
+        "sights": 25
+      }
     },
     "germany": {
-      "fly": { "sg": "About 13 hours non-stop to Frankfurt or Munich.", "in": "About 8–9 hours non-stop to Frankfurt and Munich from Delhi, Mumbai and Bengaluru." },
-      "stay": [["Berlin Mitte", "Museums, the Brandenburg Gate and good transport.", "First-timers"], ["Munich Altstadt & Maxvorstadt", "Walk to Marienplatz, beer halls and museums.", "Couples"], ["Near the main railway stations", "Practical, cheaper hotels for day trips by train.", "Budget"]],
+      "fly": {
+        "sg": "About 13 hours non-stop to Frankfurt or Munich.",
+        "in": "About 8–9 hours non-stop to Frankfurt and Munich from Delhi, Mumbai and Bengaluru."
+      },
+      "stay": [
+        [
+          "Berlin Mitte",
+          "Museums, the Brandenburg Gate and good transport.",
+          "First-timers"
+        ],
+        [
+          "Munich Altstadt & Maxvorstadt",
+          "Walk to Marienplatz, beer halls and museums.",
+          "Couples"
+        ],
+        [
+          "Near the main railway stations",
+          "Practical, cheaper hotels for day trips by train.",
+          "Budget"
+        ]
+      ],
       "veg": "Vegetarian is easy, especially in Berlin, and every big city has Indian restaurants. Bakeries, pretzels and Käsespätzle (cheese noodles) are good vegetarian standbys.",
-      "split": { "stay": 45, "food": 25, "transport": 15, "sights": 15 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 15,
+        "sights": 15
+      }
     },
     "greece": {
-      "fly": { "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 14–16 hours in total.", "in": "Usually one stop via the Gulf or Istanbul; about 10–12 hours in total." },
-      "stay": [["Plaka & Monastiraki, Athens", "Under the Acropolis, with rooftop views and easy walks.", "First-timers"], ["Oia & Fira, Santorini", "Caldera views and the famous sunsets (book early in summer).", "Couples"], ["Koukaki, Athens", "Quieter, a little cheaper and close to the Acropolis Museum.", "Budget"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 14–16 hours in total.",
+        "in": "Usually one stop via the Gulf or Istanbul; about 10–12 hours in total."
+      },
+      "stay": [
+        [
+          "Plaka & Monastiraki, Athens",
+          "Under the Acropolis, with rooftop views and easy walks.",
+          "First-timers"
+        ],
+        [
+          "Oia & Fira, Santorini",
+          "Caldera views and the famous sunsets (book early in summer).",
+          "Couples"
+        ],
+        [
+          "Koukaki, Athens",
+          "Quieter, a little cheaper and close to the Acropolis Museum.",
+          "Budget"
+        ]
+      ],
       "veg": "Greek food suits vegetarians: spanakopita, gemista (stuffed vegetables), Greek salad, fava and grilled halloumi. Athens has Indian restaurants around Monastiraki and Exarchia.",
-      "split": { "stay": 45, "food": 25, "transport": 15, "sights": 15 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 15,
+        "sights": 15
+      }
     },
     "hong-kong": {
-      "fly": { "sg": "About 4 hours non-stop, with many flights a day.", "in": "About 5–6 hours non-stop from Delhi and Mumbai." },
-      "stay": [["Tsim Sha Tsui", "Harbour views, the Avenue of Stars and the MTR on the doorstep.", "First-timers"], ["Central & Sheung Wan", "Close to the Peak Tram, the escalators and ferries.", "Couples"], ["Mong Kok & Yau Ma Tei", "Markets, street food and cheaper rooms.", "Budget"]],
+      "fly": {
+        "sg": "About 4 hours non-stop, with many flights a day.",
+        "in": "About 5–6 hours non-stop from Delhi and Mumbai."
+      },
+      "stay": [
+        [
+          "Tsim Sha Tsui",
+          "Harbour views, the Avenue of Stars and the MTR on the doorstep.",
+          "First-timers"
+        ],
+        [
+          "Central & Sheung Wan",
+          "Close to the Peak Tram, the escalators and ferries.",
+          "Couples"
+        ],
+        [
+          "Mong Kok & Yau Ma Tei",
+          "Markets, street food and cheaper rooms.",
+          "Budget"
+        ]
+      ],
       "veg": "Chungking Mansions in Tsim Sha Tsui is famous for Indian food at every price, and Buddhist vegetarian restaurants are common. Tell restaurants 'no meat, no fish sauce' for Chinese dishes.",
-      "split": { "stay": 45, "food": 25, "transport": 10, "sights": 20 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 10,
+        "sights": 20
+      }
     },
     "iceland": {
-      "fly": { "sg": "No non-stop flights. Connect via a European hub such as London, Copenhagen or Frankfurt; about 18–20 hours in total.", "in": "One or two stops via Europe; about 14–18 hours in total." },
-      "stay": [["Reykjavík centre", "Walk to Hallgrímskirkja and restaurants; most tours pick up here.", "First-timers"], ["Hella or Vík", "Base for the South Coast's waterfalls and black-sand beaches.", "Road-trippers"], ["Countryside guesthouses", "Darker skies for the northern lights in winter.", "Couples"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via a European hub such as London, Copenhagen or Frankfurt; about 18–20 hours in total.",
+        "in": "One or two stops via Europe; about 14–18 hours in total."
+      },
+      "stay": [
+        [
+          "Reykjavík centre",
+          "Walk to Hallgrímskirkja and restaurants; most tours pick up here.",
+          "First-timers"
+        ],
+        [
+          "Hella or Vík",
+          "Base for the South Coast's waterfalls and black-sand beaches.",
+          "Road-trippers"
+        ],
+        [
+          "Countryside guesthouses",
+          "Darker skies for the northern lights in winter.",
+          "Couples"
+        ]
+      ],
       "veg": "Eating out is expensive, so many travellers self-cater from Bónus and Krónan supermarkets. Reykjavík has a few Indian restaurants and plenty of vegetarian options.",
-      "split": { "stay": 45, "food": 25, "transport": 20, "sights": 10 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 20,
+        "sights": 10
+      }
     },
     "india": {
-      "fly": { "sg": "About 4–6 hours non-stop to Delhi, Mumbai, Chennai, Bengaluru, Kolkata and other cities.", "in": null, "note": "Within India, fly between big cities in 1–3 hours, or take the Vande Bharat and Shatabdi trains on the Delhi–Agra–Jaipur Golden Triangle." },
-      "stay": [["Connaught Place & Paharganj, Delhi", "Central, on the metro, with hotels at every price.", "First-timers"], ["Near the Taj Mahal, Agra", "Walk to the east gate for sunrise.", "Couples"], ["Old City & Lake Pichola, Udaipur", "Rooftop restaurants and lake views.", "Couples"]],
+      "fly": {
+        "sg": "About 4–6 hours non-stop to Delhi, Mumbai, Chennai, Bengaluru, Kolkata and other cities.",
+        "in": null,
+        "note": "Within India, fly between big cities in 1–3 hours, or take the Vande Bharat and Shatabdi trains on the Delhi–Agra–Jaipur Golden Triangle."
+      },
+      "stay": [
+        [
+          "Connaught Place & Paharganj, Delhi",
+          "Central, on the metro, with hotels at every price.",
+          "First-timers"
+        ],
+        [
+          "Near the Taj Mahal, Agra",
+          "Walk to the east gate for sunrise.",
+          "Couples"
+        ],
+        [
+          "Old City & Lake Pichola, Udaipur",
+          "Rooftop restaurants and lake views.",
+          "Couples"
+        ]
+      ],
       "veg": "The easiest country in the world for vegetarians: pure-veg restaurants are everywhere, and Rajasthan's food is largely vegetarian.",
-      "split": { "stay": 40, "food": 20, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 20,
+        "transport": 20,
+        "sights": 20
+      }
     },
     "indonesia": {
-      "fly": { "sg": "Fly to Jakarta (about 1¾ hours) and connect, or look for direct flights to Yogyakarta, which run on some days.", "in": "Usually one stop via Singapore or Kuala Lumpur." },
-      "stay": [["Malioboro, Yogyakarta", "Central, near the Kraton palace and street food.", "First-timers"], ["Prawirotaman, Yogyakarta", "Boutique guesthouses and cafés, a short ride from the centre.", "Couples"], ["Near Borobudur", "Stay close for an early sunrise visit.", "Photographers"]],
+      "fly": {
+        "sg": "Fly to Jakarta (about 1¾ hours) and connect, or look for direct flights to Yogyakarta, which run on some days.",
+        "in": "Usually one stop via Singapore or Kuala Lumpur."
+      },
+      "stay": [
+        [
+          "Malioboro, Yogyakarta",
+          "Central, near the Kraton palace and street food.",
+          "First-timers"
+        ],
+        [
+          "Prawirotaman, Yogyakarta",
+          "Boutique guesthouses and cafés, a short ride from the centre.",
+          "Couples"
+        ],
+        [
+          "Near Borobudur",
+          "Stay close for an early sunrise visit.",
+          "Photographers"
+        ]
+      ],
       "veg": "Tempeh, tofu, gado-gado and nasi goreng without meat are easy to find. Indian food is limited outside big cities, so carry snacks for long travel days.",
-      "split": { "stay": 35, "food": 25, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 20,
+        "sights": 20
+      }
     },
     "italy": {
-      "fly": { "sg": "Non-stop to Milan (about 13 hours); Rome and Venice are usually one stop.", "in": "Non-stop flights from Delhi to Rome and Milan run on some days (about 9 hours); otherwise one stop via the Gulf or Europe." },
-      "stay": [["Centro Storico, Rome", "Walk to the Pantheon, Trevi Fountain and Piazza Navona.", "First-timers"], ["Near Termini, Rome", "Cheaper hotels next to the main station and airport trains.", "Budget"], ["Florence centre", "Steps from the Duomo and Ponte Vecchio.", "Couples"]],
+      "fly": {
+        "sg": "Non-stop to Milan (about 13 hours); Rome and Venice are usually one stop.",
+        "in": "Non-stop flights from Delhi to Rome and Milan run on some days (about 9 hours); otherwise one stop via the Gulf or Europe."
+      },
+      "stay": [
+        [
+          "Centro Storico, Rome",
+          "Walk to the Pantheon, Trevi Fountain and Piazza Navona.",
+          "First-timers"
+        ],
+        [
+          "Near Termini, Rome",
+          "Cheaper hotels next to the main station and airport trains.",
+          "Budget"
+        ],
+        [
+          "Florence centre",
+          "Steps from the Duomo and Ponte Vecchio.",
+          "Couples"
+        ]
+      ],
       "veg": "Pizza, pasta, risotto and gelato make Italy easy for vegetarians (check pasta sauces for anchovies or pancetta). Rome and Milan have plenty of Indian restaurants.",
-      "split": { "stay": 45, "food": 25, "transport": 10, "sights": 20 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 10,
+        "sights": 20
+      }
     },
     "japan": {
-      "fly": { "sg": "About 7 hours non-stop to Tokyo and about 6½ hours to Osaka.", "in": "About 8 hours non-stop from Delhi to Tokyo, and about 9 hours from Mumbai." },
-      "stay": [["Shinjuku or Shibuya, Tokyo", "Big stations, night lights, shopping and food everywhere.", "First-timers"], ["Ueno & Asakusa, Tokyo", "Older Tokyo, temples, museums and better-value hotels.", "Budget"], ["Gion & Kawaramachi, Kyoto", "Walk to old lanes, temples and the Kamo River.", "Couples"]],
+      "fly": {
+        "sg": "About 7 hours non-stop to Tokyo and about 6½ hours to Osaka.",
+        "in": "About 8 hours non-stop from Delhi to Tokyo, and about 9 hours from Mumbai."
+      },
+      "stay": [
+        [
+          "Shinjuku or Shibuya, Tokyo",
+          "Big stations, night lights, shopping and food everywhere.",
+          "First-timers"
+        ],
+        [
+          "Ueno & Asakusa, Tokyo",
+          "Older Tokyo, temples, museums and better-value hotels.",
+          "Budget"
+        ],
+        [
+          "Gion & Kawaramachi, Kyoto",
+          "Walk to old lanes, temples and the Kamo River.",
+          "Couples"
+        ]
+      ],
       "veg": "Vegetarian takes planning: many broths use dashi (fish stock). Tokyo has many Indian restaurants (Nishi-Kasai has a large Indian community), and convenience stores sell plain onigiri and salads. Save 'I'm vegetarian' in Japanese on your phone.",
-      "split": { "stay": 40, "food": 25, "transport": 20, "sights": 15 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 20,
+        "sights": 15
+      }
     },
     "kazakhstan": {
-      "fly": { "sg": "No non-stop flights. Connect via Delhi, Dubai or Bangkok; about 10–12 hours in total.", "in": "About 4 hours non-stop from Delhi to Almaty." },
-      "stay": [["Almaty city centre", "Near Panfilov Park, Arbat and restaurants.", "First-timers"], ["Medeu side of Almaty", "Closer to the mountains, Shymbulak and the Kok-Tobe cable car.", "Nature lovers"], ["Saty village", "Guesthouses for early visits to Kolsai and Kaindy lakes.", "Hikers"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Delhi, Dubai or Bangkok; about 10–12 hours in total.",
+        "in": "About 4 hours non-stop from Delhi to Almaty."
+      },
+      "stay": [
+        [
+          "Almaty city centre",
+          "Near Panfilov Park, Arbat and restaurants.",
+          "First-timers"
+        ],
+        [
+          "Medeu side of Almaty",
+          "Closer to the mountains, Shymbulak and the Kok-Tobe cable car.",
+          "Nature lovers"
+        ],
+        [
+          "Saty village",
+          "Guesthouses for early visits to Kolsai and Kaindy lakes.",
+          "Hikers"
+        ]
+      ],
       "veg": "Traditional food is meat-heavy, but Almaty has Indian restaurants, vegetarian cafés and Georgian places with cheese breads and bean dishes. Carry snacks for long days in the mountains.",
-      "split": { "stay": 35, "food": 25, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 20,
+        "sights": 20
+      }
     },
     "macau": {
-      "fly": { "sg": "About 3½–4 hours non-stop to Macau, or fly to Hong Kong and take the bridge bus or ferry.", "in": "Usually one stop via Hong Kong, Singapore or Bangkok." },
-      "stay": [["Historic centre", "Near Senado Square and the Ruins of St Paul's.", "First-timers"], ["Cotai", "The big resort hotels, shows and shopping.", "Families"], ["Taipa Village", "Quieter streets, Portuguese food and easy buses.", "Couples"]],
+      "fly": {
+        "sg": "About 3½–4 hours non-stop to Macau, or fly to Hong Kong and take the bridge bus or ferry.",
+        "in": "Usually one stop via Hong Kong, Singapore or Bangkok."
+      },
+      "stay": [
+        [
+          "Historic centre",
+          "Near Senado Square and the Ruins of St Paul's.",
+          "First-timers"
+        ],
+        [
+          "Cotai",
+          "The big resort hotels, shows and shopping.",
+          "Families"
+        ],
+        [
+          "Taipa Village",
+          "Quieter streets, Portuguese food and easy buses.",
+          "Couples"
+        ]
+      ],
       "veg": "The big Cotai resorts have Indian and vegetarian restaurants, and Buddhist vegetarian food is common. Many Macanese dishes use meat or seafood, so ask before ordering.",
-      "split": { "stay": 50, "food": 25, "transport": 5, "sights": 20 }
+      "split": {
+        "stay": 50,
+        "food": 25,
+        "transport": 5,
+        "sights": 20
+      }
     },
     "malaysia": {
-      "fly": { "sg": "About 1 hour by air to Kuala Lumpur, 5–6 hours by bus, or cross to Johor Bahru for trains north.", "in": "About 5–6 hours non-stop to Kuala Lumpur from most big Indian cities." },
-      "stay": [["Bukit Bintang, KL", "Shopping, food streets and the monorail.", "First-timers"], ["KLCC, KL", "Views of the Petronas Towers and the park.", "Couples"], ["Brickfields (Little India), KL", "Next to KL Sentral, with Indian restaurants and cheaper rooms.", "Budget"]],
+      "fly": {
+        "sg": "About 1 hour by air to Kuala Lumpur, 5–6 hours by bus, or cross to Johor Bahru for trains north.",
+        "in": "About 5–6 hours non-stop to Kuala Lumpur from most big Indian cities."
+      },
+      "stay": [
+        [
+          "Bukit Bintang, KL",
+          "Shopping, food streets and the monorail.",
+          "First-timers"
+        ],
+        [
+          "KLCC, KL",
+          "Views of the Petronas Towers and the park.",
+          "Couples"
+        ],
+        [
+          "Brickfields (Little India), KL",
+          "Next to KL Sentral, with Indian restaurants and cheaper rooms.",
+          "Budget"
+        ]
+      ],
       "veg": "Very easy: banana-leaf rice, thosai and roti canai are everywhere, and Brickfields and Masjid India in KL are full of Indian restaurants.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "maldives": {
-      "fly": { "sg": "About 4½ hours non-stop to Malé.", "in": "About 2–4 hours non-stop from Delhi, Mumbai, Bengaluru, Kochi and other cities." },
-      "stay": [["Resort islands", "A whole island to yourself, reached by speedboat or seaplane.", "Couples"], ["Local islands (Maafushi, Thulusdhoo)", "Guesthouses at a fraction of resort prices, with day trips.", "Budget"], ["Hulhumalé", "Near the airport, good for a night before an early transfer.", "Stopovers"]],
+      "fly": {
+        "sg": "About 4½ hours non-stop to Malé.",
+        "in": "About 2–4 hours non-stop from Delhi, Mumbai, Bengaluru, Kochi and other cities."
+      },
+      "stay": [
+        [
+          "Resort islands",
+          "A whole island to yourself, reached by speedboat or seaplane.",
+          "Couples"
+        ],
+        [
+          "Local islands (Maafushi, Thulusdhoo)",
+          "Guesthouses at a fraction of resort prices, with day trips.",
+          "Budget"
+        ],
+        [
+          "Hulhumalé",
+          "Near the airport, good for a night before an early transfer.",
+          "Stopovers"
+        ]
+      ],
       "veg": "Most resorts have Indian chefs or Indian dishes on the menu; tell them you're vegetarian when you book. Local islands have simpler food, with rice, roshi (flatbread) and curries.",
-      "split": { "stay": 60, "food": 20, "transport": 10, "sights": 10 }
+      "split": {
+        "stay": 60,
+        "food": 20,
+        "transport": 10,
+        "sights": 10
+      }
     },
     "mexico": {
-      "fly": { "sg": "No non-stop flights. Usually one stop via Tokyo or a US city; about 22–26 hours in total.", "in": "One or two stops via Europe or the US; about 20–24 hours in total. Flying through the US needs a US visa." },
-      "stay": [["Roma & Condesa, Mexico City", "Tree-lined streets, cafés and parks.", "Couples"], ["Centro Histórico, Mexico City", "Near the Zócalo and the main sights.", "First-timers"], ["Playa del Carmen", "A walkable beach town between Cancún and Tulum.", "Beach lovers"]],
+      "fly": {
+        "sg": "No non-stop flights. Usually one stop via Tokyo or a US city; about 22–26 hours in total.",
+        "in": "One or two stops via Europe or the US; about 20–24 hours in total. Flying through the US needs a US visa."
+      },
+      "stay": [
+        [
+          "Roma & Condesa, Mexico City",
+          "Tree-lined streets, cafés and parks.",
+          "Couples"
+        ],
+        [
+          "Centro Histórico, Mexico City",
+          "Near the Zócalo and the main sights.",
+          "First-timers"
+        ],
+        [
+          "Playa del Carmen",
+          "A walkable beach town between Cancún and Tulum.",
+          "Beach lovers"
+        ]
+      ],
       "veg": "Bean, cheese and vegetable tacos, quesadillas and enchiladas make vegetarian easy; ask for no lard ('sin manteca'). Mexico City and Cancún have Indian restaurants.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "nepal": {
-      "fly": { "sg": "Usually one stop via Kolkata, Delhi, Bangkok or Kuala Lumpur.", "in": "About 1½–2 hours non-stop from Delhi, and shorter from Varanasi or Kolkata. You can also cross overland at Sunauli or Raxaul." },
-      "stay": [["Thamel, Kathmandu", "Trekking shops, cafés and hotels at every price.", "First-timers"], ["Lakeside, Pokhara", "Phewa Lake views and paragliding pick-ups.", "Couples"], ["Sauraha, Chitwan", "Jungle lodges for safaris.", "Families"]],
+      "fly": {
+        "sg": "Usually one stop via Kolkata, Delhi, Bangkok or Kuala Lumpur.",
+        "in": "About 1½–2 hours non-stop from Delhi, and shorter from Varanasi or Kolkata. You can also cross overland at Sunauli or Raxaul."
+      },
+      "stay": [
+        [
+          "Thamel, Kathmandu",
+          "Trekking shops, cafés and hotels at every price.",
+          "First-timers"
+        ],
+        [
+          "Lakeside, Pokhara",
+          "Phewa Lake views and paragliding pick-ups.",
+          "Couples"
+        ],
+        [
+          "Sauraha, Chitwan",
+          "Jungle lodges for safaris.",
+          "Families"
+        ]
+      ],
       "veg": "Very easy: dal bhat, momos, thukpa and Indian food are everywhere, and many restaurants in Thamel and Lakeside are fully vegetarian.",
-      "split": { "stay": 35, "food": 25, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 20,
+        "sights": 20
+      }
+    },
+    "netherlands": {
+      "fly": {
+        "sg": "About 13½ hours non-stop to Amsterdam.",
+        "in": "About 9½ hours non-stop to Amsterdam from Delhi, Mumbai and Bengaluru."
+      },
+      "stay": [
+        [
+          "Canal Ring & Jordaan",
+          "Classic Amsterdam: canal houses, cafés and easy walks.",
+          "First-timers"
+        ],
+        [
+          "Museum Quarter & De Pijp",
+          "Near the Rijksmuseum, Vondelpark and the Albert Cuyp Market.",
+          "Couples"
+        ],
+        [
+          "Haarlem or Utrecht",
+          "Cheaper hotels 15–30 minutes from Amsterdam by train.",
+          "Budget"
+        ]
+      ],
+      "veg": "Very easy: most menus have vegetarian dishes, and Amsterdam and The Hague have many Indian restaurants plus Surinamese-Hindustani roti shops with familiar flavours.",
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 12,
+        "sights": 18
+      }
     },
     "oman": {
-      "fly": { "sg": "Usually one stop via Dubai, Doha or Abu Dhabi; about 10–11 hours in total.", "in": "About 3–4 hours non-stop from many Indian cities to Muscat." },
-      "stay": [["Muttrah, Muscat", "The corniche, the souq and the old port.", "First-timers"], ["Qurum & Al Khuwair, Muscat", "Beach hotels and malls.", "Families"], ["Wahiba Sands desert camps", "A night under the stars after a dune drive.", "Couples"]],
+      "fly": {
+        "sg": "Usually one stop via Dubai, Doha or Abu Dhabi; about 10–11 hours in total.",
+        "in": "About 3–4 hours non-stop from many Indian cities to Muscat."
+      },
+      "stay": [
+        [
+          "Muttrah, Muscat",
+          "The corniche, the souq and the old port.",
+          "First-timers"
+        ],
+        [
+          "Qurum & Al Khuwair, Muscat",
+          "Beach hotels and malls.",
+          "Families"
+        ],
+        [
+          "Wahiba Sands desert camps",
+          "A night under the stars after a dune drive.",
+          "Couples"
+        ]
+      ],
       "veg": "With a large Indian community, Muscat has many Indian and pure-vegetarian restaurants, especially in Ruwi and Muttrah.",
-      "split": { "stay": 40, "food": 20, "transport": 25, "sights": 15 }
+      "split": {
+        "stay": 40,
+        "food": 20,
+        "transport": 25,
+        "sights": 15
+      }
     },
     "peru": {
-      "fly": { "sg": "No non-stop flights. Usually two stops via a US or European hub; about 28–32 hours in total.", "in": "Two stops via Europe or the US; about 26–30 hours in total. Flying through the US needs a US visa." },
-      "stay": [["Miraflores, Lima", "Clifftop parks, restaurants and the safest base in Lima.", "First-timers"], ["San Blas, Cusco", "Hillside lanes near the Plaza de Armas (take it easy on day one at altitude).", "Couples"], ["Aguas Calientes", "The town below Machu Picchu for an early bus up.", "Hikers"]],
+      "fly": {
+        "sg": "No non-stop flights. Usually two stops via a US or European hub; about 28–32 hours in total.",
+        "in": "Two stops via Europe or the US; about 26–30 hours in total. Flying through the US needs a US visa."
+      },
+      "stay": [
+        [
+          "Miraflores, Lima",
+          "Clifftop parks, restaurants and the safest base in Lima.",
+          "First-timers"
+        ],
+        [
+          "San Blas, Cusco",
+          "Hillside lanes near the Plaza de Armas (take it easy on day one at altitude).",
+          "Couples"
+        ],
+        [
+          "Aguas Calientes",
+          "The town below Machu Picchu for an early bus up.",
+          "Hikers"
+        ]
+      ],
       "veg": "Quinoa soups, potato dishes and fresh juices are easy vegetarian picks; ask for no meat stock. Lima and Cusco have vegetarian cafés and a few Indian restaurants.",
-      "split": { "stay": 35, "food": 20, "transport": 20, "sights": 25 }
+      "split": {
+        "stay": 35,
+        "food": 20,
+        "transport": 20,
+        "sights": 25
+      }
     },
     "philippines": {
-      "fly": { "sg": "About 3½ hours non-stop to Manila or Cebu.", "in": "Usually one stop via Singapore, Bangkok or Kuala Lumpur." },
-      "stay": [["Makati, Manila", "Malls, restaurants and the safest central base.", "First-timers"], ["Alona Beach, Panglao (Bohol)", "Beach resorts and island-hopping boats.", "Couples"], ["El Nido town & Corong Corong", "Boats to the lagoons and sunset bars.", "Beach lovers"]],
+      "fly": {
+        "sg": "About 3½ hours non-stop to Manila or Cebu.",
+        "in": "Usually one stop via Singapore, Bangkok or Kuala Lumpur."
+      },
+      "stay": [
+        [
+          "Makati, Manila",
+          "Malls, restaurants and the safest central base.",
+          "First-timers"
+        ],
+        [
+          "Alona Beach, Panglao (Bohol)",
+          "Beach resorts and island-hopping boats.",
+          "Couples"
+        ],
+        [
+          "El Nido town & Corong Corong",
+          "Boats to the lagoons and sunset bars.",
+          "Beach lovers"
+        ]
+      ],
       "veg": "Filipino food is meat-heavy, so plan ahead: Manila (especially Makati) has many Indian restaurants, and beach towns have international menus with vegetarian dishes.",
-      "split": { "stay": 40, "food": 25, "transport": 20, "sights": 15 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 20,
+        "sights": 15
+      }
     },
     "portugal": {
-      "fly": { "sg": "No non-stop flights. Connect via Dubai, Doha, Istanbul or a European hub; about 17–19 hours in total.", "in": "Usually one stop via the Gulf or Europe; about 12–14 hours in total." },
-      "stay": [["Baixa & Chiado, Lisbon", "Central, flat (rare in Lisbon) and close to trams.", "First-timers"], ["Alfama, Lisbon", "Old lanes, viewpoints and fado bars.", "Couples"], ["Ribeira, Porto", "On the river, across from the port wine cellars.", "Couples"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Dubai, Doha, Istanbul or a European hub; about 17–19 hours in total.",
+        "in": "Usually one stop via the Gulf or Europe; about 12–14 hours in total."
+      },
+      "stay": [
+        [
+          "Baixa & Chiado, Lisbon",
+          "Central, flat (rare in Lisbon) and close to trams.",
+          "First-timers"
+        ],
+        [
+          "Alfama, Lisbon",
+          "Old lanes, viewpoints and fado bars.",
+          "Couples"
+        ],
+        [
+          "Ribeira, Porto",
+          "On the river, across from the port wine cellars.",
+          "Couples"
+        ]
+      ],
       "veg": "Pastéis de nata, cheese and soups are easy; vegetarian mains are more common in Lisbon and Porto. Lisbon has many Indian and Nepali restaurants, especially around Martim Moniz.",
-      "split": { "stay": 45, "food": 25, "transport": 10, "sights": 20 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 10,
+        "sights": 20
+      }
     },
     "qatar": {
-      "fly": { "sg": "About 8 hours non-stop to Doha.", "in": "About 3½–4½ hours non-stop from many Indian cities." },
-      "stay": [["West Bay", "High-rise hotels, the corniche and beaches.", "First-timers"], ["Msheireb & Souq Waqif", "Old Doha, museums and walkable streets.", "Couples"], ["The Pearl", "Marina promenades and restaurants.", "Families"]],
+      "fly": {
+        "sg": "About 8 hours non-stop to Doha.",
+        "in": "About 3½–4½ hours non-stop from many Indian cities."
+      },
+      "stay": [
+        [
+          "West Bay",
+          "High-rise hotels, the corniche and beaches.",
+          "First-timers"
+        ],
+        [
+          "Msheireb & Souq Waqif",
+          "Old Doha, museums and walkable streets.",
+          "Couples"
+        ],
+        [
+          "The Pearl",
+          "Marina promenades and restaurants.",
+          "Families"
+        ]
+      ],
       "veg": "Very easy: Doha has hundreds of Indian restaurants, including pure-vegetarian ones, especially around Al Sadd, Najma and Bin Mahmoud.",
-      "split": { "stay": 45, "food": 20, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 45,
+        "food": 20,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "singapore": {
-      "fly": { "sg": null, "in": "About 4–6 hours non-stop from all big Indian cities, with many flights a day." },
-      "stay": [["Marina Bay & City Hall", "Skyline views, museums and the waterfront.", "First-timers"], ["Little India & Bugis", "Indian food, temples and better-value hotels on two MRT lines.", "Budget"], ["Sentosa", "Resorts, beaches and Universal Studios.", "Families"]],
+      "fly": {
+        "sg": null,
+        "in": "About 4–6 hours non-stop from all big Indian cities, with many flights a day."
+      },
+      "stay": [
+        [
+          "Marina Bay & City Hall",
+          "Skyline views, museums and the waterfront.",
+          "First-timers"
+        ],
+        [
+          "Little India & Bugis",
+          "Indian food, temples and better-value hotels on two MRT lines.",
+          "Budget"
+        ],
+        [
+          "Sentosa",
+          "Resorts, beaches and Universal Studios.",
+          "Families"
+        ]
+      ],
       "veg": "Very easy: Little India has dozens of pure-vegetarian South and North Indian restaurants, and every hawker centre has an Indian stall.",
-      "split": { "stay": 45, "food": 20, "transport": 10, "sights": 25 }
+      "split": {
+        "stay": 45,
+        "food": 20,
+        "transport": 10,
+        "sights": 25
+      }
     },
     "south-korea": {
-      "fly": { "sg": "About 6½ hours non-stop to Seoul (Incheon).", "in": "About 8 hours non-stop from Delhi to Seoul." },
-      "stay": [["Myeongdong", "Street food, shopping and the airport bus.", "First-timers"], ["Hongdae", "Young, lively and full of cafés, with a direct airport train.", "Friends"], ["Insadong & Jongno", "Near palaces, Bukchon and traditional teahouses.", "Couples"]],
+      "fly": {
+        "sg": "About 6½ hours non-stop to Seoul (Incheon).",
+        "in": "About 8 hours non-stop from Delhi to Seoul."
+      },
+      "stay": [
+        [
+          "Myeongdong",
+          "Street food, shopping and the airport bus.",
+          "First-timers"
+        ],
+        [
+          "Hongdae",
+          "Young, lively and full of cafés, with a direct airport train.",
+          "Friends"
+        ],
+        [
+          "Insadong & Jongno",
+          "Near palaces, Bukchon and traditional teahouses.",
+          "Couples"
+        ]
+      ],
       "veg": "Vegetarian takes care: kimchi and many soups use fish sauce or anchovy stock. Temple food restaurants are fully vegan, and Itaewon has many Indian restaurants.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "spain": {
-      "fly": { "sg": "Usually one stop via the Gulf, Istanbul or a European hub; about 16–18 hours in total.", "in": "Usually one stop via the Gulf or Europe; about 12–14 hours in total." },
-      "stay": [["Gothic Quarter & El Born, Barcelona", "Old lanes, tapas bars and the cathedral.", "First-timers"], ["Eixample, Barcelona", "Gaudí's buildings and wide, calmer streets.", "Couples"], ["Sol & Huertas, Madrid", "Central, close to the Prado and nightlife.", "First-timers"]],
+      "fly": {
+        "sg": "Usually one stop via the Gulf, Istanbul or a European hub; about 16–18 hours in total.",
+        "in": "Usually one stop via the Gulf or Europe; about 12–14 hours in total."
+      },
+      "stay": [
+        [
+          "Gothic Quarter & El Born, Barcelona",
+          "Old lanes, tapas bars and the cathedral.",
+          "First-timers"
+        ],
+        [
+          "Eixample, Barcelona",
+          "Gaudí's buildings and wide, calmer streets.",
+          "Couples"
+        ],
+        [
+          "Sol & Huertas, Madrid",
+          "Central, close to the Prado and nightlife.",
+          "First-timers"
+        ]
+      ],
       "veg": "Tortilla, patatas bravas, pan con tomate and salads are vegetarian tapas staples. Barcelona's Raval area and Madrid's Lavapiés have many Indian restaurants.",
-      "split": { "stay": 45, "food": 25, "transport": 10, "sights": 20 }
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 10,
+        "sights": 20
+      }
     },
     "sri-lanka": {
-      "fly": { "sg": "About 3½ hours non-stop to Colombo.", "in": "About 1–3½ hours non-stop from Chennai, Bengaluru, Kochi, Mumbai, Delhi and other cities." },
-      "stay": [["Colombo (Colpetty & Galle Face)", "City hotels near the seafront for the first or last night.", "Stopovers"], ["Kandy", "Lake views near the Temple of the Tooth.", "Culture lovers"], ["Ella & the south coast", "Hill-country views, then beaches at Mirissa or Unawatuna.", "Couples"]],
+      "fly": {
+        "sg": "About 3½ hours non-stop to Colombo.",
+        "in": "About 1–3½ hours non-stop from Chennai, Bengaluru, Kochi, Mumbai, Delhi and other cities."
+      },
+      "stay": [
+        [
+          "Colombo (Colpetty & Galle Face)",
+          "City hotels near the seafront for the first or last night.",
+          "Stopovers"
+        ],
+        [
+          "Kandy",
+          "Lake views near the Temple of the Tooth.",
+          "Culture lovers"
+        ],
+        [
+          "Ella & the south coast",
+          "Hill-country views, then beaches at Mirissa or Unawatuna.",
+          "Couples"
+        ]
+      ],
       "veg": "Very easy: rice and curry with many vegetable dishes, dosa, hoppers and kottu are everywhere, and South Indian vegetarian restaurants are common in Colombo.",
-      "split": { "stay": 40, "food": 20, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 20,
+        "transport": 20,
+        "sights": 20
+      }
+    },
+    "switzerland": {
+      "fly": {
+        "sg": "About 13 hours non-stop to Zurich.",
+        "in": "About 9 hours non-stop from Delhi and Mumbai to Zurich."
+      },
+      "stay": [
+        [
+          "Lucerne Old Town",
+          "On the lake, with trains to Mount Titlis and Interlaken.",
+          "First-timers"
+        ],
+        [
+          "Interlaken",
+          "The base for Jungfraujoch, Lauterbrunnen and Grindelwald.",
+          "Families"
+        ],
+        [
+          "Zermatt",
+          "A car-free village facing the Matterhorn.",
+          "Couples"
+        ]
+      ],
+      "veg": "Cheese fondue, raclette and rösti make vegetarian easy, and Zurich, Geneva, Lucerne and Interlaken all have Indian restaurants. Supermarkets like Coop and Migros label vegetarian food and save money on lunches.",
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 15,
+        "sights": 15
+      }
     },
     "taiwan": {
-      "fly": { "sg": "About 4½ hours non-stop to Taipei.", "in": "Usually one stop via Singapore, Hong Kong or Bangkok." },
-      "stay": [["Ximending & Taipei Main Station", "Central, with airport trains and night food.", "First-timers"], ["Da'an & Xinyi", "Near Taipei 101, parks and cafés.", "Couples"], ["Sun Moon Lake", "Lakeside hotels for a quiet night outside the city.", "Couples"]],
+      "fly": {
+        "sg": "About 4½ hours non-stop to Taipei.",
+        "in": "Usually one stop via Singapore, Hong Kong or Bangkok."
+      },
+      "stay": [
+        [
+          "Ximending & Taipei Main Station",
+          "Central, with airport trains and night food.",
+          "First-timers"
+        ],
+        [
+          "Da'an & Xinyi",
+          "Near Taipei 101, parks and cafés.",
+          "Couples"
+        ],
+        [
+          "Sun Moon Lake",
+          "Lakeside hotels for a quiet night outside the city.",
+          "Couples"
+        ]
+      ],
       "veg": "Taiwan is one of the best places in Asia for vegetarians: look for the 素 sign, and buffet-style vegetarian restaurants are everywhere. Taipei also has several Indian restaurants.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
     },
     "thailand": {
-      "fly": { "sg": "About 2½ hours non-stop to Bangkok and about 1½ hours to Phuket, with many flights a day.", "in": "About 2½–4½ hours non-stop from Delhi, Mumbai, Kolkata, Bengaluru, Chennai and other cities." },
-      "stay": [["Sukhumvit, Bangkok", "On the BTS Skytrain, with malls, restaurants and Indian food.", "First-timers"], ["Riverside & Old Town, Bangkok", "Near the Grand Palace and Wat Arun.", "Culture lovers"], ["Kata & Karon, Phuket", "Calmer beaches than Patong, still close to the action.", "Couples"]],
+      "fly": {
+        "sg": "About 2½ hours non-stop to Bangkok and about 1½ hours to Phuket, with many flights a day.",
+        "in": "About 2½–4½ hours non-stop from Delhi, Mumbai, Kolkata, Bengaluru, Chennai and other cities."
+      },
+      "stay": [
+        [
+          "Sukhumvit, Bangkok",
+          "On the BTS Skytrain, with malls, restaurants and Indian food.",
+          "First-timers"
+        ],
+        [
+          "Riverside & Old Town, Bangkok",
+          "Near the Grand Palace and Wat Arun.",
+          "Culture lovers"
+        ],
+        [
+          "Kata & Karon, Phuket",
+          "Calmer beaches than Patong, still close to the action.",
+          "Couples"
+        ]
+      ],
       "veg": "Easy: say 'jay' or 'mangsawirat' for vegetarian, and look for yellow 'jay' flags. Bangkok's Pahurat (Little India) and Sukhumvit, and Phuket's beaches, have many Indian restaurants.",
-      "split": { "stay": 40, "food": 20, "transport": 15, "sights": 25 }
+      "split": {
+        "stay": 40,
+        "food": 20,
+        "transport": 15,
+        "sights": 25
+      }
     },
     "turkey": {
-      "fly": { "sg": "About 12 hours non-stop to Istanbul.", "in": "About 7 hours non-stop from Delhi and Mumbai to Istanbul." },
-      "stay": [["Sultanahmet, Istanbul", "Walk to the Blue Mosque, Hagia Sophia and the Grand Bazaar.", "First-timers"], ["Karaköy & Galata, Istanbul", "Cafés, the Galata Tower and ferries across the Bosphorus.", "Couples"], ["Göreme, Cappadocia", "Cave hotels with balloon views at sunrise.", "Couples"]],
+      "fly": {
+        "sg": "About 12 hours non-stop to Istanbul.",
+        "in": "About 7 hours non-stop from Delhi and Mumbai to Istanbul."
+      },
+      "stay": [
+        [
+          "Sultanahmet, Istanbul",
+          "Walk to the Blue Mosque, Hagia Sophia and the Grand Bazaar.",
+          "First-timers"
+        ],
+        [
+          "Karaköy & Galata, Istanbul",
+          "Cafés, the Galata Tower and ferries across the Bosphorus.",
+          "Couples"
+        ],
+        [
+          "Göreme, Cappadocia",
+          "Cave hotels with balloon views at sunrise.",
+          "Couples"
+        ]
+      ],
       "veg": "Lentil soup, menemen, gözleme, meze and simit make vegetarian easy. Istanbul has many Indian restaurants, especially around Sultanahmet and Taksim.",
-      "split": { "stay": 40, "food": 25, "transport": 15, "sights": 20 }
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 15,
+        "sights": 20
+      }
+    },
+    "united-kingdom": {
+      "fly": {
+        "sg": "About 13½–14 hours non-stop to London Heathrow.",
+        "in": "About 9–10 hours non-stop to London from Delhi, Mumbai, Bengaluru and other big cities."
+      },
+      "stay": [
+        [
+          "South Kensington & Westminster",
+          "Walk to the free museums, Hyde Park and the big sights.",
+          "First-timers"
+        ],
+        [
+          "King's Cross & Euston",
+          "Good-value hotels next to trains for day trips and Edinburgh.",
+          "Budget"
+        ],
+        [
+          "Edinburgh Old Town",
+          "On the Royal Mile, below the castle.",
+          "Couples"
+        ]
+      ],
+      "veg": "Very easy: supermarkets label vegetarian food, and Southall, Wembley, Tooting and Brick Lane in London, plus Leicester and Birmingham, are full of Indian restaurants and sweet shops.",
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 15,
+        "sights": 15
+      }
     },
     "uzbekistan": {
-      "fly": { "sg": "No non-stop flights. Connect via Delhi, Dubai or Istanbul; about 10–12 hours in total.", "in": "About 3 hours non-stop from Delhi to Tashkent." },
-      "stay": [["Tashkent centre", "Near Amir Timur Square and the metro.", "First-timers"], ["Registan area, Samarkand", "Walk to the Registan, lit up at night.", "Couples"], ["Old City, Bukhara", "Boutique guesthouses around Lyabi-Hauz.", "Culture lovers"]],
+      "fly": {
+        "sg": "No non-stop flights. Connect via Delhi, Dubai or Istanbul; about 10–12 hours in total.",
+        "in": "About 3 hours non-stop from Delhi to Tashkent."
+      },
+      "stay": [
+        [
+          "Tashkent centre",
+          "Near Amir Timur Square and the metro.",
+          "First-timers"
+        ],
+        [
+          "Registan area, Samarkand",
+          "Walk to the Registan, lit up at night.",
+          "Couples"
+        ],
+        [
+          "Old City, Bukhara",
+          "Boutique guesthouses around Lyabi-Hauz.",
+          "Culture lovers"
+        ]
+      ],
       "veg": "Ask for vegetable samsa, lagman without meat, non bread, salads and fresh fruit. Tashkent and Samarkand have several Indian restaurants.",
-      "split": { "stay": 35, "food": 25, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 20,
+        "sights": 20
+      }
     },
     "vietnam": {
-      "fly": { "sg": "About 3½ hours non-stop to Hanoi and 2 hours to Ho Chi Minh City.", "in": "About 4–5½ hours non-stop from Delhi and Mumbai to Hanoi and Ho Chi Minh City." },
-      "stay": [["Old Quarter, Hanoi", "Street food, lakes and tour pick-ups.", "First-timers"], ["District 1, Ho Chi Minh City", "Walk to markets, museums and rooftop bars.", "City lovers"], ["Hoi An Ancient Town", "Lantern-lit lanes and cycling to the beach.", "Couples"]],
+      "fly": {
+        "sg": "About 3½ hours non-stop to Hanoi and 2 hours to Ho Chi Minh City.",
+        "in": "About 4–5½ hours non-stop from Delhi and Mumbai to Hanoi and Ho Chi Minh City."
+      },
+      "stay": [
+        [
+          "Old Quarter, Hanoi",
+          "Street food, lakes and tour pick-ups.",
+          "First-timers"
+        ],
+        [
+          "District 1, Ho Chi Minh City",
+          "Walk to markets, museums and rooftop bars.",
+          "City lovers"
+        ],
+        [
+          "Hoi An Ancient Town",
+          "Lantern-lit lanes and cycling to the beach.",
+          "Couples"
+        ]
+      ],
       "veg": "Look for 'chay' (vegetarian) restaurants, which are common because of Buddhist temples. Hanoi, Ho Chi Minh City and Hoi An all have Indian restaurants.",
-      "split": { "stay": 35, "food": 25, "transport": 20, "sights": 20 }
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 20,
+        "sights": 20
+      }
     }
   }
 }

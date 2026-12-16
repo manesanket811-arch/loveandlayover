@@ -267,7 +267,7 @@ function build(g) {
     let html = fixAmp(s.html);
     if (['essentials', 'getting-around', 'best-time'].includes(s.id)) html = factCards(html);
     if (s.id === 'best-time') html = monthStrip(g) + '\n' + html;
-    if (s.id === 'food') html = html.replace(/<ul>([\s\S]*?)<\/ul>/, (m, li) => `<ul class="dishes">${li.replace(/<\/strong>\s*[—–-]\s*/g, '</strong>')}</ul>`);
+    if (s.id === 'food') html = html.replace(/<ul>([\s\S]*?)<\/ul>/, (m, li) => `<ul class="dishes">${li.replace(/<\/strong>\s*[—–-]\s*([a-z]?)/g, (m, c) => '</strong>' + c.toUpperCase())}</ul>`);
     if (s.id === 'food') html = vegBox(X) + html;
     if (s.id === 'food' && g.foodImage) {
       html = `<figure class="guide-figure"><img src="${g.foodImage.src}" alt="${esc(g.foodImage.alt)}" width="1000" height="625" loading="lazy">${g.foodImage.caption ? `<figcaption>${esc(g.foodImage.caption)}</figcaption>` : ''}</figure>\n` + html;

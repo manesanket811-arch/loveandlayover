@@ -670,5 +670,69 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "query": "intitle:\"Buddha Tooth Relic Temple Singapore\""
+  },
+  "austria-hero": {
+    "title": "20180109 Vienna State Opera at blue hour 850 9387.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20180109_Vienna_State_Opera_at_blue_hour_850_9387.jpg",
+    "artist": "Granada",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Vienna State Opera\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "austria-food": {
+    "title": "Obertraun - Gasthof Dachsteinhof - Apfelstrudel mit Vanillesauce-2.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Obertraun_-_Gasthof_Dachsteinhof_-_Apfelstrudel_mit_Vanillesauce-2.JPG",
+    "artist": "IMG_0770_-_Obertraun_-_Gasthof_Dachsteinhof_-_Apfelstrudel_mit_Vanillesauce.JPG: Andrew Bossi derivative work: Saibo (Δ)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "query": "intitle:\"Apfelstrudel\""
+  },
+  "netherlands-hero": {
+    "title": "Kinderdijk, Overwaard molens no8tm3 RM30558tm3 en Nederwaard molens no5en4 RM30547+6 IMG 9372 2021-06-13 11.20.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kinderdijk,_Overwaard_molens_no8tm3_RM30558tm3_en_Nederwaard_molens_no5en4_RM30547%2B6_IMG_9372_2021-06-13_11.20.jpg",
+    "artist": "Michielverbeek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Kinderdijk\" incategory:Quality_images"
+  },
+  "united-kingdom-hero": {
+    "title": "Tower Bridge London Feb 2006.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg",
+    "artist": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "query": "intitle:\"Tower Bridge\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "united-kingdom-food": {
+    "title": "Fish and chips plate with peas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg",
+    "artist": "Grendelkhan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Fish and chips\" incategory:Quality_images"
+  },
+  "switzerland-hero": {
+    "title": "Lauterbrunnen-valley.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lauterbrunnen-valley.jpg",
+    "artist": "Keith Halstead",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "query": "intitle:\"Lauterbrunnen valley\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "switzerland-food": {
+    "title": "Swiss cheese fondue.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Swiss_cheese_fondue.JPG",
+    "artist": "Brücke-Osteuropa",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "query": "intitle:\"Cheese fondue\""
+  },
+  "netherlands-food": {
+    "title": "Poffertjes auf der Messe Bremen 09.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Poffertjes_auf_der_Messe_Bremen_09.JPG",
+    "artist": "Bin im Garten",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "query": "intitle:\"Poffertjes\""
   }
 }

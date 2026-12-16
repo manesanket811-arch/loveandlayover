@@ -7,11 +7,11 @@ const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 
 // Rough rupee rates for the "≈ ₹" budget hints. Update now and then; shown as approximate.
-const INR = { 'A$': 55, 'S$': 70, RM: 19.5, EUR: 95, '€': 95, IDR: 0.0053, EGP: 1.75, ISK: 0.62, '¥': 0.57, MXN: 4.5, PEN: 23, '₩': 0.062, '฿': 2.5, TRY: 2.1, '₫': 0.0034, LKR: 0.28, 'US$': 85, AED: 23, NPR: 0.625, 'HK$': 10.8, '₱': 1.5, AZN: 50, GEL: 31, KZT: 0.17, UZS: 0.0068, 'NT$': 2.7, QAR: 23, OMR: 220, MOP: 10.6, '₹': 1 };
+const INR = { 'A$': 55, 'S$': 70, RM: 19.5, EUR: 95, '€': 95, IDR: 0.0053, EGP: 1.75, ISK: 0.62, '¥': 0.57, MXN: 4.5, PEN: 23, '₩': 0.062, '฿': 2.5, TRY: 2.1, '₫': 0.0034, LKR: 0.28, 'US$': 85, AED: 23, NPR: 0.625, 'HK$': 10.8, '₱': 1.5, AZN: 50, GEL: 31, KZT: 0.17, UZS: 0.0068, 'NT$': 2.7, QAR: 23, OMR: 220, MOP: 10.6, '₹': 1, CHF: 105, '£': 112 };
 
 // "S$95–150/day" -> [6200, 9800] in rupees (null if it can't be read)
 function rupeeRange(budget = '') {
-  const m = budget.match(/^\s*(A\$|S\$|US\$|HK\$|NT\$|NPR|₱|RM|EUR|€|IDR|EGP|ISK|¥|MXN|PEN|₩|฿|TRY|₫|LKR|AED|AZN|GEL|KZT|UZS|QAR|OMR|MOP|₹)?\s*([\d.,]+)\s*([kKmM])?\s*[–-]\s*([\d.,]+)\s*([kKmM])?/);
+  const m = budget.match(/^\s*(CHF|£|A\$|S\$|US\$|HK\$|NT\$|NPR|₱|RM|EUR|€|IDR|EGP|ISK|¥|MXN|PEN|₩|฿|TRY|₫|LKR|AED|AZN|GEL|KZT|UZS|QAR|OMR|MOP|₹)?\s*([\d.,]+)\s*([kKmM])?\s*[–-]\s*([\d.,]+)\s*([kKmM])?/);
   if (!m) return null;
   const cur = m[1] || '₹';
   const num = (n, s) => parseFloat(n.replace(/,/g, '')) * (s ? (/k/i.test(s) ? 1e3 : 1e6) : 1);
@@ -103,6 +103,10 @@ const CITY = {
   mexico: ['Mexico City', 19.433, -99.133, 'MXN'], peru: ['Cusco', -13.532, -71.968, 'PEN'],
   australia: ['Sydney', -33.869, 151.209, 'AUD'], egypt: ['Cairo', 30.044, 31.236, 'EGP'],
   turkey: ['Istanbul', 41.008, 28.978, 'TRY'],
+  switzerland: ["Zurich", 47.377, 8.54, 'CHF'],
+  "united-kingdom": ["London", 51.507, -0.128, 'GBP'],
+  netherlands: ["Amsterdam", 52.37, 4.895, 'EUR'],
+  austria: ["Vienna", 48.208, 16.373, 'EUR'],
 };
 
 module.exports = { CITY, destinations, ROOT, INR, rupeeRange, rupees, fmt, monthsOf, loadGuides, VISA, REGION };

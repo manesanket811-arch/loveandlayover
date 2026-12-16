@@ -1,0 +1,203 @@
+{
+  "slug": "austria",
+  "title": "Austria Travel Guide 2026: 3, 5 & 7-Day Itineraries",
+  "description": "Austria in 3, 5 or 7 days: Vienna, Hallstatt, Salzburg and Innsbruck, with a euro budget in rupees, train tips and Schengen visa rules for Indians.",
+  "h1": "Austria Travel Guide 2026",
+  "country": "Austria",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "faq": [],
+  "badges": {
+    "budget": "EUR 95–145/day",
+    "best": "May–Sep, Dec for markets",
+    "visa": "Schengen visa needed",
+    "visaType": "visa"
+  },
+  "videoKeywords": "austria,vienna,salzburg,hallstatt,innsbruck",
+  "related": [
+    "switzerland",
+    "germany",
+    "italy",
+    "netherlands"
+  ],
+  "readNext": [],
+  "filmed": false,
+  "foodImage": {
+    "src": "/images/destinations/austria-food.webp",
+    "alt": "Apple strudel with vanilla sauce",
+    "caption": "Apfelstrudel with vanilla sauce"
+  },
+  "sections": [
+    {
+      "id": "why-visit",
+      "title": "Why Visit Austria?",
+      "html": "<p><strong>Austria</strong> gives you two trips in one: imperial Vienna with its palaces, coffee houses and classical music, and an Alpine country of lakes and mountain villages like Hallstatt. It's usually cheaper than Switzerland for similar scenery, and the trains between cities are fast and comfortable.</p><p>Vienna, Salzburg and Innsbruck sit on one main railway line, so a 5–7 day trip needs no flights or driving. Add Hallstatt for the postcard lake view, or Munich and Prague, both easy to reach by train on the same Schengen visa.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "Austria Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Vienna's Ringstrasse & St Stephen's",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train from Vienna Airport to the city (about 16 minutes on the CAT, or the cheaper S-Bahn). Start at <strong>St Stephen's Cathedral</strong>."
+            ],
+            [
+              "Afternoon",
+              "Walk the Ringstrasse past the Hofburg Palace, the Opera and the Parliament."
+            ],
+            [
+              "Evening",
+              "Coffee and Sachertorte, then a concert or standing-room Opera tickets (often under EUR 20)."
+            ]
+          ]
+        },
+        {
+          "title": "Schönbrunn & Belvedere",
+          "cost": "EUR 100–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Schönbrunn Palace</strong>, the Habsburgs' summer home, and its gardens (book a timed tour)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Belvedere</strong> for Klimt's The Kiss."
+            ],
+            [
+              "Evening",
+              "The Prater and its giant Ferris wheel, or Naschmarkt for dinner."
+            ]
+          ]
+        },
+        {
+          "title": "Wachau Valley day trip",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to Melk and visit the hilltop <strong>Melk Abbey</strong>."
+            ],
+            [
+              "Afternoon",
+              "Danube boat through the <strong>Wachau Valley</strong> vineyards to Dürnstein or Krems."
+            ],
+            [
+              "Evening",
+              "Back to Vienna, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Hallstatt",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to Hallstatt station via Attnang-Puchheim (about 3½ hours), then the short ferry across the lake into the village."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Skywalk</strong> viewpoint and the salt mine by funicular."
+            ],
+            [
+              "Evening",
+              "Stay overnight to see the village after the day-trippers leave."
+            ]
+          ]
+        },
+        {
+          "title": "Salzburg",
+          "cost": "EUR 95–145/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Bus or train to <strong>Salzburg</strong>. Walk the Old Town and Mozart's birthplace."
+            ],
+            [
+              "Afternoon",
+              "Funicular up to <strong>Hohensalzburg Fortress</strong>, then the Mirabell Gardens from The Sound of Music."
+            ],
+            [
+              "Evening",
+              "Dinner in the old town and a walk along the Salzach river."
+            ]
+          ]
+        },
+        {
+          "title": "Innsbruck & the Alps",
+          "cost": "EUR 100–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Innsbruck</strong> (about 2 hours)."
+            ],
+            [
+              "Afternoon",
+              "The Nordkette cable car takes you from the city centre to 2,300 m in about 20 minutes."
+            ],
+            [
+              "Evening",
+              "The Golden Roof and the colourful houses along the Inn river."
+            ]
+          ]
+        },
+        {
+          "title": "Swarovski Crystal Worlds & departure",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Shuttle to <strong>Swarovski Crystal Worlds</strong> at Wattens."
+            ],
+            [
+              "Afternoon",
+              "Train to Munich Airport (about 2 hours) or back to Vienna (about 4 hours)."
+            ],
+            [
+              "Evening",
+              "Fly out from Munich, Innsbruck or Vienna."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in Austria",
+      "html": "<p>Austrian food is comfort food, and Vienna's coffee houses are an institution: order a coffee and you can sit for hours.</p><ul><li><strong>Wiener Schnitzel</strong> — thin breaded veal or pork; vegetarian 'Gemüseschnitzel' is common. EUR 16–25.</li><li><strong>Sachertorte</strong> — Vienna's famous chocolate cake, at Hotel Sacher or Café Demel. EUR 6–9.</li><li><strong>Apfelstrudel</strong> — apple strudel with cream or vanilla sauce. EUR 5–8.</li><li><strong>Käsespätzle</strong> — cheesy noodles with crispy onions, an Alpine favourite. EUR 13–18.</li><li><strong>Kaiserschmarrn</strong> — torn, fluffy pancake with plum compote. EUR 10–15.</li><li><strong>Würstelstand sausages</strong> — Vienna's street-food kiosks, open late.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit Austria",
+      "html": "<p><strong>Late spring and summer (May–September):</strong> green Alps, lake swims, hiking and outdoor music. Hallstatt is very crowded in summer, so stay overnight.</p><p><strong>December:</strong> Christmas markets in Vienna, Salzburg and Innsbruck, with snow in the mountains.</p><p><strong>Winter (January–March):</strong> skiing in Tyrol and Salzburg. Cities are cold but quiet and cheaper.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around Austria",
+      "html": "<p><strong>Trains:</strong> ÖBB Railjet trains connect Vienna, Salzburg and Innsbruck every hour. Book Sparschiene saver fares on the ÖBB app for the best prices.</p><p><strong>Vienna transport:</strong> U-Bahn, trams and buses on one ticket; a 24, 48 or 72-hour pass is good value.</p><p><strong>Buses and boats:</strong> Postbus and lake ferries link Hallstatt and the Salzkammergut lakes.</p><p><strong>Driving:</strong> you need a toll sticker (vignette) for motorways, bought online before you drive.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Austria is in the Schengen area, so Indians need a <strong>Schengen visa</strong>. Apply through the Austrian visa centre in India if Austria is your main destination, up to 6 months and at least 15 days before travel. The fee is €90 for adults plus the centre's service charge, and you need travel insurance with at least €30,000 medical cover. At the border, the EU's Entry/Exit System now takes fingerprints and a photo instead of a passport stamp. Rules as of December 2026; always check the official website before you apply.</p><p><strong>Money:</strong> euro (EUR). Cards work widely, but some cafés, markets and huts are cash-only, so carry some euros.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, local transport and sights come to about <strong>EUR 95–145 a day</strong>.</p><p><strong>SIM card:</strong> A1, Magenta and Drei sell prepaid SIMs; eSIMs are easiest.</p><p><strong>Plugs:</strong> types C and F, 230V. Indian two-pin plugs usually fit; bring an adapter for three-pin chargers.</p><p><strong>Etiquette and safety:</strong> very safe. Most shops close on Sundays, so stock up on Saturday. Greet with 'Grüß Gott' in the countryside.</p>"
+    }
+  ]
+}

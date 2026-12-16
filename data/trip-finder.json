@@ -1181,6 +1181,135 @@
       "visa": "easy",
       "reach": "short",
       "line": "Portuguese old town, egg tarts and Cotai's glitz, an easy add-on to Hong Kong"
+    },
+    "switzerland": {
+      "daily": [
+        19000,
+        29000
+      ],
+      "flights": [
+        55000,
+        90000
+      ],
+      "best": [
+        6,
+        7,
+        8,
+        9,
+        12,
+        1,
+        2
+      ],
+      "avoid": [],
+      "vibes": [
+        "nature",
+        "luxury",
+        "city"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "seniors"
+      ],
+      "visa": "full",
+      "reach": "long",
+      "line": "Snow peaks, glacier lakes, Jungfraujoch and scenic trains"
+    },
+    "united-kingdom": {
+      "daily": [
+        12500,
+        19000
+      ],
+      "flights": [
+        55000,
+        90000
+      ],
+      "best": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "avoid": [],
+      "vibes": [
+        "city",
+        "culture",
+        "nature"
+      ],
+      "who": [
+        "family",
+        "couple",
+        "friends",
+        "seniors"
+      ],
+      "visa": "full",
+      "reach": "long",
+      "line": "London's museums and palaces, Bath, the Cotswolds and Edinburgh"
+    },
+    "netherlands": {
+      "daily": [
+        10500,
+        16000
+      ],
+      "flights": [
+        50000,
+        80000
+      ],
+      "best": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "avoid": [],
+      "vibes": [
+        "city",
+        "culture",
+        "nature"
+      ],
+      "who": [
+        "couple",
+        "friends",
+        "family"
+      ],
+      "visa": "full",
+      "reach": "long",
+      "line": "Amsterdam's canals, windmills and spring tulip fields"
+    },
+    "austria": {
+      "daily": [
+        9000,
+        14000
+      ],
+      "flights": [
+        50000,
+        80000
+      ],
+      "best": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "avoid": [],
+      "vibes": [
+        "culture",
+        "nature",
+        "city"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "seniors"
+      ],
+      "visa": "full",
+      "reach": "long",
+      "line": "Vienna's palaces, Hallstatt, Salzburg and the Tyrol Alps"
     }
   }
 }

@@ -222,6 +222,30 @@
       "flag": "/images/flags/au.svg",
       "name": "Australia",
       "line": "Sydney & the Great Barrier Reef"
+    },
+    "switzerland": {
+      "region": "europe",
+      "flag": "/images/flags/ch.svg",
+      "name": "Switzerland",
+      "line": "Snow peaks, glacier lakes and scenic trains"
+    },
+    "united-kingdom": {
+      "region": "europe",
+      "flag": "/images/flags/gb.svg",
+      "name": "United Kingdom",
+      "line": "London, castles and the Scottish Highlands"
+    },
+    "netherlands": {
+      "region": "europe",
+      "flag": "/images/flags/nl.svg",
+      "name": "Netherlands",
+      "line": "Canals, windmills and tulip fields"
+    },
+    "austria": {
+      "region": "europe",
+      "flag": "/images/flags/at.svg",
+      "name": "Austria",
+      "line": "Vienna's palaces and Alpine lakes"
     }
   }
 }

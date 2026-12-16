@@ -3,6 +3,14 @@
 //   altFor(src) → a description for the image at `src`, or '' if unknown
 
 const PHOTOS = {
+  'austria-hero': "Vienna State Opera at dusk, Austria",
+  'austria-food': "Apple strudel with vanilla sauce",
+  'netherlands-hero': "Windmills at Kinderdijk, Netherlands",
+  'netherlands-food': "Poffertjes, mini Dutch pancakes, cooking in a pan",
+  'united-kingdom-hero': "Tower Bridge over the River Thames, London",
+  'united-kingdom-food': "Fish and chips with peas",
+  'switzerland-hero': "Snowy peaks above the Lauterbrunnen valley, Switzerland",
+  'switzerland-food': "Swiss cheese fondue",
   'australia-hero': 'Sydney Opera House on the harbour',
   'australia-food': 'Pavlova topped with cream and fresh fruit',
   'bali-hero': 'Green rice terraces in Bali',
@@ -88,6 +96,10 @@ const PHOTOS = {
 };
 
 const FLAGS = {
+  at: "Austria",
+  nl: "Netherlands",
+  gb: "United Kingdom",
+  ch: "Switzerland",
   sg: 'Singapore', jp: 'Japan', th: 'Thailand', my: 'Malaysia', id: 'Indonesia', vn: 'Vietnam', kr: 'South Korea',
   in: 'India', tr: 'Turkey', it: 'Italy', gr: 'Greece', fr: 'France', es: 'Spain', pt: 'Portugal', de: 'Germany',
   is: 'Iceland', mx: 'Mexico', pe: 'Peru', eg: 'Egypt', au: 'Australia', lk: 'Sri Lanka', mv: 'Maldives',

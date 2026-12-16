@@ -1,0 +1,203 @@
+{
+  "slug": "united-kingdom",
+  "title": "UK Travel Guide 2026: 3, 5 & 7-Day Itineraries",
+  "description": "The UK in 3, 5 or 7 days: London, Oxford, the Cotswolds, Bath and Edinburgh, with a pound budget in rupees and UK visitor visa rules for Indians.",
+  "h1": "United Kingdom Travel Guide 2026",
+  "country": "United Kingdom",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "faq": [],
+  "badges": {
+    "budget": "£110–170/day",
+    "best": "May–Sep",
+    "visa": "UK visitor visa needed",
+    "visaType": "visa"
+  },
+  "videoKeywords": "london,uk,england,scotland,edinburgh",
+  "related": [
+    "france",
+    "netherlands",
+    "iceland",
+    "switzerland"
+  ],
+  "readNext": [],
+  "filmed": false,
+  "foodImage": {
+    "src": "/images/destinations/united-kingdom-food.webp",
+    "alt": "Fish and chips with peas",
+    "caption": "Fish and chips, Britain's classic takeaway"
+  },
+  "sections": [
+    {
+      "id": "why-visit",
+      "title": "Why Visit the UK?",
+      "html": "<p><strong>The United Kingdom</strong> feels familiar before you even land: the English, the cricket, the Bollywood films shot in London, and a huge Indian community. London alone could fill a week, with free world-class museums, royal palaces, West End shows and markets.</p><p>Beyond London, trains take you to honey-stone Cotswold villages, Roman Bath, the university town of Oxford and Edinburgh's castle in a few hours. It's an easy country to travel in: English everywhere, contactless payments on every bus and good Indian food in every town.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "UK Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Westminster & the South Bank",
+          "cost": "£90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Arrive at Heathrow and take the Elizabeth line or Piccadilly line into London. See <strong>Big Ben</strong>, Westminster Abbey and Buckingham Palace (Changing of the Guard on set days)."
+            ],
+            [
+              "Afternoon",
+              "Walk across Westminster Bridge to the <strong>South Bank</strong> and the London Eye."
+            ],
+            [
+              "Evening",
+              "Dinner in Covent Garden or a West End show."
+            ]
+          ]
+        },
+        {
+          "title": "Museums, Tower & Tower Bridge",
+          "cost": "£90–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The <strong>British Museum</strong> (free): the Rosetta Stone, Egyptian mummies and the South Asia galleries."
+            ],
+            [
+              "Afternoon",
+              "<strong>Tower of London</strong> for the Crown Jewels, then walk over Tower Bridge."
+            ],
+            [
+              "Evening",
+              "Borough Market or a riverside pub dinner."
+            ]
+          ]
+        },
+        {
+          "title": "Markets & royal parks",
+          "cost": "£80–130/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Notting Hill and <strong>Portobello Road Market</strong> (biggest on Saturdays)."
+            ],
+            [
+              "Afternoon",
+              "Hyde Park, Kensington Palace or the Natural History Museum (free)."
+            ],
+            [
+              "Evening",
+              "Dinner in Southall or on Brick Lane for curry, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Oxford & the Cotswolds",
+          "cost": "£100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Oxford</strong> (about 1 hour) for the colleges and the Bodleian Library."
+            ],
+            [
+              "Afternoon",
+              "Day tour or car into the <strong>Cotswolds</strong>: Bibury, Bourton-on-the-Water and Castle Combe."
+            ],
+            [
+              "Evening",
+              "Back to London, or stay overnight in a village inn."
+            ]
+          ]
+        },
+        {
+          "title": "Bath & Stonehenge",
+          "cost": "£100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Coach tour or train to <strong>Stonehenge</strong> (book a timed ticket)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Bath</strong>: the Roman Baths, Bath Abbey and the Royal Crescent."
+            ],
+            [
+              "Evening",
+              "Return to London (about 1½ hours by train)."
+            ]
+          ]
+        },
+        {
+          "title": "Train to Edinburgh",
+          "cost": "£90–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train from King's Cross to <strong>Edinburgh</strong> (about 4½ hours) along the coast; book early for cheaper fares."
+            ],
+            [
+              "Afternoon",
+              "Walk the <strong>Royal Mile</strong> from Holyrood up to Edinburgh Castle."
+            ],
+            [
+              "Evening",
+              "Calton Hill for sunset over the city."
+            ]
+          ]
+        },
+        {
+          "title": "Arthur's Seat & departure",
+          "cost": "£80–130/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Hike <strong>Arthur's Seat</strong> (about an hour up) or take a day tour towards the Highlands."
+            ],
+            [
+              "Afternoon",
+              "Dean Village and Princes Street Gardens."
+            ],
+            [
+              "Evening",
+              "Fly out from Edinburgh, or take the train back to London."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in the UK",
+      "html": "<p>British food is better than its reputation, and the UK's Indian food is famous in its own right. Pubs serve hearty meals, and markets are great for cheaper bites.</p><ul><li><strong>Fish and chips</strong> — battered fish with thick chips; get it by the sea or from a proper chippy. £10–16.</li><li><strong>Full English breakfast</strong> — eggs, toast, beans, mushrooms and more (vegetarian versions are common). £10–15.</li><li><strong>Sunday roast</strong> — roast with potatoes and Yorkshire pudding at a pub; nut roasts for vegetarians. £18–26.</li><li><strong>Cream tea</strong> — scones with clotted cream and jam. £8–15.</li><li><strong>Chicken tikka masala and curries</strong> — Brick Lane, Southall and Wembley in London, and Birmingham's Balti Triangle.</li><li><strong>Haggis, neeps and tatties</strong> — Scotland's national dish (vegetarian haggis exists too). £12–18.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit the UK",
+      "html": "<p><strong>Late spring and summer (May–September):</strong> long days (it's light until 9–10pm in June), parks, festivals and the best chance of dry weather. The busiest season.</p><p><strong>Autumn (October–November):</strong> fewer crowds, autumn colours, cooler and wetter.</p><p><strong>Winter (December–February):</strong> cold, dark by 4pm, but Christmas lights, markets and lower hotel prices outside the holidays.</p><p><strong>Rain:</strong> it can rain any day of the year; pack a light waterproof whatever the season.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around the UK",
+      "html": "<p><strong>London transport:</strong> tap a contactless card or phone on the Tube, buses and trains; daily fares are capped automatically, so you don't need an Oyster card.</p><p><strong>Trains:</strong> fast and scenic but pricey if booked on the day. Book ahead on Trainline or the operator's site, and look at a Two Together or 16–25 Railcard to save a third.</p><p><strong>Coaches:</strong> National Express and Megabus are the cheapest way between cities.</p><p><strong>Day tours:</strong> the easiest way to see Stonehenge, the Cotswolds and the Highlands without driving. UK driving is on the left, like India; an Indian licence plus an International Driving Permit is usually needed to rent a car.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Indians need a <strong>UK Standard Visitor visa</strong> before travel; the UK is not in Schengen, so a Schengen visa doesn't work. Apply online on GOV.UK and give biometrics at a VFS Global centre in India. The 6-month visa costs £135 (from 8 April 2026); longer visas of 2, 5 and 10 years cost more. Decisions usually take about 3 weeks, so apply early in busy summer months. Your visa is now often issued as an eVisa linked to your passport. Rules as of December 2026; always check GOV.UK before you apply.</p><p><strong>Money:</strong> British pound (£). Contactless cards and phones work almost everywhere, even on buses; a forex card avoids high bank fees.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, local transport and some paid sights come to about <strong>£110–170 a day</strong>; London costs more than the rest of the country.</p><p><strong>SIM card:</strong> EE, Vodafone, O2 and Three sell prepaid SIMs; supermarkets sell them too. eSIMs are easy.</p><p><strong>Plugs:</strong> type G (three square pins), 230V. Indian plugs don't fit, so bring a UK adapter.</p><p><strong>Etiquette and safety:</strong> safe, with the usual big-city pickpockets in tourist spots. Queue, stand on the right on escalators, and tip about 10–12.5% in restaurants if service isn't included.</p>"
+    }
+  ]
+}

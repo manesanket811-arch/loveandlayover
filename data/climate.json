@@ -79,6 +79,84 @@
     }
    ]
   },
+  "austria": {
+   "city": "Vienna",
+   "tz": "Europe/Vienna",
+   "months": [
+    {
+     "hi": 4,
+     "lo": -2,
+     "rain": 41,
+     "wet": 10
+    },
+    {
+     "hi": 8,
+     "lo": 0,
+     "rain": 36,
+     "wet": 9
+    },
+    {
+     "hi": 11,
+     "lo": 2,
+     "rain": 32,
+     "wet": 7
+    },
+    {
+     "hi": 16,
+     "lo": 6,
+     "rain": 50,
+     "wet": 10
+    },
+    {
+     "hi": 20,
+     "lo": 11,
+     "rain": 78,
+     "wet": 13
+    },
+    {
+     "hi": 26,
+     "lo": 16,
+     "rain": 69,
+     "wet": 11
+    },
+    {
+     "hi": 28,
+     "lo": 17,
+     "rain": 60,
+     "wet": 10
+    },
+    {
+     "hi": 27,
+     "lo": 17,
+     "rain": 61,
+     "wet": 9
+    },
+    {
+     "hi": 22,
+     "lo": 13,
+     "rain": 84,
+     "wet": 9
+    },
+    {
+     "hi": 16,
+     "lo": 8,
+     "rain": 56,
+     "wet": 10
+    },
+    {
+     "hi": 10,
+     "lo": 3,
+     "rain": 44,
+     "wet": 8
+    },
+    {
+     "hi": 6,
+     "lo": 0,
+     "rain": 46,
+     "wet": 10
+    }
+   ]
+  },
   "azerbaijan": {
    "city": "Baku",
    "tz": "Asia/Baku",
@@ -1795,6 +1873,84 @@
     }
    ]
   },
+  "netherlands": {
+   "city": "Amsterdam",
+   "tz": "Europe/Amsterdam",
+   "months": [
+    {
+     "hi": 7,
+     "lo": 2,
+     "rain": 80,
+     "wet": 15
+    },
+    {
+     "hi": 8,
+     "lo": 2,
+     "rain": 77,
+     "wet": 13
+    },
+    {
+     "hi": 10,
+     "lo": 3,
+     "rain": 66,
+     "wet": 13
+    },
+    {
+     "hi": 13,
+     "lo": 5,
+     "rain": 59,
+     "wet": 12
+    },
+    {
+     "hi": 17,
+     "lo": 9,
+     "rain": 66,
+     "wet": 11
+    },
+    {
+     "hi": 20,
+     "lo": 13,
+     "rain": 74,
+     "wet": 12
+    },
+    {
+     "hi": 21,
+     "lo": 14,
+     "rain": 83,
+     "wet": 15
+    },
+    {
+     "hi": 22,
+     "lo": 14,
+     "rain": 78,
+     "wet": 14
+    },
+    {
+     "hi": 19,
+     "lo": 12,
+     "rain": 79,
+     "wet": 13
+    },
+    {
+     "hi": 15,
+     "lo": 9,
+     "rain": 92,
+     "wet": 15
+    },
+    {
+     "hi": 10,
+     "lo": 5,
+     "rain": 80,
+     "wet": 15
+    },
+    {
+     "hi": 8,
+     "lo": 4,
+     "rain": 81,
+     "wet": 15
+    }
+   ]
+  },
   "oman": {
    "city": "Muscat",
    "tz": "Asia/Muscat",
@@ -2497,6 +2653,84 @@
     }
    ]
   },
+  "switzerland": {
+   "city": "Zurich",
+   "tz": "Europe/Zurich",
+   "months": [
+    {
+     "hi": 5,
+     "lo": -2,
+     "rain": 102,
+     "wet": 14
+    },
+    {
+     "hi": 8,
+     "lo": 0,
+     "rain": 71,
+     "wet": 12
+    },
+    {
+     "hi": 11,
+     "lo": 1,
+     "rain": 75,
+     "wet": 13
+    },
+    {
+     "hi": 15,
+     "lo": 4,
+     "rain": 95,
+     "wet": 13
+    },
+    {
+     "hi": 18,
+     "lo": 9,
+     "rain": 139,
+     "wet": 17
+    },
+    {
+     "hi": 23,
+     "lo": 14,
+     "rain": 127,
+     "wet": 15
+    },
+    {
+     "hi": 25,
+     "lo": 16,
+     "rain": 122,
+     "wet": 15
+    },
+    {
+     "hi": 25,
+     "lo": 16,
+     "rain": 119,
+     "wet": 12
+    },
+    {
+     "hi": 20,
+     "lo": 12,
+     "rain": 89,
+     "wet": 12
+    },
+    {
+     "hi": 16,
+     "lo": 8,
+     "rain": 87,
+     "wet": 11
+    },
+    {
+     "hi": 9,
+     "lo": 3,
+     "rain": 94,
+     "wet": 13
+    },
+    {
+     "hi": 6,
+     "lo": 0,
+     "rain": 99,
+     "wet": 14
+    }
+   ]
+  },
   "taiwan": {
    "city": "Taipei",
    "tz": "Asia/Taipei",
@@ -2728,6 +2962,84 @@
      "lo": 6,
      "rain": 90,
      "wet": 13
+    }
+   ]
+  },
+  "united-kingdom": {
+   "city": "London",
+   "tz": "Europe/London",
+   "months": [
+    {
+     "hi": 8,
+     "lo": 2,
+     "rain": 61,
+     "wet": 12
+    },
+    {
+     "hi": 9,
+     "lo": 3,
+     "rain": 54,
+     "wet": 11
+    },
+    {
+     "hi": 11,
+     "lo": 4,
+     "rain": 58,
+     "wet": 13
+    },
+    {
+     "hi": 14,
+     "lo": 5,
+     "rain": 40,
+     "wet": 10
+    },
+    {
+     "hi": 17,
+     "lo": 8,
+     "rain": 57,
+     "wet": 11
+    },
+    {
+     "hi": 21,
+     "lo": 12,
+     "rain": 61,
+     "wet": 11
+    },
+    {
+     "hi": 23,
+     "lo": 14,
+     "rain": 60,
+     "wet": 11
+    },
+    {
+     "hi": 22,
+     "lo": 14,
+     "rain": 57,
+     "wet": 10
+    },
+    {
+     "hi": 20,
+     "lo": 11,
+     "rain": 64,
+     "wet": 11
+    },
+    {
+     "hi": 16,
+     "lo": 9,
+     "rain": 77,
+     "wet": 12
+    },
+    {
+     "hi": 11,
+     "lo": 5,
+     "rain": 66,
+     "wet": 12
+    },
+    {
+     "hi": 9,
+     "lo": 4,
+     "rain": 66,
+     "wet": 12
     }
    ]
   },

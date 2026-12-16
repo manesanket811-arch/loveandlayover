@@ -18,6 +18,14 @@ const UA = 'LoveAndLayoversSite/1.0 (https://www.loveandlayover.in; theloveandla
 
 // Search terms per image, best first
 const WANT = {
+  'austria-hero': ["Hallstatt", "Schönbrunn Palace", "Vienna State Opera"],
+  'austria-food': ["Apfelstrudel", "Sachertorte", "Wiener Schnitzel"],
+  'netherlands-hero': ["Kinderdijk", "Amsterdam canal", "Keukenhof", "Zaanse Schans"],
+  'netherlands-food': ["Poffertjes", "Gouda cheese", "Dutch cheese market"],
+  'united-kingdom-hero': ["Tower Bridge", "Palace of Westminster", "Big Ben"],
+  'united-kingdom-food': ["Fish and chips", "Full breakfast", "Scone"],
+  'switzerland-hero': ["Lauterbrunnen valley", "Matterhorn", "Lake Lucerne", "Oeschinensee"],
+  'switzerland-food': ["Cheese fondue", "Fondue", "Raclette", "Rösti"],
   'singapore-hero': ['Marina Bay Sands skyline', 'Singapore skyline night', 'Gardens by the Bay'],
   'singapore-food': ['Laksa', 'Hainanese chicken rice', 'Chilli crab', 'Satay'],
   'japan-hero': ['Chureito Pagoda', 'Kiyomizu-dera', 'Fushimi Inari', 'Mount Fuji'],
