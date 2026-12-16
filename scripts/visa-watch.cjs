@@ -48,7 +48,8 @@ const client = new Anthropic();
 const TOOL = { type: 'web_search_20260318', name: 'web_search', max_uses: 3 };
 
 async function ask(system, prompt, maxUses = 3) {
-  const tools = [{ ...TOOL, max_uses: maxUses }];
+  // Search finds the official page; fetch opens it to read the details (fetch has no per-use fee, only tokens)
+  const tools = [{ ...TOOL, max_uses: maxUses }, { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: 3, max_content_tokens: 8000 }];
   const messages = [{ role: 'user', content: prompt }];
   let res, container;
   for (let i = 0; i < 5; i++) {
@@ -66,13 +67,13 @@ async function ask(system, prompt, maxUses = 3) {
 }
 
 const SYSTEM = `You check travel visa rules for Indian passport holders for a travel website, against current official sources.
-Use web search, and aim straight for official sources. Good first searches: "<country> embassy New Delhi tourist visa Indian nationals", "<country> immigration department visa Indian passport", or the name of the country's official e-visa portal. Then check the official page's details.
+Use web search, and aim straight for official sources. Good first searches: "<country> embassy New Delhi tourist visa Indian nationals", "<country> immigration department visa Indian passport", or the name of the country's official e-visa portal. Then open the most official result with web_fetch and read what it says.
 Never treat Wikipedia, travel blogs, visa agents or news sites as confirmation; use them only as hints of where to look.
 Compare what the website says with the current official rules. Only report a change if an official source you found states it.
 Ignore wording, style and small differences in approximate prices; report only factual changes (visa needed or not, visa type, e-visa or arrival card introduced or removed, allowed stay, fee changes, dates a rule starts or ends).
 Reply with JSON only, no other text:
 {"status":"same"|"changed"|"unsure","summary":"one sentence on the current rule","change":"what is now wrong on the website and what it should say (empty if same)","effective":"date a new rule takes effect, if any","sources":["url", "..."]}
-Use "unsure" if you cannot find an official source or sources disagree.`;
+Use "same" when an official page you opened agrees with the website (minor wording differences are fine). Use "unsure" only if you could not open any official page or official sources disagree.`;
 
 async function checkGuide(g) {
   const prompt = `Destination: ${g.country}
