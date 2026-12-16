@@ -38,7 +38,7 @@ function findProblems() {
   for (const el of document.querySelectorAll('main *, header *, footer *')) {
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1)) continue;
     // Deliberately light objects (tickets, polaroids, white buttons) and coloured status chips carry their own colours
-    if (el.closest('.bp, .polaroid, .btn-light, .site-cta, svg, noscript, .vtag, .badge')) continue;
+    if (el.closest('.bp, .polaroid, svg, noscript, .vtag, .badge')) continue;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
     const fg = rgb(cs.color), bg = bgOf(el); if (!fg || !bg) continue;

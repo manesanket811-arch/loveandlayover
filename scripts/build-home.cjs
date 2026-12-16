@@ -50,6 +50,14 @@ function swap(row,d){var t=row.querySelectorAll('.db-tiles i'),w=d.n.toUpperCase
 [].forEach.call(t,function(el,i){var c=w.charAt(i)===' '?'\\u00a0':w.charAt(i);if(el.textContent===c)return;setTimeout(function(){if(still){el.textContent=c;return;}el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');setTimeout(function(){el.textContent=c;},140);},i*45);});
 setTimeout(function(){row.href='/destinations/'+d.s+'.html';row.querySelector('img').src=d.f;row.querySelector('.db-sr').textContent=d.n;row.querySelector('.db-best').textContent=d.b;row.querySelector('.db-cost').textContent=d.c;var v=row.querySelector('.db-visa');v.className='db-visa '+V[d.v][1];v.textContent=V[d.v][0];},still?0:260);}
 setInterval(function(){if(!vis)return;var tries=0;while(shown.indexOf('/destinations/'+F[next%F.length].s+'.html')>-1&&tries++<F.length)next++;var d=F[next++%F.length],row=rows[r];shown[r]='/destinations/'+d.s+'.html';swap(row,d);r=(r+1)%rows.length;},still?6000:2600);})();</script>`;
+// Festival themes (issue #58): the festival showing today (Singapore date), from data/festivals.json
+const FD = require('./festival-deco.cjs');
+const FESTIVALS = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'festivals.json'), 'utf8')).festivals;
+const todaySg = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+const fest = FD.pick(FESTIVALS, process.env.FEST_DATE || todaySg);
+const festRibbon = fest ? `<a class="fest-ribbon fr-${fest.deco}" href="${fest.url}" data-fest-from="${fest.from}" data-fest-to="${fest.to}"><span aria-hidden="true">${fest.emoji}</span><span>${esc(fest.text)}</span><b>${esc(fest.cta)} →</b></a>` : '';
+// If the site hasn't been rebuilt since a festival ended, hide its decorations in the browser
+const festJs = fest ? `<script>(function(){var r=document.querySelector('.fest-ribbon');if(!r)return;var d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});if(d<r.getAttribute('data-fest-from')||d>r.getAttribute('data-fest-to')){r.remove();var x=document.querySelector('.fest-deco');if(x)x.remove();}})();</script>` : '';
 const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 const SLIDES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/assets/self/slides/couple-${i}.webp`);
@@ -65,9 +73,11 @@ const featured = [...new Set([...blog.featured, '/blog/singapore-changes-2027-fo
 const hindi = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).posts;
 
 const body = `
-<section class="hero home-hero">
+<section class="hero home-hero"${fest ? ` data-fest="${fest.deco}"` : ''}>
+  ${FD.decoration(fest)}
   <div class="wrap">
     <div class="hero-top"><div>
+      ${festRibbon}
       <span class="kicker">Sanket &amp; Nikita · Indians in Singapore</span>
       <h1>Singapore without the guesswork: <em>real costs, real&nbsp;jobs, real&nbsp;life</em></h1>
       <p class="lead">Moving here, living here or just visiting: honest guides, free tools and vlogs from an Indian couple who made the move.</p>
@@ -169,7 +179,7 @@ const html = `<!DOCTYPE html>
 ${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
 <link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/hub.css?v=14">
+<link rel="stylesheet" href="/css/hub.css?v=17">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -181,6 +191,7 @@ ${body}
 ${footer()}
 ${SCRIPT.replace(/(site\.js\?v=\d+")>/, "$1 defer>")}
 ${boardJs}
+${festJs}
 </body>
 </html>
 `;

@@ -519,7 +519,7 @@ html[data-theme="dark"] .post-body .tip a { color: #f2a26c; }
 html[data-theme="dark"] .tbc { background: linear-gradient(135deg, color-mix(in srgb, var(--jc) 18%, #151f30), #151f30 70%); }
 html[data-theme="dark"] .ll-next button { background: #1c2740; }
 html[data-theme="dark"] .tfilter button:hover, html[data-theme="dark"] .tfilter button[aria-pressed="true"] { border-color: var(--ink); }
-html[data-theme="dark"] a.site-cta:not(:hover):not([aria-current="page"]) { background: #f2ede6; color: var(--ink, #0b1526); }
+html[data-theme="dark"] a.site-cta:not(:hover):not([aria-current="page"]) { background: #f2ede6; color: rgb(11, 21, 38); }
 html[data-theme="dark"] .post-body .note { background: #13263a; }
 /* Dark mode: panels that had their own light colours (found by the dark-mode audit) */
 html[data-theme="dark"] .pstamp { background: rgba(12, 19, 31, .85); }

@@ -1,0 +1,12 @@
+{
+  "_readme": "Festival themes on the homepage (issue #58). Each entry is shown from 'from' to 'to' (inclusive, Singapore dates). Dates come from our public holidays guide and the festival guides. 'deco' picks the decoration in scripts/festival-deco.cjs. Add next year's entries when the new holidays guide is out; tests/festivals.test.cjs fails when fewer than 6 months are covered.",
+  "festivals": [
+    { "id": "xmas-2026", "deco": "xmas", "from": "2026-12-01", "to": "2027-01-01", "emoji": "🎄", "text": "Christmas Wonderland, December events and the Marina Bay countdown", "cta": "What's on", "url": "/blog/christmas-new-year-singapore-2026.html" },
+    { "id": "thaipusam-2027", "deco": "thaipusam", "from": "2027-01-15", "to": "2027-01-22", "emoji": "🌼", "text": "Thaipusam is on Friday 22 January: where to watch the procession", "cta": "Read the guide", "url": "/blog/thaipusam-singapore-2027.html" },
+    { "id": "cny-2027", "deco": "cny", "from": "2027-01-23", "to": "2027-02-14", "emoji": "🏮", "text": "Chinese New Year is on 6–7 February: Chinatown light-up, River Hongbao and the long weekend", "cta": "Read the guide", "url": "/blog/chinese-new-year-singapore-2027.html" },
+    { "id": "raya-2027", "deco": "raya", "from": "2027-02-24", "to": "2027-03-13", "emoji": "🌙", "text": "Hari Raya Puasa is on Wednesday 10 March: Geylang Serai and Kampong Glam bazaars", "cta": "Read the guide", "url": "/blog/hari-raya-puasa-singapore-2027.html" },
+    { "id": "national-day-2027", "deco": "national", "from": "2027-08-01", "to": "2027-08-09", "emoji": "🇸🇬", "text": "National Day is on Monday 9 August, a long weekend", "cta": "Holiday dates", "url": "/blog/singapore-public-holidays-2027.html" },
+    { "id": "deepavali-2027", "deco": "deepavali", "from": "2027-10-14", "to": "2027-10-30", "emoji": "🪔", "text": "Deepavali is on Thursday 28 October: Little India's light-up", "cta": "Watch our video", "url": "/videos/dJP4wqMCQhE.html" },
+    { "id": "xmas-2027", "deco": "xmas", "from": "2027-12-01", "to": "2028-01-01", "emoji": "🎄", "text": "Christmas in Singapore: see what's on this month", "cta": "What's on", "url": "/singapore-this-month.html" }
+  ]
+}
