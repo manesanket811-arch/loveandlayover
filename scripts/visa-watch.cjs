@@ -45,9 +45,9 @@ function momRules() {
 }
 
 const client = new Anthropic();
-const TOOL = { type: 'web_search_20260318', name: 'web_search', max_uses: 2 };
+const TOOL = { type: 'web_search_20260318', name: 'web_search', max_uses: 3 };
 
-async function ask(system, prompt, maxUses = 2) {
+async function ask(system, prompt, maxUses = 3) {
   const tools = [{ ...TOOL, max_uses: maxUses }];
   const messages = [{ role: 'user', content: prompt }];
   let res, container;
@@ -66,7 +66,8 @@ async function ask(system, prompt, maxUses = 2) {
 }
 
 const SYSTEM = `You check travel visa rules for Indian passport holders for a travel website, against current official sources.
-Use web search. Prefer official sources: the destination's government, immigration or foreign ministry site, or its embassy in India.
+Use web search, and aim straight for official sources. Good first searches: "<country> embassy New Delhi tourist visa Indian nationals", "<country> immigration department visa Indian passport", or the name of the country's official e-visa portal. Then check the official page's details.
+Never treat Wikipedia, travel blogs, visa agents or news sites as confirmation; use them only as hints of where to look.
 Compare what the website says with the current official rules. Only report a change if an official source you found states it.
 Ignore wording, style and small differences in approximate prices; report only factual changes (visa needed or not, visa type, e-visa or arrival card introduced or removed, allowed stay, fee changes, dates a rule starts or ends).
 Reply with JSON only, no other text:
