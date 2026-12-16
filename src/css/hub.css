@@ -515,3 +515,17 @@
   .home-hero .jc { flex: 0 0 82%; scroll-snap-align: start; min-height: 210px; }
   [data-sec="guides"] .cards .card:nth-child(n+5) { display: none; }
 }
+
+/* Returning visitors (issue #60): "Welcome back" card and their topic first */
+.wb { position: fixed; left: 18px; bottom: 18px; z-index: 950; width: min(360px, calc(100vw - 92px)); padding: 14px 40px 14px 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sh-3); transform: translateY(140%); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.wb.on { transform: none; opacity: 1; }
+.wb small { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.wb a { display: block; margin-top: 4px; color: var(--ink); }
+.wb a span { display: block; font-size: .8rem; color: var(--muted); }
+.wb a b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; line-height: 1.35; }
+.wb a:hover b { color: var(--accent-text); }
+.wb i { display: block; height: 4px; margin-top: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--p), var(--line) var(--p)); }
+.wb button { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--sand); color: var(--ink-soft); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .wb { transition: none; } }
+html[data-fav="move"] .home-hero .jc[href="/move.html"], html[data-fav="live"] .home-hero .jc[href="/live.html"], html[data-fav="travel"] .home-hero .jc[href="/travel.html"] { order: -1; }
+html[data-fav="move"] [data-sec="tools"] .tool:has(.t-move), html[data-fav="live"] [data-sec="tools"] .tool:has(.t-live), html[data-fav="travel"] [data-sec="tools"] .tool:has(.t-travel) { order: -1; }

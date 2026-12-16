@@ -163,7 +163,7 @@
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/hub.css?v=19">
+<link rel="stylesheet" href="/css/hub.css?v=20">
 <script data-theme-init>(function(){var t;try{t=localStorage.getItem("ll-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="stylesheet" href="/css/chrome.css?v=18">
 </head>
@@ -303,7 +303,7 @@
         <h2 id="monthTitle">Where to go <span id="mpMonth">this month</span></h2>
         <p>Places at their best right now, with good weather and our day-by-day plans ready to use.</p>
       </div>
-      <a href="/destinations/?best=1" class="link-arrow">All destinations for this month <span aria-hidden="true">→</span></a>
+      <a href="/destinations/?best=1" class="btn btn-ghost btn-sm" id="mpAll">All destinations for this month <span aria-hidden="true">→</span></a>
     </div>
     <div class="mp-grid reveal" id="mpGrid"></div>
     <p class="mp-swipe">Swipe for more →</p>
@@ -320,6 +320,8 @@
       var picks = D.filter(function (d) { return d.m.indexOf(m) !== -1; }).sort(function (a, b) {
         return (rank[a.v] - rank[b.v]) || ((a.r === 'asia' ? 0 : 1) - (b.r === 'asia' ? 0 : 1)) || a.n.localeCompare(b.n);
       });
+      var all = picks.length, mpAll = document.getElementById('mpAll');
+      if (mpAll && all) mpAll.firstChild.textContent = 'All ' + all + ' places in season in ' + MONTHS[m - 1] + ' ';
       var top = picks.slice(0, 12), start = top.length > 8 ? (now.getDate() % (top.length - 7)) : 0;
       picks = top.slice(start, start + 8);
       if (picks.length < 4) return document.getElementById('this-month').remove();
@@ -378,7 +380,7 @@
     </div>
   </div>
 </footer>
-<script src="/js/site.js?v=13" defer></script>
+<script src="/js/site.js?v=14" defer></script>
 <script>(function(){var b=document.querySelector('[data-board]');if(!b)return;var F=JSON.parse(b.getAttribute('data-board')),rows=b.querySelectorAll('.db-row'),N=11;
 var V={free:['Visa-free','v-free'],arrival:['On arrival','v-arr'],evisa:['E-visa','v-e'],visa:['Visa needed','v-need']};
 var clk=b.querySelector('[data-clock]');function tick(){try{clk.textContent='SGT '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'});}catch(e){}}tick();setInterval(tick,20000);
@@ -389,6 +391,19 @@ function swap(row,d){var t=row.querySelectorAll('.db-tiles i'),w=d.n.toUpperCase
 setTimeout(function(){row.href='/destinations/'+d.s+'.html';row.querySelector('img').src=d.f;row.querySelector('.db-sr').textContent=d.n;row.querySelector('.db-best').textContent=d.b;row.querySelector('.db-cost').textContent=d.c;var v=row.querySelector('.db-visa');v.className='db-visa '+V[d.v][1];v.textContent=V[d.v][0];},still?0:260);}
 setInterval(function(){if(!vis)return;var tries=0;while(shown.indexOf('/destinations/'+F[next%F.length].s+'.html')>-1&&tries++<F.length)next++;var d=F[next++%F.length],row=rows[r];shown[r]='/destinations/'+d.s+'.html';swap(row,d);r=(r+1)%rows.length;},still?6000:2600);})();</script>
 <script>(function(){var r=document.querySelector('.fest-ribbon');if(!r)return;var d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});if(d<r.getAttribute('data-fest-from')||d>r.getAttribute('data-fest-to')){r.remove();var x=document.querySelector('.fest-deco');if(x)x.remove();}})();</script>
+<script>/* Welcome back (issue #60): reading history is kept in this browser by site.js; nothing is sent anywhere */
+(function(){var H;try{H=JSON.parse(localStorage.getItem('ll-history')||'[]');}catch(e){return;}if(!Array.isArray(H)||!H.length)return;
+var c={move:0,live:0,travel:0};H.forEach(function(x){if(x&&c.hasOwnProperty(x.j))c[x.j]++;});
+var fav=Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0];if(c[fav]>0)document.documentElement.setAttribute('data-fav',fav);
+var off;try{off=sessionStorage.getItem('ll-wb-off');}catch(e){}if(off)return;
+var now=Date.now(),it=H.filter(function(x){return x&&x.u&&x.t&&(x.pc||0)<0.9&&now-x.ts<30*864e5;})[0];if(!it)return;
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});};
+var pct=Math.round((it.pc||0)*100),el=document.createElement('aside');el.className='wb';el.setAttribute('aria-label','Continue reading');
+el.innerHTML='<small>Welcome back</small><a href="'+esc(it.u)+'"><span>Continue reading</span><b>'+esc(it.t)+'</b></a>'+(pct>2?'<i style="--p:'+pct+'%" title="'+pct+'% read"></i>':'')+'<button type="button" aria-label="Close">×</button>';
+el.querySelector('a').addEventListener('click',function(){if(window.gtag)window.gtag('event','welcome_back_click',{page:it.u});});
+el.querySelector('button').addEventListener('click',function(){el.classList.remove('on');try{sessionStorage.setItem('ll-wb-off','1');}catch(e){}setTimeout(function(){el.remove();},300);});
+var shown=false,sync=function(){if(shown&&el.isConnected)el.classList.toggle('on',scrollY<innerHeight*1.1);};window.addEventListener('scroll',sync,{passive:true});
+setTimeout(function(){document.body.appendChild(el);shown=true;requestAnimationFrame(function(){requestAnimationFrame(sync);});},1200);})();</script>
 <script>/* Section tracking (issue #59): which homepage sections people reach and click, for Google Analytics */
 (function(){var main=document.querySelector('main');if(!main)return;var secs=[].slice.call(main.querySelectorAll(':scope > section, .proof'));
 var name=function(s){return s.getAttribute('data-sec')||(s.classList.contains('month-picks')?'month-picks':0)||(((s.querySelector('h2')||{}).textContent||'section').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40));};

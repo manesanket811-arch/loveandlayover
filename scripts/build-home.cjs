@@ -172,7 +172,7 @@ ${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
 <link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" href="/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>`)}<link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/hub.css?v=19">
+<link rel="stylesheet" href="/css/hub.css?v=20">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -185,6 +185,19 @@ ${footer()}
 ${SCRIPT.replace(/(site\.js\?v=\d+")>/, "$1 defer>")}
 ${boardJs}
 ${festJs}
+<script>/* Welcome back (issue #60): reading history is kept in this browser by site.js; nothing is sent anywhere */
+(function(){var H;try{H=JSON.parse(localStorage.getItem('ll-history')||'[]');}catch(e){return;}if(!Array.isArray(H)||!H.length)return;
+var c={move:0,live:0,travel:0};H.forEach(function(x){if(x&&c.hasOwnProperty(x.j))c[x.j]++;});
+var fav=Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0];if(c[fav]>0)document.documentElement.setAttribute('data-fav',fav);
+var off;try{off=sessionStorage.getItem('ll-wb-off');}catch(e){}if(off)return;
+var now=Date.now(),it=H.filter(function(x){return x&&x.u&&x.t&&(x.pc||0)<0.9&&now-x.ts<30*864e5;})[0];if(!it)return;
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});};
+var pct=Math.round((it.pc||0)*100),el=document.createElement('aside');el.className='wb';el.setAttribute('aria-label','Continue reading');
+el.innerHTML='<small>Welcome back</small><a href="'+esc(it.u)+'"><span>Continue reading</span><b>'+esc(it.t)+'</b></a>'+(pct>2?'<i style="--p:'+pct+'%" title="'+pct+'% read"></i>':'')+'<button type="button" aria-label="Close">×</button>';
+el.querySelector('a').addEventListener('click',function(){if(window.gtag)window.gtag('event','welcome_back_click',{page:it.u});});
+el.querySelector('button').addEventListener('click',function(){el.classList.remove('on');try{sessionStorage.setItem('ll-wb-off','1');}catch(e){}setTimeout(function(){el.remove();},300);});
+var shown=false,sync=function(){if(shown&&el.isConnected)el.classList.toggle('on',scrollY<innerHeight*1.1);};window.addEventListener('scroll',sync,{passive:true});
+setTimeout(function(){document.body.appendChild(el);shown=true;requestAnimationFrame(function(){requestAnimationFrame(sync);});},1200);})();</script>
 <script>/* Section tracking (issue #59): which homepage sections people reach and click, for Google Analytics */
 (function(){var main=document.querySelector('main');if(!main)return;var secs=[].slice.call(main.querySelectorAll(':scope > section, .proof'));
 var name=function(s){return s.getAttribute('data-sec')||(s.classList.contains('month-picks')?'month-picks':0)||(((s.querySelector('h2')||{}).textContent||'section').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40));};

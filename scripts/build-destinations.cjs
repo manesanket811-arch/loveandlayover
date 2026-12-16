@@ -370,7 +370,7 @@ function monthSection() {
         <h2 id="monthTitle">Where to go <span id="mpMonth">this month</span></h2>
         <p>Places at their best right now, with good weather and our day-by-day plans ready to use.</p>
       </div>
-      <a href="/destinations/?best=1" class="link-arrow">All destinations for this month <span aria-hidden="true">→</span></a>
+      <a href="/destinations/?best=1" class="btn btn-ghost btn-sm" id="mpAll">All destinations for this month <span aria-hidden="true">→</span></a>
     </div>
     <div class="mp-grid reveal" id="mpGrid"></div>
     <p class="mp-swipe">Swipe for more →</p>
@@ -387,6 +387,8 @@ function monthSection() {
       var picks = D.filter(function (d) { return d.m.indexOf(m) !== -1; }).sort(function (a, b) {
         return (rank[a.v] - rank[b.v]) || ((a.r === 'asia' ? 0 : 1) - (b.r === 'asia' ? 0 : 1)) || a.n.localeCompare(b.n);
       });
+      var all = picks.length, mpAll = document.getElementById('mpAll');
+      if (mpAll && all) mpAll.firstChild.textContent = 'All ' + all + ' places in season in ' + MONTHS[m - 1] + ' ';
       var top = picks.slice(0, 12), start = top.length > 8 ? (now.getDate() % (top.length - 7)) : 0;
       picks = top.slice(start, start + 8);
       if (picks.length < 4) return document.getElementById('this-month').remove();

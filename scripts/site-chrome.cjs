@@ -126,7 +126,7 @@ const GA = `<!-- GA loads on first interaction or 3 s after load, so it never sl
   gtag('js', new Date());
   gtag('config', '${GA_ID}');
 </script>`;
-const SCRIPT = '<script src="/js/site.js?v=13"></script>\n<script src="/js/datadog.js" defer></script>';
+const SCRIPT = '<script src="/js/site.js?v=14"></script>\n<script src="/js/datadog.js" defer></script>';
 
 module.exports = { JOURNEYS, header, footer, HEAD_LINKS, SCRIPT, WHATSAPP, WA_CHANNEL, waChannelBtn, NEWSLETTER, newsletterBox, GA, GA_ID, FONTS, GOOGLE_FONTS };
 

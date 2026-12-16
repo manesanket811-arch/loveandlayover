@@ -294,11 +294,12 @@ ${FREE ? `<h2>Free 1:1 calls</h2>
 <p>We may update these terms; the date above shows the latest version. Governing law: ${esc(L.governingLaw)}.</p>
 <h2>Contact</h2>
 <p>Questions about these terms: ${mail}.</p>` },
-  { file: 'privacy.html', title: 'Privacy Policy | Love and Layovers', crumb: 'Privacy', h1: 'Privacy policy', dek: 'What information we collect, why, and your choices.', body: `${upd}
+  { file: 'privacy.html', title: 'Privacy Policy | Love and Layovers', crumb: 'Privacy', h1: 'Privacy policy', dek: 'What information we collect, why, and your choices.', body: `<p class="shop-small">Last updated: ${esc(L.privacyUpdated || L.updated || '')}</p>
 <p>This policy explains how ${esc(L.operator)} ("we") handles information on www.loveandlayover.in.</p>
 <h2>What we collect</h2>
 <ul>
 <li><strong>Analytics:</strong> we use Google Analytics to understand which pages are read. It uses cookies and collects information such as pages visited, device type and approximate location. It doesn't tell us who you are.</li>
+<li><strong>Saved in your browser only:</strong> your light or dark mode choice, your move planner ticks, and the last few pages you read here (so the homepage can show "Continue reading"). This stays on your device and is never sent to us. Clearing this site's data in your browser removes it.</li>
 <li><strong>When you book a call:</strong> your name, email, phone number and the payment ID, which Razorpay collects at checkout and shares with us, plus anything you enter when booking a time slot (Google Calendar) or send us by email.</li>
 <li><strong>When you email us:</strong> your email address and message.</li>
 </ul>

@@ -54,6 +54,38 @@
     if (a && window.gtag) window.gtag('event', 'affiliate_click', { partner: a.getAttribute('data-partner') || 'klook', affiliate_item: a.getAttribute('data-klook') || a.getAttribute('data-partner'), page_path: location.pathname });
   });
 
+  // ---------- Reading history (issue #60) ----------
+  // Remembers the last guides, tools and videos read on this device (browser only, never sent anywhere),
+  // so the homepage can say "Welcome back: continue reading" and put the visitor's topic first.
+  (function () {
+    var p = location.pathname;
+    if (!/^\/(blog|destinations|videos)\/[^/]+\.html$/.test(p) && !/(calculator|planner|checker|finder)\.html$/.test(p)) return;
+    var hdr = document.querySelector('header.hdr');
+    var j = hdr ? hdr.getAttribute('data-journey') || '' : '';
+    var h1 = document.querySelector('main h1');
+    var t = ((h1 && h1.textContent) || document.title.replace(/\s*[|·–-]\s*Love.*$/, '')).replace(/\s+/g, ' ').trim().slice(0, 90);
+    var H = [], item;
+    try { H = JSON.parse(localStorage.getItem('ll-history') || '[]'); } catch (e) { return; }
+    if (!Array.isArray(H)) H = [];
+    var old = H.filter(function (x) { return x && x.u === p; })[0];
+    item = { u: p, t: t, j: j, ts: Date.now(), pc: old ? old.pc || 0 : 0 };
+    H = [item].concat(H.filter(function (x) { return x && x.u !== p; })).slice(0, 8);
+    var save = function () { try { localStorage.setItem('ll-history', JSON.stringify(H)); } catch (e) {} };
+    save();
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var d = document.documentElement, max = d.scrollHeight - innerHeight;
+        var pc = max > 0 ? Math.min(1, scrollY / max) : 1;
+        if (pc > item.pc + 0.02) item.pc = Math.round(pc * 100) / 100;
+      });
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+    window.addEventListener('pagehide', save);
+  })();
+
   // ---------- Dark mode toggle (issue #57) ----------
   var themeBtn = document.getElementById('themeBtn');
   var setThemeUi = function () {
