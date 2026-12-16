@@ -29,10 +29,13 @@ for (const f of fs.readdirSync(BLOG).filter(f => f.endsWith('.html'))) {
   if (html !== before) fs.writeFileSync(file, html);
 }
 // Homepage: refresh the Klook section in place (it lives between the markers)
-const INDEX = path.join(__dirname, '..', 'site', 'index.html');
-const home = fs.readFileSync(INDEX, 'utf8');
-const homeOut = home.replace(/<!-- klook:start -->[\s\S]*?<!-- klook:end -->/, () => `<!-- klook:start -->\n${klookHome()}\n<!-- klook:end -->`);
-if (homeOut !== home) fs.writeFileSync(INDEX, homeOut);
+for (const f of ['index.html', 'travel.html']) {
+  const INDEX = path.join(__dirname, '..', 'site', f);
+  if (!fs.existsSync(INDEX)) continue;
+  const home = fs.readFileSync(INDEX, 'utf8');
+  const homeOut = home.replace(/<!-- klook:start -->[\s\S]*?<!-- klook:end -->/, () => `<!-- klook:start -->\n${klookHome()}\n<!-- klook:end -->`);
+  if (homeOut !== home) fs.writeFileSync(INDEX, homeOut);
+}
 
 // Other partners (data/partners.json): refresh every link marked data-partner="<key>"
 const PARTNERS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'partners.json'), 'utf8'));

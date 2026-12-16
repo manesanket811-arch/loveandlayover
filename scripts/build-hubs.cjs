@@ -44,6 +44,10 @@ const TOOLS = {
   finder: { j: 'travel', ic: 'finder', name: 'Trip finder quiz', d: 'Six questions, destination ideas that fit.', url: '/trip-finder.html', cta: 'Find my trip' },
 };
 const J = { move: 'Move', live: 'Live', travel: 'Travel' };
+// Sections other scripts fill on travel.html (journey map: build-home-map; Klook picks: apply-affiliates).
+// Keep their last content so a hubs-only rebuild doesn't blank them.
+const TRAVEL_OLD = fs.existsSync(path.join(ROOT, 'travel.html')) ? fs.readFileSync(path.join(ROOT, 'travel.html'), 'utf8') : '';
+const keepTravel = (name) => { const m = TRAVEL_OLD.match(new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)); return m ? m[0] : `<!-- ${name}:start --><!-- ${name}:end -->`; };
 
 // Passport stamps (issue #53): every country we have filmed. India and Singapore are home; any other
 // destination gets a stamp as soon as a video title names it (or one of its places), so the strip
@@ -135,7 +139,7 @@ ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/hub.css?v=17">
+<link rel="stylesheet" href="/css/hub.css?v=19">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -259,6 +263,8 @@ const travel = page({
       { id: 'hindi', label: 'हिंदी', urls: [B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
     ], 'var(--travel)')),
     stampsSection(),
+    keepTravel('journey'),
+    keepTravel('klook'),
     `<section class="sec"><div class="wrap"><div class="callout" style="background:#e6ecfb;border-color:rgba(53,87,196,.25)"><div><b>${destCount} destination guides</b><p>Visas, budgets and itineraries for Indian travellers, from Bali to Japan.</p></div><a class="btn btn-primary" style="background:var(--travel);box-shadow:none" href="/destinations/">Browse destinations →</a></div></div></section>`,
     videoBand(latestVideo(/trip|travel|bali|japan|malaysia|thailand|vietnam|dubai|bintan|day \d/i), 'Watch our trips', 'Real trips, real costs: what we spent and what we would do again.'),
   ].join('\n'),

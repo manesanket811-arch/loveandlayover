@@ -72,8 +72,14 @@ const LOGOS = [
 const featured = [...new Set([...blog.featured, '/blog/singapore-changes-2027-for-indians.html', '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-trip-cost-from-india.html'])].slice(0, 6);
 const hindi = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).posts;
 
+// Proof strip under the hero (issue #59): numbers already on the site and our partners' logos
+const proofLogos = LOGOS.map(([f, a]) => `<span class="pf-logo"><img src="/assets/brands/${f}" alt="${esc(a)}" loading="lazy" width="120" height="84"></span>`).join('');
+const proof = `<div class="proof" data-sec="proof">
+      <div class="pf-stats"><span><b data-count>${floorK(stats.youtube.views)}</b> YouTube views</span><span><b data-count>45K+</b> community</span><span><b data-count>14+</b> brand partners</span></div>
+      <div class="pf-logos" aria-label="Brands we've worked with"><div class="pf-track">${proofLogos}<span class="pf-dup" aria-hidden="true">${proofLogos.replace(/alt="[^"]*"/g, 'alt=""')}</span></div></div>
+    </div>`;
 const body = `
-<section class="hero home-hero"${fest ? ` data-fest="${fest.deco}"` : ''}>
+<section class="hero home-hero" data-sec="hero"${fest ? ` data-fest="${fest.deco}"` : ''}>
   ${FD.decoration(fest)}
   <div class="wrap">
     <div class="hero-top"><div>
@@ -83,8 +89,10 @@ const body = `
       <p class="lead">Moving here, living here or just visiting: honest guides, free tools and vlogs from an Indian couple who made the move.</p>
       <form class="search" action="/blog.html" role="search" data-home-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Try: EP salary, rent, send money, trip cost…" aria-label="Search the site" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>
       <div class="hero-pop"><span>Popular:</span><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
+      <a class="hero-nl" href="#newsletter" data-nl-jump><span aria-hidden="true">✉</span> Get our free weekly Singapore email <b>→</b></a>
     </div>
     <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" loading="lazy"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
+    ${proof}
     ${board}
     <div class="journeys">
       <a class="jc" href="/move.html" style="--img:url('/images/destinations/thumbs/singapore-hdb-hero.webp');--c:#7a3a12"><span class="go">→</span><span class="tag">I'm moving</span><h2>Move</h2><p>Jobs, Employment Pass, salary, renting and your first month.</p><ul><li>COMPASS calculator</li><li>Is my salary enough?</li><li>First 30 days checklist</li></ul></a>
@@ -94,32 +102,35 @@ const body = `
   </div>
 </section>
 
-<section class="sec" style="padding-top:0;padding-bottom:0">
+<section class="sec" data-sec="singapore-now" style="padding-top:0;padding-bottom:0">
   <div class="wrap">${sgNow()}</div>
 </section>
 
-<section class="sec sec-sand" style="margin-top:clamp(40px,6vw,72px)">
+<section class="sec sec-sand" data-sec="tools" style="margin-top:clamp(40px,6vw,72px)">
   <div class="wrap">
     <div class="sec-h"><div><span class="kicker">Free tools</span><h2>Plan it in 30 seconds</h2></div><a class="more" href="/tools.html">All ${toolCount} tools →</a></div>
     ${tools(['planner', 'salary', 'transfer', 'trip'])}
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" data-sec="news">
   <div class="wrap">
     <div class="sec-h"><div><span class="live-dot">Updated every morning</span><h2 style="margin-top:8px">Today in Singapore</h2></div><a class="more" href="/singapore-news.html">All news →</a></div>
     <div class="brief">${news.items.slice(0, 3).map((i) => `<a href="/singapore-news.html#briefing"><small>${esc(i.topic)}</small><b>${esc(i.headline)}</b><span>${esc(i.source)}</span></a>`).join('')}</div>
   </div>
 </section>
 
-<section class="sec sec-sand">
+<section class="sec sec-sand" data-sec="guides">
   <div class="wrap">
     <div class="sec-h"><div><span class="kicker">Start here</span><h2>Our most useful guides</h2></div><a class="more" href="/blog.html">All guides →</a></div>
     <div class="cards big">${featured.map((u) => card(u)).join('')}</div>
+    <div class="hindi-line"><span lang="hi">हिंदी में पढ़ें</span>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
   </div>
 </section>
 
-<section class="sec sec-ink">
+<section class="sec" id="newsletter" data-sec="newsletter" style="padding-bottom:0"><div class="wrap">${newsletterBox()}</div></section>
+
+<section class="sec sec-ink" data-sec="video">
   <div class="wrap vid">
     <a class="player" href="/videos/${latest.id}.html" aria-label="Watch ${esc(latest.title)}"><img src="https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg'"></a>
     <div>
@@ -135,37 +146,18 @@ const body = `
   </div>
 </section>
 
-${keep('journey')}
 
 ${keep('month')}
 
-<section class="sec">
+
+
+<section class="sec" data-sec="brands" style="padding-bottom:0">
   <div class="wrap">
-    <div class="sec-h"><div><span class="kicker">हिंदी में</span><h2>Hindi guides</h2><p>Our most-read guides, in Hindi, for families and travellers in India.</p></div></div>
-    <div class="rows">${hindi.map(row).join('')}</div>
+    <div class="brand-row"><div><span class="kicker">For brands</span><h2>Reach Indians in Singapore and India</h2><p>YouTube vlogs, Reels and guides in English and Hindi.</p></div><div class="row-btns"><a class="btn btn-primary" href="/media-kit.html">See our media kit →</a><a class="btn btn-ghost" href="/work-with-us.html">Work with us</a></div></div>
   </div>
 </section>
 
-${keep('klook')}
-
-<section class="sec sec-sand">
-  <div class="wrap">
-    <div class="brand-panel">
-      <div>
-        <span class="kicker">For brands</span>
-        <h2>Reach Indians in Singapore and India</h2>
-        <p>YouTube vlogs, Reels and guides in English and Hindi, for an audience across Singapore and India.</p>
-        <div class="stats"><div><b data-count>${floorK(stats.youtube.views)}</b><span>YouTube views</span></div><div><b data-count>45K+</b><span>Community</span></div><div><b data-count>14+</b><span>Brand partners</span></div></div>
-        <a class="btn btn-primary" href="/media-kit.html">See our media kit →</a>
-      </div>
-      <div class="logo-wall">${LOGOS.map(([f, a]) => `<div class="logo-tile"><img src="/assets/brands/${f}" alt="${esc(a)}" loading="lazy" width="200" height="140"></div>`).join('')}</div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" style="padding-bottom:0"><div class="wrap">${newsletterBox()}</div></section>
-
-<section class="sec follow">
+<section class="sec follow" data-sec="follow">
   <div class="wrap">
     <h2>Follow our life in Singapore</h2>
     <p>New vlogs, Reels and the daily Singapore briefing on WhatsApp.</p>
@@ -178,8 +170,9 @@ const html = `<!DOCTYPE html>
 <head>
 ${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
 <link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/hub.css?v=17">
+<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" href="/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>`)}<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/hub.css?v=19">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -192,6 +185,12 @@ ${footer()}
 ${SCRIPT.replace(/(site\.js\?v=\d+")>/, "$1 defer>")}
 ${boardJs}
 ${festJs}
+<script>/* Section tracking (issue #59): which homepage sections people reach and click, for Google Analytics */
+(function(){var main=document.querySelector('main');if(!main)return;var secs=[].slice.call(main.querySelectorAll(':scope > section, .proof'));
+var name=function(s){return s.getAttribute('data-sec')||(s.classList.contains('month-picks')?'month-picks':0)||(((s.querySelector('h2')||{}).textContent||'section').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40));};
+var send=function(e,p){if(window.gtag)window.gtag('event',e,p);};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){send('home_section_view',{section:name(e.target)});io.unobserve(e.target);}});},{rootMargin:'-45% 0px -45% 0px'});secs.forEach(function(s){io.observe(s);});}
+main.addEventListener('click',function(ev){var a=ev.target.closest('a,button');if(!a)return;var s=a.closest('.proof')||a.closest('main > section');if(!s)return;send('home_click',{section:name(s),link:(a.getAttribute('href')||a.textContent||'').trim().slice(0,80)});});})();</script>
 </body>
 </html>
 `;

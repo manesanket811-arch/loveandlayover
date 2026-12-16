@@ -139,13 +139,13 @@ const section = `<!-- journey:start -->
 </section>
 <!-- journey:end -->`;
 
-const INDEX = path.join(SITE_DIR, 'index.html');
+const INDEX = path.join(SITE_DIR, 'travel.html');  // moved from the homepage to the Travel hub (issue #59)
 let html = fs.readFileSync(INDEX, 'utf8');
 if (/<!-- journey:start -->[\s\S]*?<!-- journey:end -->/.test(html)) html = html.replace(/<!-- journey:start -->[\s\S]*?<!-- journey:end -->/, section);
 else {
   const anchor = '<!-- ===== Where to go this month ===== -->';
-  if (!html.includes(anchor)) throw new Error('journey map: no insertion point in index.html');
+  if (!html.includes(anchor)) throw new Error('journey map: add <!-- journey:start --><!-- journey:end --> to travel.html (build-hubs.cjs)');
   html = html.replace(anchor, section + '\n\n' + anchor);
 }
 fs.writeFileSync(INDEX, html);
-console.log(`homepage journey map: ${STOPS.length} stops, ${guides.length} guide dots`);
+console.log(`Travel hub journey map: ${STOPS.length} stops, ${guides.length} guide dots`);
