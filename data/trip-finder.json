@@ -1441,6 +1441,130 @@
       "visa": "easy",
       "reach": "long",
       "line": "South Pacific islands, reefs and Indo-Fijian curries"
+    },
+    "kyrgyzstan": {
+      "daily": [
+        4000,
+        7000
+      ],
+      "flights": [
+        25000,
+        45000
+      ],
+      "best": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "avoid": [
+        12,
+        1,
+        2
+      ],
+      "vibes": [
+        "nature",
+        "culture"
+      ],
+      "who": [
+        "couple",
+        "friends",
+        "solo"
+      ],
+      "visa": "evisa",
+      "reach": "medium",
+      "line": "Snow peaks, Issyk-Kul's alpine lake, yurt camps and horse treks on a budget"
+    },
+    "armenia": {
+      "daily": [
+        5500,
+        9000
+      ],
+      "flights": [
+        30000,
+        50000
+      ],
+      "best": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "avoid": [],
+      "vibes": [
+        "culture",
+        "nature",
+        "city"
+      ],
+      "who": [
+        "couple",
+        "friends",
+        "family",
+        "seniors"
+      ],
+      "visa": "evisa",
+      "reach": "medium",
+      "line": "Ancient monasteries, Mount Ararat views, Lake Sevan and a lively, safe capital"
+    },
+    "laos": {
+      "daily": [
+        4000,
+        6500
+      ],
+      "flights": [
+        22000,
+        38000
+      ],
+      "best": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "avoid": [
+        4
+      ],
+      "vibes": [
+        "nature",
+        "culture"
+      ],
+      "who": [
+        "couple",
+        "friends",
+        "solo"
+      ],
+      "visa": "easy",
+      "reach": "medium",
+      "line": "Slow Mekong days, golden temples, turquoise waterfalls and a fast new railway"
+    },
+    "brunei": {
+      "daily": [
+        7500,
+        12500
+      ],
+      "flights": [
+        25000,
+        40000
+      ],
+      "best": [
+        2,
+        3,
+        4
+      ],
+      "avoid": [],
+      "vibes": [
+        "culture",
+        "nature",
+        "luxury"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "seniors"
+      ],
+      "visa": "full",
+      "reach": "medium",
+      "line": "Golden-domed mosques, a village on stilts and quiet Borneo rainforest"
     }
   }
 }

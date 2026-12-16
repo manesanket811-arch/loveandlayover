@@ -790,5 +790,69 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "query": "intitle:\"Hokey pokey ice cream\""
+  },
+  "brunei-hero": {
+    "title": "Kampong Ayer, Brunei in January 2026 (DSCF1416).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer,_Brunei_in_January_2026_(DSCF1416).jpg",
+    "artist": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Kampong Ayer\" incategory:Quality_images"
+  },
+  "brunei-food": {
+    "title": "Ambuyat in Bandar Seri Begawan Brunei.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambuyat_in_Bandar_Seri_Begawan_Brunei.jpg",
+    "artist": "e_chaya",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "query": "intitle:\"Ambuyat\""
+  },
+  "laos-hero": {
+    "title": "Kuang Si Falls and its emerald water pools in Luang Prabang province Laos.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kuang_Si_Falls_and_its_emerald_water_pools_in_Luang_Prabang_province_Laos.jpg",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Kuang Si Falls\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "armenia-hero": {
+    "title": "Mount Ararat and Khor Virap, Ararat Plain, Armenia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Ararat_and_Khor_Virap,_Ararat_Plain,_Armenia.jpg",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "query": "intitle:\"Khor Virap Ararat\" incategory:Quality_images"
+  },
+  "kyrgyzstan-hero": {
+    "title": "Pix113. Ala-Archa National Park.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pix113._Ala-Archa_National_Park.jpg",
+    "artist": "Kukich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Ala Archa National Park\" incategory:Quality_images"
+  },
+  "armenia-food": {
+    "title": "Lavash preparation.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lavash_preparation.jpg",
+    "artist": "Alessandro Bezzi",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "query": "intitle:\"Lavash\""
+  },
+  "laos-food": {
+    "title": "Food stall at the Luang Prabang Morning Market.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Food_stall_at_the_Luang_Prabang_Morning_Market.jpg",
+    "artist": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Luang Prabang morning market\""
+  },
+  "kyrgyzstan-food": {
+    "title": "Ashlan-fu in Karakol.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ashlan-fu_in_Karakol.jpg",
+    "artist": "Adam Harangozó",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Ashlan-fu in Karakol\""
   }
 }

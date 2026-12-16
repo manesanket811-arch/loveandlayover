@@ -1,6 +1,36 @@
 {
   "_readme": "Extra sections for the destination guides (issue #62), rendered by scripts/build-guides.cjs. fly.sg / fly.in: how you get there from Singapore and from India (approximate flight times; routes change, so wording says 'usually' where flights vary). stay: [area, why, who it suits]. veg: vegetarian and Indian food for Indian travellers. split: rough share of a mid-range day's budget (stay, food, transport, sights); the page turns it into percentages of the guide's daily budget. Written December 2026; check routes and prices before booking.",
   "guides": {
+    "armenia": {
+      "fly": {
+        "sg": "No direct flights; usually one stop via Dubai, Doha or Abu Dhabi, about 11–14 hours in total.",
+        "in": "Usually one stop via Dubai, Abu Dhabi or Doha, about 6–9 hours in total."
+      },
+      "stay": [
+        [
+          "Yerevan Kentron (centre)",
+          "Walk to Republic Square, the Cascade and cafés; easy base for day trips.",
+          "First-timers"
+        ],
+        [
+          "Dilijan",
+          "Forest guesthouses and cool mountain air.",
+          "Couples"
+        ],
+        [
+          "Goris",
+          "Stone town near Tatev and Khndzoresk.",
+          "Road-trippers"
+        ]
+      ],
+      "veg": "Fairly easy: salads, grilled vegetables, lavash, cheese, rice-stuffed tolma, bean and lentil soups. Yerevan also has a few Indian restaurants.",
+      "split": {
+        "stay": 40,
+        "food": 25,
+        "transport": 20,
+        "sights": 15
+      }
+    },
     "australia": {
       "fly": {
         "sg": "About 8 hours non-stop to Sydney or Melbourne, and about 5 hours to Perth, with several flights a day.",
@@ -149,6 +179,36 @@
         "food": 20,
         "transport": 20,
         "sights": 15
+      }
+    },
+    "brunei": {
+      "fly": {
+        "sg": "About 2 hours non-stop from Changi.",
+        "in": "Usually one stop via Singapore or Kuala Lumpur, about 7–9 hours in total."
+      },
+      "stay": [
+        [
+          "Bandar Seri Begawan centre",
+          "Walk to the mosque, the waterfront and the water taxis to Kampong Ayer.",
+          "First-timers"
+        ],
+        [
+          "Gadong",
+          "Near the night market, malls and restaurants.",
+          "Food lovers"
+        ],
+        [
+          "Jerudong",
+          "Beach resort area with pools and a golf course.",
+          "Families"
+        ]
+      ],
+      "veg": "Manageable: Indian-Muslim and South Indian eateries serve dal, roti and vegetable curries, and malls have Indian restaurants. At Malay stalls, ask for vegetable dishes without shrimp paste.",
+      "split": {
+        "stay": 45,
+        "food": 20,
+        "transport": 15,
+        "sights": 20
       }
     },
     "cambodia": {
@@ -595,6 +655,66 @@
         ]
       ],
       "veg": "Traditional food is meat-heavy, but Almaty has Indian restaurants, vegetarian cafés and Georgian places with cheese breads and bean dishes. Carry snacks for long days in the mountains.",
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 20,
+        "sights": 20
+      }
+    },
+    "kyrgyzstan": {
+      "fly": {
+        "sg": "No direct flights; usually one stop via Almaty, Tashkent, Dubai or Istanbul, about 10–14 hours in total.",
+        "in": "Usually one stop via Almaty or Tashkent from Delhi, about 6–9 hours in total; look out for seasonal direct flights."
+      },
+      "stay": [
+        [
+          "Bishkek centre",
+          "Walkable around Ala-Too Square, with cafés, parks and cheap taxis.",
+          "First-timers"
+        ],
+        [
+          "Karakol",
+          "Base for Jeti-Oguz, mountain hikes and the east end of Issyk-Kul.",
+          "Hikers"
+        ],
+        [
+          "Yurt camps by Issyk-Kul",
+          "Sleep nomad-style by the lake under the stars.",
+          "Couples"
+        ]
+      ],
+      "veg": "Hard: Kyrgyz food is meat-heavy, so lean on salads, bread, dairy, vegetable lagman and pumpkin samsa. Bishkek has several Indian restaurants; pack snacks for long road trips.",
+      "split": {
+        "stay": 35,
+        "food": 25,
+        "transport": 25,
+        "sights": 15
+      }
+    },
+    "laos": {
+      "fly": {
+        "sg": "Usually one stop via Bangkok, Kuala Lumpur or Hanoi to Luang Prabang or Vientiane, about 4–7 hours in total.",
+        "in": "Usually one stop via Bangkok, Hanoi or Kuala Lumpur, about 6–9 hours in total."
+      },
+      "stay": [
+        [
+          "Luang Prabang old town",
+          "Temples, the night market and the riverside, all on foot.",
+          "Couples"
+        ],
+        [
+          "Vang Vieng riverside",
+          "Views of limestone peaks and easy kayaking.",
+          "Friends"
+        ],
+        [
+          "Vientiane riverside",
+          "Near the night market and the Mekong promenade.",
+          "First-timers"
+        ]
+      ],
+      "veg": "Fairly easy in tourist towns: ask for 'no fish sauce' and pick vegetable stir-fries, papaya salad, sticky rice, fruit and tofu dishes. Luang Prabang and Vientiane also have Indian restaurants.",
       "split": {
         "stay": 35,
         "food": 25,

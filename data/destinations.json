@@ -270,6 +270,30 @@
       "flag": "/images/flags/fj.svg",
       "name": "Fiji",
       "line": "Coral islands with a Hindi-speaking welcome"
+    },
+    "kyrgyzstan": {
+      "region": "asia",
+      "flag": "/images/flags/kg.svg",
+      "name": "Kyrgyzstan",
+      "line": "Alpine lakes, yurt camps & Tian Shan peaks"
+    },
+    "armenia": {
+      "region": "asia",
+      "flag": "/images/flags/am.svg",
+      "name": "Armenia",
+      "line": "Yerevan, cliff-top monasteries & Ararat views"
+    },
+    "laos": {
+      "region": "asia",
+      "flag": "/images/flags/la.svg",
+      "name": "Laos",
+      "line": "Luang Prabang temples & turquoise waterfalls"
+    },
+    "brunei": {
+      "region": "asia",
+      "flag": "/images/flags/bn.svg",
+      "name": "Brunei",
+      "line": "Golden mosques & a water village on Borneo"
     }
   }
 }

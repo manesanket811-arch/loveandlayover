@@ -1,6 +1,84 @@
 {
  "_readme": "Monthly climate per guide city: average daily high/low (°C), monthly rainfall (mm) and days with 1 mm+ of rain, 2015–2024. Source: Open-Meteo historical weather API (ERA5). Built by scripts/fetch-climate.cjs.",
  "cities": {
+  "armenia": {
+   "city": "Yerevan",
+   "tz": "Asia/Yerevan",
+   "months": [
+    {
+     "hi": 3,
+     "lo": -5,
+     "rain": 29,
+     "wet": 6
+    },
+    {
+     "hi": 7,
+     "lo": -2,
+     "rain": 27,
+     "wet": 6
+    },
+    {
+     "hi": 12,
+     "lo": 2,
+     "rain": 63,
+     "wet": 12
+    },
+    {
+     "hi": 18,
+     "lo": 7,
+     "rain": 56,
+     "wet": 10
+    },
+    {
+     "hi": 23,
+     "lo": 11,
+     "rain": 84,
+     "wet": 12
+    },
+    {
+     "hi": 30,
+     "lo": 17,
+     "rain": 24,
+     "wet": 5
+    },
+    {
+     "hi": 33,
+     "lo": 20,
+     "rain": 16,
+     "wet": 3
+    },
+    {
+     "hi": 34,
+     "lo": 21,
+     "rain": 8,
+     "wet": 2
+    },
+    {
+     "hi": 28,
+     "lo": 16,
+     "rain": 14,
+     "wet": 3
+    },
+    {
+     "hi": 20,
+     "lo": 10,
+     "rain": 40,
+     "wet": 7
+    },
+    {
+     "hi": 12,
+     "lo": 3,
+     "rain": 30,
+     "wet": 5
+    },
+    {
+     "hi": 6,
+     "lo": -2,
+     "rain": 35,
+     "wet": 6
+    }
+   ]
+  },
   "australia": {
    "city": "Sydney",
    "tz": "Australia/Sydney",
@@ -388,6 +466,84 @@
      "lo": 2,
      "rain": 81,
      "wet": 15
+    }
+   ]
+  },
+  "brunei": {
+   "city": "Bandar Seri Begawan",
+   "tz": "Asia/Brunei",
+   "months": [
+    {
+     "hi": 29,
+     "lo": 24,
+     "rain": 317,
+     "wet": 27
+    },
+    {
+     "hi": 29,
+     "lo": 24,
+     "rain": 179,
+     "wet": 21
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 213,
+     "wet": 25
+    },
+    {
+     "hi": 31,
+     "lo": 24,
+     "rain": 237,
+     "wet": 26
+    },
+    {
+     "hi": 31,
+     "lo": 25,
+     "rain": 315,
+     "wet": 26
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 255,
+     "wet": 23
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 257,
+     "wet": 21
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 274,
+     "wet": 23
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 256,
+     "wet": 23
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 340,
+     "wet": 27
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 341,
+     "wet": 28
+    },
+    {
+     "hi": 29,
+     "lo": 24,
+     "rain": 343,
+     "wet": 28
     }
    ]
   },
@@ -1558,6 +1714,162 @@
      "lo": -7,
      "rain": 33,
      "wet": 7
+    }
+   ]
+  },
+  "kyrgyzstan": {
+   "city": "Bishkek",
+   "tz": "Asia/Bishkek",
+   "months": [
+    {
+     "hi": 1,
+     "lo": -9,
+     "rain": 38,
+     "wet": 8
+    },
+    {
+     "hi": 5,
+     "lo": -6,
+     "rain": 52,
+     "wet": 9
+    },
+    {
+     "hi": 12,
+     "lo": 0,
+     "rain": 103,
+     "wet": 13
+    },
+    {
+     "hi": 18,
+     "lo": 6,
+     "rain": 121,
+     "wet": 13
+    },
+    {
+     "hi": 23,
+     "lo": 11,
+     "rain": 101,
+     "wet": 12
+    },
+    {
+     "hi": 28,
+     "lo": 15,
+     "rain": 44,
+     "wet": 7
+    },
+    {
+     "hi": 32,
+     "lo": 19,
+     "rain": 20,
+     "wet": 4
+    },
+    {
+     "hi": 30,
+     "lo": 17,
+     "rain": 29,
+     "wet": 4
+    },
+    {
+     "hi": 24,
+     "lo": 12,
+     "rain": 35,
+     "wet": 5
+    },
+    {
+     "hi": 16,
+     "lo": 5,
+     "rain": 68,
+     "wet": 8
+    },
+    {
+     "hi": 8,
+     "lo": -2,
+     "rain": 70,
+     "wet": 9
+    },
+    {
+     "hi": 3,
+     "lo": -7,
+     "rain": 45,
+     "wet": 8
+    }
+   ]
+  },
+  "laos": {
+   "city": "Luang Prabang",
+   "tz": "Asia/Vientiane",
+   "months": [
+    {
+     "hi": 27,
+     "lo": 15,
+     "rain": 38,
+     "wet": 5
+    },
+    {
+     "hi": 30,
+     "lo": 17,
+     "rain": 16,
+     "wet": 2
+    },
+    {
+     "hi": 34,
+     "lo": 20,
+     "rain": 34,
+     "wet": 6
+    },
+    {
+     "hi": 34,
+     "lo": 22,
+     "rain": 84,
+     "wet": 10
+    },
+    {
+     "hi": 34,
+     "lo": 24,
+     "rain": 153,
+     "wet": 19
+    },
+    {
+     "hi": 33,
+     "lo": 24,
+     "rain": 177,
+     "wet": 21
+    },
+    {
+     "hi": 31,
+     "lo": 24,
+     "rain": 290,
+     "wet": 26
+    },
+    {
+     "hi": 30,
+     "lo": 24,
+     "rain": 378,
+     "wet": 28
+    },
+    {
+     "hi": 30,
+     "lo": 23,
+     "rain": 232,
+     "wet": 23
+    },
+    {
+     "hi": 29,
+     "lo": 22,
+     "rain": 104,
+     "wet": 14
+    },
+    {
+     "hi": 29,
+     "lo": 19,
+     "rain": 31,
+     "wet": 6
+    },
+    {
+     "hi": 27,
+     "lo": 16,
+     "rain": 29,
+     "wet": 5
     }
    ]
   },

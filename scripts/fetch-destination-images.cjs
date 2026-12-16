@@ -18,6 +18,14 @@ const UA = 'LoveAndLayoversSite/1.0 (https://www.loveandlayover.in; theloveandla
 
 // Search terms per image, best first
 const WANT = {
+  'brunei-hero': ["Omar Ali Saifuddien Mosque", "Kampong Ayer", "Jame' Asr Hassanil Bolkiah Mosque"],
+  'brunei-food': ["Ambuyat", "Bruneian cuisine", "Gadong night market"],
+  'laos-hero': ["Kuang Si Falls", "Luang Prabang Mekong", "Wat Xieng Thong"],
+  'laos-food': ["Luang Prabang morning market", "Tam mak hoong", "Khao niao Laos", "Lao cuisine dishes"],
+  'armenia-hero': ["Khor Virap Ararat", "Tatev Monastery", "Geghard monastery"],
+  'armenia-food': ["Lavash", "Armenian lavash", "Dolma Armenia", "Gata Armenian"],
+  'kyrgyzstan-hero': ["Issyk-Kul lake mountains", "Ala Archa National Park", "Song-Kul yurt"],
+  'kyrgyzstan-food': ["Ashlan-fu in Karakol", "Kymyz"],
   'fiji-hero': ["Mamanuca Islands", "Yasawa Islands", "Fiji beach"],
   'seychelles-hero': ["Anse Source d'Argent", "La Digue", "Anse Lazio"],
   'seychelles-food': ["Sir Selwyn Selwyn-Clarke Market", "Victoria market Seychelles", "Coco de mer"],

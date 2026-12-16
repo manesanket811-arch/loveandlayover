@@ -3,6 +3,14 @@
 //   altFor(src) → a description for the image at `src`, or '' if unknown
 
 const PHOTOS = {
+  'brunei-hero': "Water taxis by the Kampong Ayer water village, Brunei",
+  'brunei-food': "Ambuyat with dipping sauces in Bandar Seri Begawan",
+  'laos-hero': "Turquoise pools of Kuang Si Falls near Luang Prabang, Laos",
+  'laos-food': "Food stall at the Luang Prabang morning market",
+  'armenia-hero': "Mount Ararat behind Khor Virap monastery, Armenia",
+  'armenia-food': "Women baking lavash bread in a tonir oven",
+  'kyrgyzstan-hero': "Mountain stream and meadows in Ala Archa National Park, Kyrgyzstan",
+  'kyrgyzstan-food': "A bowl of ashlan-fu, Karakol's cold noodle soup",
   'fiji-hero': "Beach and green hills in the Mamanuca Islands, Fiji",
   'seychelles-hero': "Granite boulders at Anse Source d'Argent, La Digue, Seychelles",
   'seychelles-food': "A coco de mer seed, Seychelles",
@@ -103,6 +111,10 @@ const PHOTOS = {
 };
 
 const FLAGS = {
+  bn: "Brunei",
+  la: "Laos",
+  am: "Armenia",
+  kg: "Kyrgyzstan",
   fj: "Fiji",
   sc: "Seychelles",
   nz: "New Zealand",
