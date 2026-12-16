@@ -145,7 +145,7 @@ ${FONTS}
 ${ld(posting)}
 ${faqLd}${videoLd}${ld(crumbs)}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=5">
+<link rel="stylesheet" href="/css/core.css?v=6">
 <link rel="stylesheet" href="/css/content.css?v=1">
 <style>
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

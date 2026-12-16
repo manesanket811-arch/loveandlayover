@@ -44,7 +44,9 @@
 .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .tool { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s, box-shadow .15s; }
 .tool:hover { border-color: var(--accent); transform: translateY(-2px); }
-.tool .ic { font-size: 1.6rem; }
+.tool .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--accent-text); background: var(--accent-soft); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.tool .ic-move { color: var(--move); background: color-mix(in srgb, var(--move) 12%, #fff); } .tool .ic-live { color: var(--live); background: color-mix(in srgb, var(--live) 12%, #fff); } .tool .ic-travel { color: var(--travel); background: color-mix(in srgb, var(--travel) 12%, #fff); }
+.tool:hover .ic { transform: rotate(-6deg) scale(1.06); }
 .tool .t { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .tool h3 { font-family: var(--sans); font-size: 1.04rem; font-weight: 800; letter-spacing: -.01em; }
 .tool p { font-size: .88rem; color: var(--ink-soft); }

@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS } = require('./site-chrome.cjs');
+const { icon } = require('./icons.cjs');
 
 const SITE = 'https://www.loveandlayover.in';
 const blog = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'blog.json'), 'utf8'));
@@ -31,16 +32,16 @@ function holidays() {
 }
 
 const TOOLS = {
-  planner: { j: 'move', ic: '🧳', name: 'Personal move planner', d: 'Your dated checklist from job offer to month 3, with costs.', url: '/singapore-move-planner.html', cta: 'Plan my move' },
-  salary: { j: 'move', ic: '💼', name: 'Salary & EP calculator', d: 'Take-home pay, EP eligibility and savings, in S$ and rupees.', url: '/singapore-salary-calculator.html', cta: 'Check my offer' },
-  compass: { j: 'move', ic: '🎯', name: 'COMPASS score calculator', d: 'Estimate your Employment Pass points. 40 to pass.', url: '/compass-score-calculator.html', cta: 'Estimate my score' },
-  transfer: { j: 'live', ic: '💸', name: 'SGD to INR transfer calculator', d: "Today's rate and the hidden cost of any transfer quote.", url: '/sgd-to-inr-transfer-calculator.html', cta: 'Check my transfer' },
-  month: { j: 'live', ic: '📅', name: 'Things to do this month', d: 'Events, festivals and free things to do in Singapore.', url: '/singapore-this-month.html', cta: "See what's on" },
-  news: { j: 'live', ic: '🗞️', name: 'Daily Singapore briefing', d: 'The news that matters to Indians in Singapore, every morning.', url: '/singapore-news.html', cta: 'Read today' },
-  trip: { j: 'travel', ic: '🧮', name: 'Singapore trip cost', d: 'Your trip budget from India, in rupees.', url: '/singapore-trip-cost-calculator.html', cta: 'Plan my budget' },
-  layover: { j: 'travel', ic: '✈️', name: 'Changi layover planner', d: 'Airside, Jewel or the city: a plan for your layover.', url: '/changi-layover-planner.html', cta: 'Plan my layover' },
-  visa: { j: 'travel', ic: '🛂', name: 'Visa checker for Indians', d: 'Visa-free, on arrival or e-visa, for any country.', url: '/visa-checker.html', cta: 'Check a visa' },
-  finder: { j: 'travel', ic: '🧭', name: 'Trip finder quiz', d: 'Six questions, destination ideas that fit.', url: '/trip-finder.html', cta: 'Find my trip' },
+  planner: { j: 'move', ic: 'planner', name: 'Personal move planner', d: 'Your dated checklist from job offer to month 3, with costs.', url: '/singapore-move-planner.html', cta: 'Plan my move' },
+  salary: { j: 'move', ic: 'salary', name: 'Salary & EP calculator', d: 'Take-home pay, EP eligibility and savings, in S$ and rupees.', url: '/singapore-salary-calculator.html', cta: 'Check my offer' },
+  compass: { j: 'move', ic: 'compass', name: 'COMPASS score calculator', d: 'Estimate your Employment Pass points. 40 to pass.', url: '/compass-score-calculator.html', cta: 'Estimate my score' },
+  transfer: { j: 'live', ic: 'transfer', name: 'SGD to INR transfer calculator', d: "Today's rate and the hidden cost of any transfer quote.", url: '/sgd-to-inr-transfer-calculator.html', cta: 'Check my transfer' },
+  month: { j: 'live', ic: 'month', name: 'Things to do this month', d: 'Events, festivals and free things to do in Singapore.', url: '/singapore-this-month.html', cta: "See what's on" },
+  news: { j: 'live', ic: 'news', name: 'Daily Singapore briefing', d: 'The news that matters to Indians in Singapore, every morning.', url: '/singapore-news.html', cta: 'Read today' },
+  trip: { j: 'travel', ic: 'trip', name: 'Singapore trip cost', d: 'Your trip budget from India, in rupees.', url: '/singapore-trip-cost-calculator.html', cta: 'Plan my budget' },
+  layover: { j: 'travel', ic: 'layover', name: 'Changi layover planner', d: 'Airside, Jewel or the city: a plan for your layover.', url: '/changi-layover-planner.html', cta: 'Plan my layover' },
+  visa: { j: 'travel', ic: 'visa', name: 'Visa checker for Indians', d: 'Visa-free, on arrival or e-visa, for any country.', url: '/visa-checker.html', cta: 'Check a visa' },
+  finder: { j: 'travel', ic: 'finder', name: 'Trip finder quiz', d: 'Six questions, destination ideas that fit.', url: '/trip-finder.html', cta: 'Find my trip' },
 };
 const J = { move: 'Move', live: 'Live', travel: 'Travel' };
 
@@ -71,7 +72,7 @@ const stampsSection = () => {
     <div class="stamps">${list.map((s) => `<a class="stamp" href="${s.href}"><span><small>${s.tag || 'Filmed'}</small><b>${esc(s.name)}</b><span>${s.n ? `${s.n} video${s.n > 1 ? 's' : ''}` : esc(s.note)}</span></span></a>`).join('')}</div>
   </div></section>`;
 };
-const toolCard = (t) => `<a class="tool" href="${t.url}"><span class="ic" aria-hidden="true">${t.ic}</span><span class="t t-${t.j}">${J[t.j]}</span><h3>${esc(t.name)}</h3><p>${esc(t.d)}</p><span class="cta">${esc(t.cta)} →</span></a>`;
+const toolCard = (t) => `<a class="tool" href="${t.url}"><span class="ic ic-${t.j}">${icon(t.ic)}</span><span class="t t-${t.j}">${J[t.j]}</span><h3>${esc(t.name)}</h3><p>${esc(t.d)}</p><span class="cta">${esc(t.cta)} →</span></a>`;
 const card = (url, topic) => { const p = post(url); if (!p) return ''; return `<a class="card" href="${url}"${topic ? ` data-topic="${topic}"` : ''}><div class="img" style="background-image:url('${p.img}')" role="img" aria-label="${esc(p.alt || '')}"></div><div class="body">${p.chips && p.chips[0] ? `<span class="chip">${esc(p.chips[0])}</span>` : ''}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div></a>`; };
 const row = (url) => { const p = post(url); if (!p) return ''; return `<a class="row" href="${url}"><img src="${p.img}" alt="" loading="lazy" width="76" height="54"><span><b>${esc(p.title)}</b><small>${esc(p.meta || p.date || '')}</small></span></a>`; };
 const B = (slug) => `/blog/${slug}.html`;
@@ -133,8 +134,8 @@ function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color,
 ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=5">
-<link rel="stylesheet" href="/css/hub.css?v=10">
+<link rel="stylesheet" href="/css/core.css?v=6">
+<link rel="stylesheet" href="/css/hub.css?v=11">
 ${HEAD_LINKS}
 </head>
 <body>

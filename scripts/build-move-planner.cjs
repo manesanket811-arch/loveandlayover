@@ -67,7 +67,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
   { '@type': 'ListItem', position: 2, name: 'Move', item: `${SITE}/move.html` },
   { '@type': 'ListItem', position: 3, name: 'Move planner', item: URL_ }] })}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=5">
+<link rel="stylesheet" href="/css/core.css?v=6">
 <link rel="stylesheet" href="/css/content.css?v=4">
 <style>
   .sh { background: var(--navy) url('/images/destinations/singapore-hdb-hero.webp') center / cover; position: relative; color: #fff; }

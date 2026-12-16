@@ -54,3 +54,13 @@ p { margin: 0; }
 .nl-box b { display: block; margin-top: 4px; font-family: var(--serif); font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
 .nl-box p { margin-top: 6px; color: rgba(255,255,255,.8); font-size: .95rem; }
 .nl-box .btn { flex: none; text-decoration: none; }
+
+/* Smooth page-to-page transitions (issue #55): the header stays put while the page cross-fades.
+   Browsers without View Transitions just navigate as before. */
+@view-transition { navigation: auto; }
+.hdr { view-transition-name: site-header; }
+::view-transition-old(root) { animation: llOut .18s ease both; }
+::view-transition-new(root) { animation: llIn .32s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes llOut { to { opacity: 0; } }
+@keyframes llIn { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

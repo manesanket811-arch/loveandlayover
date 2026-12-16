@@ -28,6 +28,7 @@ const WA_ICON = (size = 16) => `<svg width="${size}" height="${size}" viewBox="0
 const waChannelBtn = (label = 'Join our WhatsApp Channel', cls = 'btn') => WA_CHANNEL
   ? `<a class="${cls} btn-wa" href="${WA_CHANNEL}" target="_blank" rel="noopener" data-wa-channel style="background:#25d366;color:#0a1628">${WA_ICON()} ${label}</a>` : '';
 
+const { icon } = require('./icons.cjs');
 // Main navigation: three journeys (with a dropdown panel on desktop), then Tools, News, For brands
 const ICON_SEARCH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
 const JOURNEYS = [
@@ -35,17 +36,17 @@ const JOURNEYS = [
       ['Moving to Singapore from India', '/blog/moving-to-singapore-from-india.html'], ['Getting a job', '/blog/how-to-get-a-job-in-singapore.html'],
       ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html'], ['Renting a flat', '/blog/renting-a-flat-in-singapore.html'],
       ['First 30 days', '/blog/first-30-days-in-singapore.html'], ['Dependant\'s Pass', '/blog/dependants-pass-singapore.html']],
-    tool: ['🧳', 'Move planner', 'Your dated checklist from job offer to month 3.', '/singapore-move-planner.html'] },
+    tool: ['planner', 'Move planner', 'Your dated checklist from job offer to month 3.', '/singapore-move-planner.html'] },
   { key: 'live', label: 'Live', href: '/live.html', blurb: 'Money, family, life', links: [
       ['Send money to India', '/blog/send-money-from-singapore-to-india.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html'],
       ['Schools for Indian kids', '/blog/schools-for-indian-kids-in-singapore.html'], ['Healthcare', '/blog/healthcare-in-singapore-for-expats.html'],
       ['Public holidays 2027', '/blog/singapore-public-holidays-2027.html'], ['Things to do this month', '/singapore-this-month.html']],
-    tool: ['💸', 'SGD to INR transfer calculator', 'Today\'s rate and the hidden cost of any transfer quote.', '/sgd-to-inr-transfer-calculator.html'] },
+    tool: ['transfer', 'SGD to INR transfer calculator', 'Today\'s rate and the hidden cost of any transfer quote.', '/sgd-to-inr-transfer-calculator.html'] },
   { key: 'travel', label: 'Travel', href: '/travel.html', blurb: 'Singapore & beyond', links: [
       ['Singapore trip cost', '/blog/singapore-trip-cost-from-india.html'], ['Singapore visa for Indians', '/blog/singapore-visa-for-indians.html'],
       ['5-day itinerary', '/blog/singapore-5-day-itinerary.html'], ['Places to visit', '/blog/places-to-visit-in-singapore.html'],
       ['All destinations', '/destinations/'], ['Visa-free countries', '/blog/visa-free-countries-for-indians.html']],
-    tool: ['✈️', 'Changi layover planner', 'Airside, Jewel or the city: a plan for your layover.', '/changi-layover-planner.html'] },
+    tool: ['layover', 'Changi layover planner', 'Airside, Jewel or the city: a plan for your layover.', '/changi-layover-planner.html'] },
 ];
 // Old section keys used by the page builders, mapped to the new menu
 const CURRENT = { destinations: 'travel', work: 'brands' };
@@ -54,7 +55,7 @@ function header(current = '') {
   const cur = CURRENT[current] || current;
   const mega = (j) => `<div class="nv-mega" role="group" aria-label="${j.label}">
           <div class="nv-links"><a class="nv-all" href="${j.href}">All of ${j.label} →</a>${j.links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>
-          <a class="nv-tool" href="${j.tool[3]}"><span class="nv-ic" aria-hidden="true">${j.tool[0]}</span><b>${j.tool[1]}</b><span>${j.tool[2]}</span><em>Try it free →</em></a>
+          <a class="nv-tool" href="${j.tool[3]}"><span class="nv-ic">${icon(j.tool[0], 22)}</span><b>${j.tool[1]}</b><span>${j.tool[2]}</span><em>Try it free →</em></a>
         </div>`;
   const items = JOURNEYS.map((j) => `      <div class="nv nv-${j.key}">
         <a class="nv-a" href="${j.href}"${cur === j.key ? ' aria-current="page"' : ''}><i class="nv-dot" aria-hidden="true"></i>${j.label}<small>${j.blurb}</small></a>
@@ -106,7 +107,7 @@ ${WA_CHANNEL ? `          <a href="${WA_CHANNEL}" target="_blank" rel="noopener"
 </footer>`;
 }
 
-const HEAD_LINKS = '<link rel="stylesheet" href="/css/chrome.css?v=12">';
+const HEAD_LINKS = '<link rel="stylesheet" href="/css/chrome.css?v=13">';
 // Self-hosted fonts (css/fonts.css). Preload the two files every page needs first.
 const FONTS = '<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/fonts.css?v=1">';
 // Matches the old Google Fonts tags (two preconnects + the stylesheet) so they can be swapped for FONTS
