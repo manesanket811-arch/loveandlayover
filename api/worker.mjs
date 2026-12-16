@@ -3,6 +3,7 @@
 // ALLOWED_ORIGINS (wrangler.toml [vars]) limits which sites may call the API.
 import shop from '../data/shop.json';
 import { route } from './razorpay.mjs';
+import { runClock } from './clock.mjs';
 
 function cors(origin, env) {
   const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -18,5 +19,9 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     const { status, body } = await route(url.pathname, request.method, () => request.json(), env, shop);
     return new Response(JSON.stringify(body), { status, headers });
+  },
+  // Hourly Cron Trigger (wrangler.toml): starts the site's GitHub jobs on time (see clock.mjs)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runClock(new Date(event.scheduledTime), env));
   },
 };

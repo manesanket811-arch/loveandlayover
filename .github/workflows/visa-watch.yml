@@ -1,0 +1,45 @@
+name: Monthly visa watch
+
+on:
+  schedule:
+    # 10th of each month, 10:23 AM Singapore time (02:23 UTC). Backup: the Cloudflare clock starts it too.
+    - cron: '23 2 10 * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Check only these guides (comma-separated slugs, e.g. japan,thailand). Prints the result, opens no issue.'
+        required: false
+        default: ''
+      force:
+        description: 'Run even if this month''s issue already exists (yes/no)'
+        required: false
+        default: 'no'
+
+concurrency:
+  group: visa-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install the Anthropic SDK
+        run: npm install --no-save --no-package-lock @anthropic-ai/sdk@1.21.0
+
+      # Opens one issue: what changed (with official sources), and what couldn't be confirmed. Never edits the site.
+      - name: Check visa and work-pass rules
+        run: node scripts/visa-watch.cjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force == 'yes' && '1' || '' }}

@@ -6,6 +6,8 @@ name: Deploy payment API (Cloudflare Worker)
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare dashboard > Workers & Pages > Account ID
 #   RAZORPAY_KEY_ID        rzp_test_... (or rzp_live_... when going live)
 #   RAZORPAY_KEY_SECRET    the matching key secret
+#   GH_DISPATCH_TOKEN      (optional) fine-grained token, this repo only, Actions: read and write;
+#                          lets the Worker's hourly clock start the site's GitHub jobs (api/clock.mjs)
 # The Razorpay keys are copied into the Worker as Worker secrets on every deploy,
 # so to change a key: update the GitHub secret, then run this workflow again.
 
@@ -99,10 +101,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
           RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
         run: |
           umask 077
           f="$RUNNER_TEMP/worker-secrets.json"
-          node -e 'process.stdout.write(JSON.stringify({ RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET }))' > "$f"
+          # GH_DISPATCH_TOKEN (optional) lets the Worker's hourly clock start the site's GitHub jobs (api/clock.mjs)
+          node -e 'const s = { RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET }; if (process.env.GH_DISPATCH_TOKEN) s.GH_DISPATCH_TOKEN = process.env.GH_DISPATCH_TOKEN; process.stdout.write(JSON.stringify(s))' > "$f"
           status=0; npx --yes wrangler@3.99.0 secret bulk "$f" || status=$?
           rm -f "$f"
           exit $status

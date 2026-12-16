@@ -7,7 +7,26 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Started twice (the Cloudflare clock and GitHub's late backup schedule)? Run only once a day.
+  once:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.c.outputs.skip }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lighthouse-weekly.yml/runs?status=success&created=%3E$since" --jq '.total_count')
+          echo "successful runs in the last 20 hours: $n"
+          if [ "$n" = "0" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; else echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
   lighthouse:
+    needs: once
+    if: needs.once.outputs.skip != 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

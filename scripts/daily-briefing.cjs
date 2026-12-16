@@ -101,6 +101,8 @@ if (require.main !== module) return;
   const today = sgDate();
   const file = path.join(DIR, today + '.json');
   const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { date: today, items: [] };
+  // Started twice (the clock and GitHub's late backup schedule)? Today's briefing is already done.
+  if (existing.items.length >= 3 && !process.env.FORCE) { console.log(`today's briefing already has ${existing.items.length} items; nothing to do`); return; }
   const haveUrls = new Set(existing.items.map(i => i.url));
 
   // 1. Leads: last ~30 hours, newest first, no duplicates, skip court and crime stories

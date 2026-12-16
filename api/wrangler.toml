@@ -10,3 +10,8 @@ compatibility_date = "2024-11-01"
 [vars]
 # Sites allowed to call the API (comma-separated, exact origins)
 ALLOWED_ORIGINS = "https://www.loveandlayover.in,http://localhost:8787"
+
+# Hourly clock for the site's GitHub jobs (api/clock.mjs decides what is due).
+# Needs the Worker secret GH_DISPATCH_TOKEN, copied from the repo secret of the same name on deploy.
+[triggers]
+crons = ["17 * * * *"]
