@@ -22,6 +22,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/images/destinations/singapore-hdb-hero.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/destinations/m/singapore-hdb-hero.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=1">
@@ -122,6 +124,7 @@
 <link rel="stylesheet" href="/css/content.css?v=4">
 <style>
   .sh { background: var(--navy) url('/images/destinations/singapore-hdb-hero.webp') center / cover; position: relative; color: #fff; }
+  @media (max-width: 760px) { .sh { background-image: url('/images/destinations/m/singapore-hdb-hero.webp'); } }
   .sh::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95), rgba(10,22,40,.75) 60%, rgba(10,22,40,.5)); }
   .sh .wrap { position: relative; padding-top: 52px; padding-bottom: 44px; }
   .sh nav { font-size: .85rem; color: rgba(255,255,255,.8); }
@@ -274,11 +277,11 @@
 
   <div class="out" aria-live="polite">
     <div class="hero-r"><div><small id="cdLabel">Your move</small><b id="cd">Moving 1 Mar 2027</b><p id="cdText">24 steps, from your IPA letter to your first weekend trip.</p></div><div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div></div>
-    <div id="checks"></div>
+    <div id="checks"><div class="chk no" style="margin-bottom:10px"><i aria-hidden="true">!</i><div><b>Employment Pass salary: check this</b><p>The estimated minimum for your age under the 2027 rules is S$7,750 a month. Below that, an Employment Pass is unlikely.</p></div></div><div class="chk ok" style="margin-bottom:10px"><i aria-hidden="true">✓</i><div><b>Dependant's Pass for your family: looks fine</b><p>Your salary meets the S$6,000 fixed monthly salary needed for your family to join you.</p></div></div></div>
     <div class="cards">
-      <div class="c"><small>Take-home / month</small><b id="mTake">–</b><p id="mTakeInr"></p></div>
-      <div class="c"><small>Living costs / month</small><b id="mCost">–</b><p id="mCostInr"></p></div>
-      <div class="c"><small>Cash for your flat</small><b id="mUp">–</b><p id="mUpText"></p></div>
+      <div class="c"><small>Take-home / month</small><b id="mTake">S$6,683</b><p id="mTakeInr">₹4.7 lakh after tax</p></div>
+      <div class="c"><small>Living costs / month</small><b id="mCost">S$3,900–6,300</b><p id="mCostInr">You could save S$383–2,783 a month</p></div>
+      <div class="c"><small>Cash for your flat</small><b id="mUp">S$5,734–8,192</b><p id="mUpText">₹4.0 lakh–5.7 lakh: deposit, first month, stamp duty</p></div>
     </div>
     <div class="acts">
       <button class="btn btn-primary" type="button" id="ics">Add to my calendar</button>

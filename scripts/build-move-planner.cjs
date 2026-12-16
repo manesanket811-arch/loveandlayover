@@ -27,6 +27,10 @@ const faq = [
 // A sample plan baked into the HTML, so the page shows a full plan before any script runs
 const sample = buildPlan({ date: '2027-03-01', who: 'couple', kids: 1, age: 30, salary: 7000, sector: 'gen', home: 'hdb', school: 'none', offer: 'yes' }, RULES);
 const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const sgd0 = (n) => 'S$' + Math.round(n).toLocaleString('en-US');
+const inr0 = (n) => { const v = Math.round(n * RULES.inr); return '₹' + (v >= 100000 ? (v / 100000).toFixed(1) + ' lakh' : v.toLocaleString('en-IN')); };
+const checksHtml = sample.checks.map((c) => `<div class="chk ${c.ok ? 'ok' : 'no'}" style="margin-bottom:10px"><i aria-hidden="true">${c.ok ? '✓' : '!'}</i><div><b>${esc(c.title)}: ${c.ok ? 'looks fine' : 'check this'}</b><p>${esc(c.text)}</p></div></div>`).join('');
+const M = sample.money;
 const stepsHtml = sample.phases.map((p) => `<section class="ph"><h3>${esc(p.name)}</h3><ol>${p.steps.map((s) => `<li class="st"><label><input type="checkbox" data-id="${s.id}"><span class="when">${fmt(s.date)}</span><b>${esc(s.title)}</b></label><p>${esc(s.text)} <a href="${s.url}">${esc(s.lt)} →</a></p></li>`).join('')}</ol></section>`).join('');
 
 const page = `<!DOCTYPE html>
@@ -53,6 +57,8 @@ const page = `<!DOCTYPE html>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/images/destinations/singapore-hdb-hero.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/destinations/m/singapore-hdb-hero.webp" media="(max-width: 760px)" fetchpriority="high">
 ${FONTS}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Singapore Move Planner', url: URL_, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', description: desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'SGD' }, publisher: { '@id': `${SITE}/#organization` } })}
 ${ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}
@@ -65,6 +71,7 @@ ${GA}
 <link rel="stylesheet" href="/css/content.css?v=4">
 <style>
   .sh { background: var(--navy) url('/images/destinations/singapore-hdb-hero.webp') center / cover; position: relative; color: #fff; }
+  @media (max-width: 760px) { .sh { background-image: url('/images/destinations/m/singapore-hdb-hero.webp'); } }
   .sh::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95), rgba(10,22,40,.75) 60%, rgba(10,22,40,.5)); }
   .sh .wrap { position: relative; padding-top: 52px; padding-bottom: 44px; }
   .sh nav { font-size: .85rem; color: rgba(255,255,255,.8); }
@@ -182,11 +189,11 @@ ${header('')}
 
   <div class="out" aria-live="polite">
     <div class="hero-r"><div><small id="cdLabel">Your move</small><b id="cd">Moving 1 Mar 2027</b><p id="cdText">${sample.total} steps, from your IPA letter to your first weekend trip.</p></div><div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div></div>
-    <div id="checks"></div>
+    <div id="checks">${checksHtml}</div>
     <div class="cards">
-      <div class="c"><small>Take-home / month</small><b id="mTake">–</b><p id="mTakeInr"></p></div>
-      <div class="c"><small>Living costs / month</small><b id="mCost">–</b><p id="mCostInr"></p></div>
-      <div class="c"><small>Cash for your flat</small><b id="mUp">–</b><p id="mUpText"></p></div>
+      <div class="c"><small>Take-home / month</small><b id="mTake">${sgd0(M.takeHome)}</b><p id="mTakeInr">${inr0(M.takeHome)} after tax</p></div>
+      <div class="c"><small>Living costs / month</small><b id="mCost">${sgd0(M.monthly[0])}–${sgd0(M.monthly[1]).replace('S$', '')}</b><p id="mCostInr">You could save ${sgd0(Math.max(0, M.save[0]))}–${sgd0(M.save[1]).replace('S$', '')} a month</p></div>
+      <div class="c"><small>Cash for your flat</small><b id="mUp">${sgd0(M.upfront[0])}–${sgd0(M.upfront[1]).replace('S$', '')}</b><p id="mUpText">${inr0(M.upfront[0])}–${inr0(M.upfront[1]).replace('₹', '')}: deposit, first month, stamp duty</p></div>
     </div>
     <div class="acts">
       <button class="btn btn-primary" type="button" id="ics">Add to my calendar</button>
