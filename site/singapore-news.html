@@ -92,8 +92,8 @@
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 <style>
   .nh { padding: 44px 0 20px; position: relative; overflow: hidden; }
   .nh::before { content: ''; position: absolute; width: 640px; height: 640px; right: -240px; top: -320px; background: radial-gradient(closest-side, rgba(220,38,38,.12), transparent); pointer-events: none; }
@@ -104,7 +104,7 @@
   .live { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #dc2626; }
   .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #dc2626; animation: pulse 1.6s infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
-  .nlead { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-sm); margin-top: 26px; transition: box-shadow .25s, transform .25s; }
+  .nlead { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-sm); margin-top: 26px; transition: box-shadow .25s, transform .25s; }
   .nlead:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
   .nlead-img { position: relative; min-height: 340px; overflow: hidden; }
   .nlead-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
@@ -115,17 +115,17 @@
   .nlead-body .nread { font-weight: 700; color: var(--accent); }
   @media (max-width: 860px) { .nlead { grid-template-columns: 1fr; } .nlead-img { min-height: 220px; } .nlead-body { padding: 24px; } }
   .nmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: .8rem; color: var(--muted); }
-  .ntopic { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 4px 9px; border-radius: 999px; }
+  .ntopic { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--deep, #0b1526); padding: 4px 9px; border-radius: 999px; }
   .nmonth { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; margin-top: 18px; background: #fff8ec; border: 1px solid #f1d7b0; border-radius: 18px; padding: 16px 20px; font-size: 1.4rem; transition: box-shadow .25s; }
   .nmonth:hover { box-shadow: var(--shadow); }
   .nmonth b { display: block; font-size: 1rem; color: var(--ink); }
   .nmonth small { display: block; font-size: .85rem; color: var(--ink-soft); }
   .nmonth > span:last-child { color: var(--accent); font-weight: 800; font-size: 1.1rem; }
   .nfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 40px 0 18px; }
-  .nfilter { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .88rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
-  .nfilter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .nfilter { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); font: inherit; font-size: .88rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+  .nfilter[aria-pressed="true"] { background: var(--deep, #0b1526); border-color: var(--navy); color: #fff; }
   .nlist { display: flex; flex-direction: column; gap: 14px; }
-  .nitem { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 12px; transition: box-shadow .25s, transform .25s; }
+  .nitem { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 20px; padding: 12px; transition: box-shadow .25s, transform .25s; }
   .nitem:hover { box-shadow: var(--shadow); transform: translateX(4px); }
   .nitem[hidden] { display: none; }
   .nitem img { width: 220px; height: 140px; object-fit: cover; border-radius: 14px; }
@@ -133,7 +133,7 @@
   .nitem b { font-size: 1.15rem; line-height: 1.3; color: var(--ink); }
   .ndek { color: var(--ink-soft); font-size: .93rem; }
   @media (max-width: 640px) { .nitem { grid-template-columns: 1fr; } .nitem img { width: 100%; height: 170px; } .nitem-body { padding: 0 6px 6px; } }
-  .brief { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 26px 30px; box-shadow: var(--shadow-sm); }
+  .brief { margin-top: 26px; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 26px; padding: 26px 30px; box-shadow: var(--shadow-sm); }
   .brief-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
   .brief-head h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 900; }
   .brief-head time { font-weight: 700; color: var(--accent); }
@@ -168,7 +168,8 @@
   @media (max-width: 700px) { .nband { grid-template-columns: 1fr; padding: 24px; } }
   @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
 </style>
-<link rel="stylesheet" href="/css/chrome.css?v=14">
+<script data-theme-init>(function(){var t;try{t=localStorage.getItem("ll-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="/css/chrome.css?v=17">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -176,6 +177,7 @@
 <header class="hdr" id="hdr" data-journey="live">
   <div class="hdr-wrap hdr-in">
     <a href="/" class="site-brand"><img src="/public/images/brand/logo-mark.svg" alt="Love and Layovers logo" width="36" height="36">Love &amp; Layovers</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="ti-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ti-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     <button class="search-btn" id="searchBtn" type="button" aria-label="Search guides, posts and videos" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="search-btn-label">Search</span></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
@@ -310,7 +312,7 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=12"></script>
+<script src="/js/site.js?v=13"></script>
 <script src="/js/datadog.js" defer></script>
 <script>
 (function () {

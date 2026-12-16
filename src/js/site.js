@@ -54,6 +54,27 @@
     if (a && window.gtag) window.gtag('event', 'affiliate_click', { partner: a.getAttribute('data-partner') || 'klook', affiliate_item: a.getAttribute('data-klook') || a.getAttribute('data-partner'), page_path: location.pathname });
   });
 
+  // ---------- Dark mode toggle (issue #57) ----------
+  var themeBtn = document.getElementById('themeBtn');
+  var setThemeUi = function () {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeBtn) { themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false'); themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); }
+  };
+  setThemeUi();
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ll-theme', next); } catch (e) {}
+    setThemeUi();
+    if (window.gtag) window.gtag('event', 'theme_toggle', { theme: next });
+  });
+  // Follow the device setting live, until the visitor picks a theme themselves
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onMq = function (e) { var saved = null; try { saved = localStorage.getItem('ll-theme'); } catch (x) {} if (saved) return; document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light'); setThemeUi(); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+  }
+
   // ---------- Reading progress bar (posts and guides) and back-to-top button ----------
   var article = document.querySelector('.post-layout, .article-wrapper, .article-content, .days, .day-box');
   var tall = function () { return document.documentElement.scrollHeight > window.innerHeight * 3; };

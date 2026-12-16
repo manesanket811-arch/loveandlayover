@@ -37,8 +37,8 @@ const html = `<!DOCTYPE html>
 <link rel="canonical" href="https://www.loveandlayover.in/credits.html">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/hub.css?v=11">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/hub.css?v=14">
 ${chrome.HEAD_LINKS}
 ${chrome.GA}
 ${chrome.FONTS}
@@ -47,7 +47,7 @@ ${chrome.FONTS}
   .credits h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
   .credits > p { color: var(--grey-500, #6b7280); margin-bottom: 28px; }
   .credits ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .credits li { display: flex; gap: 16px; align-items: center; padding: 12px; background: #fff; border: 1px solid #ece4d9; border-radius: 12px; font-size: .92rem; line-height: 1.5; }
+  .credits li { display: flex; gap: 16px; align-items: center; padding: 12px; background: var(--card, #fff); border: 1px solid var(--line, #ece4d9); border-radius: 12px; font-size: .92rem; line-height: 1.5; }
   .credits li img { width: 120px; height: 75px; object-fit: cover; border-radius: 8px; flex: none; }
   .credits a { color: var(--accent, #d4691d); overflow-wrap: anywhere; }
   @media (max-width: 520px) { .credits li { flex-direction: column; align-items: flex-start; } .credits li img { width: 100%; height: 140px; } }

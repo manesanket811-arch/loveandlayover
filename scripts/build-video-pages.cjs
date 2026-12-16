@@ -140,7 +140,7 @@ function planBox(related) {
       <a class="btn btn-primary" href="/destinations/${d.slug}.html#itineraries" data-plan="guide">See the ${d.plans ? d.plans.join(', ').replace(/, (\d+)$/, ' & $1') : d.days}-day plan →</a>
 ${picks.map(([k, p]) => `      <a class="btn btn-secondary" href="${esc(klookUrl(p.url))}" target="_blank" rel="sponsored noopener" data-klook="${esc(k)}">${esc(p.name)}</a>`).join('\n')}
     </div>
-${picks.length ? '    <p class="vp-plan-note"><a class="partner-tag" href="/about.html#affiliate-disclosure" style="font-size:.72rem;font-weight:600;letter-spacing:.04em;color:#6b7280;text-decoration:none">Partner links</a></p>' : ''}
+${picks.length ? '    <p class="vp-plan-note"><a class="partner-tag" href="/about.html#affiliate-disclosure" style="font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--muted, #6b7280);text-decoration:none">Partner links</a></p>' : ''}
   </div>
 </section>`;
 }
@@ -168,8 +168,8 @@ function layout({ title, description, canonical, image, head = '', body }) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://i.ytimg.com">
 ${chrome.FONTS}
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/hub.css?v=11">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/hub.css?v=14">
 ${chrome.HEAD_LINKS}
 ${chrome.GA}
 ${head}

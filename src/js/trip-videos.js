@@ -11,9 +11,9 @@
 
   var CSS = '' +
     '.trip-videos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:20px 0}' +
-    '.trip-video{display:flex;flex-direction:column;background:#fff;border:1px solid #e8e2d9;border-radius:14px;overflow:hidden;text-decoration:none;color:#0a1628;transition:transform .2s,box-shadow .2s}' +
+    '.trip-video{display:flex;flex-direction:column;background:#fff;border:1px solid #e8e2d9;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink, #0a1628);transition:transform .2s,box-shadow .2s}' +
     '.trip-video:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(10,22,40,.12)}' +
-    '.trip-video-thumb{position:relative;aspect-ratio:16/9;background:#0a1628;overflow:hidden}' +
+    '.trip-video-thumb{position:relative;aspect-ratio:16/9;background:var(--deep, #0a1628);overflow:hidden}' +
     '.trip-video-thumb img{width:100%;height:100%;object-fit:cover;display:block}' +
     '.trip-video-thumb .tv-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:38px;border-radius:10px;background:#ff0000;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}' +
     '.trip-video-thumb .tv-len{position:absolute;right:8px;bottom:8px;background:rgba(10,22,40,.85);color:#fff;font-size:.72rem;font-weight:700;padding:3px 7px;border-radius:6px}' +

@@ -43,7 +43,7 @@ function apply(file) {
   else s = s.replace(/<\/main>/, `</main>\n\n${footer()}`);
 
   const links = HEAD_LINKS;
-  s = s.replace(/<link rel="stylesheet" href="\/css\/chrome\.css(\?v=\d+)?">/, HEAD_LINKS);
+  s = s.replace(/(?:<script data-theme-init>[\s\S]*?<\/script>\s*)?<link rel="stylesheet" href="\/css\/chrome\.css(\?v=\d+)?">/, HEAD_LINKS);
   if (!s.includes('/css/chrome.css')) s = s.replace(/<\/head>/, `${links}\n</head>`);
   // Self-hosted fonts instead of Google Fonts
   s = s.replace(GOOGLE_FONTS, FONTS);

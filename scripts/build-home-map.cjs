@@ -70,7 +70,7 @@ const section = `<!-- journey:start -->
 <section class="section journey" id="journey" aria-labelledby="journeyTitle">
   <style>
     .journey { padding-top: 64px; }
-    .jm-card { position: relative; margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 18px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .jm-card { position: relative; margin-top: 26px; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 28px; padding: 18px; box-shadow: var(--shadow-sm); overflow: hidden; }
     .jm-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 70% at 60% 75%, rgba(232,116,59,.08), transparent 70%); pointer-events: none; }
     .jm-svg { display: block; width: 100%; height: auto; position: relative; }
     .jm-land { fill: none; stroke: #d9ccba; stroke-width: 5.2; stroke-linecap: round; }
@@ -103,7 +103,7 @@ const section = `<!-- journey:start -->
     .jm-legend span { display: inline-flex; align-items: center; gap: 8px; }
     .jm-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
     .jm-legend .k-route { background: #b5561a; box-shadow: 0 0 0 3px rgba(232,116,59,.25); }
-    .jm-legend .k-guide { background: #0a1628; opacity: .55; }
+    .jm-legend .k-guide { background: var(--deep, #0a1628); opacity: .55; }
     .jm-legend a { margin-left: auto; font-weight: 700; color: var(--accent); }
     @media (max-width: 640px) { .jm-card { padding: 8px; border-radius: 20px; } .jm-name { font-size: 22px; } .jm-note { font-size: 16px; } .jm-legend a { margin-left: 0; } }
     @media (prefers-reduced-motion: reduce) {

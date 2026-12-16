@@ -36,7 +36,7 @@ function card({ title, kicker, hero, lang }) {
   @font-face { font-family: Fraunces; src: url('${font}') format('woff2'); font-weight: 100 900; }
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; font-family: Inter, "FreeSans", sans-serif; }
-  .c { position: relative; width: 1200px; height: 630px; background: #0a1628 url('${img}') center / cover; overflow: hidden; }
+  .c { position: relative; width: 1200px; height: 630px; background: var(--deep, #0a1628) url('${img}') center / cover; overflow: hidden; }
   .c::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95) 0%, rgba(10,22,40,.82) 48%, rgba(10,22,40,.25) 100%); }
   .in { position: absolute; left: 72px; right: 300px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; color: #fff; }
   .k { color: #f0a559; font-weight: 800; font-size: 26px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 22px; }

@@ -45,13 +45,13 @@ ${ROBOTS}
 ${FONTS}
 ${extra}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 ${HEAD_LINKS}`;
 }
 
 const HERO_CSS = `
-  .pg-hero { background: var(--navy) center / cover; position: relative; color: #fff; }
+  .pg-hero { background: var(--deep, #0b1526) center / cover; position: relative; color: #fff; }
   .pg-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95) 0%, rgba(10,22,40,.8) 55%, rgba(10,22,40,.45) 100%); }
   .pg-hero .wrap { position: relative; padding-top: 52px; padding-bottom: 44px; }
   .pg-hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 900; max-width: 780px; }
@@ -61,9 +61,9 @@ const HERO_CSS = `
   .crumbs { font-size: .85rem; color: rgba(255,255,255,.75); margin-bottom: 14px; }
   .crumbs a { color: #fff; font-weight: 600; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chipbtn { border: 1px solid var(--line); background: #fff; color: var(--ink); font: 600 .9rem var(--sans); padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+  .chipbtn { border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); font: 600 .9rem var(--sans); padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
   .chipbtn:hover { border-color: var(--accent); }
-  .chipbtn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chipbtn[aria-pressed="true"] { background: var(--deep, #0b1526); border-color: var(--navy); color: #fff; }
   .chipbtn:focus-visible { outline: 3px solid rgba(181,86,26,.45); outline-offset: 2px; }
   .vtag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
   .vtag.free { background: #dcf5e6; color: #0b5d2e; }
@@ -103,7 +103,7 @@ function destinationsPage() {
   .dcount { margin-left: auto; font-size: .88rem; color: var(--muted); font-weight: 600; }
   .dgrid-wrap { padding-top: 28px; padding-bottom: 72px; }
   .dgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .dcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; color: var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
+  .dcard { display: flex; flex-direction: column; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; color: var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
   .dcard:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
   .dcard[hidden] { display: none; }
   .dcard-img { position: relative; aspect-ratio: 16 / 10; background: var(--sand); overflow: hidden; }
@@ -111,7 +111,7 @@ function destinationsPage() {
   .dcard:hover .dcard-img img { transform: scale(1.05); }
   .dcard-film, .dcard-now { position: absolute; left: 10px; font-size: .7rem; font-weight: 800; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; }
   .dcard-film { top: 10px; background: #ff0033; color: #fff; }
-  .dcard-now { bottom: 10px; background: #fff; color: #0b5d2e; }
+  .dcard-now { bottom: 10px; background: var(--card, #fff); color: #0b5d2e; }
   .dcard-now[hidden] { display: none; }
   .dcard-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
   .dcard-body h3 { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 900; }
@@ -263,13 +263,13 @@ function visaPage() {
 <style>${HERO_CSS}
   .pg-hero { background-image: url('/images/destinations/thumbs/jewel-changi-hero.webp'); }
   .vc { padding-top: 32px; padding-bottom: 64px; max-width: 900px; }
-  .vsearch { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+  .vsearch { display: flex; align-items: center; gap: 12px; background: var(--card, #fff); border: 2px solid var(--line); border-radius: 16px; padding: 4px 16px; }
   .vsearch:focus-within { border-color: var(--accent); }
   .vsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 1.1rem var(--sans); color: var(--ink); padding: 14px 0; }
   .vc .chips { margin-top: 14px; }
   .vsum { margin: 14px 0 0; font-size: .88rem; color: var(--muted); font-weight: 600; }
   .vlist { display: grid; gap: 10px; margin-top: 16px; }
-  .vrow { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .vrow { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .vrow[hidden] { display: none; }
   .vrow[open] { border-color: var(--accent); box-shadow: var(--shadow-sm); }
   .vrow summary { display: grid; grid-template-columns: auto minmax(0, 150px) minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 18px; cursor: pointer; list-style: none; }
@@ -281,10 +281,10 @@ function visaPage() {
   .vbody p { margin: 14px 0 0; line-height: 1.65; }
   .vbody a:not(.btn) { color: var(--accent); font-weight: 600; text-decoration: underline; }
   .vlinks .btn { padding: 11px 18px; font-size: .9rem; }
-  .vnote { margin-top: 22px; padding: 16px 18px; border-radius: 14px; background: #eef6f5; border-left: 4px solid #1f9d8f; font-size: .92rem; line-height: 1.6; }
+  .vnote { margin-top: 22px; padding: 16px 18px; border-radius: 14px; background: var(--teal-soft, #eef6f5); border-left: 4px solid #1f9d8f; font-size: .92rem; line-height: 1.6; }
   .vfaq { margin-top: 44px; }
   .vfaq h2 { font-size: 1.6rem; font-weight: 900; margin-bottom: 14px; }
-  .vfaq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
+  .vfaq details { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
   .vfaq summary { font-weight: 700; cursor: pointer; }
   .vfaq p { margin: 10px 0 0; color: var(--ink-soft); line-height: 1.6; }
   @media (max-width: 640px) { .vrow summary { grid-template-columns: auto minmax(0, 1fr) auto; } .vshort { display: none; } }
@@ -362,7 +362,7 @@ ${SCRIPT}
 function monthSection() {
   const data = guides.filter(d => d.slug !== 'india').map(d => ({ s: d.slug, n: d.name, f: d.flag, i: d.thumb, l: d.line, m: d.months, v: d.visaType, vl: VISA[d.visaType].label, r: d.region, b: d.inr ? `${fmt(d.inr.lo)}–${fmt(d.inr.hi).slice(1)}/day` : d.budget }));
   return `<section class="section month-picks" id="this-month" aria-labelledby="monthTitle">
-  <style>.month-picks{padding-top:56px;padding-bottom:8px}.mp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.mp-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);transition:transform .25s ease,box-shadow .25s ease}.mp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.mp-img{aspect-ratio:16/10;background:var(--sand);overflow:hidden}.mp-img img{width:100%;height:100%;object-fit:cover}.mp-body{padding:14px 16px 16px}.mp-body h3{display:flex;align-items:center;gap:8px;font-size:1.12rem;font-weight:900}.mp-body h3 img{width:24px;height:18px;border-radius:3px;flex:none}.mp-body p{margin-top:4px;font-size:.86rem;color:var(--ink-soft);line-height:1.4}.mp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.8rem;font-weight:700}.mp-meta .vt{padding:3px 8px;border-radius:999px;font-size:.7rem}.vt.free{background:#dcf5e6;color:#0b5d2e}.vt.arrival{background:#e0f0fb;color:#0b4a75}.vt.evisa{background:#fdf0d5;color:#7a4a00}.vt.visa{background:#f3e8e2;color:#7a2e12}@media (max-width:1000px){.mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.mp-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;gap:12px;margin:0 -24px;padding:2px 24px 10px;scrollbar-width:none}.mp-grid::-webkit-scrollbar{display:none}.mp-card{flex:0 0 74%;scroll-snap-align:start}.mp-card:hover{transform:none}.mp-swipe{display:block}}.mp-swipe{display:none;margin-top:6px;font-size:.8rem;color:var(--muted)}</style>
+  <style>.month-picks{padding-top:56px;padding-bottom:8px}.mp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.mp-card{display:flex;flex-direction:column;background:var(--card, #fff);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);transition:transform .25s ease,box-shadow .25s ease}.mp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.mp-img{aspect-ratio:16/10;background:var(--sand);overflow:hidden}.mp-img img{width:100%;height:100%;object-fit:cover}.mp-body{padding:14px 16px 16px}.mp-body h3{display:flex;align-items:center;gap:8px;font-size:1.12rem;font-weight:900}.mp-body h3 img{width:24px;height:18px;border-radius:3px;flex:none}.mp-body p{margin-top:4px;font-size:.86rem;color:var(--ink-soft);line-height:1.4}.mp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.8rem;font-weight:700}.mp-meta .vt{padding:3px 8px;border-radius:999px;font-size:.7rem}.vt.free{background:#dcf5e6;color:#0b5d2e}.vt.arrival{background:#e0f0fb;color:#0b4a75}.vt.evisa{background:#fdf0d5;color:#7a4a00}.vt.visa{background:#f3e8e2;color:#7a2e12}@media (max-width:1000px){.mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.mp-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;gap:12px;margin:0 -24px;padding:2px 24px 10px;scrollbar-width:none}.mp-grid::-webkit-scrollbar{display:none}.mp-card{flex:0 0 74%;scroll-snap-align:start}.mp-card:hover{transform:none}.mp-swipe{display:block}}.mp-swipe{display:none;margin-top:6px;font-size:.8rem;color:var(--muted)}</style>
   <div class="wrap">
     <div class="sec-head reveal">
       <div>

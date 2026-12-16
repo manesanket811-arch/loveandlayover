@@ -16,7 +16,7 @@ function getVideo(id, where) {
   return v;
 }
 
-const STYLE = '<style>.post-video{margin:28px 0}.pv-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0a1628;box-shadow:0 12px 30px rgba(10,22,40,.18)}.pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.post-video figcaption{margin-top:8px;font-size:.88rem;color:#5b6472}</style>';
+const STYLE = '<style>.post-video{margin:28px 0}.pv-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--deep, #0a1628);box-shadow:0 12px 30px rgba(10,22,40,.18)}.pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.post-video figcaption{margin-top:8px;font-size:.88rem;color:var(--muted, #5b6472)}</style>';
 
 // A real embedded player. loading="lazy" keeps the page fast: the iframe only loads near the viewport.
 function player(v) {

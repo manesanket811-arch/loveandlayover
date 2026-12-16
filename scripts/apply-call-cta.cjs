@@ -11,7 +11,7 @@ const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const shop = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'shop.json'), 'utf8'));
 const show = shop.showCallCta !== false;
 const label = shop.checkout === 'free' ? 'Book a free call with us' : 'Book a call with us';
-const CTA = `<!-- call-cta --><a class="btn" href="/ask-us.html" style="background:#fff;color:#0a1628">📞 ${label}</a><!-- /call-cta -->`;
+const CTA = `<!-- call-cta --><a class="btn" href="/ask-us.html" style="background:var(--card, #fff);color:var(--ink, #0a1628)">📞 ${label}</a><!-- /call-cta -->`;
 const OLD = /^[ \t]*<!-- call-cta -->[\s\S]*?<!-- \/call-cta -->[ \t]*\n/gm;  // the whole line it sits on
 
 const dir = path.join(ROOT, 'blog');

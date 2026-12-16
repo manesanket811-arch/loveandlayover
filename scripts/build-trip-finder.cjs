@@ -66,12 +66,12 @@ ${FONTS}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Trip Finder Quiz', url: URL_, description: desc, applicationCategory: 'TravelApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, creator: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Love and Layovers' } })}
 ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Destinations', item: `${SITE}/destinations/` }, { '@type': 'ListItem', position: 3, name: 'Trip finder quiz', item: URL_ }] })}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 ${HEAD_LINKS}
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .tf-hero { background: var(--navy) url('/images/destinations/thumbs/bali-hero.webp') center / cover; position: relative; color: #fff; }
+  .tf-hero { background: var(--deep, #0b1526) url('/images/destinations/thumbs/bali-hero.webp') center / cover; position: relative; color: #fff; }
   .tf-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95) 0%, rgba(10,22,40,.8) 55%, rgba(10,22,40,.45) 100%); }
   .tf-hero .wrap { position: relative; padding-top: 52px; padding-bottom: 44px; }
   .tf-hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 900; max-width: 760px; }
@@ -81,7 +81,7 @@ ${HEAD_LINKS}
   .post-crumbs a { color: #fff; font-weight: 600; }
 
   .tf { padding-top: 32px; padding-bottom: 64px; }
-  .tf-card { max-width: 820px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-sm); }
+  .tf-card { max-width: 820px; margin: 0 auto; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-sm); }
   .tf-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
   .tf-step { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
   .tf-back { border: 0; background: none; font: 600 .9rem var(--sans); color: var(--ink-soft); cursor: pointer; padding: 6px 2px; }
@@ -104,10 +104,10 @@ ${HEAD_LINKS}
   .tf-results h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 900; }
   .tf-sum { margin-top: 8px; color: var(--muted); }
   .tf-list { display: grid; gap: 18px; margin-top: 22px; }
-  .tf-res { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
+  .tf-res { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--card, #fff); }
   .tf-res.top { border: 2px solid var(--accent); box-shadow: 0 16px 40px rgba(212,105,29,.14); }
-  .tf-img { position: relative; background: var(--navy) center / cover; min-height: 200px; }
-  .tf-rank { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--ink); font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+  .tf-img { position: relative; background: var(--deep, #0b1526) center / cover; min-height: 200px; }
+  .tf-rank { position: absolute; top: 12px; left: 12px; background: var(--card, #fff); color: var(--ink); font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
   .tf-res.top .tf-rank { background: var(--accent); color: #fff; }
   .tf-body { padding: 18px 20px 20px; }
   .tf-name { display: flex; align-items: center; gap: 10px; }
@@ -126,16 +126,16 @@ ${HEAD_LINKS}
   .tf-cta .btn { padding: 11px 16px; font-size: .88rem; white-space: normal; text-align: center; }
   .btn-klook { background: #c9410f; color: #fff; }
   .btn-klook:hover { background: #a93a0d; color: #fff; }
-  .tf-share { margin-top: 26px; padding: 20px; border-radius: 18px; background: var(--navy); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between; }
+  .tf-share { margin-top: 26px; padding: 20px; border-radius: 18px; background: var(--deep, #0b1526); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between; }
   .tf-share p { margin: 0; font-weight: 600; }
   .tf-share .row { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn-wa { background: #25d366; color: #fff; }
-  .btn-light2 { background: #fff; color: var(--ink); }
+  .btn-light2 { background: var(--card, #fff); color: var(--ink); }
   .tf-note { margin-top: 18px; font-size: .82rem; color: var(--muted); }
   .tf-more { margin-top: 26px; }
   .tf-more h3 { font-size: 1.1rem; font-weight: 800; }
   .tf-more ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
-  .tf-more a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .88rem; font-weight: 600; }
+  .tf-more a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card, #fff); font-size: .88rem; font-weight: 600; }
   .tf-more a:hover { border-color: var(--accent); }
   @media (max-width: 680px) {
     .tf-card { padding: 20px 16px; border-radius: 20px; }

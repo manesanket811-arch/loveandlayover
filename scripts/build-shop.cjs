@@ -21,33 +21,33 @@ const IMG = '/assets/self/slides/couple-8.webp';   // the two of us at Jewel Cha
 const banner = S.testMode ? '<div class="shop-test" role="note"><b>Test mode</b> This page is private and payments are in Razorpay test mode: no real money is charged.</div>' : '';
 
 const CSS = `<style>
-  .post-hero.shop-hero { min-height: 280px; background: linear-gradient(135deg, #0a1628 0%, #13233d 60%, #1d3557 100%); }
+  .post-hero.shop-hero { min-height: 280px; background: linear-gradient(135deg, var(--deep, #0a1628) 0%, #13233d 60%, #1d3557 100%); }
   .shop-hero::before, .shop-hero::after { display: none; }
   .shop-intro { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: center; margin: 4px 0 8px; }
   .shop-intro figure { margin: 0; }
   .shop-intro img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 72%; border-radius: 20px; box-shadow: 0 14px 34px rgba(10,22,40,.22); }
-  .shop-intro figcaption { margin-top: 8px; font-size: .85rem; color: #5b6472; text-align: center; }
+  .shop-intro figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted, #5b6472); text-align: center; }
   .shop-intro .lead { margin: 0; }
   @media (max-width: 640px) { .shop-intro { grid-template-columns: 1fr; gap: 16px; } .shop-intro img { aspect-ratio: 4 / 3.4; } }
   .shop-test { background: #fff4d6; border: 1px solid #f0c75e; color: #6b4e00; border-radius: 12px; padding: 12px 16px; margin: 0 0 22px; font-size: .92rem; }
   .shop-test b { margin-right: 6px; }
-  .shop-card { background: #fff; border: 1px solid var(--line, #e8e2d9); border-radius: 20px; padding: 24px; box-shadow: 0 12px 30px rgba(10,22,40,.08); margin: 26px 0; }
+  .shop-card { background: var(--card, #fff); border: 1px solid var(--line, #e8e2d9); border-radius: 20px; padding: 24px; box-shadow: 0 12px 30px rgba(10,22,40,.08); margin: 26px 0; }
   .shop-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
   .shop-price b { font-family: var(--serif, serif); font-size: 2.2rem; line-height: 1; }
-  .shop-price span { color: #5b6472; }
+  .shop-price span { color: var(--muted, #5b6472); }
   .shop-price b.shop-cta-title { font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.15; }
-  .shop-cal { border: 1px solid var(--line, #e8e2d9); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 12px 30px rgba(10,22,40,.08); }
+  .shop-cal { border: 1px solid var(--line, #e8e2d9); border-radius: 20px; overflow: hidden; background: var(--card, #fff); box-shadow: 0 12px 30px rgba(10,22,40,.08); }
   .shop-cal iframe { display: block; width: 100%; height: 760px; border: 0; }
   @media (max-width: 640px) { .shop-cal iframe { height: 900px; } }
   #calendar { scroll-margin-top: 90px; }
   .shop-cal-wrap h2 { margin-top: 1.6em; }
-  .shop-cta-sub { margin: 4px 0 0; color: #4a5568; font-size: 1rem; line-height: 1.55; }
+  .shop-cta-sub { margin: 4px 0 0; color: var(--ink-soft, #4a5568); font-size: 1rem; line-height: 1.55; }
   .post-body ul.shop-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; padding: 0; list-style: none; }
   .post-body ul.shop-facts li { display: block; background: #f6f1ea; border-radius: 999px; padding: 6px 12px; font-size: .88rem; margin: 0; }
   .post-body ul.shop-facts li::before { content: none; }
   .shop-pay { min-height: 48px; }
   .shop-pay .shop-missing { color: #8a5a00; background: #fff8e6; border: 1px dashed #e0b44c; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
-  .shop-small { font-size: .85rem; color: #5b6472; margin-top: 12px; }
+  .shop-small { font-size: .85rem; color: var(--muted, #5b6472); margin-top: 12px; }
   .shop-btn { width: 100%; justify-content: center; font-size: 1.02rem; padding: 14px 20px; }
   .shop-btn:disabled { opacity: .7; cursor: wait; }
   .shop-msg { margin: 10px 0 0; font-size: .92rem; color: #2f5d3a; min-height: 1em; }
@@ -55,7 +55,7 @@ const CSS = `<style>
   .shop-payid { font-family: ui-monospace, monospace; background: #f6f1ea; padding: 2px 8px; border-radius: 6px; }
   .post-body ol.shop-steps { counter-reset: s; list-style: none; padding: 0; }
   .post-body ol.shop-steps li { margin-top: 0; counter-increment: s; position: relative; padding-left: 44px; margin: 0 0 14px; }
-  .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #0a1628; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--deep, #0a1628); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
 </style>`;
 
 function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '', showBanner = true, indexable = false, head = '' }) {
@@ -71,8 +71,8 @@ ${indexable ? `<meta name="robots" content="index, follow, max-image-preview:lar
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS}
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 ${CSS}
 ${head}${HEAD_LINKS}
 </head>

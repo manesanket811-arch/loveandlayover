@@ -46,7 +46,7 @@ const page = `<!DOCTYPE html>
   })();
 </script>
 <meta http-equiv="refresh" content="1; url=/destinations/">
-<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fefaf5;color:#0a1628;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}a{color:#b5561a;font-weight:700}</style>
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper, #fefaf5);color:var(--ink, #0a1628);display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}a{color:#b5561a;font-weight:700}</style>
 </head>
 <body>
 <p>Our Itinerary Builder has moved into our free destination guides.<br>
@@ -74,7 +74,7 @@ for (const [file, [to, note]] of Object.entries(MOVED)) {
 <link rel="canonical" href="https://www.loveandlayover.in${to}">
 <script>location.replace(${JSON.stringify(to)});</script>
 <meta http-equiv="refresh" content="0; url=${to}">
-<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fefaf5;color:#0a1628;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}a{color:#b5561a;font-weight:700}</style>
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper, #fefaf5);color:var(--ink, #0a1628);display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}a{color:#b5561a;font-weight:700}</style>
 </head>
 <body>
 <p>${note}<br>Taking you there now… If nothing happens, <a href="${to}">continue here</a>.</p>

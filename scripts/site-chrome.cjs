@@ -64,6 +64,7 @@ function header(current = '') {
   return `<header class="hdr" id="hdr">
   <div class="hdr-wrap hdr-in">
     <a href="/" class="site-brand"><img src="/public/images/brand/logo-mark.svg" alt="Love and Layovers logo" width="36" height="36">Love &amp; Layovers</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="ti-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ti-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     <button class="search-btn" id="searchBtn" type="button" aria-label="Search guides, posts and videos" aria-haspopup="dialog">${ICON_SEARCH}<span class="search-btn-label">Search</span></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
@@ -107,7 +108,10 @@ ${WA_CHANNEL ? `          <a href="${WA_CHANNEL}" target="_blank" rel="noopener"
 </footer>`;
 }
 
-const HEAD_LINKS = '<link rel="stylesheet" href="/css/chrome.css?v=14">';
+// Theme (issue #57): set data-theme on <html> before the page paints, from the visitor's saved
+// choice or their device setting, so dark mode never flashes white.
+const THEME_INIT = '<script data-theme-init>(function(){var t;try{t=localStorage.getItem("ll-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>';
+const HEAD_LINKS = THEME_INIT + '\n<link rel="stylesheet" href="/css/chrome.css?v=17">';
 // Self-hosted fonts (css/fonts.css). Preload the two files every page needs first.
 const FONTS = '<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/fonts.css?v=1">';
 // Matches the old Google Fonts tags (two preconnects + the stylesheet) so they can be swapped for FONTS
@@ -122,7 +126,7 @@ const GA = `<!-- GA loads on first interaction or 3 s after load, so it never sl
   gtag('js', new Date());
   gtag('config', '${GA_ID}');
 </script>`;
-const SCRIPT = '<script src="/js/site.js?v=12"></script>\n<script src="/js/datadog.js" defer></script>';
+const SCRIPT = '<script src="/js/site.js?v=13"></script>\n<script src="/js/datadog.js" defer></script>';
 
 module.exports = { JOURNEYS, header, footer, HEAD_LINKS, SCRIPT, WHATSAPP, WA_CHANNEL, waChannelBtn, NEWSLETTER, newsletterBox, GA, GA_ID, FONTS, GOOGLE_FONTS };
 

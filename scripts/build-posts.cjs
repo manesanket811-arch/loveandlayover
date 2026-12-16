@@ -147,11 +147,11 @@ ${FONTS}
 ${ld(posting)}
 ${faqLd}${videoLd}${ld(crumbs)}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 <style>
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .posts .post { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+  .posts .post { display: flex; flex-direction: column; background: var(--card, #fff); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
   .posts .post:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .posts .post-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand); }
   .posts .post-img img { width: 100%; height: 100%; object-fit: cover; }

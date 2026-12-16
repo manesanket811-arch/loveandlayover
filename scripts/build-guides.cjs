@@ -234,8 +234,8 @@ ${schema}
   gtag('js', new Date());
   gtag('config', 'G-5D7GNE6JQL');
 </script>
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 ${HEAD_LINKS}
 </head>
 <body>

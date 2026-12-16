@@ -82,10 +82,10 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
   { '@type': 'ListItem', position: 2, name: 'Singapore News', item: `${SITE}/singapore-news.html` },
   { '@type': 'ListItem', position: 3, name: `Singapore in ${name}`, item: canonicalUrl }] })}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=6">
+<link rel="stylesheet" href="/css/core.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=9">
 <style>
-  .mh { background: var(--navy) url('/images/destinations/merlion-hero.webp') center / cover; position: relative; color: #fff; }
+  .mh { background: var(--deep, #0b1526) url('/images/destinations/merlion-hero.webp') center / cover; position: relative; color: #fff; }
   .mh::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.93), rgba(10,22,40,.6)); }
   .mh .wrap { position: relative; padding-top: 50px; padding-bottom: 42px; }
   .mh nav { font-size: .85rem; color: rgba(255,255,255,.8); } .mh nav a { color: #fff; font-weight: 600; }
@@ -95,14 +95,14 @@ ${GA}
   .mh .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .mh .meta span { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
   .tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .top { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .top { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
   .top small { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .top b { display: block; font-size: 1.05rem; margin: 6px 0; color: var(--ink); }
   .top p { font-size: .9rem; color: var(--ink-soft); margin: 0 !important; }
   .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--sand); color: var(--ink-soft); margin: 2px 4px 0 0; }
   .soon { background: #fff8ec; border: 1px dashed #e9c48f; border-radius: 16px; padding: 18px; }
   .arch { display: flex; flex-wrap: wrap; gap: 8px; }
-  .arch a { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: .88rem; font-weight: 600; color: var(--ink-soft); text-decoration: none !important; }
+  .arch a { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); font-size: .88rem; font-weight: 600; color: var(--ink-soft); text-decoration: none !important; }
   .mlayout { padding-top: 40px; padding-bottom: 72px; }
   .mlayout .post-body { max-width: 860px; }
   .mlayout .post-body > h2:first-child, .mlayout .post-body > .soon:first-child { margin-top: 0; }
