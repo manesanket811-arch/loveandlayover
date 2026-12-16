@@ -318,3 +318,5 @@ html[lang="en"] article.post-body > p:first-child::first-letter { float: left; f
   .gpass .glance div:nth-child(n+3) { border-top: 1px dashed var(--line); }
 }
 @media (max-width: 640px) { .post-body .place.ours > p { font-size: 1.08rem; } }
+/* Links inside tinted tip boxes: darker for 4.5:1 contrast */
+.post-body .tip a { color: color-mix(in srgb, var(--jc, #b5561a) 78%, #000); }

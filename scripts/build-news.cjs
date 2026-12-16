@@ -92,7 +92,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Singa
   mainEntity: { '@type': 'ItemList', itemListElement: news.map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + n.url, name: n.h1 })) } })}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=5">
+<link rel="stylesheet" href="/css/content.css?v=6">
 <style>
   .nh { padding: 44px 0 20px; position: relative; overflow: hidden; }
   .nh::before { content: ''; position: absolute; width: 640px; height: 640px; right: -240px; top: -320px; background: radial-gradient(closest-side, rgba(220,38,38,.12), transparent); pointer-events: none; }
