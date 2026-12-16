@@ -322,3 +322,53 @@ html[lang="en"] article.post-body > p:first-child::first-letter { float: left; f
 .post-body .tip a { color: color-mix(in srgb, var(--jc, #b5561a) 78%, #000); }
 html[data-theme="dark"] .post-body .place.ours { background: linear-gradient(135deg, #172234, #22201f); }
 html[data-theme="dark"] .post-body .place.ours h3::before { border-color: #172234; }
+
+/* ---------- Destination guide redesign (issue #61) ---------- */
+/* Quick facts under the boarding pass */
+.qfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 14px !important; }
+.qfacts > div { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.qf-ic { grid-row: span 2; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--jc, var(--accent)); background: color-mix(in srgb, var(--jc, var(--accent)) 12%, transparent); }
+.qfacts small { font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.qfacts span:not(.qf-ic) { font-size: .88rem; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.qfacts span [data-qf-rate], .qfacts [data-qf-rate] { font-weight: 500; color: var(--muted); font-size: .8rem; }
+/* Month by month strip */
+.mstrip { margin: 8px 0 22px; padding: 18px 18px 12px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sh-1); }
+.mstrip figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
+.mstrip figcaption b { font-family: var(--serif); font-size: 1.1rem; }
+.ms-key { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .74rem; font-weight: 700; color: var(--muted); }
+.ms-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.ms-key .k-best::before { background: color-mix(in srgb, #1f9d55 22%, transparent); border: 1.5px solid #1f9d55; }
+.ms-key .k-avoid::before { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--muted) 35%, transparent) 0 2px, transparent 2px 5px); border: 1.5px solid var(--line); }
+.ms-key .k-t::before { background: linear-gradient(#f0a559, #e0662f); }
+.ms-key .k-r::before { background: #4f8fe0; }
+.mstrip ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.ms-m { position: relative; display: grid; grid-template-rows: auto 74px 34px auto; justify-items: center; gap: 4px; padding: 6px 0 4px; border-radius: 10px; border: 1.5px solid transparent; cursor: default; }
+.ms-m b { font-size: .74rem; font-weight: 800; color: var(--ink); }
+.ms-t, .ms-r { display: block; width: 62%; border-radius: 6px 6px 2px 2px; align-self: end; }
+.ms-t { height: var(--h); background: linear-gradient(#f0a559, #e0662f); }
+.ms-r { height: var(--h); align-self: start; border-radius: 2px 2px 6px 6px; background: linear-gradient(#4f8fe0, #8bb8f0); opacity: .85; }
+.ms-m small { font-size: .74rem; font-weight: 800; color: var(--muted); }
+.ms-m.best { background: color-mix(in srgb, #1f9d55 10%, transparent); border-color: color-mix(in srgb, #1f9d55 55%, transparent); }
+.ms-m.best small { color: #17703f; }
+.ms-m.avoid { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--muted) 14%, transparent) 0 3px, transparent 3px 7px); }
+.ms-m.now::after { content: 'Now'; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: .56rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 99px; background: var(--jc, var(--accent)); color: #fff; }
+.ms-m:hover, .ms-m:focus-within { outline: 2px solid var(--jc, var(--accent)); outline-offset: -2px; }
+.ms-src { margin-top: 10px !important; font-size: .74rem; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html[data-theme="dark"] .ms-m.best small { color: #4ade80; }
+@media (max-width: 560px) { .mstrip { padding: 14px 10px 10px; } .mstrip ol { gap: 2px; } .ms-m { grid-template-rows: auto 60px 28px auto; } .ms-m b { font-size: .62rem; } }
+/* Fact cards (essentials, getting around, seasons) */
+.fcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fcard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+.fcard:hover { border-color: color-mix(in srgb, var(--jc, var(--accent)) 50%, var(--line)); transform: translateY(-2px); }
+.fc-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--jc, var(--accent)); background: color-mix(in srgb, var(--jc, var(--accent)) 12%, transparent); }
+.post-body .fcard h3 { margin: 2px 0 4px !important; font-size: 1rem; }
+.post-body .fcard p, .post-body .fcard li { font-size: .93rem; line-height: 1.6; }
+.post-body .fcard p + p, .post-body .fcard ul { margin-top: 6px; }
+.fcard:has(.fc-ic svg path[d^="M5 3"]) { grid-column: 1 / -1; }
+@media (max-width: 700px) { .fcards { grid-template-columns: minmax(0, 1fr); } }
+/* Food: dish cards */
+.post-body ul.dishes { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.post-body ul.dishes li { margin: 0 !important; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: .92rem; line-height: 1.55; }
+.post-body ul.dishes li strong { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+@media (max-width: 560px) { .post-body ul.dishes { grid-template-columns: minmax(0, 1fr); } }

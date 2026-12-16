@@ -72,7 +72,7 @@ ${indexable ? `<meta name="robots" content="index, follow, max-image-preview:lar
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS}
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=10">
 ${CSS}
 ${head}${HEAD_LINKS}
 </head>

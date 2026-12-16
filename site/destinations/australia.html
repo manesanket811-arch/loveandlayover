@@ -123,7 +123,7 @@
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=10">
 <script data-theme-init>(function(){var t;try{t=localStorage.getItem("ll-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="stylesheet" href="/css/chrome.css?v=18">
 <!-- mobile-hero --><!-- orig: <link rel="preload" as="image" href="/images/destinations/australia-hero.webp" type="image/webp"> -->
@@ -196,6 +196,8 @@
   <div><small>Itinerary</small><b>3-day plan</b><span>Day by day, with costs</span></div>
 </div></div><div class="gp-stub" aria-hidden="true"><small>From</small><b>India</b><small>To</small><b>Australia</b><i></i></div></div>
 
+<div class="qfacts"><div><span class="qf-ic"><svg class="lli" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Local time</small><span>3 hrs ahead of Singapore<br>5½ hrs ahead of India</span></div><div><span class="qf-ic"><svg class="lli" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1 1.7 2.8 2.1c1.8.4 2.8 1 2.8 2.2s-1.2 2.1-2.9 2.1c-1.2 0-2.2-.5-2.8-1.4M12 6v2M12 16.4V18"/></svg></span><small>Currency</small><span>AUD<br><span data-qf-rate>Live rupee rate below</span></span></div><div><span class="qf-ic"><svg class="lli" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><small>Dec in Sydney</small><span>26°C by day, 17°C at night<br>66 mm rain, ~11 wet days</span></div></div>
+
 <div class="live" id="live" data-lat="-33.869" data-lon="151.209" data-cur="AUD" hidden>
   <div class="live-w" hidden><small>Right now in Sydney</small><b data-w></b><span data-w2></span></div>
   <div class="live-r" hidden><small>Rupee rate today</small><b data-r></b><span data-r2></span></div>
@@ -255,15 +257,15 @@
 <figure class="guide-figure"><img src="/images/destinations/australia-food.webp" alt="Pavlova, a meringue dessert topped with cream and fresh fruit" width="1000" height="625" loading="lazy"><figcaption>Pavlova, a meringue dessert topped with cream and fresh fruit</figcaption></figure>
 <p>Australian cuisine is diverse and fresh, featuring world-class seafood, indigenous ingredients, and multicultural influences. From coastal fish to hearty meat pies, coffee culture, and Asian fusion—Australia's food scene is excellent and surprisingly affordable.</p>
 <h3>Must-Try Dishes</h3>
-<ul>
-<li><strong>Barramundi Fish</strong> – Grilled or pan-fried with lemon and herb. Cost: A$20-35</li>
-<li><strong>Chicken Parmigiana</strong> – Breaded chicken with tomato sauce and melted cheese. Cost: A$18-25</li>
-<li><strong>Lamingtons</strong> – Sponge cake coated in chocolate and coconut. Cost: A$4-6</li>
-<li><strong>Vegemite on Toast</strong> – Australian breakfast staple (acquired taste!). Cost: A$5-8</li>
-<li><strong>Meat Pie</strong> – Traditional Australian pastry with beef filling. Cost: A$6-10</li>
-<li><strong>Pavlova</strong> – Meringue dessert with cream and berries. Cost: A$8-12</li>
-<li><strong>Fresh Oysters</strong> – Especially in coastal areas like Sydney. Cost: A$3-5 each</li>
-<li><strong>Anzac Biscuits</strong> – Oat, coconut, and golden syrup cookies. Cost: A$4-6 per pack</li>
+<ul class="dishes">
+<li><strong>Barramundi Fish</strong>Grilled or pan-fried with lemon and herb. Cost: A$20-35</li>
+<li><strong>Chicken Parmigiana</strong>Breaded chicken with tomato sauce and melted cheese. Cost: A$18-25</li>
+<li><strong>Lamingtons</strong>Sponge cake coated in chocolate and coconut. Cost: A$4-6</li>
+<li><strong>Vegemite on Toast</strong>Australian breakfast staple (acquired taste!). Cost: A$5-8</li>
+<li><strong>Meat Pie</strong>Traditional Australian pastry with beef filling. Cost: A$6-10</li>
+<li><strong>Pavlova</strong>Meringue dessert with cream and berries. Cost: A$8-12</li>
+<li><strong>Fresh Oysters</strong>Especially in coastal areas like Sydney. Cost: A$3-5 each</li>
+<li><strong>Anzac Biscuits</strong>Oat, coconut, and golden syrup cookies. Cost: A$4-6 per pack</li>
 </ul>
 <h3>Best Food Spots</h3>
 <ul>
@@ -274,48 +276,37 @@
 </ul>
 
 <h2 id="best-time">Best Time to Visit Australia</h2>
-<p><strong>Best overall:</strong> October-April (spring/summer, 25-30°C, perfect weather, fewer crowds than peak season)</p>
-<p><strong>Budget travelers:</strong> May-September (winter, cooler, 15-20°C, cheaper flights and accommodation)</p>
-<p><strong>Great Barrier Reef:</strong> June-October (dry season, calm seas, excellent visibility)</p>
-<p><strong>Avoid:</strong> December-January (peak season, higher prices, summer holidays, cyclone risk in northern areas)</p>
+<figure class="mstrip" aria-label="Month by month in Sydney">
+  <figcaption><b>Month by month in Sydney</b><span class="ms-key"><span class="k-best">Best</span><span class="k-t">Daytime high</span><span class="k-r">Rain</span></span></figcaption>
+  <ol><li class="ms-m best" title="Jan: 26°C high, 19°C low, 99 mm rain over about 13 days. One of the best months"><span class="sr">Jan: 26°C high, 19°C low, 99 mm rain over about 13 days. One of the best months</span><b aria-hidden="true">26°</b><i class="ms-t" style="--h:90%" aria-hidden="true"></i><i class="ms-r" style="--h:66%" aria-hidden="true"></i><small aria-hidden="true">J</small></li><li class="ms-m best" title="Feb: 26°C high, 19°C low, 106 mm rain over about 13 days. One of the best months"><span class="sr">Feb: 26°C high, 19°C low, 106 mm rain over about 13 days. One of the best months</span><b aria-hidden="true">26°</b><i class="ms-t" style="--h:90%" aria-hidden="true"></i><i class="ms-r" style="--h:70%" aria-hidden="true"></i><small aria-hidden="true">F</small></li><li class="ms-m best" title="Mar: 25°C high, 18°C low, 151 mm rain over about 15 days. One of the best months"><span class="sr">Mar: 25°C high, 18°C low, 151 mm rain over about 15 days. One of the best months</span><b aria-hidden="true">25°</b><i class="ms-t" style="--h:83%" aria-hidden="true"></i><i class="ms-r" style="--h:100%" aria-hidden="true"></i><small aria-hidden="true">M</small></li><li class="ms-m best" title="Apr: 22°C high, 14°C low, 96 mm rain over about 10 days. One of the best months"><span class="sr">Apr: 22°C high, 14°C low, 96 mm rain over about 10 days. One of the best months</span><b aria-hidden="true">22°</b><i class="ms-t" style="--h:61%" aria-hidden="true"></i><i class="ms-r" style="--h:64%" aria-hidden="true"></i><small aria-hidden="true">A</small></li><li class="ms-m" title="May: 19°C high, 11°C low, 62 mm rain over about 8 days"><span class="sr">May: 19°C high, 11°C low, 62 mm rain over about 8 days</span><b aria-hidden="true">19°</b><i class="ms-t" style="--h:39%" aria-hidden="true"></i><i class="ms-r" style="--h:41%" aria-hidden="true"></i><small aria-hidden="true">M</small></li><li class="ms-m" title="Jun: 17°C high, 9°C low, 77 mm rain over about 10 days"><span class="sr">Jun: 17°C high, 9°C low, 77 mm rain over about 10 days</span><b aria-hidden="true">17°</b><i class="ms-t" style="--h:25%" aria-hidden="true"></i><i class="ms-r" style="--h:51%" aria-hidden="true"></i><small aria-hidden="true">J</small></li><li class="ms-m" title="Jul: 17°C high, 8°C low, 65 mm rain over about 7 days"><span class="sr">Jul: 17°C high, 8°C low, 65 mm rain over about 7 days</span><b aria-hidden="true">17°</b><i class="ms-t" style="--h:25%" aria-hidden="true"></i><i class="ms-r" style="--h:43%" aria-hidden="true"></i><small aria-hidden="true">J</small></li><li class="ms-m" title="Aug: 18°C high, 8°C low, 49 mm rain over about 6 days"><span class="sr">Aug: 18°C high, 8°C low, 49 mm rain over about 6 days</span><b aria-hidden="true">18°</b><i class="ms-t" style="--h:32%" aria-hidden="true"></i><i class="ms-r" style="--h:32%" aria-hidden="true"></i><small aria-hidden="true">A</small></li><li class="ms-m" title="Sep: 20°C high, 10°C low, 49 mm rain over about 8 days"><span class="sr">Sep: 20°C high, 10°C low, 49 mm rain over about 8 days</span><b aria-hidden="true">20°</b><i class="ms-t" style="--h:47%" aria-hidden="true"></i><i class="ms-r" style="--h:32%" aria-hidden="true"></i><small aria-hidden="true">S</small></li><li class="ms-m best" title="Oct: 22°C high, 13°C low, 74 mm rain over about 11 days. One of the best months"><span class="sr">Oct: 22°C high, 13°C low, 74 mm rain over about 11 days. One of the best months</span><b aria-hidden="true">22°</b><i class="ms-t" style="--h:61%" aria-hidden="true"></i><i class="ms-r" style="--h:49%" aria-hidden="true"></i><small aria-hidden="true">O</small></li><li class="ms-m best" title="Nov: 23°C high, 15°C low, 82 mm rain over about 12 days. One of the best months"><span class="sr">Nov: 23°C high, 15°C low, 82 mm rain over about 12 days. One of the best months</span><b aria-hidden="true">23°</b><i class="ms-t" style="--h:68%" aria-hidden="true"></i><i class="ms-r" style="--h:54%" aria-hidden="true"></i><small aria-hidden="true">N</small></li><li class="ms-m best now" title="Dec: 26°C high, 17°C low, 66 mm rain over about 11 days. One of the best months"><span class="sr">Dec: 26°C high, 17°C low, 66 mm rain over about 11 days. One of the best months</span><b aria-hidden="true">26°</b><i class="ms-t" style="--h:90%" aria-hidden="true"></i><i class="ms-r" style="--h:44%" aria-hidden="true"></i><small aria-hidden="true">D</small></li></ol>
+  <p class="ms-src">Averages for Sydney, 2015–2024, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (ERA5). Tap or hover a month for details.</p>
+</figure>
+<div class="fcards"><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><div><h3>Best overall</h3><p>October-April (spring/summer, 25-30°C, perfect weather, fewer crowds than peak season)</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1 1.7 2.8 2.1c1.8.4 2.8 1 2.8 2.2s-1.2 2.1-2.9 2.1c-1.2 0-2.2-.5-2.8-1.4M12 6v2M12 16.4V18"/></svg></span><div><h3>Budget travelers</h3><p>May-September (winter, cooler, 15-20°C, cheaper flights and accommodation)</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span><div><h3>Great Barrier Reef</h3><p>June-October (dry season, calm seas, excellent visibility)</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span><div><h3>Avoid</h3><p>December-January (peak season, higher prices, summer holidays, cyclone risk in northern areas)</p></div></div></div>
+
 
 <h2 id="getting-around">Getting Around Australia</h2>
-<h3>Public Transport (Best in Cities)</h3>
-<p><strong>Sydney:</strong> Opal card for trains, buses, ferries. A$9.80 daily cap on weekdays (unlimited travel). Ferries are scenic and fun.</p>
-<p><strong>Melbourne:</strong> Myki card. A$12.20 daily cap. Trams are iconic and free within the CBD (central business district).</p>
-<h3>Domestic Flights</h3>
-<p><strong>For long distances:</strong> Qantas, Virgin, or budget airlines like Jetstar. Book in advance for better rates (A$50-150 one-way).</p>
-<p><strong>Route examples:</strong> Sydney to Melbourne (A$60-100), Sydney to Cairns for reef access (A$100-180).</p>
-<h3>Rental Cars</h3>
-<p><strong>Useful for:</strong> Great Barrier Reef drives, Outback exploration, smaller towns. A$40-80/day.</p>
-<p><strong>Note:</strong> Australians drive on the LEFT. Roads are generally excellent. Long distances between towns require planning.</p>
-<h3>Taxis &amp; Rideshare</h3>
-<p>Uber available in major cities. Yellow Cabs in Sydney and Melbourne. Generally 20-30% more expensive than public transport.</p>
+<div class="fcards"><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><div><h3>Public Transport (Best in Cities)</h3><p><strong>Sydney:</strong> Opal card for trains, buses, ferries. A$9.80 daily cap on weekdays (unlimited travel). Ferries are scenic and fun.</p>
+<p><strong>Melbourne:</strong> Myki card. A$12.20 daily cap. Trams are iconic and free within the CBD (central business district).</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 13.8 5 12l-1.6-1.6 1.8-.6 5 .9 3.6-3.6C15 5.9 17.4 5 18.5 5.5c.5 1.1-.4 3.5-1.6 4.7l-3.6 3.6.9 5-.6 1.8-1.6-1.6-1.8-5.2"/><path d="m6 18 2.5-2.5"/></svg></span><div><h3>Domestic Flights</h3><p><strong>For long distances:</strong> Qantas, Virgin, or budget airlines like Jetstar. Book in advance for better rates (A$50-150 one-way).</p>
+<p><strong>Route examples:</strong> Sydney to Melbourne (A$60-100), Sydney to Cairns for reef access (A$100-180).</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg></span><div><h3>Rental Cars</h3><p><strong>Useful for:</strong> Great Barrier Reef drives, Outback exploration, smaller towns. A$40-80/day.</p>
+<p><strong>Note:</strong> Australians drive on the LEFT. Roads are generally excellent. Long distances between towns require planning.</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/></svg></span><div><h3>Taxis &amp; Rideshare</h3><p>Uber available in major cities. Yellow Cabs in Sydney and Melbourne. Generally 20-30% more expensive than public transport.</p></div></div></div>
+
 
 <h2 id="essentials">Travel Essentials</h2>
-<h3>Visa &amp; Entry</h3>
-<p><strong>Visa for Indians:</strong> you need an Australian Visitor visa (subclass 600, tourist stream), applied for online through ImmiAccount on the Department of Home Affairs website. The eVisitor and ETA are not available to Indian passport holders. Processing can take several weeks, so apply well ahead. Rules as of October 2026; always check the official website before you apply.</p>
-<h3>Currency &amp; Money</h3>
-<p><strong>Australian Dollar (A$).</strong> Exchange rate: 1 USD ≈ 1.50 A$.</p>
+<div class="fcards"><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3.4"/><path d="M8.6 10h6.8M9 16.5h6"/></svg></span><div><h3>Visa &amp; Entry</h3><p><strong>Visa for Indians:</strong> you need an Australian Visitor visa (subclass 600, tourist stream), applied for online through ImmiAccount on the Department of Home Affairs website. The eVisitor and ETA are not available to Indian passport holders. Processing can take several weeks, so apply well ahead. Rules as of October 2026; always check the official website before you apply.</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1 1.7 2.8 2.1c1.8.4 2.8 1 2.8 2.2s-1.2 2.1-2.9 2.1c-1.2 0-2.2-.5-2.8-1.4M12 6v2M12 16.4V18"/></svg></span><div><h3>Currency &amp; Money</h3><p><strong>Australian Dollar (A$).</strong> Exchange rate: 1 USD ≈ 1.50 A$.</p>
 <p><strong>ATMs:</strong> Widespread in cities and towns. Most accept Visa/Mastercard. No forex fees if using local bank ATMs.</p>
-<p><strong>Tipping:</strong> NOT expected. 10% optional in fine dining. Service staff are well-paid compared to other countries.</p>
-<h3>Budget Breakdown (per day, budget traveler)</h3>
-<ul>
+<p><strong>Tipping:</strong> NOT expected. 10% optional in fine dining. Service staff are well-paid compared to other countries.</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.6 0-2.7.8-2.7 2s1 1.7 2.8 2.1c1.8.4 2.8 1 2.8 2.2s-1.2 2.1-2.9 2.1c-1.2 0-2.2-.5-2.8-1.4M12 6v2M12 16.4V18"/></svg></span><div><h3>Budget Breakdown (per day, budget traveler)</h3><ul>
 <li>Accommodation: A$40-80 (hostels, budget hotels, airbnb)</li>
 <li>Food: A$30-50 (mix of cheap eats, cafes, occasional restaurants)</li>
 <li>Transport: A$15-25 (public transport, some regional trains)</li>
 <li>Activities: A$20-40 (museums, national parks, scenic experiences)</li>
 <li><strong>Total: A$105-195/day (~$70-130 USD)</strong></li>
-</ul>
-<h3>Getting a SIM Card</h3>
-<p>Buy at Sydney Airport or any Woolworths/Coles supermarket. Prepaid plans: A$15-40 for 7-14 days unlimited data. Providers: Vodafone, Telstra, Optus.</p>
-<h3>Important Notes</h3>
-<ul>
+</ul></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><h3>Getting a SIM Card</h3><p>Buy at Sydney Airport or any Woolworths/Coles supermarket. Prepaid plans: A$15-40 for 7-14 days unlimited data. Providers: Vodafone, Telstra, Optus.</p></div></div><div class="fcard"><span class="fc-ic"><svg class="lli" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span><div><h3>Important Notes</h3><ul>
 <li>Sunscreen is ESSENTIAL. UV index is very high. Pack SPF 50+.</li>
 <li>Australia has strict biosecurity. Don't bring fresh food, plants, or animal products.</li>
 <li>Debit cards work almost everywhere. Tipping is not a culture—don't feel obligated.</li>
 <li>Check wildlife warnings before swimming (sharks, stingrays in some areas).</li>
-</ul>
+</ul></div></div></div>
+
 
 <h2 id="faq">Australia FAQs</h2>
 <div class="post-faq">

@@ -46,7 +46,7 @@ ${FONTS}
 ${extra}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=10">
 ${HEAD_LINKS}`;
 }
 

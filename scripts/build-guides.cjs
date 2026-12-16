@@ -54,6 +54,90 @@ function autoFaq(g) {
   return out;
 }
 
+// ---------- Redesign helpers (issue #61) ----------
+const { icon } = require('./icons.cjs');
+const CLIMATE = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'climate.json'), 'utf8')).cities;
+const TRAITS = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'trip-finder.json'), 'utf8')).destinations;
+const { monthsOf } = require('./guide-data.cjs');
+const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const NOW = new Date();
+const BUILD_MONTH = +NOW.toLocaleString('en-US', { timeZone: 'Asia/Singapore', month: 'numeric' });
+
+// Time zone offset (minutes) for an IANA zone on the build date
+const tzOffset = (tz) => {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(NOW);
+  const v = Object.fromEntries(p.map((x) => [x.type, x.value]));
+  return Math.round((Date.UTC(+v.year, v.month - 1, +v.day, +v.hour, +v.minute) - NOW.getTime()) / 60000);
+};
+const hrs = (m) => { const a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return (h ? h : '') + (r === 30 ? '½' : r === 45 ? '¾' : r ? `:${r}` : '') + (h === 1 && !r ? ' hr' : ' hrs'); };
+const diffText = (tz, ref, name) => { const d = tzOffset(tz) - tzOffset(ref); return d === 0 ? `Same time as ${name}` : `${hrs(d).replace(/^½/, '0½').replace(/^0½ hrs/, '30 min')} ${d > 0 ? 'ahead of' : 'behind'} ${name}`; };
+
+function bestAvoid(g) {
+  const t = TRAITS[g.slug] || {};
+  return { best: t.best || monthsOf(g.badges.best || ''), avoid: t.avoid || [] };
+}
+
+// Month-by-month strip: typical daytime high and rainfall, with best and avoid months
+function monthStrip(g) {
+  const c = CLIMATE[g.slug]; if (!c) return '';
+  const { best, avoid } = bestAvoid(g);
+  const his = c.months.map((m) => m.hi), lo = Math.min(...his), hi = Math.max(...his);
+  const maxRain = Math.max(150, ...c.months.map((m) => m.rain));
+  const cols = c.months.map((m, i) => {
+    const n = i + 1, isBest = best.includes(n), isAvoid = avoid.includes(n);
+    const th = hi === lo ? 60 : Math.round(25 + 65 * (m.hi - lo) / (hi - lo));
+    const rh = Math.max(2, Math.round(100 * Math.min(m.rain, maxRain) / maxRain));
+    const label = `${MONS[i]}: ${m.hi}°C high, ${m.lo}°C low, ${m.rain} mm rain over about ${m.wet} days${isBest ? '. One of the best months' : ''}${isAvoid ? '. Best avoided' : ''}`;
+    return `<li class="ms-m${isBest ? ' best' : ''}${isAvoid ? ' avoid' : ''}${n === BUILD_MONTH ? ' now' : ''}" title="${esc(label)}"><span class="sr">${esc(label)}</span><b aria-hidden="true">${m.hi}°</b><i class="ms-t" style="--h:${th}%" aria-hidden="true"></i><i class="ms-r" style="--h:${rh}%" aria-hidden="true"></i><small aria-hidden="true">${MONS[i][0]}</small></li>`;
+  }).join('');
+  return `<figure class="mstrip" aria-label="Month by month in ${esc(c.city)}">
+  <figcaption><b>Month by month in ${esc(c.city)}</b><span class="ms-key"><span class="k-best">Best</span>${avoid.length ? '<span class="k-avoid">Avoid</span>' : ''}<span class="k-t">Daytime high</span><span class="k-r">Rain</span></span></figcaption>
+  <ol>${cols}</ol>
+  <p class="ms-src">Averages for ${esc(c.city)}, 2015–2024, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (ERA5). Tap or hover a month for details.</p>
+</figure>`;
+}
+
+// Quick facts under the boarding pass: time difference, currency, this month's weather
+function quickFacts(g) {
+  const c = CLIMATE[g.slug], city = CITY[g.slug];
+  const out = [];
+  if (c && g.slug !== 'singapore') out.push(['clock', 'Local time', `${diffText(c.tz, 'Asia/Singapore', 'Singapore')}<br>${g.slug === 'india' ? '' : diffText(c.tz, 'Asia/Kolkata', 'India')}`]);
+  if (city && city[3]) out.push(['coin', 'Currency', `${city[3]}<br><span data-qf-rate>Live rupee rate below</span>`]);
+  if (c) { const m = c.months[BUILD_MONTH - 1]; out.push([m.rain > 120 ? 'rain' : m.hi < 8 ? 'snow' : 'sun', `${MONS[BUILD_MONTH - 1]} in ${c.city}`, `${m.hi}°C by day, ${m.lo}°C at night<br>${m.rain} mm rain, ~${m.wet} wet days`]); }
+  return out.length ? `<div class="qfacts">${out.map(([ic, k, v]) => `<div><span class="qf-ic">${icon(ic, 20)}</span><small>${esc(k)}</small><span>${v}</span></div>`).join('')}</div>` : '';
+}
+
+// "<p><strong>Label:</strong> text</p>" runs become icon cards
+const ICON_FOR = [
+  [/visa|entry|passport/i, 'visa'], [/sim|internet|wi-?fi|data/i, 'phone'], [/plug/i, 'plug'], [/app/i, 'apps'], [/language/i, 'globe'],
+  [/accommodation|stay|hotel|hostel/i, 'bed'], [/safety|etiquette|custom|scam|dress/i, 'shield'],
+  [/money|currency|euro|dollar|pound|rupiah|baht|dirham|atm|card|cash|tip|budget|cost|price|bargain|pass\b/i, 'coin'],
+  [/flight|air|plane/i, 'layover'], [/train|rail|metro|mtr|subway|shinkansen|\bjr\b|tube/i, 'train'], [/bus|tram|coach/i, 'bus'],
+  [/taxi|grab|gojek|uber|careem|car|driv|road|tuk|bike|scooter/i, 'car'], [/ferr|boat|abra|ship|cruise|island/i, 'ship'], [/walk/i, 'walk'],
+  [/monsoon|rain|wet|typhoon/i, 'rain'], [/winter|snow|cold|aurora/i, 'snow'], [/spring|autumn|fall|blossom|foliage/i, 'leaf'],
+  [/summer|hot|dry|best|peak|shoulder|season|temperature|weather/i, 'sun'], [/avoid|note|ramadan|festival|holiday/i, 'info'],
+];
+const iconFor = (label) => (ICON_FOR.find(([re]) => re.test(label)) || [, 'info'])[1];
+function factCards(html) {
+  // Guides written as "<h3>Title</h3><p>…</p>" blocks: each block becomes a card
+  if ((html.match(/<h3>/g) || []).length >= 2) {
+    const i = html.indexOf('<h3>');
+    const blocks = html.slice(i).split(/(?=<h3>)/).map((b) => {
+      const m = b.match(/^<h3>([\s\S]*?)<\/h3>([\s\S]*)$/); if (!m) return null;
+      const label = m[1].replace(/<[^>]+>/g, '').trim();
+      return `<div class="fcard"><span class="fc-ic">${icon(iconFor(label), 22)}</span><div><h3>${m[1]}</h3>${m[2].trim()}</div></div>`;
+    }).filter(Boolean);
+    return html.slice(0, i) + `<div class="fcards">${blocks.join('')}</div>\n`;
+  }
+  return html.replace(/(?:<p><strong>[^<]{2,60}?<\/strong>[\s\S]*?<\/p>\s*){2,}/g, (run) => {
+    const cards = [...run.matchAll(/<p><strong>([^<]{2,60}?)<\/strong>\s*([\s\S]*?)<\/p>/g)].map(([, k, v]) => {
+      const label = k.replace(/[:.]\s*$/, '').trim();
+      return `<div class="fcard"><span class="fc-ic">${icon(iconFor(label), 22)}</span><div><h3>${label}</h3><p>${v.replace(/^[:.\s]+/, '')}</p></div></div>`;
+    });
+    return `<div class="fcards">${cards.join('')}</div>\n`;
+  });
+}
+
 // Which plan a day first appears in, for guides with several trip lengths (e.g. [3, 5, 7])
 const planOf = (plans, i) => (plans || []).find(n => i < n);
 
@@ -89,6 +173,7 @@ function build(g) {
   <div><small>Visa for Indians</small><b>${esc(g.badges.visa || 'Check before travel')}</b></div>
   <div><small>Itinerary</small><b>${days && days.plans ? days.plans.join(', ').replace(/, (\d+)$/, ' or $1') + ' days' : `${days ? days.days.length : 0}-day plan`}</b><span>Day by day, with costs</span></div>
 </div></div><div class="gp-stub" aria-hidden="true"><small>From</small><b>India</b><small>To</small><b>${esc(g.country)}</b><i></i></div></div>`);
+  body.push(quickFacts(g));
   const city = CITY[g.slug];
   if (city) body.push(`<div class="live" id="live" data-lat="${city[1]}" data-lon="${city[2]}" data-cur="${city[3]}" hidden>
   <div class="live-w" hidden><small>Right now in ${esc(city[0])}</small><b data-w></b><span data-w2></span></div>
@@ -138,8 +223,15 @@ function build(g) {
       if (book) { toc.push(['book', 'Tickets & tours']); body.push(book); }
       continue;
     }
+    if (s.id === 'getting-around' && !g.sections.some((x) => x.id === 'best-time') && CLIMATE[g.slug]) {
+      toc.push(['best-time', 'Best time to visit']);
+      body.push(`<h2 id="best-time">Best Time to Visit ${esc(g.country)}</h2>\n${monthStrip(g)}\n<p><strong>Best months:</strong> ${esc(g.badges.best || 'year-round')}.</p>`);
+    }
     toc.push([s.id, s.title.replace(/\?$/, '').replace(/^Why Visit .*/, 'Why visit')]);
     let html = fixAmp(s.html);
+    if (['essentials', 'getting-around', 'best-time'].includes(s.id)) html = factCards(html);
+    if (s.id === 'best-time') html = monthStrip(g) + '\n' + html;
+    if (s.id === 'food') html = html.replace(/<ul>([\s\S]*?)<\/ul>/, (m, li) => `<ul class="dishes">${li.replace(/<\/strong>\s*[—–-]\s*/g, '</strong>')}</ul>`);
     if (s.id === 'food' && g.foodImage) {
       html = `<figure class="guide-figure"><img src="${g.foodImage.src}" alt="${esc(g.foodImage.alt)}" width="1000" height="625" loading="lazy">${g.foodImage.caption ? `<figcaption>${esc(g.foodImage.caption)}</figcaption>` : ''}</figure>\n` + html;
     }
@@ -235,7 +327,7 @@ ${schema}
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=9">
+<link rel="stylesheet" href="/css/content.css?v=10">
 ${HEAD_LINKS}
 </head>
 <body>
