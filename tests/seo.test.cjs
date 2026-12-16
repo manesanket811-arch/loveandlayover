@@ -1,0 +1,79 @@
+// SEO checks on the built site (site/): titles, descriptions, language, canonical links,
+// noindex, structured data and the sitemap. Protects search traffic from accidental changes.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = path.join(ROOT, 'site');
+const ORIGIN = 'https://www.loveandlayover.in';
+// Pages that are deliberately kept out of search results
+const NOINDEX_OK = new Set(['/404.html', '/ask-us-thanks.html', '/contact.html', '/credits.html', '/links.html', '/privacy.html', '/refund-policy.html', '/terms.html']);
+// Same title on purpose: "this month" mirrors the current month's events page
+const SAME_TITLE_OK = [['/singapore-this-month.html', /^\/singapore-events\/\d{4}-\d{2}\.html$/]];
+
+const files = [];
+(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) files.push(p); } })(SITE);
+const pages = files.map((f) => ({ url: f.slice(SITE.length).split(path.sep).join('/'), html: fs.readFileSync(f, 'utf8') }))
+  .filter((p) => !/http-equiv="refresh"/i.test(p.html) && !/^\/google[0-9a-f]+\.html$/.test(p.url));
+const get = (h, re) => (h.match(re) || [])[1];
+const fileFor = (u) => path.join(SITE, u.endsWith('/') ? u + 'index.html' : u);
+const noindex = (h) => /<meta name="robots" content="[^"]*noindex/.test(h);
+
+test('every page has a title, description and language', async (t) => {
+  for (const p of pages) await t.test(p.url, () => {
+    assert.ok(get(p.html, /<title>([^<]+)<\/title>/), 'has a <title>');
+    assert.ok(get(p.html, /<meta name="description" content="([^"]+)"/), 'has a meta description');
+    assert.match(p.html, /<html lang="[a-z-]+"/, 'has <html lang>');
+  });
+});
+
+test('noindex only on the pages meant to be hidden', () => {
+  const hidden = pages.filter((p) => noindex(p.html)).map((p) => p.url);
+  assert.deepEqual(hidden.filter((u) => !NOINDEX_OK.has(u)), [], 'unexpected noindex pages');
+});
+
+test('indexable pages have a canonical link to a real page', async (t) => {
+  for (const p of pages.filter((x) => !noindex(x.html))) await t.test(p.url, () => {
+    const c = get(p.html, /<link rel="canonical" href="([^"]+)"/);
+    assert.ok(c, 'has a canonical link');
+    assert.ok(c.startsWith(ORIGIN + '/'), `canonical is on ${ORIGIN}`);
+    assert.ok(fs.existsSync(fileFor(c.slice(ORIGIN.length))), `canonical target ${c} exists`);
+  });
+});
+
+test('structured data is valid JSON', async (t) => {
+  for (const p of pages) {
+    const blocks = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    if (blocks.length) await t.test(p.url, () => { for (const [, j] of blocks) assert.doesNotThrow(() => JSON.parse(j)); });
+  }
+});
+
+test('no two indexable pages share a title', () => {
+  const byTitle = {};
+  for (const p of pages.filter((x) => !noindex(x.html))) (byTitle[get(p.html, /<title>([^<]+)<\/title>/)] ||= []).push(p.url);
+  const dups = Object.entries(byTitle).filter(([, us]) => us.length > 1)
+    .filter(([, us]) => !(us.length === 2 && SAME_TITLE_OK.some(([a, re]) => us.includes(a) && us.some((u) => re.test(u)))));
+  assert.deepEqual(dups, [], 'duplicate titles');
+});
+
+test('Hindi posts are marked as Hindi', async (t) => {
+  for (const f of fs.readdirSync(path.join(ROOT, 'data/posts'))) {
+    const post = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posts', f), 'utf8'));
+    if (post.lang === 'hi') await t.test(post.slug, () => {
+      assert.match(fs.readFileSync(path.join(SITE, 'blog', post.slug + '.html'), 'utf8'), /<html lang="hi"/);
+    });
+  }
+});
+
+test('sitemap lists only real, indexable pages', () => {
+  const xml = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length > 50, `sitemap has pages (${locs.length})`);
+  const bad = locs.filter((l) => {
+    const f = fileFor(l.slice(ORIGIN.length) || '/');
+    return !l.startsWith(ORIGIN) || !fs.existsSync(f) || noindex(fs.readFileSync(f, 'utf8'));
+  });
+  assert.deepEqual(bad, [], 'sitemap entries that are missing or noindex');
+});

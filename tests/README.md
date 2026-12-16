@@ -7,6 +7,10 @@ Run automatically before every deploy (`.github/workflows/deploy-pages.yml`). A 
 | `content.test.cjs` | Daily briefings, blog posts and guides in `data/`: required fields, title and description length, allowed topics, no em dashes, links and images that exist |
 | `calculators.test.cjs` | Trip cost, salary & EP, COMPASS, SGD to INR and the guide trip budget calculators, with answers worked out by hand from the published rules |
 | `smoke.test.cjs` | 21 key pages at phone and desktop width: no JavaScript errors, no sideways scrolling, plus the menu, headline, video and tools filters and search |
+| `seo.test.cjs` | Every page has a title, description and language; canonical links on indexable pages; noindex only where intended; valid structured data; no duplicate titles; Hindi posts marked Hindi; sitemap lists only real, indexable pages |
+| `partners.test.cjs` | evisas.com always uses `?ref=LOVEANDLAYOVER`, is marked sponsored and shows the code; Wise and WhatsApp Channel links match `data/partners.json`; every Klook link carries our affiliate id |
+| `briefing.test.cjs` | The daily briefing's off-topic filter and item checks, on sample stories (no API call) |
+| `safety.test.cjs` | No API keys, tokens or private keys in the public repo; no Search Console data; no scheduled job set on the hour |
 
 Run them locally after `node scripts/build-all.cjs`:
 

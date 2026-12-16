@@ -1,0 +1,42 @@
+// Partner and affiliate links across the built site: they carry our codes and point at our accounts.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = path.join(ROOT, 'site');
+const PARTNERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/partners.json'), 'utf8'));
+const files = [];
+(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) files.push(p); } })(SITE);
+const pages = files.map((f) => ({ url: f.slice(SITE.length), html: fs.readFileSync(f, 'utf8') }));
+const anchors = (html, host) => [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]).filter((a) => a.includes(`href="https://${host}`) || a.includes(`href="https://www.${host}`));
+const href = (a) => (a.match(/href="([^"]+)"/) || [])[1];
+
+test('evisas.com: tracked link, sponsored, with our code on the page', async (t) => {
+  const withLinks = pages.filter((p) => anchors(p.html, 'evisas.com').length);
+  assert.ok(withLinks.length >= 3, 'evisas.com recommendation is on the Bintan, Bali and Indonesia pages');
+  for (const p of withLinks) await t.test(p.url, () => {
+    for (const a of anchors(p.html, 'evisas.com')) {
+      assert.equal(href(a), 'https://evisas.com/?ref=LOVEANDLAYOVER', 'uses the tracked link');
+      assert.match(a, /rel="[^"]*sponsored/, 'marked as sponsored');
+    }
+    assert.ok(p.html.includes('LOVEANDLAYOVER</strong>'), 'shows the code LOVEANDLAYOVER');
+  });
+});
+
+test('Wise links use our invite link', () => {
+  const bad = pages.flatMap((p) => anchors(p.html, 'wise.com').map(href).filter((h) => h !== PARTNERS.wise).map((h) => p.url + ' → ' + h));
+  assert.deepEqual(bad, []);
+});
+
+test('WhatsApp Channel links point at our channel', () => {
+  const bad = pages.flatMap((p) => anchors(p.html, 'whatsapp.com/channel').map(href).filter((h) => h !== PARTNERS.whatsappChannel).map((h) => p.url + ' → ' + h));
+  assert.deepEqual(bad, []);
+});
+
+test('every Klook link carries our affiliate id', () => {
+  const all = pages.flatMap((p) => anchors(p.html, 'klook.com').map((a) => [p.url, href(a)]));
+  assert.ok(all.length > 50, `Klook links found (${all.length})`);
+  assert.deepEqual(all.filter(([, h]) => !/[?&]aid=135467\b/.test(h)).map(([u, h]) => u + ' → ' + h), []);
+});

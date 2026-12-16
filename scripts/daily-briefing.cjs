@@ -81,6 +81,21 @@ async function writeItems(articles) {
 
 function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSync(path.join(SITE_DIR, r)); }
 
+// Why a drafted item must be dropped (null = keep). Exported for tests/briefing.test.cjs.
+function rejectReason(it, readUrls, haveUrls) {
+  return !readUrls.has(it.url) ? 'url not from an article read'
+    : !TOPICS.includes(it.topic) ? 'bad topic'
+    : !it.headline || it.headline.length > 90 ? 'headline too long'
+    : !it.summary || /[—–]/.test(it.summary + it.headline) ? 'dash in text'
+    : haveUrls.has(it.url) ? 'already published'
+    : !it.why || it.why.trim().length < 10 ? 'no practical reason given'
+    : OFFTOPIC.test(it.headline) ? 'off-topic (politics, diplomacy or celebrity)'
+    : null;
+}
+
+module.exports = { rejectReason, OFFTOPIC, BAD, TOPICS };
+if (require.main !== module) return;
+
 (async () => {
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set (add it as a repository secret)');
   const today = sgDate();
@@ -111,14 +126,7 @@ function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSy
   const readUrls = new Map(articles.map(a => [a.url, a]));
   const kept = [];
   for (const it of drafted) {
-    const why = !readUrls.has(it.url) ? 'url not from an article read'
-      : !TOPICS.includes(it.topic) ? 'bad topic'
-      : !it.headline || it.headline.length > 90 ? 'headline too long'
-      : !it.summary || /[—–]/.test(it.summary + it.headline) ? 'dash in text'
-      : haveUrls.has(it.url) ? 'already published'
-      : !it.why || it.why.trim().length < 10 ? 'no practical reason given'
-      : OFFTOPIC.test(it.headline) ? 'off-topic (politics, diplomacy or celebrity)'
-      : null;
+    const why = rejectReason(it, readUrls, haveUrls);
     if (why) { console.log(`dropped (${why}): ${it.headline}`); continue; }
     const out = { topic: it.topic, headline: it.headline.trim(), summary: it.summary.trim(), source: it.source || readUrls.get(it.url).source, url: it.url };
     if (relatedOk(it.related)) out.related = it.related;
