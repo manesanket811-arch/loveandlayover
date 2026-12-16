@@ -43,6 +43,34 @@ const TOOLS = {
   finder: { j: 'travel', ic: '🧭', name: 'Trip finder quiz', d: 'Six questions, destination ideas that fit.', url: '/trip-finder.html', cta: 'Find my trip' },
 };
 const J = { move: 'Move', live: 'Live', travel: 'Travel' };
+
+// Passport stamps (issue #53): every country we have filmed. India and Singapore are home; any other
+// destination gets a stamp as soon as a video title names it (or one of its places), so the strip
+// grows by itself when update-videos.yml adds a new trip.
+const DEST = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'destinations.json'), 'utf8')).destinations;
+const PLACES = { malaysia: 'Kuala Lumpur|Genting|Batu Caves|Johor|Melaka|Malacca|Penang|Langkawi', indonesia: 'Bintan|Batam|Bali' };
+function stamps() {
+  const vids = (Array.isArray(videos) ? videos : videos.videos) || [];
+  const count = (re) => vids.filter((v) => re.test(v.title)).length;
+  const out = [
+    { name: 'India', tag: 'Home', note: 'Where it all began', href: '/destinations/india.html' },
+    { name: 'Singapore', tag: 'Home now', n: count(/singapore/i), href: '/destinations/singapore.html' },
+  ];
+  for (const [slug, d] of Object.entries(DEST)) {
+    if (slug === 'india' || slug === 'singapore') continue;
+    const re = new RegExp(`\\b(${d.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${PLACES[slug] ? '|' + PLACES[slug] : ''})\\b`, 'i');
+    const n = count(re);
+    if (n) out.push({ name: d.name, n, href: `/destinations/${slug}.html` });
+  }
+  return out;
+}
+const stampsSection = () => {
+  const list = stamps();
+  return `<section class="sec sec-sand"><div class="wrap">
+    <div class="sec-h"><div><span class="kicker">Our passport so far</span><h2>${list.length} countries and counting</h2><p>Each stamp is a country we've called home or filmed. A new one appears here after every new trip video. Tap one for the guide.</p></div><a class="more" href="/videos.html">All our videos →</a></div>
+    <div class="stamps">${list.map((s) => `<a class="stamp" href="${s.href}"><span><small>${s.tag || 'Filmed'}</small><b>${esc(s.name)}</b><span>${s.n ? `${s.n} video${s.n > 1 ? 's' : ''}` : esc(s.note)}</span></span></a>`).join('')}</div>
+  </div></section>`;
+};
 const toolCard = (t) => `<a class="tool" href="${t.url}"><span class="ic" aria-hidden="true">${t.ic}</span><span class="t t-${t.j}">${J[t.j]}</span><h3>${esc(t.name)}</h3><p>${esc(t.d)}</p><span class="cta">${esc(t.cta)} →</span></a>`;
 const card = (url, topic) => { const p = post(url); if (!p) return ''; return `<a class="card" href="${url}"${topic ? ` data-topic="${topic}"` : ''}><div class="img" style="background-image:url('${p.img}')" role="img" aria-label="${esc(p.alt || '')}"></div><div class="body">${p.chips && p.chips[0] ? `<span class="chip">${esc(p.chips[0])}</span>` : ''}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div></a>`; };
 const row = (url) => { const p = post(url); if (!p) return ''; return `<a class="row" href="${url}"><img src="${p.img}" alt="" loading="lazy" width="76" height="54"><span><b>${esc(p.title)}</b><small>${esc(p.meta || p.date || '')}</small></span></a>`; };
@@ -66,7 +94,10 @@ function topicCards(groups, color) {
   return `${tabs}<div class="cards" data-hcards>${cards}</div>`;
 }
 
-function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color, chips, body, faqs }) {
+// Decorative boarding pass in each hub header (issue #53): [from, from city, to, to city, class, gate, stub]
+const boardingPass = (bp) => bp ? `<div class="bp" aria-hidden="true"><div class="bp-top"><span>Boarding pass</span><span>Love &amp; Layovers</span></div><div class="bp-route"><b>${bp[0]}</b><i><span>✈</span></i><b>${bp[2]}</b></div><div class="bp-cities"><span>${bp[1]}</span><span>${bp[3]}</span></div><div class="bp-meta"><span><small>Passenger</small>You</span><span><small>Class</small>${bp[4]}</span><span><small>Gate</small>${bp[5]}</span></div><div class="bp-stub">${bp[6]}</div></div>` : '';
+
+function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color, chips, body, faqs, pass }) {
   const url = `${SITE}/${slug}.html`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, about: { '@id': `${SITE}/#organization` }, inLanguage: 'en' },
@@ -103,7 +134,7 @@ ${FONTS}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=5">
-<link rel="stylesheet" href="/css/hub.css?v=8">
+<link rel="stylesheet" href="/css/hub.css?v=9">
 ${HEAD_LINKS}
 </head>
 <body>
@@ -111,13 +142,13 @@ ${HEAD_LINKS}
 ${header(journey)}
 <main id="main">
 <section class="hub-hero" style="--img:url('/images/destinations/${img}.webp');--img-m:url('/images/destinations/m/${img}.webp');--c:${color}">
-  <div class="wrap">
+  <div class="wrap hh-grid"><div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(crumb)}</nav>
     <span class="kicker" style="color:var(--gold)">${esc(kicker)}</span>
     <h1>${h1}</h1>
     <p class="lead">${esc(lead)}</p>
     <div class="chips">${chips.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>
-  </div>
+  </div>${boardingPass(pass)}</div>
 </section>
 <section class="sec" style="padding-top:28px;padding-bottom:0">
   <div class="wrap">${sgNow()}</div>
@@ -163,7 +194,7 @@ const STEPS = [
   ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
 ];
 const move = page({
-  slug: 'move', journey: 'move', color: 'var(--move)', img: 'singapore-hdb-hero',
+  slug: 'move', journey: 'move', color: 'var(--move)', img: 'singapore-hdb-hero', pass: ['IND', 'India', 'SIN', 'Singapore', 'Move', 'M1', 'One way'],
   title: 'Moving to Singapore from India: Step-by-Step Hub', desc: 'Moving to Singapore from India: jobs, Employment Pass and COMPASS, salary, renting and your first month, with free calculators. From an Indian couple.',
   h1: 'Your move to Singapore, <em>step by step</em>', crumb: 'Move', kicker: 'Moving to Singapore from India',
   lead: 'Jobs, work passes, salary, renting and your first month, from an Indian couple who made the move. Free tools to check every number.',
@@ -185,7 +216,7 @@ const move = page({
 
 // ---------- Live ----------
 const live = page({
-  slug: 'live', journey: 'live', color: 'var(--live)', img: 'little-india-hero',
+  slug: 'live', journey: 'live', color: 'var(--live)', img: 'little-india-hero', pass: ['SIN', 'Singapore', 'IND', 'Home, always', 'Live', 'L1', 'Return any time'],
   title: 'Living in Singapore as an Indian: Money, Family, Life', desc: 'Living in Singapore as an Indian: sending money home, groceries, schools, healthcare, festivals, rules and daily news. Guides and free tools.',
   h1: 'Life in Singapore, <em>made easier</em>', crumb: 'Live', kicker: 'Living in Singapore as an Indian',
   lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
@@ -213,7 +244,7 @@ const live = page({
 const asia = (blog.sections.find((s) => s.id === 'asia') || { posts: [] }).posts;
 const destCount = fs.readdirSync(path.join(ROOT, 'destinations')).filter((f) => f.endsWith('.html') && f !== 'index.html').length;
 const travel = page({
-  slug: 'travel', journey: 'travel', color: 'var(--travel)', img: 'gardens-by-the-bay-hero',
+  slug: 'travel', journey: 'travel', color: 'var(--travel)', img: 'gardens-by-the-bay-hero', pass: ['SIN', 'Singapore', 'ASIA', '& beyond', 'Travel', 'T1', 'Open return'],
   title: 'Singapore and Asia Travel Guides for Indians', desc: 'Singapore trips from India and getaways across Asia: trip costs in rupees, visas, itineraries, layovers and free planning tools from an Indian couple.',
   h1: 'Singapore and beyond, <em>planned for you</em>', crumb: 'Travel', kicker: 'Travel guides for Indians',
   lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and itineraries we have actually done.',
@@ -226,6 +257,7 @@ const travel = page({
       { id: 'asia', label: 'Asia & beyond', urls: [...asia, B('visa-free-countries-for-indians')] },
       { id: 'hindi', label: 'हिंदी', urls: [B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
     ], 'var(--travel)')),
+    stampsSection(),
     `<section class="sec"><div class="wrap"><div class="callout" style="background:#e6ecfb;border-color:rgba(53,87,196,.25)"><div><b>${destCount} destination guides</b><p>Visas, budgets and itineraries for Indian travellers, from Bali to Japan.</p></div><a class="btn btn-primary" style="background:var(--travel);box-shadow:none" href="/destinations/">Browse destinations →</a></div></div></section>`,
     videoBand(latestVideo(/trip|travel|bali|japan|malaysia|thailand|vietnam|dubai|bintan|day \d/i), 'Watch our trips', 'Real trips, real costs: what we spent and what we would do again.'),
   ].join('\n'),

@@ -43,12 +43,17 @@
 /* Tool cards (horizontal scroll on phones) */
 .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .tool { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s, box-shadow .15s; }
-.tool:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--sh-2); }
+.tool:hover { border-color: var(--accent); transform: translateY(-2px); }
 .tool .ic { font-size: 1.6rem; }
 .tool .t { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .tool h3 { font-family: var(--sans); font-size: 1.04rem; font-weight: 800; letter-spacing: -.01em; }
 .tool p { font-size: .88rem; color: var(--ink-soft); }
 .tool .cta { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: .88rem; color: var(--accent-text); }
+/* Boarding-pass tool cards (issue #53): punched notches at a dashed tear line, with a barcode on the stub */
+.tool { padding-bottom: 0; -webkit-mask: radial-gradient(circle 9px at 0 calc(100% - 50px), #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% calc(100% - 50px), #0000 95%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 calc(100% - 50px), #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% calc(100% - 50px), #0000 95%, #000) right / 51% 100% no-repeat; }
+.tool p { margin-bottom: 10px; }
+.tool .cta { margin: auto -20px 0; padding: 0 20px; height: 50px; display: flex; align-items: center; gap: 10px; border-top: 2px dashed var(--line); }
+.tool .cta::after { content: ''; margin-left: auto; width: 54px; height: 20px; flex: none; opacity: .3; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 7px, currentColor 7px 10px, transparent 10px 12px); }
 .t-move { color: var(--move); } .t-live { color: var(--live); } .t-travel { color: var(--travel); }
 @media (max-width: 980px) {
   .tools { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; scrollbar-width: none; }
@@ -119,7 +124,40 @@
 /* Hub hero */
 .hub-hero { position: relative; color: #fff; padding: clamp(40px, 7vw, 84px) 0 clamp(36px, 6vw, 64px); isolation: isolate; overflow: hidden; }
 .hub-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--img) center / cover; }
-.hub-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(11,21,38,.94), rgba(11,21,38,.72) 55%, color-mix(in srgb, var(--c) 45%, transparent)); }
+.hub-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11,21,38,.6), transparent 50%), linear-gradient(100deg, rgba(11,21,38,.93), rgba(11,21,38,.6) 50%, color-mix(in srgb, var(--c) 22%, transparent)); }
+/* Photo-led hub header with a boarding pass (issue #53) */
+.hub-hero { min-height: clamp(400px, 58vh, 580px); display: flex; align-items: flex-end; }
+.hub-hero > .wrap { width: 100%; }
+.hh-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: end; }
+.hh-grid > div { min-width: 0; }
+.bp { background: #fffaf2; color: var(--ink); border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.4); transform: rotate(3deg); overflow: hidden; animation: bpIn .8s cubic-bezier(.2,.8,.2,1) .15s both; -webkit-mask: radial-gradient(circle 11px at 0 calc(100% - 64px), #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - 64px), #0000 95%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 11px at 0 calc(100% - 64px), #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - 64px), #0000 95%, #000) right / 51% 100% no-repeat; }
+@keyframes bpIn { from { opacity: 0; transform: translateY(24px) rotate(0deg); } }
+.bp-top { display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--c); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.bp-route { display: flex; align-items: center; gap: 10px; padding: 18px 18px 2px; }
+.bp-route b { font-family: var(--serif); font-size: 2.5rem; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.bp-route i { flex: 1; position: relative; text-align: center; font-style: normal; color: var(--c); font-size: 1.1rem; }
+.bp-route i::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dotted #cdbfac; z-index: -1; }
+.bp-route i span { background: #fffaf2; padding: 0 6px; }
+.bp-route { isolation: isolate; }
+.bp-cities { display: flex; justify-content: space-between; gap: 10px; padding: 0 18px; font-size: .74rem; font-weight: 700; color: var(--muted); }
+.bp-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 16px 18px 18px; }
+.bp-meta small { display: block; font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bp-meta span { font-weight: 800; font-size: .9rem; }
+.bp-stub { height: 64px; border-top: 2px dashed #d9cfc0; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bp-stub::before { content: ''; flex: 1; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px, var(--ink) 13px 14px, transparent 14px 17px); opacity: .8; }
+@media (max-width: 900px) { .hh-grid { grid-template-columns: minmax(0, 1fr); } .bp { display: none; } .hub-hero { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .bp { animation: none; } }
+/* Passport stamps: every country we have filmed (Travel hub) */
+.stamps { display: flex; flex-wrap: wrap; gap: 18px; }
+.stamp { --s: var(--travel); display: grid; place-items: center; text-align: center; width: 168px; height: 168px; border-radius: 50%; border: 3px solid var(--s); outline: 1.5px solid var(--s); outline-offset: -10px; color: var(--s); padding: 22px; transform: rotate(var(--r, -6deg)); transition: transform .2s; background: #fff; }
+.stamp:nth-child(4n+2) { --s: var(--move); --r: 5deg; border-radius: 22px; }
+.stamp:nth-child(4n+3) { --s: var(--live); --r: -3deg; }
+.stamp:nth-child(4n+4) { --s: var(--accent-text); --r: 7deg; border-radius: 22px; }
+.stamp:hover { transform: rotate(0deg) scale(1.04); }
+.stamp small { font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.stamp b { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 900; line-height: 1.1; margin: 4px 0; text-transform: uppercase; letter-spacing: .02em; }
+.stamp span { font-size: .74rem; font-weight: 700; }
+@media (max-width: 560px) { .stamps { gap: 12px; justify-content: center; } .stamp { width: 142px; height: 142px; padding: 18px; } .stamp b { font-size: 1.05rem; } }
 .crumbs { font-size: .86rem; color: rgba(255,255,255,.75); margin-bottom: 14px; }
 .crumbs a { color: #fff; font-weight: 600; }
 .hub-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.8rem); font-weight: 900; max-width: 16ch; }
