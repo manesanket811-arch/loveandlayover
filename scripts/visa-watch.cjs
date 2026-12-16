@@ -25,6 +25,7 @@ const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/
 const hostOf = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
 
 // What each guide currently says about visas
+const HINTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/visa-sources.json'), 'utf8'));
 function guides() {
   const only = (process.env.ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
   return fs.readdirSync(path.join(ROOT, 'data/guides')).filter((f) => f.endsWith('.json'))
@@ -33,7 +34,7 @@ function guides() {
     .map((g) => {
       const text = strip(JSON.stringify(g.sections).replace(/\\n/g, ' ').replace(/\\"/g, '"'));
       const visa = text.split(/(?<=[.!?])\s+/).filter((s) => /visa|entry|arrival card|passport/i.test(s)).join(' ').slice(0, 900);
-      return { slug: g.slug, country: g.country, badge: g.badges.visa, type: g.badges.visaType, text: visa };
+      return { slug: g.slug, country: g.country, badge: g.badges.visa, type: g.badges.visaType, text: visa, hints: HINTS[g.slug] || [] };
     });
 }
 
@@ -79,7 +80,7 @@ async function checkGuide(g) {
   const prompt = `Destination: ${g.country}
 Website badge: "${g.badge}" (type: ${g.type})
 Website text about visas and entry: "${g.text}"
-Today is ${sgNow.toISOString().slice(0, 10)}. Check the current tourist visa rules for Indian passport holders visiting ${g.country}.`;
+${g.hints.length ? `Official pages to open first with web_fetch: ${g.hints.join(' ')}\n` : ''}Today is ${sgNow.toISOString().slice(0, 10)}. Check the current tourist visa rules for Indian passport holders visiting ${g.country}.`;
   const { data, cited, searches } = await ask(SYSTEM, prompt);
   const sources = [...new Set([...(data.sources || []), ...cited])].filter((u) => /^https?:\/\//.test(u));
   let status = ['same', 'changed', 'unsure'].includes(data.status) ? data.status : 'unsure';

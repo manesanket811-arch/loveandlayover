@@ -1,0 +1,7 @@
+{
+  "_readme": "Official pages the monthly visa watch (scripts/visa-watch.cjs) opens first for each guide slug. Add more as you find them; guides not listed are researched by search alone.",
+  "japan": ["https://www.in.emb-japan.go.jp/itpr_en/Visa.html", "https://www.mumbai.in.emb-japan.go.jp/itpr_en/visa_information.html"],
+  "thailand": ["https://newdelhi.thaiembassy.org/en/index", "https://www.thaievisa.go.th/"],
+  "malaysia": ["https://malaysiavisa.imi.gov.my/", "https://www.kln.gov.my/web/ind_new-delhi/"],
+  "singapore": ["https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements", "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card"]
+}
