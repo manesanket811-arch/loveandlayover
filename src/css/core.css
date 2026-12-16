@@ -45,7 +45,11 @@ p { margin: 0; }
 
 /* Weekly email sign-up box */
 .nl-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin: 28px 0; padding: 22px 24px; border-radius: var(--r-lg); background: var(--ink); color: #fff; }
-.nl-box > div { flex: 1 1 320px; min-width: 0; }
+.nl-box .nl-text { flex: 1 1 320px; min-width: 0; }
+.nl-box .nl-form { flex: 1 1 300px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
+.nl-box .nl-slot { min-height: 52px; }
+.nl-box .nl-slot iframe { max-width: 100%; }
+.nl-box a.nl-alt { font-size: .85rem; font-weight: 700; color: var(--gold) !important; text-decoration: none; }
 .nl-box small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .nl-box b { display: block; margin-top: 4px; font-family: var(--serif); font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
 .nl-box p { margin-top: 6px; color: rgba(255,255,255,.8); font-size: .95rem; }

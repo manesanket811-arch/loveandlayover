@@ -137,7 +137,7 @@ const html = `<!DOCTYPE html>
 <head>
 ${head.replace(/(<meta name="viewport"[^>]*>)/, `$1
 <link rel="preload" as="image" href="${SLIDES[7]}" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=3">
+<link rel="preload" as="image" href="/images/destinations/thumbs/singapore-hdb-hero.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">`)}<link rel="stylesheet" href="/css/core.css?v=5">
 <link rel="stylesheet" href="/css/hub.css?v=8">
 ${HEAD_LINKS}
 </head>

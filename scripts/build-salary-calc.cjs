@@ -70,7 +70,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
   { '@type': 'ListItem', position: 2, name: 'Salary & EP calculator', item: URL_ }] })}
 ${GA}
-<link rel="stylesheet" href="/css/core.css?v=3">
+<link rel="stylesheet" href="/css/core.css?v=5">
 <link rel="stylesheet" href="/css/content.css?v=1">
 <style>
   .sh { background: var(--navy) url('/images/destinations/clarke-quay-hero.webp') center / cover; position: relative; color: #fff; }
