@@ -83,12 +83,12 @@ function build(g) {
   const toc = [];
   const body = [];
 
-  body.push(`<div class="glance">
+  body.push(`<div class="gpass"><div class="gp-main"><div class="gp-top" aria-hidden="true"><span>Boarding pass · at a glance</span><span>Love &amp; Layovers</span></div><div class="glance">
   <div><small>Daily budget</small><b>${esc(g.badges.budget || '—')}</b>${inr ? `<span>${esc(inr)} per person</span>` : ''}</div>
   <div><small>Best time</small><b>${esc(g.badges.best || 'Year-round')}</b></div>
   <div><small>Visa for Indians</small><b>${esc(g.badges.visa || 'Check before travel')}</b></div>
   <div><small>Itinerary</small><b>${days && days.plans ? days.plans.join(', ').replace(/, (\d+)$/, ' or $1') + ' days' : `${days ? days.days.length : 0}-day plan`}</b><span>Day by day, with costs</span></div>
-</div>`);
+</div></div><div class="gp-stub" aria-hidden="true"><small>From</small><b>India</b><small>To</small><b>${esc(g.country)}</b><i></i></div></div>`);
   const city = CITY[g.slug];
   if (city) body.push(`<div class="live" id="live" data-lat="${city[1]}" data-lon="${city[2]}" data-cur="${city[3]}" hidden>
   <div class="live-w" hidden><small>Right now in ${esc(city[0])}</small><b data-w></b><span data-w2></span></div>
@@ -235,7 +235,7 @@ ${schema}
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 <link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=1">
+<link rel="stylesheet" href="/css/content.css?v=5">
 ${HEAD_LINKS}
 </head>
 <body>

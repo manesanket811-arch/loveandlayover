@@ -86,13 +86,15 @@ function build(p) {
   // ids on headings and the contents list
   const toc = [];
   const seen = new Set();
-  const body = p.body.trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
+  let body = p.body.trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
     let id = given || slugify(t) || 'section'; while (seen.has(id)) id += '-2'; seen.add(id);
     toc.push([id, strip(t)]);
     return `<h2 id="${id}">${t}</h2>`;
   });
   if (faq.length) toc.push(['faq', T.faq]);
 
+  // Our own notes ("Our home", "What surprised us most"…) get the magazine pull-quote style (issue #56)
+  body = body.replace(/<div class="place"><h3>(?=(?:Our |What we |What surprised us))/g, '<div class="place ours"><h3>');
   let bodyV = p.video ? body.replace('{{video}}', `{{video:${p.video}}}`) : body;
   if (p.video && bodyV === body) throw new Error(`${p.slug}: has a video but no {{video}} in the body`);
   const vids = [...new Set([...bodyV.matchAll(/\{\{video:([\w-]{11})\}\}/g)].map(m => m[1]))].map(id => VE.getVideo(id, p.slug));
@@ -146,7 +148,7 @@ ${ld(posting)}
 ${faqLd}${videoLd}${ld(crumbs)}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=6">
-<link rel="stylesheet" href="/css/content.css?v=1">
+<link rel="stylesheet" href="/css/content.css?v=5">
 <style>
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .posts .post { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
@@ -170,7 +172,7 @@ ${header(p.news ? 'news' : 'blog')}
     <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${p.news ? '<a href="/singapore-news.html">Singapore News</a>' : '<a href="/blog.html">Blog</a>'} › ${esc(p.crumb || p.h1)}</nav>
     <h1>${p.h1Html || esc(p.h1)}</h1>
     <p class="dek">${p.dek}</p>
-    <div class="post-meta-row">${p.news ? `<span>News · ${esc(p.newsTopic || 'Singapore')}</span>` : ''}<span>${p.read || 5} ${T.read}</span><span>${T.updated} ${p.news ? `${+modified.split('-')[2]} ` : ''}${MONTHS[+mo - 1]} ${y}</span><span>${T.by}</span></div>
+    <div class="post-meta-row">${p.news ? `<span>News · ${esc(p.newsTopic || 'Singapore')}</span>` : ''}<span>${p.read || 5} ${T.read}</span><span>${T.updated} ${p.news ? `${+modified.split('-')[2]} ` : ''}${MONTHS[+mo - 1]} ${y}</span><span class="by"><img src="/assets/self/authors.webp" alt="" width="22" height="22">${T.by}</span></div>
   </div>
   <span class="post-photo-credit">Photo: <a href="${esc(c.page)}" rel="noopener" target="_blank">${esc(String(c.artist).slice(0, 40))}</a>, ${esc(c.license)}</span>
 </section>

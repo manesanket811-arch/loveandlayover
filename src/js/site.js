@@ -61,6 +61,10 @@
     var bar = document.createElement('div');
     bar.className = 'read-progress'; bar.setAttribute('aria-hidden', 'true');
     document.body.appendChild(bar);
+    var plane = document.createElement('div');
+    plane.className = 'read-plane'; plane.setAttribute('aria-hidden', 'true');
+    plane.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 12c0-.8-.7-1.4-1.5-1.4h-5.2L10 3.5H8l2.4 7.1H5.3L3.6 8.4H2l1 3.6-1 3.6h1.6l1.7-2.2h5.1L8 20.5h2l4.8-7.1H20c.8 0 1.5-.6 1.5-1.4z"/></svg>';
+    document.body.appendChild(plane);
   }
   var topBtn = document.createElement('button');
   topBtn.type = 'button'; topBtn.className = 'to-top'; topBtn.setAttribute('aria-label', 'Back to top');
@@ -76,7 +80,8 @@
   var onScrollUi = function () {
     ticking = false;
     var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
-    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    var pr = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    if (bar) { bar.style.transform = 'scaleX(' + pr + ')'; plane.style.transform = 'translateX(' + Math.round(pr * (doc.clientWidth - 20)) + 'px)'; plane.classList.toggle('on', pr > 0.01); }
     topBtn.classList.toggle('show', tall() && window.scrollY > window.innerHeight * 1.5);
   };
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScrollUi); } }, { passive: true });
