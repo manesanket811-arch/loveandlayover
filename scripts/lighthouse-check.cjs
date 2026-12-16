@@ -10,7 +10,7 @@ const path = require('path');
 
 const SITE = 'https://www.loveandlayover.in';
 const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html',
-  '/blog/send-money-from-singapore-to-india.html', '/destinations/japan.html', '/tools.html'];
+  '/blog/send-money-from-singapore-to-india.html', '/destinations/japan.html', '/tools.html', '/singapore-move-planner.html'];
 const MIN = 90;
 const TITLE = 'Lighthouse: a key page scored below 90';
 
