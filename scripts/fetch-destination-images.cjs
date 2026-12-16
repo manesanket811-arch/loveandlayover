@@ -18,6 +18,14 @@ const UA = 'LoveAndLayoversSite/1.0 (https://www.loveandlayover.in; theloveandla
 
 // Search terms per image, best first
 const WANT = {
+  'canada-hero': ["Moraine Lake", "Lake Louise", "Peyto Lake", "Banff National Park"],
+  'canada-food': ["Food Poutine Closeup", "Poutine - 2017-10"],
+  'jordan-hero': ["Al-Khazneh", "Petra Treasury", "Wadi Rum", "Ad Deir Petra"],
+  'jordan-food': ["Hummus etc"],
+  'south-africa-hero': ["Camps Bay", "Cape Point", "Boulders Beach penguins", "Cape Town waterfront"],
+  'south-africa-food': ["Bunny chow", "Bobotie", "Malva pudding"],
+  'kenya-hero': ["Maasai Mara wildebeest migration", "Masai Mara", "Amboseli elephants"],
+  'kenya-food': ["Kenyan chapati", "Ugali sukuma wiki", "Mandazi", "Pilau Kenya"],
   'brunei-hero': ["Omar Ali Saifuddien Mosque", "Kampong Ayer", "Jame' Asr Hassanil Bolkiah Mosque"],
   'brunei-food': ["Ambuyat", "Bruneian cuisine", "Gadong night market"],
   'laos-hero': ["Kuang Si Falls", "Luang Prabang Mekong", "Wat Xieng Thong"],

@@ -854,5 +854,69 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "query": "intitle:\"Ashlan-fu in Karakol\""
+  },
+  "canada-hero": {
+    "title": "Moraine Lake 17092005.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+    "artist": "Gorgo",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "query": "intitle:\"Moraine Lake\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "jordan-hero": {
+    "title": "Wadi Rum BW 16.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_BW_16.JPG",
+    "artist": "Berthold Werner",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "query": "intitle:\"Wadi Rum\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "south-africa-hero": {
+    "title": "Camps Bay, Cape Town (P1050238).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Camps_Bay,_Cape_Town_(P1050238).jpg",
+    "artist": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Camps Bay\" incategory:Quality_images"
+  },
+  "south-africa-food": {
+    "title": "Durban's Famous Mutton Bunny Chow.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Durban%27s_Famous_Mutton_Bunny_Chow.jpg",
+    "artist": "Djreddy1985",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Bunny chow\""
+  },
+  "kenya-hero": {
+    "title": "Three zebras in Masai Mara National Park, Kenya.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Three_zebras_in_Masai_Mara_National_Park,_Kenya.jpg",
+    "artist": "Volodymyr Burdiak",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Masai Mara\" incategory:Featured_pictures_on_Wikimedia_Commons"
+  },
+  "kenya-food": {
+    "title": "Posho (Ugali), Sukuma wiki + kale.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Posho_(Ugali),_Sukuma_wiki_%2B_kale.jpg",
+    "artist": "Catherine Amia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Ugali sukuma wiki\""
+  },
+  "canada-food": {
+    "title": "Food Poutine Closeup.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Food_Poutine_Closeup.JPG",
+    "artist": "User: (WT-shared) Jpatokal at wts wikivoyage",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Food Poutine Closeup\""
+  },
+  "jordan-food": {
+    "title": "Hummus etc. (7351539600).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hummus_etc._(7351539600).jpg",
+    "artist": "Shiran Pasternak from Irvington, NY",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "query": "intitle:\"Hummus etc\""
   }
 }

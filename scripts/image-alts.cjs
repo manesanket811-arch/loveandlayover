@@ -3,6 +3,14 @@
 //   altFor(src) → a description for the image at `src`, or '' if unknown
 
 const PHOTOS = {
+  'canada-hero': "Moraine Lake and the Valley of the Ten Peaks, Banff National Park, Canada",
+  'canada-food': "Poutine: fries with cheese curds and gravy",
+  'jordan-hero': "Jeeps crossing the red desert of Wadi Rum, Jordan",
+  'jordan-food': "A mezze spread of hummus, salads, olives and pickles",
+  'south-africa-hero': "Camps Bay and the Atlantic coast from above, Cape Town",
+  'south-africa-food': "Mutton bunny chow, curry served in a hollowed-out loaf",
+  'kenya-hero': "Zebras and wildebeest on the plains of the Masai Mara, Kenya",
+  'kenya-food': "Ugali with sukuma wiki greens",
   'brunei-hero': "Water taxis by the Kampong Ayer water village, Brunei",
   'brunei-food': "Ambuyat with dipping sauces in Bandar Seri Begawan",
   'laos-hero': "Turquoise pools of Kuang Si Falls near Luang Prabang, Laos",
@@ -111,6 +119,10 @@ const PHOTOS = {
 };
 
 const FLAGS = {
+  ca: "Canada",
+  jo: "Jordan",
+  za: "South Africa",
+  ke: "Kenya",
   bn: "Brunei",
   la: "Laos",
   am: "Armenia",

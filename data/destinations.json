@@ -294,6 +294,30 @@
       "flag": "/images/flags/bn.svg",
       "name": "Brunei",
       "line": "Golden mosques & a water village on Borneo"
+    },
+    "kenya": {
+      "region": "more",
+      "flag": "/images/flags/ke.svg",
+      "name": "Kenya",
+      "line": "Masai Mara safaris & the Great Migration"
+    },
+    "south-africa": {
+      "region": "more",
+      "flag": "/images/flags/za.svg",
+      "name": "South Africa",
+      "line": "Table Mountain, Cape winelands & Kruger safaris"
+    },
+    "jordan": {
+      "region": "asia",
+      "flag": "/images/flags/jo.svg",
+      "name": "Jordan",
+      "line": "Petra, Wadi Rum & a Dead Sea float"
+    },
+    "canada": {
+      "region": "americas",
+      "flag": "/images/flags/ca.svg",
+      "name": "Canada",
+      "line": "Banff's lakes, Vancouver & the Rockies"
     }
   }
 }

@@ -1565,6 +1565,141 @@
       "visa": "full",
       "reach": "medium",
       "line": "Golden-domed mosques, a village on stilts and quiet Borneo rainforest"
+    },
+    "kenya": {
+      "daily": [
+        12000,
+        23000
+      ],
+      "flights": [
+        45000,
+        75000
+      ],
+      "best": [
+        7,
+        8,
+        9,
+        10,
+        1,
+        2
+      ],
+      "avoid": [
+        4,
+        5
+      ],
+      "vibes": [
+        "nature",
+        "luxury"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ],
+      "visa": "evisa",
+      "reach": "medium",
+      "line": "Lions, elephants and the Great Migration on a classic Masai Mara safari"
+    },
+    "south-africa": {
+      "daily": [
+        8500,
+        14000
+      ],
+      "flights": [
+        55000,
+        90000
+      ],
+      "best": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "avoid": [],
+      "vibes": [
+        "nature",
+        "city",
+        "beach",
+        "luxury"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends"
+      ],
+      "visa": "evisa",
+      "reach": "long",
+      "line": "Table Mountain, penguins, wine country and Big Five safaris in one trip"
+    },
+    "jordan": {
+      "daily": [
+        8500,
+        14500
+      ],
+      "flights": [
+        30000,
+        50000
+      ],
+      "best": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "avoid": [
+        7,
+        8
+      ],
+      "vibes": [
+        "culture",
+        "nature",
+        "beach"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends",
+        "seniors",
+        "solo"
+      ],
+      "visa": "easy",
+      "reach": "medium",
+      "line": "Petra's rose-red city, Wadi Rum desert camps and a float in the Dead Sea"
+    },
+    "canada": {
+      "daily": [
+        12000,
+        19500
+      ],
+      "flights": [
+        80000,
+        140000
+      ],
+      "best": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "avoid": [],
+      "vibes": [
+        "nature",
+        "city"
+      ],
+      "who": [
+        "couple",
+        "family",
+        "friends",
+        "seniors"
+      ],
+      "visa": "full",
+      "reach": "long",
+      "line": "Turquoise Rocky Mountain lakes, Vancouver and some of the best Indian food abroad"
     }
   }
 }

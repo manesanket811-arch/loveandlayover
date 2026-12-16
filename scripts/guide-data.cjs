@@ -7,11 +7,11 @@ const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 
 // Rough rupee rates for the "≈ ₹" budget hints. Update now and then; shown as approximate.
-const INR = { 'A$': 55, 'S$': 70, RM: 19.5, EUR: 95, '€': 95, IDR: 0.0053, EGP: 1.75, ISK: 0.62, '¥': 0.57, MXN: 4.5, PEN: 23, '₩': 0.062, '฿': 2.5, TRY: 2.1, '₫': 0.0034, LKR: 0.28, 'US$': 85, AED: 23, NPR: 0.625, 'HK$': 10.8, '₱': 1.5, AZN: 50, GEL: 31, KZT: 0.17, UZS: 0.0068, 'NT$': 2.7, QAR: 23, OMR: 220, MOP: 10.6, '₹': 1, CHF: 105, '£': 112, MUR: 1.85, 'NZ$': 50, 'FJ$': 37.5, KGS: 0.97, AMD: 0.22, LAK: 0.0039, BND: 70 };
+const INR = { 'A$': 55, 'S$': 70, RM: 19.5, EUR: 95, '€': 95, IDR: 0.0053, EGP: 1.75, ISK: 0.62, '¥': 0.57, MXN: 4.5, PEN: 23, '₩': 0.062, '฿': 2.5, TRY: 2.1, '₫': 0.0034, LKR: 0.28, 'US$': 85, AED: 23, NPR: 0.625, 'HK$': 10.8, '₱': 1.5, AZN: 50, GEL: 31, KZT: 0.17, UZS: 0.0068, 'NT$': 2.7, QAR: 23, OMR: 220, MOP: 10.6, '₹': 1, CHF: 105, '£': 112, MUR: 1.85, 'NZ$': 50, 'FJ$': 37.5, KGS: 0.97, AMD: 0.22, LAK: 0.0039, BND: 70, KES: 0.66, ZAR: 4.7, JOD: 120, CAD: 61 };
 
 // "S$95–150/day" -> [6200, 9800] in rupees (null if it can't be read)
 function rupeeRange(budget = '') {
-  const m = budget.match(/^\s*(CHF|£|MUR|NZ\$|FJ\$|KGS|AMD|LAK|BND|A\$|S\$|US\$|HK\$|NT\$|NPR|₱|RM|EUR|€|IDR|EGP|ISK|¥|MXN|PEN|₩|฿|TRY|₫|LKR|AED|AZN|GEL|KZT|UZS|QAR|OMR|MOP|₹)?\s*([\d.,]+)\s*([kKmM])?\s*[–-]\s*([\d.,]+)\s*([kKmM])?/);
+  const m = budget.match(/^\s*(CHF|£|MUR|NZ\$|FJ\$|KGS|AMD|LAK|BND|KES|ZAR|JOD|CAD|A\$|S\$|US\$|HK\$|NT\$|NPR|₱|RM|EUR|€|IDR|EGP|ISK|¥|MXN|PEN|₩|฿|TRY|₫|LKR|AED|AZN|GEL|KZT|UZS|QAR|OMR|MOP|₹)?\s*([\d.,]+)\s*([kKmM])?\s*[–-]\s*([\d.,]+)\s*([kKmM])?/);
   if (!m) return null;
   const cur = m[1] || '₹';
   const num = (n, s) => parseFloat(n.replace(/,/g, '')) * (s ? (/k/i.test(s) ? 1e3 : 1e6) : 1);
@@ -115,6 +115,10 @@ const CITY = {
   armenia: ["Yerevan", 40.177, 44.513, 'AMD'],
   laos: ["Luang Prabang", 19.886, 102.135, 'LAK'],
   brunei: ["Bandar Seri Begawan", 4.903, 114.94, 'BND'],
+  kenya: ["Nairobi", -1.286, 36.817, 'KES'],
+  "south-africa": ["Cape Town", -33.925, 18.424, 'ZAR'],
+  jordan: ["Amman", 31.954, 35.911, 'JOD'],
+  canada: ["Vancouver", 49.283, -123.121, 'CAD'],
 };
 
 module.exports = { CITY, destinations, ROOT, INR, rupeeRange, rupees, fmt, monthsOf, loadGuides, VISA, REGION };

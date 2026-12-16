@@ -51,6 +51,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.loveandlayover.in/destinations/canada.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.loveandlayover.in/destinations/dubai.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
@@ -116,7 +121,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.loveandlayover.in/destinations/jordan.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.loveandlayover.in/destinations/kazakhstan.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.loveandlayover.in/destinations/kenya.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
@@ -202,6 +217,11 @@
   </url>
   <url>
     <loc>https://www.loveandlayover.in/destinations/singapore.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.loveandlayover.in/destinations/south-africa.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>

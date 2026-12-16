@@ -241,6 +241,36 @@
         "sights": 25
       }
     },
+    "canada": {
+      "fly": {
+        "sg": "Usually one stop via Hong Kong, Tokyo, Seoul or Taipei to Vancouver, about 17–20 hours in total; check for seasonal non-stop flights.",
+        "in": "Non-stop from Delhi to Toronto or Vancouver (about 14–16 hours); from other cities, one stop."
+      },
+      "stay": [
+        [
+          "Downtown Vancouver",
+          "Walk to Stanley Park, Gastown and the seawall.",
+          "First-timers"
+        ],
+        [
+          "Banff town",
+          "Restaurants, the gondola and easy drives to the lakes.",
+          "Everyone"
+        ],
+        [
+          "Canmore",
+          "Cheaper stays 20 minutes from Banff, outside the park.",
+          "Families"
+        ]
+      ],
+      "veg": "Very easy: Vancouver, Surrey, Toronto and Brampton have huge Indian food scenes, and even Banff has Indian restaurants and plenty of vegetarian options.",
+      "split": {
+        "stay": 45,
+        "food": 25,
+        "transport": 20,
+        "sights": 10
+      }
+    },
     "dubai": {
       "fly": {
         "sg": "About 7½ hours non-stop, with several flights a day.",
@@ -632,6 +662,36 @@
         "sights": 15
       }
     },
+    "jordan": {
+      "fly": {
+        "sg": "No direct flights; usually one stop via Dubai, Doha or Abu Dhabi, about 12–14 hours in total.",
+        "in": "Usually one stop via Dubai, Doha, Abu Dhabi or Bahrain, about 6–9 hours in total."
+      },
+      "stay": [
+        [
+          "Amman (Jabal Amman & Rainbow Street)",
+          "Walkable cafés and an easy base for Jerash and the Dead Sea.",
+          "First-timers"
+        ],
+        [
+          "Wadi Musa (Petra)",
+          "Steps from Petra's gate for an early start.",
+          "Everyone"
+        ],
+        [
+          "Wadi Rum desert camps",
+          "Bubble tents and Bedouin camps under the stars.",
+          "Couples"
+        ]
+      ],
+      "veg": "Very easy: hummus, falafel, mutabbal, fattoush, lentil soup and fresh bread are everywhere, so a mezze spread makes a full vegetarian meal.",
+      "split": {
+        "stay": 40,
+        "food": 20,
+        "transport": 20,
+        "sights": 20
+      }
+    },
     "kazakhstan": {
       "fly": {
         "sg": "No non-stop flights. Connect via Delhi, Dubai or Bangkok; about 10–12 hours in total.",
@@ -660,6 +720,36 @@
         "food": 25,
         "transport": 20,
         "sights": 20
+      }
+    },
+    "kenya": {
+      "fly": {
+        "sg": "No direct flights; usually one stop via Mumbai, Dubai, Doha or Addis Ababa, about 13–16 hours in total.",
+        "in": "About 6 hours non-stop from Mumbai; from other cities, one stop via Mumbai, Dubai, Doha or Addis Ababa."
+      },
+      "stay": [
+        [
+          "Nairobi (Westlands or Karen)",
+          "Safe, leafy areas near restaurants, the Giraffe Centre and the airport.",
+          "First-timers"
+        ],
+        [
+          "Masai Mara camps",
+          "Tented camps inside or next to the reserve for early game drives.",
+          "Couples"
+        ],
+        [
+          "Lake Naivasha lodges",
+          "Lakeside lodges with hippos and birdlife on the doorstep.",
+          "Families"
+        ]
+      ],
+      "veg": "Easy in Nairobi, with its large Indian community and many Indian restaurants; Kenyan staples like chapati, beans, sukuma wiki and pilau are vegetarian or easy to adapt. Tell your safari camp in advance and they'll cook vegetarian meals.",
+      "split": {
+        "stay": 45,
+        "food": 15,
+        "transport": 15,
+        "sights": 25
       }
     },
     "kyrgyzstan": {
@@ -1170,6 +1260,36 @@
         "food": 20,
         "transport": 10,
         "sights": 25
+      }
+    },
+    "south-africa": {
+      "fly": {
+        "sg": "Non-stop to Johannesburg on Singapore Airlines (about 11 hours); for Cape Town, connect in Johannesburg or another hub.",
+        "in": "Usually one stop via Dubai, Doha, Addis Ababa or Nairobi, about 13–17 hours in total."
+      },
+      "stay": [
+        [
+          "V&A Waterfront & Green Point",
+          "Walkable, secure and close to the harbour, restaurants and Robben Island ferries.",
+          "First-timers"
+        ],
+        [
+          "Camps Bay & Sea Point",
+          "Beachfront promenades with views of the Twelve Apostles.",
+          "Couples"
+        ],
+        [
+          "Kruger private reserves",
+          "Lodges with guided Big Five drives near Kruger.",
+          "Families"
+        ]
+      ],
+      "veg": "Easy in Cape Town and Durban: Cape Malay and Durban Indian curries, bean bunny chow and plenty of Indian and vegetarian restaurants. At safari lodges, ask for vegetarian meals when you book.",
+      "split": {
+        "stay": 40,
+        "food": 20,
+        "transport": 20,
+        "sights": 20
       }
     },
     "south-korea": {
