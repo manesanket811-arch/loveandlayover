@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Portugal?",
-      "html": "<p><strong>Portugal</strong> is one of Western Europe's best-value trips: Lisbon's tiled hills, trams and custard tarts in Belém, the fairy-tale palaces of Sintra, and Porto's riverside port cellars with the Douro Valley beyond. Add the Algarve's golden cliffs and beaches if you have longer.</p>\n<p>Most trips from India connect via the Gulf or Europe (about 12–14 hours in total), and Indians need a Schengen visa. Lisbon has a long-standing Indian community, many with roots in Goa, so Indian food is easy to find. This guide covers three days across Lisbon, Sintra and Porto.</p>"
+      "html": "<p><strong>Portugal</strong> is one of Western Europe's best-value trips: Lisbon's tiled hills, trams and custard tarts in Belém, the fairy-tale palaces of Sintra, and Porto's riverside port cellars with the Douro Valley beyond. Add the Algarve's golden cliffs and beaches if you have longer.</p>\n<p>Most trips from India connect via the Gulf or Europe (about 12–14 hours in total), and Indians need a Schengen visa. Lisbon has a long-standing Indian community, many with roots in Goa, so Indian food is easy to find. Plan 3 days in Lisbon and Sintra, 5 with Porto, or 7 with the Douro Valley.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Portugal Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Portugal Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Lisbon: Belém & Historic Districts",
+          "title": "Lisbon: Alfama & the castle",
+          "cost": "EUR 75–115/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Lisbon airport. Metro to hotel (EUR 1.50). Visit Belém Tower (EUR 6). Walk Jeronimos Monastery (EUR 10). Grab pasteis de nata at Pastéis de Belém (EUR 2-4 each). Historic pastry shop since 1837."
+              "Land in Lisbon; the metro reaches the centre in about 25 minutes. Wander <strong>Alfama</strong> up to <strong>São Jorge Castle</strong>."
             ],
             [
               "Afternoon",
-              "Explore Alfama district - historic medieval streets, street art (free wandering). Cable car rides for views (EUR 3-6). Visit Sao Jorge Castle (EUR 8.50) - panoramic city views. Browse local shops and galleries."
+              "Viewpoints (miradouros) and the famous tram 28 (ride early to avoid the queues)."
             ],
             [
               "Evening",
-              "Fado dinner experience (EUR 40-65, book ahead). Traditional Portuguese music, seafood dinner. Or casual dinner at tascas - local eateries (EUR 8-15). Ginjinha (cherry liqueur shot, EUR 2) at historic bars. Evening stroll along Tagus River."
+              "Fado dinner in Alfama (book ahead)."
             ]
-          ],
-          "cost": "EUR 60-110/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Sintra: Fairy-Tale Palaces",
-          "periods": [
-            [
-              "Early Morning",
-              "Train Lisbon to Sintra (EUR 2.30, 30 mins). Visit Pena Palace - colorful romantic palace (EUR 14). UNESCO World Heritage site. Spectacular views. Shuttle bus from station (EUR 6 round trip)."
-            ],
-            [
-              "Afternoon",
-              "Explore Quinta da Regaleira - mystical gardens (EUR 10). Initiation wells and secret passages. Walk through Sintra town (free). Visit local cafes. Lunch at local restaurant (EUR 8-15)."
-            ],
-            [
-              "Evening",
-              "Return to Lisbon by train. Dinner in Chiado neighborhood (EUR 12-25). Explore street art and local wine bars. Sunset views from Miradouro viewpoints (free)."
-            ]
-          ],
-          "cost": "EUR 55-95/day",
-          "note": ""
-        },
-        {
-          "title": "Porto: Wine Cellars & Douro River",
+          "title": "Belém",
+          "cost": "EUR 70–110/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Flight or bus Lisbon to Porto (EUR 30-50, 3 hours). Visit Livraria Lello - world's most beautiful library (EUR 4 entry). Explore Ribeira district - colorful riverside buildings (free walking). Grab ginjinha or espresso (EUR 2-4)."
+              "<strong>Jerónimos Monastery</strong> and <strong>Belém Tower</strong>, with custard tarts at Pastéis de Belém."
             ],
             [
               "Afternoon",
-              "Port wine cellar tour in Vila Nova de Gaia (EUR 15-25). Taste authentic Port wine. Walk Dom Luis Bridge (free). Climb upper deck for views (EUR 2-4). Seafood lunch at riverside restaurants (EUR 12-20)."
+              "The riverside MAAT museum and LX Factory."
             ],
             [
               "Evening",
-              "Sunset from Douro River - boat cruise optional (EUR 15-20). Traditional francesinha sandwich - Porto specialty (EUR 8-12). Wine tasting at local bars (EUR 4-6 per glass). Evening riverside walk."
+              "Bairro Alto and Chiado."
             ]
-          ],
-          "cost": "EUR 75-135/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Sintra",
+          "cost": "EUR 75–120/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to Sintra (about 40 minutes). The colourful <strong>Pena Palace</strong> (book a timed ticket)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Quinta da Regaleira</strong> and its initiation well."
+            ],
+            [
+              "Evening",
+              "Back via seaside Cascais, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Porto's riverside & port cellars",
+          "cost": "EUR 75–115/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fast train from Lisbon to Porto (about 3 hours)."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Ribeira</strong> riverside, the Dom Luís I bridge and the tiled hall of São Bento station."
+            ],
+            [
+              "Evening",
+              "A port cellar tour in Vila Nova de Gaia (non-drinkers can just enjoy the views)."
+            ]
+          ]
+        },
+        {
+          "title": "Livraria Lello & the six bridges",
+          "cost": "EUR 70–110/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Livraria Lello</strong> bookshop (timed tickets) and the Clérigos Tower."
+            ],
+            [
+              "Afternoon",
+              "A <strong>six bridges</strong> river cruise on the Douro."
+            ],
+            [
+              "Evening",
+              "Dinner in Ribeira, or fly out on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Douro Valley",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Day",
+              "Train along the river to Pinhão (about 2½ hours) or join a tour into the <strong>Douro Valley</strong>'s terraced vineyards."
+            ],
+            [
+              "Afternoon",
+              "A short river cruise and lunch at a quinta (estate)."
+            ],
+            [
+              "Evening",
+              "Back to Porto."
+            ]
+          ]
+        },
+        {
+          "title": "Aveiro & departure",
+          "cost": "EUR 70–110/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Aveiro</strong> (about 1 hour), with painted moliceiro boats on its canals."
+            ],
+            [
+              "Afternoon",
+              "The striped beach houses of Costa Nova."
+            ],
+            [
+              "Evening",
+              "Fly out from Porto."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Portugal visa centre in India (VFS Global or the appointed provider) if Portugal is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> Exchange rate: 1 EUR ≈ 1.10 USD. ATMs widely available. Tipping optional but appreciated (5-10%).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: EUR 20-40 (hostels, budget hotels)</li>\n<li>Food: EUR 12-25 (tascas, markets, pastries)</li>\n<li>Transport: EUR 2-5 (metro/train)</li>\n<li>Activities: EUR 10-25 (attractions, museums)</li>\n<li><strong>Total: EUR 45-95/day (~$50-105 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Portuguese people warm and helpful - effort to speak Portuguese appreciated.</li>\n<li>Meal times: lunch 12-2pm, dinner 7-10pm.</li>\n<li>Many sites closed Mondays - check hours.</li>\n<li>Public transport very affordable - buy ticket or day pass.</li>\n<li>Weather changeable even in summer - pack layers.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Portugal visa centre in India (VFS Global or the appointed provider) if Portugal is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> See today's rupee rate near the top of this guide. ATMs widely available. Tipping optional but appreciated (5-10%).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Portuguese people warm and helpful - effort to speak Portuguese appreciated.</li>\n<li>Meal times: lunch 12-2pm, dinner 7-10pm.</li>\n<li>Many sites closed Mondays - check hours.</li>\n<li>Public transport very affordable - buy ticket or day pass.</li>\n<li>Weather changeable even in summer - pack layers.</li>\n</ul>"
     }
   ],
   "related": [

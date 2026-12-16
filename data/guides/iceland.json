@@ -5,7 +5,7 @@
   "h1": "Iceland Travel Guide 2026",
   "country": "Iceland",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-16",
   "faq": [],
   "badges": {
     "budget": "ISK 25,000–40,000/day",
@@ -23,12 +23,12 @@
     {
       "id": "why-visit",
       "title": "Why Visit Iceland?",
-      "html": "<p><strong>Iceland</strong> feels like another planet: thundering waterfalls, black-sand beaches, glaciers, steaming geothermal lagoons and, in winter, the Northern Lights dancing overhead. In summer the sun barely sets, so you can explore late into the night.</p>\n<p>It is expensive and the weather changes by the hour, but it is compact enough that a few days around Reykjavík, the Golden Circle and the South Coast show you some of the most dramatic landscapes in Europe.</p>"
+      "html": "<p><strong>Iceland</strong> feels like another planet: thundering waterfalls, black-sand beaches, glaciers, steaming geothermal lagoons and, in winter, the Northern Lights dancing overhead. In summer the sun barely sets, so you can explore late into the night.</p>\n<p>It is expensive and the weather changes by the hour, but it is compact: three days around Reykjavík, the Golden Circle and the South Coast show you some of the most dramatic landscapes in Europe, five add the icebergs of Jökulsárlón, and a week adds the Snæfellsnes Peninsula.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Iceland Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace.</p>",
+      "title": "Iceland Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
@@ -84,10 +84,91 @@
             ],
             [
               "Evening",
-              "Drive back to Reykjavík (about 2.5 hours) or stay overnight near Vík to break the journey."
+              "Stay overnight near Vík, or drive back to Reykjavík (about 2½ hours) to fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Skaftafell & Jökulsárlón glacier lagoon",
+          "cost": "ISK 35,000–55,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive east across the black lava fields to <strong>Skaftafell</strong> (about 2 hours) for a guided glacier walk (never walk on a glacier without a guide)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Jökulsárlón</strong>, a lagoon full of floating icebergs, and <strong>Diamond Beach</strong> across the road, where ice washes up on black sand."
+            ],
+            [
+              "Evening",
+              "Stay nearby; in winter, look for the Northern Lights over the lagoon."
+            ]
+          ]
+        },
+        {
+          "title": "The long drive back",
+          "cost": "ISK 30,000–45,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive back west towards Reykjavík (about 5 hours without stops), with breaks at Fjaðrárgljúfur canyon and Vík."
+            ],
+            [
+              "Afternoon",
+              "Stop at the Lava Centre in Hvolsvöllur, or soak at the Secret Lagoon in Flúðir."
+            ],
+            [
+              "Evening",
+              "Back in Reykjavík, or fly out the next morning on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Snæfellsnes Peninsula",
+          "cost": "ISK 30,000–45,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive or tour to the <strong>Snæfellsnes Peninsula</strong> (about 2½ hours), often called 'Iceland in miniature'."
+            ],
+            [
+              "Afternoon",
+              "<strong>Kirkjufell</strong> mountain and its waterfall, the sea cliffs at Arnarstapi and the black church at Búðir."
+            ],
+            [
+              "Evening",
+              "Back to Reykjavík."
+            ]
+          ]
+        },
+        {
+          "title": "Blue Lagoon & departure",
+          "cost": "ISK 35,000–55,000/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "A last walk around Reykjavík's harbour and the Harpa concert hall."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Blue Lagoon</strong>, about 20 minutes from the airport (book a time slot)."
+            ],
+            [
+              "Evening",
+              "Fly out from Keflavík Airport."
             ]
           ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {

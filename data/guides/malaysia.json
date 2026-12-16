@@ -5,7 +5,7 @@
   "h1": "Malaysia Travel Guide 2026",
   "country": "Malaysia",
   "datePublished": "2026-10-01",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-16",
   "faq": [
     [
       "Do Indians need a visa for Malaysia?",
@@ -54,8 +54,8 @@
     },
     {
       "id": "itineraries",
-      "title": "5-Day Malaysia Itinerary",
-      "html": "<p>Five days is the sweet spot for a first trip: Kuala Lumpur, Batu Caves, Genting Highlands and Malacca, all from one hotel base in KL. Costs are per person and approximate.</p>\n<div class=\"tip\"><strong>▶ Plan with our videos:</strong> where we’ve filmed a day, you’ll find a link to the vlog under it. Seeing the place first makes timing and tickets much easier to plan. <a href=\"#watch\">See all our Malaysia videos</a>.</div>",
+      "title": "Malaysia Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Three days covers Kuala Lumpur, Batu Caves and Genting Highlands; five adds Malacca and Putrajaya, all from one hotel base in KL; a week adds the street art and hawker food of Penang. Costs are per person and approximate.</p>\n<div class=\"tip\"><strong>▶ Plan with our videos:</strong> where we’ve filmed a day, you’ll find a link to the vlog under it. Seeing the place first makes timing and tickets much easier to plan. <a href=\"#watch\">See all our Malaysia videos</a>.</div>",
       "after": "",
       "days": [
         {
@@ -135,7 +135,7 @@
           "note": ""
         },
         {
-          "title": "Putrajaya & departure",
+          "title": "Putrajaya & last shopping",
           "periods": [
             [
               "Morning",
@@ -143,12 +143,59 @@
             ],
             [
               "Afternoon",
-              "Last-minute shopping at Pavilion KL or Petaling Street, then the KLIA Ekspres to the airport. Allow at least 3 hours before an international flight."
+              "Last-minute shopping at Pavilion KL or Petaling Street."
+            ],
+            [
+              "Evening",
+              "On a 5-day trip, take the KLIA Ekspres to the airport (allow at least 3 hours before an international flight). On a 7-day trip, rest up for Penang."
             ]
           ],
           "cost": "RM150–250/day",
           "note": ""
+        },
+        {
+          "title": "Penang: George Town street art & hawker food",
+          "cost": "RM200–350/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fly to Penang (about 1 hour) or take the ETS train to Butterworth and the ferry across (about 4½ hours in total)."
+            ],
+            [
+              "Afternoon",
+              "Walk <strong>George Town</strong>'s UNESCO old town: the street-art murals, clan jetties and Khoo Kongsi clan house."
+            ],
+            [
+              "Evening",
+              "Hawker dinner at Gurney Drive or New Lane, and Little India on Lebuh Pasar for banana leaf rice."
+            ]
+          ]
+        },
+        {
+          "title": "Penang Hill, Kek Lok Si & departure",
+          "cost": "RM180–300/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Funicular up <strong>Penang Hill</strong> for views over the island."
+            ],
+            [
+              "Afternoon",
+              "<strong>Kek Lok Si</strong>, one of the largest Buddhist temples in South-East Asia, nearby in Air Itam."
+            ],
+            [
+              "Evening",
+              "Fly out from Penang International Airport."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {

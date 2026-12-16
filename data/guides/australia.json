@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Australia?",
-      "html": "<p><strong>Australia</strong> is big-sky travel: the Opera House and Harbour Bridge, cliff walks from Bondi, the gum-tree valleys of the Blue Mountains and, further afield, the Great Barrier Reef, Melbourne's laneways and Uluru in the red centre. Its animals, from kangaroos to koalas, live nowhere else.</p>\n<p>Sydney is the easiest first stop: about 8 hours from Singapore, non-stop from Delhi, and home to a large Indian community, so vegetarian and Indian food is easy to find. Indians need a visitor visa applied for online, so start early. This guide covers three days in and around Sydney.</p>"
+      "html": "<p><strong>Australia</strong> is big-sky travel: the Opera House and Harbour Bridge, cliff walks from Bondi, the gum-tree valleys of the Blue Mountains and, further afield, the Great Barrier Reef, Melbourne's laneways and Uluru in the red centre. Its animals, from kangaroos to koalas, live nowhere else.</p>\n<p>Sydney is the easiest first stop: about 8 hours from Singapore, non-stop from Delhi, and home to a large Indian community, so vegetarian and Indian food is easy to find. Indians need a visitor visa applied for online, so start early. Plan 3 days in and around Sydney, 5 with Melbourne and the Great Ocean Road, or 7 with the Great Barrier Reef.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Australia Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Australia Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Sydney: Opera House & Bondi Beach",
+          "title": "Sydney: Opera House & the Harbour Bridge",
+          "cost": "A$170–260/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Sydney International Airport. Take train into the city (A$19.80, 13 mins). Check in and head to Circular Quay. Walk around Sydney Opera House, explore the forecourt (free). Take photos from different angles—no entry fee needed."
+              "Land at Sydney Airport; the train reaches Central in about 15 minutes. Walk around Circular Quay to the <strong>Sydney Opera House</strong> (a guided tour is worth it) and the Royal Botanic Garden."
             ],
             [
               "Afternoon",
-              "Walk to The Rocks (historic neighborhood) and Harbour Bridge. Have lunch at a local cafe (A$15-25). Relax at Bondi Beach or nearby Tamarama. Watch sunset over the water with a coffee (A$5-7)."
+              "<strong>The Rocks</strong>, then walk across the <strong>Harbour Bridge</strong> (or climb it, a splurge)."
             ],
             [
               "Evening",
-              "Dinner at Chinatown or Darling Harbour (A$20-40). Walk along Barangaroo Reserve. Explore the vibrant neighborhoods and street art in Surry Hills or Newtown."
+              "Dinner at Darling Harbour or Barangaroo, with the harbour lit up."
             ]
-          ],
-          "cost": "A$100-150/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Blue Mountains & Scenic World",
-          "periods": [
-            [
-              "Early Morning",
-              "Take train from Central Station to Katoomba in the Blue Mountains (A$15.20 return, 2 hours). The blue haze from eucalyptus trees makes these mountains stunning. Pick up coffee from a local cafe (A$5)."
-            ],
-            [
-              "Afternoon",
-              "Visit Scenic World (A$49): ride the Scenic Railway (steepest passenger railway), Cableway, and Railway. Walk Echo Point trail to see the Three Sisters rock formation (free). Explore Prince Henry Cliff Walk for panoramic views (free, 1-hour round trip)."
-            ],
-            [
-              "Evening",
-              "Return to Sydney by train. Dinner in Surry Hills or inner-city neighborhood (A$25-40). Early night to recover from travel."
-            ]
-          ],
-          "cost": "A$90-130/day",
-          "note": ""
-        },
-        {
-          "title": "Manly Beach & Coastal Walk",
+          "title": "Blue Mountains",
+          "cost": "A$170–250/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Catch the ferry from Circular Quay to Manly (A$8.80, 30 mins, scenic route). Breakfast at one of the beachfront cafes (A$12-18). Relax on Manly Beach—perfect for swimming and sunbathing."
+              "Train from Central to Katoomba (about 2 hours). <strong>Echo Point</strong> for the Three Sisters."
             ],
             [
               "Afternoon",
-              "Walk the Manly to Shelly Beach coastal trail (10km, 3 hours). Spot sea cliffs, rock pools, and beaches. Stop at quieter beaches like Shelly (great snorkeling if you have gear). Lunch at a beachside cafe (A$15-25)."
+              "<strong>Scenic World</strong>'s railway and skyway, or the Prince Henry Cliff Walk."
             ],
             [
               "Evening",
-              "Take the ferry back to the city. Final dinner and explore more of Sydney's neighborhoods. Visit local pubs or night markets (A$20-40)."
+              "Train back to Sydney; dinner in Harris Park, Sydney's 'Little India'."
             ]
-          ],
-          "cost": "A$80-120/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Bondi to Coogee & the Manly ferry",
+          "cost": "A$150–230/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Bus to <strong>Bondi Beach</strong> and walk the <strong>Bondi to Coogee coastal walk</strong> (about 6 km, 2–3 hours)."
+            ],
+            [
+              "Afternoon",
+              "Swim between the flags, then lunch in Coogee."
+            ],
+            [
+              "Evening",
+              "<strong>Manly ferry</strong> from Circular Quay at sunset, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Fly to Melbourne",
+          "cost": "A$180–270/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fly to Melbourne (about 1½ hours)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Federation Square</strong>, Hosier Lane's street art and the laneway cafés."
+            ],
+            [
+              "Evening",
+              "Dinner on Southbank by the Yarra River."
+            ]
+          ]
+        },
+        {
+          "title": "Great Ocean Road",
+          "cost": "A$200–300/day",
+          "note": "",
+          "periods": [
+            [
+              "Day",
+              "A full-day tour or self-drive along the <strong>Great Ocean Road</strong> to the <strong>Twelve Apostles</strong> and Loch Ard Gorge (about 12 hours return)."
+            ],
+            [
+              "Afternoon",
+              "Look for koalas in the trees at Kennett River on the way."
+            ],
+            [
+              "Evening",
+              "Back in Melbourne late; on a 5-day trip, fly out the next morning."
+            ]
+          ]
+        },
+        {
+          "title": "Fly to Cairns",
+          "cost": "A$180–270/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fly to Cairns (about 3½ hours)."
+            ],
+            [
+              "Afternoon",
+              "Swim in the free <strong>Esplanade Lagoon</strong>, or take the Kuranda Scenic Railway into the rainforest if you arrive early."
+            ],
+            [
+              "Evening",
+              "Cairns Night Markets and dinner by the water."
+            ]
+          ]
+        },
+        {
+          "title": "Great Barrier Reef & departure",
+          "cost": "A$300–450/day (reef trip)",
+          "note": "",
+          "periods": [
+            [
+              "Day",
+              "Boat trip to the outer <strong>Great Barrier Reef</strong> for snorkelling or an introductory dive (most trips include lunch)."
+            ],
+            [
+              "Afternoon",
+              "Back in Cairns by late afternoon."
+            ],
+            [
+              "Evening",
+              "Fly out from Cairns, connecting through a bigger city if needed, or leave the next morning."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> you need an Australian Visitor visa (subclass 600, tourist stream), applied for online through ImmiAccount on the Department of Home Affairs website. The eVisitor and ETA are not available to Indian passport holders. Processing can take several weeks, so apply well ahead. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Australian Dollar (A$).</strong> Exchange rate: 1 USD ≈ 1.50 A$.</p>\n<p><strong>ATMs:</strong> Widespread in cities and towns. Most accept Visa/Mastercard. No forex fees if using local bank ATMs.</p>\n<p><strong>Tipping:</strong> NOT expected. 10% optional in fine dining. Service staff are well-paid compared to other countries.</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: A$40-80 (hostels, budget hotels, airbnb)</li>\n<li>Food: A$30-50 (mix of cheap eats, cafes, occasional restaurants)</li>\n<li>Transport: A$15-25 (public transport, some regional trains)</li>\n<li>Activities: A$20-40 (museums, national parks, scenic experiences)</li>\n<li><strong>Total: A$105-195/day (~$70-130 USD)</strong></li>\n</ul>\n<h3>Getting a SIM Card</h3>\n<p>Buy at Sydney Airport or any Woolworths/Coles supermarket. Prepaid plans: A$15-40 for 7-14 days unlimited data. Providers: Vodafone, Telstra, Optus.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Sunscreen is ESSENTIAL. UV index is very high. Pack SPF 50+.</li>\n<li>Australia has strict biosecurity. Don't bring fresh food, plants, or animal products.</li>\n<li>Debit cards work almost everywhere. Tipping is not a culture—don't feel obligated.</li>\n<li>Check wildlife warnings before swimming (sharks, stingrays in some areas).</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> you need an Australian Visitor visa (subclass 600, tourist stream), applied for online through ImmiAccount on the Department of Home Affairs website. The eVisitor and ETA are not available to Indian passport holders. Processing can take several weeks, so apply well ahead. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Australian Dollar (A$).</strong> See today's rupee rate near the top of this guide.</p>\n<p><strong>ATMs:</strong> Widespread in cities and towns. Most accept Visa/Mastercard. No forex fees if using local bank ATMs.</p>\n<p><strong>Tipping:</strong> NOT expected. 10% optional in fine dining. Service staff are well-paid compared to other countries.</p>\n<h3>Getting a SIM Card</h3>\n<p>Buy at Sydney Airport or any Woolworths/Coles supermarket. Prepaid plans: A$15-40 for 7-14 days unlimited data. Providers: Vodafone, Telstra, Optus.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Sunscreen is ESSENTIAL. UV index is very high. Pack SPF 50+.</li>\n<li>Australia has strict biosecurity. Don't bring fresh food, plants, or animal products.</li>\n<li>Debit cards work almost everywhere. Tipping is not a culture—don't feel obligated.</li>\n<li>Check wildlife warnings before swimming (sharks, stingrays in some areas).</li>\n</ul>"
     }
   ],
   "related": [

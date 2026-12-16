@@ -42,8 +42,16 @@ function autoFaq(g) {
   }
   const it = g.sections.find(s => s.id === 'itineraries');
   if (it && it.plans && it.plans.length > 1) {
+    // Day titles read as places in the answer: "Fly to Nice" -> "Nice", "Ephesus & departure" -> "Ephesus".
+    // Pure return days ("Back to Yerevan & departure") are left out, and repeats are dropped.
     const span = (a, b) => {
-      const t = it.days.slice(a, b).map(d => d.title.replace(/ & departure$/, ''));
+      const seen = new Set();
+      const t = it.days.slice(a, b).map(d => d.title)
+        .filter(x => !/^back to /i.test(x))
+        .map(x => x.replace(/^(?:(?:fast |night )?train|fly|ferry|drive|bus|boat) to /i, '').replace(/^to /i, '')
+          .replace(/(?:,| &| and)? (?:then )?departure$/i, ''))
+        .filter(x => { const k = x.toLowerCase(); if (seen.has(k) || [...seen].some(s => s.startsWith(k + ' '))) return false; seen.add(k); return true; });
+      if (!t.length) return 'a slower pace';
       return t.length > 1 ? `${t.slice(0, -1).join(', ')} and ${t[t.length - 1]}` : t[0];
     };
     const [p1, p2, p3] = it.plans;

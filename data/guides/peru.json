@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Peru?",
-      "html": "<p><strong>Peru</strong> is the land of the Incas: Machu Picchu on its mountain ridge, Cusco's stone streets and the Sacred Valley, plus Lima, one of the world's great food cities. Beyond lie the Amazon rainforest, Lake Titicaca and the Rainbow Mountain.</p>\n<p>Getting there takes two stops and more than a day from India or Singapore, and Cusco sits at about 3,400 metres, so plan time to adjust to the altitude. Indians need a visa unless they hold certain valid visas, such as US, UK or Schengen. Book Machu Picchu tickets well ahead, as daily numbers are limited. This guide covers three days.</p>"
+      "html": "<p><strong>Peru</strong> is the land of the Incas: Machu Picchu on its mountain ridge, Cusco's stone streets and the Sacred Valley, plus Lima, one of the world's great food cities. Beyond lie the Amazon rainforest, Lake Titicaca and the Rainbow Mountain.</p>\n<p>Getting there takes two stops and more than a day from India or Singapore, and Cusco sits at about 3,400 metres, so plan time to adjust to the altitude. Indians need a visa unless they hold certain valid visas, such as US, UK or Schengen. Book Machu Picchu tickets well ahead, as daily numbers are limited. Plan 3 days for Lima and Machu Picchu, 5 with Cusco, or 7 with Lake Titicaca.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Peru Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Peru Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Lima: Culinary Capital & History",
+          "title": "Lima: Miraflores & Barranco",
+          "cost": "PEN 200–330/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Lima airport. Taxi to hotel (PEN 60-100). Visit Plaza Mayor colonial square (free). Explore historic center - UNESCO World Heritage (free walking). Grab ceviche for lunch (PEN 35-60)."
+              "Land at Lima's Jorge Chávez Airport and take a taxi to Miraflores. Walk the clifftop <strong>Malecón</strong>."
             ],
             [
               "Afternoon",
-              "National Museum of Anthropology (PEN 45). Huaca Pucllana pre-Inca pyramid in Miraflores district (PEN 50). Walk cliffside neighborhood with ocean views (free). Browse art galleries in San Isidro."
+              "<strong>Huaca Pucllana</strong>, a pre-Inca adobe pyramid in the middle of the city."
             ],
             [
               "Evening",
-              "Dinner at upscale restaurant - world-famous Peruvian cuisine (PEN 80-180). Or casual cevichería for budget option (PEN 30-50). Drinks with coastal views. Barranco neighborhood nightlife."
+              "Arty <strong>Barranco</strong> and a Peruvian dinner (try causa, which comes vegetarian)."
             ]
-          ],
-          "cost": "PEN 150-280/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Cusco: Inca History & Sacred Valley",
+          "title": "Fly to Cusco & the Sacred Valley",
+          "cost": "PEN 230–360/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Flight Lima to Cusco (PEN 200-400, 1 hour). Arrive at high altitude (3400m) - take it slow. Visit Plaza de Armas historic square (free). Explore nearby Inca walls and temples. Grab coca tea to combat altitude (PEN 5-10)."
+              "Early flight to Cusco (about 1¼ hours), then straight down to the <strong>Sacred Valley</strong>, lower than Cusco and easier on the altitude."
             ],
             [
               "Afternoon",
-              "Sacred Valley day trip - visit local villages (tour PEN 80-120). Ollantaytambo Inca fortress (PEN 70). Pisac ruins and market (PEN 70). Meet alpaca herds. Lunch in mountain village (PEN 25-40)."
+              "<strong>Pisac</strong> market and its terraced ruins."
             ],
             [
               "Evening",
-              "Return to Cusco. Peruvian dinner - guinea pig (cuy) specialty or chicken (PEN 40-90). Pisco sours at local bars (PEN 20-35 per drink). Rest for Machu Picchu trek ahead."
+              "Stay in Ollantaytambo or Urubamba."
             ]
-          ],
-          "cost": "PEN 200-320/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Machu Picchu: Inca Wonder",
+          "title": "Machu Picchu",
+          "cost": "PEN 450–700/day",
+          "note": "",
           "periods": [
             [
-              "Early Morning",
-              "Train Cusco to Aguas Calientes (PEN 100-180, 3.5 hours). Arrive at Machu Picchu gate. Guided tour (PEN 150-250 including entry) explores temples, terraces, Intihuatana stone. Sunrise hike option for best light and views."
+              "Early morning",
+              "Train from Ollantaytambo to Aguas Calientes (about 1½ hours), then the bus up to <strong>Machu Picchu</strong>. Timed tickets sell out, so book weeks ahead."
             ],
             [
               "Afternoon",
-              "Continue exploring Machu Picchu - hiking around ruins (included). Photos at iconic angles. Understand Inca engineering and history. Rest at viewpoints. Snacks at site cafe (PEN 20-40)."
+              "Explore the citadel with a guide (required)."
             ],
             [
               "Evening",
-              "Return train to Cusco. Dinner to celebrate achievement (PEN 50-100). Evening rest and reflection on one of world's greatest wonders."
+              "Train back and transfer to Cusco, then fly out the next morning on a 3-day trip."
             ]
-          ],
-          "cost": "PEN 250-450/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Cusco",
+          "cost": "PEN 200–320/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The <strong>Qorikancha</strong> sun temple and the Plaza de Armas (Cusco is at about 3,400 m, so go slowly)."
+            ],
+            [
+              "Afternoon",
+              "The giant stone walls of <strong>Sacsayhuamán</strong> above the city."
+            ],
+            [
+              "Evening",
+              "The artists' quarter of San Blas."
+            ]
+          ]
+        },
+        {
+          "title": "Rainbow Mountain or Moray & Maras",
+          "cost": "PEN 220–350/day",
+          "note": "",
+          "periods": [
+            [
+              "Early morning",
+              "The <strong>Rainbow Mountain (Vinicunca)</strong> hike, up to about 5,000 m, only if you're well acclimatised."
+            ],
+            [
+              "Afternoon",
+              "Or an easier day: the circular Inca terraces of <strong>Moray</strong> and the <strong>Maras</strong> salt pans."
+            ],
+            [
+              "Evening",
+              "Back in Cusco, or fly out on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "To Lake Titicaca",
+          "cost": "PEN 220–350/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Bus to <strong>Puno</strong> on Lake Titicaca (about 7 hours, with sightseeing stops), a scenic train, or a flight to Juliaca."
+            ],
+            [
+              "Afternoon",
+              "Arrive in Puno, at about 3,800 m."
+            ],
+            [
+              "Evening",
+              "Early night to rest."
+            ]
+          ]
+        },
+        {
+          "title": "Uros floating islands & departure",
+          "cost": "PEN 220–350/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Boat to the <strong>Uros floating islands</strong>, made of totora reeds."
+            ],
+            [
+              "Afternoon",
+              "Transfer to Juliaca airport (about 1 hour)."
+            ],
+            [
+              "Evening",
+              "Fly to Lima for your flight home."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Peruvian tourist visa is generally required. Indians holding a valid US, Canadian, UK, Schengen or Australian visa or residence may be able to enter visa-free for tourism; confirm eligibility, validity requirements and stay length with the Embassy of Peru in India before you fly. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Peruvian Sol (PEN).</strong> Exchange rate: 1 USD ≈ 3.8 PEN. ATMs widely available. Tipping customary (10% at restaurants).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: PEN 50-100 (hostels, budget hotels)</li>\n<li>Food: PEN 50-100 (street food, markets, casual restaurants)</li>\n<li>Transport: PEN 20-40 (local transit, taxis)</li>\n<li>Activities: PEN 50-100 (museums, tours, attractions)</li>\n<li><strong>Total: PEN 170-340/day (~$45-90 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Altitude sickness common in Cusco/Sacred Valley - take time to acclimatize, drink coca tea.</li>\n<li>Tap water not potable - drink bottled or filtered water.</li>\n<li>Machu Picchu book tickets in advance (daily limit 2,500 visitors).</li>\n<li>Peru's rainy season November-March affects mountain trekking.</li>\n<li>Spanish helpful - English limited outside tourist areas.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Peruvian tourist visa is generally required. Indians holding a valid US, Canadian, UK, Schengen or Australian visa or residence may be able to enter visa-free for tourism; confirm eligibility, validity requirements and stay length with the Embassy of Peru in India before you fly. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Peruvian Sol (PEN).</strong> See today's rupee rate near the top of this guide. ATMs widely available. Tipping customary (10% at restaurants).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Altitude sickness common in Cusco/Sacred Valley - take time to acclimatize, drink coca tea.</li>\n<li>Tap water not potable - drink bottled or filtered water.</li>\n<li>Machu Picchu book tickets in advance (daily limit 2,500 visitors).</li>\n<li>Peru's rainy season November-March affects mountain trekking.</li>\n<li>Spanish helpful - English limited outside tourist areas.</li>\n</ul>"
     }
   ],
   "related": [

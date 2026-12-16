@@ -7,26 +7,197 @@
   "datePublished": "2026-12-16",
   "dateModified": "2026-12-16",
   "faq": [],
-  "badges": { "budget": "CAD 200–320/day", "best": "Jun–Sep", "visa": "Visitor visa needed (apply early)", "visaType": "visa" },
+  "badges": {
+    "budget": "CAD 200–320/day",
+    "best": "Jun–Sep",
+    "visa": "Visitor visa needed (apply early)",
+    "visaType": "visa"
+  },
   "videoKeywords": "canada,vancouver,banff,lake louise",
-  "related": ["new-zealand", "switzerland", "iceland", "united-kingdom"],
+  "related": [
+    "new-zealand",
+    "switzerland",
+    "iceland",
+    "united-kingdom"
+  ],
   "readNext": [],
   "filmed": false,
-  "foodImage": { "src": "/images/destinations/canada-food.webp", "alt": "Poutine: fries with cheese curds and gravy", "caption": "Poutine, Canada's comfort food" },
+  "foodImage": {
+    "src": "/images/destinations/canada-food.webp",
+    "alt": "Poutine: fries with cheese curds and gravy",
+    "caption": "Poutine, Canada's comfort food"
+  },
   "sections": [
-    { "id": "why-visit", "title": "Why Visit Canada?", "html": "<p><strong>Canada</strong> is big nature done easily: turquoise glacier lakes, the Rocky Mountains, forests and wildlife, plus friendly cities with some of the best Indian food outside India. For many Indian families it's also a trip to see relatives in Toronto, Brampton, Vancouver or Surrey.</p><p>This guide follows the west: three days in Vancouver and Whistler, then the Rockies around Banff, Lake Louise and the Icefields Parkway. If you're visiting family in Toronto, swap in Niagara Falls and the CN Tower instead. Apply for the visa early, as processing takes weeks.</p>" },
-    { "id": "itineraries", "title": "Canada Itineraries: 3, 5 or 7 Days", "plans": [3, 5, 7], "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>", "after": "", "days": [
-      { "title": "Vancouver: Stanley Park & Granville Island", "cost": "CAD 180–280/day", "note": "", "periods": [["Morning", "Land at Vancouver International Airport (about 30 minutes by SkyTrain to downtown). Cycle or walk the seawall around <strong>Stanley Park</strong>."], ["Afternoon", "<strong>Granville Island</strong> public market and the waterfront."], ["Evening", "Gastown's steam clock and dinner downtown."]] },
-      { "title": "Capilano & Grouse Mountain", "cost": "CAD 200–300/day", "note": "", "periods": [["Morning", "<strong>Capilano Suspension Bridge</strong>, or the free Lynn Canyon bridge."], ["Afternoon", "Gondola up <strong>Grouse Mountain</strong> for views and grizzly bears in the refuge."], ["Evening", "Dinner in Surrey or along Main Street's Punjabi Market for Indian food."]] },
-      { "title": "Sea-to-Sky Highway & Whistler", "cost": "CAD 200–320/day", "note": "", "periods": [["Morning", "Drive the <strong>Sea-to-Sky Highway</strong>, with stops at Shannon Falls and the Sea to Sky Gondola in Squamish."], ["Afternoon", "<strong>Whistler</strong> village and the Peak 2 Peak Gondola."], ["Evening", "Back to Vancouver, or fly out on a 3-day trip."]] },
-      { "title": "Fly to Calgary, drive to Banff", "cost": "CAD 220–340/day", "note": "", "periods": [["Morning", "Fly to Calgary (about 1.5 hours), pick up a car and drive to <strong>Banff</strong> (about 1.5 hours). Buy a Parks Canada pass."], ["Afternoon", "<strong>Banff Gondola</strong> up Sulphur Mountain."], ["Evening", "Banff Upper Hot Springs and dinner in town."]] },
-      { "title": "Lake Louise & Moraine Lake", "cost": "CAD 220–340/day", "note": "", "periods": [["Morning", "<strong>Moraine Lake</strong> at its bluest (private cars aren't allowed; use the Parks Canada shuttle or a tour bus, booked ahead)."], ["Afternoon", "<strong>Lake Louise</strong>: walk the shore or hike to the Lake Agnes Tea House."], ["Evening", "Back to Banff, or drive to Calgary to fly out on a 5-day trip."]] },
-      { "title": "Icefields Parkway", "cost": "CAD 220–340/day", "note": "", "periods": [["Morning", "Drive the <strong>Icefields Parkway</strong>, one of the world's great road trips: Bow Lake and <strong>Peyto Lake</strong>."], ["Afternoon", "<strong>Columbia Icefield</strong> and the Athabasca Glacier (ride an Ice Explorer onto the ice)."], ["Evening", "Continue to Jasper, or head back to Banff."]] },
-      { "title": "Lake Minnewanka & departure", "cost": "CAD 180–280/day", "note": "", "periods": [["Morning", "A boat cruise on <strong>Lake Minnewanka</strong>, or a walk at Johnston Canyon."], ["Afternoon", "Drive back to Calgary."], ["Evening", "Fly out from Calgary International Airport."]] }
-    ] },
-    { "id": "food", "title": "Food to Try in Canada", "html": "<p>Canada's food scene is multicultural, and Indian food is everywhere, especially in Vancouver, Surrey, Toronto and Brampton. Vegetarians will find it very easy.</p><ul><li><strong>Poutine</strong> — fries with cheese curds and gravy; ask for vegetarian gravy. CAD 10–16.</li><li><strong>BeaverTails</strong> — flat fried pastry with cinnamon sugar, a Banff favourite. CAD 7–10.</li><li><strong>Maple syrup and maple taffy</strong> — maple sweets in every shop, and taffy poured on snow in winter.</li><li><strong>Nanaimo bars</strong> — no-bake chocolate and custard squares from British Columbia. CAD 4–6.</li><li><strong>Butter tarts</strong> — sweet, gooey pastry tarts. CAD 3–5.</li><li><strong>Wild salmon</strong> — British Columbia's signature fish, smoked or grilled.</li></ul>" },
-    { "id": "best-time", "title": "Best Time to Visit Canada", "html": "<p><strong>Summer (June–September):</strong> the best time for the Rockies, when the lakes turn turquoise (from mid-June) and all roads and hikes are open. July–August is busiest; book early.</p><p><strong>Autumn (late September–October):</strong> golden larches in the Rockies and famous fall colours in the east.</p><p><strong>Winter (December–March):</strong> snowy and very cold in the Rockies, great for skiing at Whistler, Banff and Lake Louise; frozen lakes and shorter days.</p><p><strong>Spring (April–May):</strong> lakes are often still frozen in the mountains; Vancouver is mild and green.</p>" },
-    { "id": "getting-around", "title": "Getting Around Canada", "html": "<p><strong>Car hire:</strong> the best way to see the Rockies; driving is on the right. Your Indian licence is usually accepted for short visits; an International Driving Permit helps.</p><p><strong>Domestic flights:</strong> distances are huge; fly between cities (Vancouver to Calgary is about 1.5 hours).</p><p><strong>Public transport:</strong> Vancouver's SkyTrain and buses are excellent; Roam buses link Banff and Lake Louise.</p><p><strong>Shuttles and tours:</strong> Parks Canada shuttles reach Moraine Lake and Lake Louise in summer; book ahead online.</p>" },
-    { "id": "essentials", "title": "Travel Essentials", "html": "<p><strong>Visa for Indians:</strong> Indians need a <strong>Canadian visitor visa</strong>, applied for online through IRCC, with biometrics (fingerprints and photo) at a VFS Global centre. The fee is CAD 100 plus CAD 85 for biometrics, and processing from India has often taken two to three months, so apply well ahead. Rules as of December 2026; always check IRCC's official website for current fees and processing times.</p><p><strong>Money:</strong> Canadian dollar (CAD). Cards and tap-to-pay work almost everywhere. Prices exclude sales tax, and tipping 15–20% in restaurants is expected.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, car hire and sights come to about <strong>CAD 200–320 a day</strong>; Banff hotels are pricey in summer.</p><p><strong>SIM card:</strong> buy an eSIM before you fly, or a prepaid SIM from carriers like Fido, Public Mobile or Freedom.</p><p><strong>Plugs:</strong> types A and B (US-style flat pins), 120V. Bring an adapter and check your chargers handle 120V (most phone and laptop chargers do).</p><p><strong>Etiquette and safety:</strong> very safe. Keep your distance from wildlife (bears and elk), never feed animals, and carry layers, as mountain weather changes quickly.</p>" }
+    {
+      "id": "why-visit",
+      "title": "Why Visit Canada?",
+      "html": "<p><strong>Canada</strong> is big nature done easily: turquoise glacier lakes, the Rocky Mountains, forests and wildlife, plus friendly cities with some of the best Indian food outside India. For many Indian families it's also a trip to see relatives in Toronto, Brampton, Vancouver or Surrey.</p><p>This guide follows the west: three days in Vancouver and Whistler, then the Rockies around Banff, Lake Louise and the Icefields Parkway. If you're visiting family in Toronto, swap in Niagara Falls and the CN Tower instead. Apply for the visa early, as processing takes weeks.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "Canada Itineraries: 3, 5 or 7 Days",
+      "plans": [
+        3,
+        5,
+        7
+      ],
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Vancouver: Stanley Park & Granville Island",
+          "cost": "CAD 180–280/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Land at Vancouver International Airport (about 30 minutes by SkyTrain to downtown). Cycle or walk the seawall around <strong>Stanley Park</strong>."
+            ],
+            [
+              "Afternoon",
+              "<strong>Granville Island</strong> public market and the waterfront."
+            ],
+            [
+              "Evening",
+              "Gastown's steam clock and dinner downtown."
+            ]
+          ]
+        },
+        {
+          "title": "Capilano & Grouse Mountain",
+          "cost": "CAD 200–300/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Capilano Suspension Bridge</strong>, or the free Lynn Canyon bridge."
+            ],
+            [
+              "Afternoon",
+              "Gondola up <strong>Grouse Mountain</strong> for views and grizzly bears in the refuge."
+            ],
+            [
+              "Evening",
+              "Dinner in Surrey or along Main Street's Punjabi Market for Indian food."
+            ]
+          ]
+        },
+        {
+          "title": "Sea-to-Sky Highway & Whistler",
+          "cost": "CAD 200–320/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive the <strong>Sea-to-Sky Highway</strong>, with stops at Shannon Falls and the Sea to Sky Gondola in Squamish."
+            ],
+            [
+              "Afternoon",
+              "<strong>Whistler</strong> village and the Peak 2 Peak Gondola."
+            ],
+            [
+              "Evening",
+              "Back to Vancouver, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Banff: gondola & hot springs",
+          "cost": "CAD 220–340/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fly to Calgary (about 1.5 hours), pick up a car and drive to <strong>Banff</strong> (about 1.5 hours). Buy a Parks Canada pass."
+            ],
+            [
+              "Afternoon",
+              "<strong>Banff Gondola</strong> up Sulphur Mountain."
+            ],
+            [
+              "Evening",
+              "Banff Upper Hot Springs and dinner in town."
+            ]
+          ]
+        },
+        {
+          "title": "Lake Louise & Moraine Lake",
+          "cost": "CAD 220–340/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Moraine Lake</strong> at its bluest (private cars aren't allowed; use the Parks Canada shuttle or a tour bus, booked ahead)."
+            ],
+            [
+              "Afternoon",
+              "<strong>Lake Louise</strong>: walk the shore or hike to the Lake Agnes Tea House."
+            ],
+            [
+              "Evening",
+              "Back to Banff, or drive to Calgary to fly out on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Icefields Parkway",
+          "cost": "CAD 220–340/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive the <strong>Icefields Parkway</strong>, one of the world's great road trips: Bow Lake and <strong>Peyto Lake</strong>."
+            ],
+            [
+              "Afternoon",
+              "<strong>Columbia Icefield</strong> and the Athabasca Glacier (ride an Ice Explorer onto the ice)."
+            ],
+            [
+              "Evening",
+              "Continue to Jasper, or head back to Banff."
+            ]
+          ]
+        },
+        {
+          "title": "Lake Minnewanka & departure",
+          "cost": "CAD 180–280/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "A boat cruise on <strong>Lake Minnewanka</strong>, or a walk at Johnston Canyon."
+            ],
+            [
+              "Afternoon",
+              "Drive back to Calgary."
+            ],
+            [
+              "Evening",
+              "Fly out from Calgary International Airport."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in Canada",
+      "html": "<p>Canada's food scene is multicultural, and Indian food is everywhere, especially in Vancouver, Surrey, Toronto and Brampton. Vegetarians will find it very easy.</p><ul><li><strong>Poutine</strong> — fries with cheese curds and gravy; ask for vegetarian gravy. CAD 10–16.</li><li><strong>BeaverTails</strong> — flat fried pastry with cinnamon sugar, a Banff favourite. CAD 7–10.</li><li><strong>Maple syrup and maple taffy</strong> — maple sweets in every shop, and taffy poured on snow in winter.</li><li><strong>Nanaimo bars</strong> — no-bake chocolate and custard squares from British Columbia. CAD 4–6.</li><li><strong>Butter tarts</strong> — sweet, gooey pastry tarts. CAD 3–5.</li><li><strong>Wild salmon</strong> — British Columbia's signature fish, smoked or grilled.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit Canada",
+      "html": "<p><strong>Summer (June–September):</strong> the best time for the Rockies, when the lakes turn turquoise (from mid-June) and all roads and hikes are open. July–August is busiest; book early.</p><p><strong>Autumn (late September–October):</strong> golden larches in the Rockies and famous fall colours in the east.</p><p><strong>Winter (December–March):</strong> snowy and very cold in the Rockies, great for skiing at Whistler, Banff and Lake Louise; frozen lakes and shorter days.</p><p><strong>Spring (April–May):</strong> lakes are often still frozen in the mountains; Vancouver is mild and green.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around Canada",
+      "html": "<p><strong>Car hire:</strong> the best way to see the Rockies; driving is on the right. Your Indian licence is usually accepted for short visits; an International Driving Permit helps.</p><p><strong>Domestic flights:</strong> distances are huge; fly between cities (Vancouver to Calgary is about 1.5 hours).</p><p><strong>Public transport:</strong> Vancouver's SkyTrain and buses are excellent; Roam buses link Banff and Lake Louise.</p><p><strong>Shuttles and tours:</strong> Parks Canada shuttles reach Moraine Lake and Lake Louise in summer; book ahead online.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Indians need a <strong>Canadian visitor visa</strong>, applied for online through IRCC, with biometrics (fingerprints and photo) at a VFS Global centre. The fee is CAD 100 plus CAD 85 for biometrics, and processing from India has often taken two to three months, so apply well ahead. Rules as of December 2026; always check IRCC's official website for current fees and processing times.</p><p><strong>Money:</strong> Canadian dollar (CAD). Cards and tap-to-pay work almost everywhere. Prices exclude sales tax, and tipping 15–20% in restaurants is expected.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, car hire and sights come to about <strong>CAD 200–320 a day</strong>; Banff hotels are pricey in summer.</p><p><strong>SIM card:</strong> buy an eSIM before you fly, or a prepaid SIM from carriers like Fido, Public Mobile or Freedom.</p><p><strong>Plugs:</strong> types A and B (US-style flat pins), 120V. Bring an adapter and check your chargers handle 120V (most phone and laptop chargers do).</p><p><strong>Etiquette and safety:</strong> very safe. Keep your distance from wildlife (bears and elk), never feed animals, and carry layers, as mountain weather changes quickly.</p>"
+    }
   ]
 }

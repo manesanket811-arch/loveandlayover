@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit France?",
-      "html": "<p><strong>France</strong> is the world's most visited country, and Paris is why most people come: the Eiffel Tower sparkling at night, the Louvre, café terraces in the Latin Quarter and a day at the Palace of Versailles. Beyond Paris lie the lavender fields of Provence, the Loire Valley châteaux and the French Riviera.</p>\n<p>Non-stop flights reach Paris in about 9–10 hours from Delhi, Mumbai and Bengaluru, and about 13½ hours from Singapore. Indians need a Schengen visa, so apply well ahead. Bakeries, crêpes and cheese make vegetarian eating easy, and there are plenty of Indian restaurants around Gare du Nord. This guide covers three days in Paris.</p>"
+      "html": "<p><strong>France</strong> is the world's most visited country, and Paris is why most people come: the Eiffel Tower sparkling at night, the Louvre, café terraces in the Latin Quarter and a day at the Palace of Versailles. Beyond Paris lie the lavender fields of Provence, the Loire Valley châteaux and the French Riviera.</p>\n<p>Non-stop flights reach Paris in about 9–10 hours from Delhi, Mumbai and Bengaluru, and about 13½ hours from Singapore. Indians need a Schengen visa, so apply well ahead. Bakeries, crêpes and cheese make vegetarian eating easy, and there are plenty of Indian restaurants around Gare du Nord. Plan 3 days in Paris and Versailles, 5 with Montmartre and Disneyland or Giverny, or 7 with the French Riviera.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day France Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "France Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Paris: Iconic Landmarks",
+          "title": "Paris: Eiffel Tower & the Seine",
+          "cost": "EUR 110–170/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Paris CDG Airport. Metro to hotel (EUR 11.45). Visit Eiffel Tower - climb stairs (EUR 11) or elevator (EUR 16.50). Walk around Trocadéro for views. Breakfast/lunch at cafe (EUR 15-25)."
+              "Land at Charles de Gaulle; the RER B train reaches central Paris in about 35–45 minutes."
             ],
             [
               "Afternoon",
-              "Explore Seine riverside walking. Visit Arc de Triomphe (EUR 13). Walk Champs-Élysées. Grab coffee and pastry at Parisian cafe (EUR 5-8)."
+              "The <strong>Eiffel Tower</strong> (book a timed ticket), Trocadéro and the Arc de Triomphe."
             ],
             [
               "Evening",
-              "Seine river cruise (EUR 15). Walk Notre-Dame area (cathedral currently under restoration). Dinner at bistro (EUR 25-45). Explore Montmartre district - walk up Sacré-Cœur basilica (free entry, EUR 9 dome)."
+              "Seine river cruise, and the tower sparkling on the hour after dark."
             ]
-          ],
-          "cost": "EUR 100-150/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Louvre Museum & Latin Quarter",
+          "title": "Louvre, Notre-Dame & the Latin Quarter",
+          "cost": "EUR 110–170/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Visit Louvre Museum (EUR 17 entry, free first Friday monthly evening). Must-see: Mona Lisa, Winged Victory, Venus de Milo. Book timed entry online to skip queues. Take 2-3 hours minimum. Breakfast nearby (EUR 12-18)."
+              "The <strong>Louvre</strong> (book a time slot and go straight to your must-sees)."
             ],
             [
               "Afternoon",
-              "Explore Île de la Cité - Sainte-Chapelle with stained glass (EUR 11). Walk around Marais district - historic Jewish quarter with galleries and cafes. Lunch at falafel stand (EUR 8-12)."
+              "<strong>Notre-Dame</strong>, reopened in December 2024 after the fire, and the stained glass of Sainte-Chapelle."
             ],
             [
               "Evening",
-              "Walk Left Bank (Latin Quarter) - explore bookshops, art galleries. Dinner at traditional bistro (EUR 30-50). Evening stroll through Luxembourg Gardens (free, perfect for sunset)."
+              "Cafés and bookshops of the Latin Quarter and Saint-Germain."
             ]
-          ],
-          "cost": "EUR 95-135/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Versailles Day Trip",
+          "title": "Palace of Versailles",
+          "cost": "EUR 110–170/day",
+          "note": "",
           "periods": [
             [
-              "Early Morning",
-              "Train from Paris to Versailles (EUR 3.50 return). Visit Palace of Versailles (EUR 20 entry). Explore ornate rooms, Hall of Mirrors, royal apartments. Allow 2-3 hours. Audio guide available (EUR 6)."
+              "Morning",
+              "RER C train to <strong>Versailles</strong> (about 40 minutes). The palace and Hall of Mirrors (closed Mondays)."
             ],
             [
               "Afternoon",
-              "Walk Versailles Gardens (free, 800+ hectares). Rent bike (EUR 6) or walk to Grand Canal, Marie-Antoinette's estate. Grab lunch at garden cafe (EUR 15-25)."
+              "The gardens, the Trianon palaces and Marie-Antoinette's estate."
             ],
             [
               "Evening",
-              "Return to Paris by train. Optional: musical fountain show if in season. Evening dinner in neighborhood restaurant (EUR 30-50). Visit local wine bar (EUR 5-10 per glass)."
+              "Back to Paris, or fly out on a 3-day trip."
             ]
-          ],
-          "cost": "EUR 100-140/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Montmartre & Musée d'Orsay",
+          "cost": "EUR 100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Montmartre</strong> and the white domes of Sacré-Cœur, with views over Paris."
+            ],
+            [
+              "Afternoon",
+              "<strong>Musée d'Orsay</strong> for Monet, Renoir and Van Gogh."
+            ],
+            [
+              "Evening",
+              "Le Marais, with falafel on Rue des Rosiers."
+            ]
+          ]
+        },
+        {
+          "title": "Disneyland Paris or Giverny",
+          "cost": "EUR 150–230/day",
+          "note": "",
+          "periods": [
+            [
+              "Day",
+              "<strong>Disneyland Paris</strong> by RER A train (about 40 minutes), a favourite with families; or, from April to October, Monet's house and gardens at <strong>Giverny</strong>."
+            ],
+            [
+              "Afternoon",
+              "Stay for the parades, or wander Monet's water-lily pond."
+            ],
+            [
+              "Evening",
+              "Back in Paris, or fly out on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Fly to Nice",
+          "cost": "EUR 110–170/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fly to Nice (about 1½ hours)."
+            ],
+            [
+              "Afternoon",
+              "Walk the <strong>Promenade des Anglais</strong> and the old town's flower market."
+            ],
+            [
+              "Evening",
+              "Sunset from Castle Hill over the Baie des Anges."
+            ]
+          ]
+        },
+        {
+          "title": "Èze & Monaco, then departure",
+          "cost": "EUR 110–170/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Bus or train to the hilltop village of <strong>Èze</strong>."
+            ],
+            [
+              "Afternoon",
+              "<strong>Monaco</strong>: Monte-Carlo Casino square and the Prince's Palace."
+            ],
+            [
+              "Evening",
+              "Fly out from Nice Côte d'Azur Airport."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -103,7 +184,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the France visa centre in India (VFS Global or the appointed provider) if France is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> Exchange rate: 1 EUR ≈ 1.10 USD. ATMs widespread. Tipping not expected but appreciated.</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: EUR 35-70 (hostels, budget hotels)</li>\n<li>Food: EUR 30-60 (mix of cafes, bistros, street food)</li>\n<li>Transport: EUR 10-20 (metro day pass)</li>\n<li>Activities: EUR 20-40 (museums, attractions)</li>\n<li><strong>Total: EUR 95-190/day (~$105-210 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Many museums closed Mondays or Tuesdays - check hours.</li>\n<li>Many restaurants close 2-7pm for afternoon break.</li>\n<li>Paris is expensive - consider visiting off-season.</li>\n<li>Keep valuables secure - pickpockets in tourist areas.</li>\n<li>Card payments common but cash still useful in small places.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the France visa centre in India (VFS Global or the appointed provider) if France is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> See today's rupee rate near the top of this guide. ATMs widespread. Tipping not expected but appreciated.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Many museums closed Mondays or Tuesdays - check hours.</li>\n<li>Many restaurants close 2-7pm for afternoon break.</li>\n<li>Paris is expensive - consider visiting off-season.</li>\n<li>Keep valuables secure - pickpockets in tourist areas.</li>\n<li>Card payments common but cash still useful in small places.</li>\n</ul>"
     }
   ],
   "related": [

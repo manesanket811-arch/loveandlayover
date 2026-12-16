@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { CITY } = require('../scripts/guide-data.cjs');
+const { CITY, INR } = require('../scripts/guide-data.cjs');
 
 const SITE = path.join(__dirname, '..', 'site', 'destinations');
 const slugs = fs.readdirSync(path.join(__dirname, '..', 'data', 'guides')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
@@ -46,5 +46,31 @@ test('every guide has the new sections: getting there, where to stay, veg food a
     for (const id of ['getting-there', 'where-to-stay']) assert.match(html, new RegExp(`id="${id}"`), `${s}: ${id}`);
     assert.match(html, /class="vegbox"/, `${s}: veg box`);
     assert.match(html, /class="csplit"/, `${s}: budget split`);
+  }
+});
+
+// Issue #64: no guide is left with a single short plan, the plans match the days, and day costs
+// use the guide's own currency; old "budget traveller" breakdowns and fixed USD rates are gone.
+test('every guide has 3/5/7 (or 3/5) day plans that match its days and currency', () => {
+  for (const s of slugs) {
+    const g = require(path.join(__dirname, '..', 'data', 'guides', `${s}.json`));
+    const it = g.sections.find((x) => x.id === 'itineraries');
+    assert.ok(it && Array.isArray(it.plans) && it.plans.length >= 2, `${s}: plans`);
+    assert.equal(it.days.length, Math.max(...it.plans), `${s}: days match the longest plan`);
+    const cur = (g.badges.budget.match(/^[^\d\s]+|^[A-Z]{3}/) || [''])[0].trim();
+    assert.ok(it.days[0].cost.startsWith(cur), `${s}: day 1 cost "${it.days[0].cost}" should use ${cur}`);
+    // Later days may be costed in a neighbour's currency (Macau's Hong Kong days use HK$)
+    for (const d of it.days) assert.ok(Object.keys(INR).some((k) => d.cost.startsWith(k)), `${s}: "${d.title}" cost "${d.cost}" has no known currency`);
+    const text = g.sections.map((x) => x.html || '').join(' ');
+    assert.doesNotMatch(text, /Budget Breakdown|Exchange rate: 1 /, `${s}: stale budget block or fixed rate`);
+  }
+});
+
+test('the "how many days" answer reads as places, not travel steps', () => {
+  for (const s of slugs) {
+    const html = fs.readFileSync(path.join(SITE, `${s}.html`), 'utf8');
+    const m = html.match(/"text": "(\d days covers the highlights[^"]*)"/);
+    if (!m) continue;
+    assert.doesNotMatch(m[1], /\b(?:add|adds|and|highlights:) (?:Fly to|To|Train to|Back to)\b/, `${s}: ${m[1].slice(0, 160)}`);
   }
 });

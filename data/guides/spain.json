@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Spain?",
-      "html": "<p><strong>Spain</strong> runs on long lunches, late dinners and bold architecture: Gaudí's Sagrada Família and Park Güell in Barcelona, the Gothic Quarter and city beaches, then Madrid's Prado Museum and Royal Palace. Further south, Seville, Granada's Alhambra and flamenco await.</p>\n<p>Most trips from India connect via the Gulf or Europe (about 12–14 hours in total), and Indians need a Schengen visa. Book Sagrada Família and the Alhambra online well ahead. Tapas like patatas bravas, pan con tomate and tortilla make vegetarian eating easy. This guide covers three days in Barcelona and Madrid.</p>"
+      "html": "<p><strong>Spain</strong> runs on long lunches, late dinners and bold architecture: Gaudí's Sagrada Família and Park Güell in Barcelona, the Gothic Quarter and city beaches, then Madrid's Prado Museum and Royal Palace. Further south, Seville, Granada's Alhambra and flamenco await.</p>\n<p>Most trips from India connect via the Gulf or Europe (about 12–14 hours in total), and Indians need a Schengen visa. Book Sagrada Família and the Alhambra online well ahead. Tapas like patatas bravas, pan con tomate and tortilla make vegetarian eating easy. Plan 3 days in Barcelona and Madrid, 5 with Toledo, or 7 with Seville.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Spain Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Spain Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Barcelona: Gaudí & Gothic Quarter",
+          "title": "Barcelona: Sagrada Família & the Gothic Quarter",
+          "cost": "EUR 90–140/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Barcelona airport. Metro to hotel (EUR 5.15). Visit Sagrada Familia - reserve pre-booked tickets (EUR 26 basic entry). Marvel at Gaudí's masterpiece. Grab café con leche and churros (EUR 5-8)."
+              "Land in Barcelona; the Aerobús reaches the centre in about 35 minutes. Visit the <strong>Sagrada Família</strong> (book a timed ticket)."
             ],
             [
               "Afternoon",
-              "Explore Park Güell (EUR 14 with guide route). See colorful mosaics, panoramic city views. Walk Las Ramblas - famous tree-lined boulevard (free). Browse street performers, shops, cafes. Visit Gothic Quarter - medieval architecture (free walking)."
+              "The <strong>Gothic Quarter</strong> and the cathedral."
             ],
             [
               "Evening",
-              "Flamenco show with dinner (EUR 50-80, book ahead). Alternatively: tapas crawl in El Born (EUR 20-35 for multiple small plates). Experience lively Spanish nightlife. Walk Montjuïc at dusk for sunset city views."
+              "La Rambla and La Boqueria market (watch for pickpockets), then tapas in El Born."
             ]
-          ],
-          "cost": "EUR 85-150/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Barcelona Beaches & Montjuïc",
+          "title": "Park Güell, Casa Batlló & the beach",
+          "cost": "EUR 90–140/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Relax at Barceloneta Beach (free entry). Swim in Mediterranean. Grab paella or seafood lunch at beachfront (EUR 15-25). Try Spanish cava or horchata (EUR 3-6)."
+              "<strong>Park Güell</strong> (timed tickets)."
             ],
             [
               "Afternoon",
-              "Visit Montjuïc fortress (EUR 5 entry or free during hours). Explore Joan Miró Museum (EUR 12) or MNAC art museum (EUR 12). Cable car rides for views (EUR 7-9). Gardens are free to walk."
+              "Gaudí's <strong>Casa Batlló</strong> on Passeig de Gràcia, then Barceloneta beach."
             ],
             [
               "Evening",
-              "Magic Fountain light show at Montjuïc (free viewing, 8-10pm May-Sep). Dinner at seafood restaurant (EUR 20-40). Enjoy vermouth in El Xampanyet bar (EUR 3-4 per glass)."
+              "The Magic Fountain of Montjuïc (shows on selected evenings; check the schedule)."
             ]
-          ],
-          "cost": "EUR 70-130/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Madrid: Museums & Royal Palace",
+          "title": "Fast train to Madrid",
+          "cost": "EUR 90–140/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Train Barcelona to Madrid (EUR 25-50, 2.5 hours). Metro to hotel (EUR 3). Visit Prado Museum (EUR 15, one of world's finest). See masterpieces by Velázquez, Goya. Coffee and ensaimada pastry (EUR 5-8)."
+              "High-speed train to Madrid (about 2½–3 hours)."
             ],
             [
               "Afternoon",
-              "Walk Retiro Park - peaceful oasis (free). Royal Palace tour (EUR 12 with audio guide). Plaza Mayor - historic central square (free). Explore Sol district for shopping (free browsing)."
+              "The <strong>Prado Museum</strong> (free in the last two hours most days)."
             ],
             [
               "Evening",
-              "Traditional Spanish dinner with wine (EUR 25-45). Tapas bar crawl on Cava Baja street (EUR 15-30 for multiple) or late-night churros (EUR 4-6). Experience Madrid's vibrant nightlife."
+              "Plaza Mayor and tapas, or fly out on a 3-day trip."
             ]
-          ],
-          "cost": "EUR 95-155/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Madrid: Royal Palace & Retiro",
+          "cost": "EUR 85–130/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The <strong>Royal Palace</strong> and Almudena Cathedral."
+            ],
+            [
+              "Afternoon",
+              "<strong>Retiro Park</strong> and its Crystal Palace."
+            ],
+            [
+              "Evening",
+              "A flamenco show."
+            ]
+          ]
+        },
+        {
+          "title": "Toledo",
+          "cost": "EUR 85–130/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Toledo</strong> (about 35 minutes), the walled 'city of three cultures'."
+            ],
+            [
+              "Afternoon",
+              "The cathedral, old synagogues and the viewpoints across the river."
+            ],
+            [
+              "Evening",
+              "Back to Madrid, or fly out on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Seville",
+          "cost": "EUR 90–135/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "High-speed train to Seville (about 2½ hours)."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Real Alcázar</strong> palace and the cathedral with its Giralda tower."
+            ],
+            [
+              "Evening",
+              "<strong>Plaza de España</strong> at dusk, then flamenco in Triana or Santa Cruz."
+            ]
+          ]
+        },
+        {
+          "title": "Santa Cruz quarter or the Alhambra",
+          "cost": "EUR 90–135/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The Santa Cruz quarter and the Metropol Parasol, or swap this day for <strong>Granada's Alhambra</strong> (book months ahead)."
+            ],
+            [
+              "Afternoon",
+              "A last tapas lunch."
+            ],
+            [
+              "Evening",
+              "Fly out from Seville (or Granada or Málaga)."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Spain visa centre in India (VFS Global or the appointed provider) if Spain is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> Exchange rate: 1 EUR ≈ 1.10 USD. ATMs widely available. Tipping not mandatory but appreciated (5-10% at restaurants).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: EUR 30-60 (hostels, budget hotels)</li>\n<li>Food: EUR 20-35 (tapas bars, casual dining)</li>\n<li>Transport: EUR 5-10 (metro tickets)</li>\n<li>Activities: EUR 25-50 (museums, attractions)</li>\n<li><strong>Total: EUR 80-155/day (~$88-171 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Meal times: lunch 2-3pm, dinner 8-11pm. Restaurants may close 3-7pm.</li>\n<li>Siesta culture - many shops close early afternoon.</li>\n<li>Pickpocketing in tourist areas - keep valuables secure.</li>\n<li>Museums often free during certain hours - check schedules.</li>\n<li>Flamenco shows book ahead - they sell out, especially weekends.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Spain visa centre in India (VFS Global or the appointed provider) if Spain is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> See today's rupee rate near the top of this guide. ATMs widely available. Tipping not mandatory but appreciated (5-10% at restaurants).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Meal times: lunch 2-3pm, dinner 8-11pm. Restaurants may close 3-7pm.</li>\n<li>Siesta culture - many shops close early afternoon.</li>\n<li>Pickpocketing in tourist areas - keep valuables secure.</li>\n<li>Museums often free during certain hours - check schedules.</li>\n<li>Flamenco shows book ahead - they sell out, especially weekends.</li>\n</ul>"
     }
   ],
   "related": [

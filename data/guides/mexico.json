@@ -23,71 +23,156 @@
     {
       "id": "why-visit",
       "title": "Why Visit Mexico?",
-      "html": "<p><strong>Mexico</strong> mixes ancient pyramids, colonial cities and Caribbean beaches: the museums and Aztec ruins of Mexico City, the Mayan pyramid of Chichén Itzá, swimming in cenotes and the turquoise sea of Cancún and the Riviera Maya. The food is a highlight, with tacos, guacamole, beans and fresh salsas that suit vegetarians well.</p>\n<p>It's a long trip from India or Singapore, usually with one or two stops. Indians need a Mexican visa, but holders of a valid US, UK, Canadian, Japanese or Schengen visa can usually enter without one, which makes Mexico an easy add-on to a US trip. This guide covers three days.</p>"
+      "html": "<p><strong>Mexico</strong> mixes ancient pyramids, colonial cities and Caribbean beaches: the museums and Aztec ruins of Mexico City, the Mayan pyramid of Chichén Itzá, swimming in cenotes and the turquoise sea of Cancún and the Riviera Maya. The food is a highlight, with tacos, guacamole, beans and fresh salsas that suit vegetarians well.</p>\n<p>It's a long trip from India or Singapore, usually with one or two stops. Indians need a Mexican visa, but holders of a valid US, UK, Canadian, Japanese or Schengen visa can usually enter without one, which makes Mexico an easy add-on to a US trip. Plan 3 days in Mexico City, 5 with Chichén Itzá, or 7 with Tulum and the Riviera Maya.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Mexico Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Mexico Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Mexico City: Aztec History & Culture",
+          "title": "Mexico City: Zócalo & Templo Mayor",
+          "cost": "MXN 1,400–2,200/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Mexico City International Airport. Metro to hotel (MXN 5). Visit Templo Mayor - Aztec pyramid ruins (MXN 85). Walk colonial historic center (free). Grab street tacos and horchata (MXN 30-50)."
+              "Land in Mexico City; take an authorised airport taxi or Uber. The <strong>Zócalo</strong>, the Metropolitan Cathedral and the Aztec ruins of the <strong>Templo Mayor</strong>."
             ],
             [
               "Afternoon",
-              "Explore Zócalo - main plaza with National Palace murals by Diego Rivera (free). Visit National Museum of Anthropology (MXN 85, Sundays free). Coyoacán neighborhood - bohemian district with Frida Kahlo House Museum (MXN 250)."
+              "The <strong>Palacio de Bellas Artes</strong> and its murals."
             ],
             [
               "Evening",
-              "Dinner at traditional restaurant - mole, chiles rellenos (MXN 100-180). Street food tour in Roma neighborhood (MXN 80-120 per meal). Mariachi music and drinks at local bars (MXN 50-100 per drink)."
+              "Dinner in the leafy Roma or Condesa neighbourhoods."
             ]
-          ],
-          "cost": "MXN 800-1400/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Cancun & Riviera Maya: Beaches & Cenotes",
+          "title": "Teotihuacan & the Anthropology Museum",
+          "cost": "MXN 1,500–2,400/day",
+          "note": "",
+          "periods": [
+            [
+              "Early morning",
+              "Optional hot-air balloon over the ruins at sunrise."
+            ],
+            [
+              "Morning",
+              "<strong>Teotihuacan</strong> (about 1 hour away): walk the Avenue of the Dead between the Pyramids of the Sun and the Moon."
+            ],
+            [
+              "Afternoon",
+              "The <strong>National Museum of Anthropology</strong> (closed Mondays)."
+            ],
+            [
+              "Evening",
+              "Chapultepec and Polanco."
+            ]
+          ]
+        },
+        {
+          "title": "Coyoacán & Xochimilco",
+          "cost": "MXN 1,300–2,100/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Fly Mexico City to Cancun (MXN 800-1500 return). Beach day at Hotel Zone (free entry to beach). Swim in Caribbean Sea. Grab fresh ceviche at beach restaurant (MXN 80-150)."
+              "The <strong>Frida Kahlo Museum</strong> (Casa Azul) in Coyoacán (book ahead)."
             ],
             [
               "Afternoon",
-              "Cenote snorkeling tour (MXN 400-600, includes multiple cenotes). Swim in freshwater underground caves - magical experience. Tulum ruins nearby (MXN 60 entry). Playa del Carmen town exploration (free wandering)."
+              "Colourful trajinera boats on the canals of <strong>Xochimilco</strong>."
             ],
             [
               "Evening",
-              "Sunset at Playa del Carmen beach (free). Fresh fish dinner - aguachile, ceviches (MXN 120-200). Beachfront drinks with Caribbean views (MXN 60-100 per drink)."
+              "Back to the centre, or fly out on a 3-day trip."
             ]
-          ],
-          "cost": "MXN 1200-1900/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Chichen Itza: Mayan Wonders",
+          "title": "Fly to Cancún & Playa del Carmen",
+          "cost": "MXN 1,600–2,600/day",
+          "note": "",
           "periods": [
             [
-              "Early Morning",
-              "Day trip to Chichen Itza from Cancun (organized tour MXN 600-900 or self-guided). Visit Chichen Itza archaeological site - UNESCO World Heritage (MXN 232 entry + guide MXN 400-600). See Pyramid of Kukulkan, Temple of Warriors."
+              "Morning",
+              "Fly to Cancún (about 2¼ hours) and transfer to <strong>Playa del Carmen</strong> (about 1 hour)."
             ],
             [
               "Afternoon",
-              "Guided tour explains Mayan history and astronomy (1.5-2 hours). Explore El Caracol, temples, ball courts. Cenote Ik-Kil nearby for swimming (MXN 60 entry, refreshing break)."
+              "Caribbean beach time."
             ],
             [
               "Evening",
-              "Return to Cancun. Lunch at local restaurant en route (MXN 100-150). Dinner and rest. Pack in evening activities or relax on beach."
+              "Fifth Avenue (Quinta Avenida) for dinner."
             ]
-          ],
-          "cost": "MXN 1000-1600/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Chichén Itzá & a cenote",
+          "cost": "MXN 1,800–2,800/day",
+          "note": "",
+          "periods": [
+            [
+              "Day",
+              "A long day trip to <strong>Chichén Itzá</strong> (about 2½–3 hours each way), the great Mayan pyramid of El Castillo."
+            ],
+            [
+              "Afternoon",
+              "Swim in <strong>Cenote Ik Kil</strong> and stop in colonial Valladolid."
+            ],
+            [
+              "Evening",
+              "Back to Playa del Carmen; on a 5-day trip, fly out from Cancún the next morning."
+            ]
+          ]
+        },
+        {
+          "title": "Tulum ruins & cenotes",
+          "cost": "MXN 1,600–2,600/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Tulum</strong>'s Mayan ruins on a cliff above the Caribbean."
+            ],
+            [
+              "Afternoon",
+              "Snorkel in Gran Cenote or Dos Ojos."
+            ],
+            [
+              "Evening",
+              "Dinner in Tulum town."
+            ]
+          ]
+        },
+        {
+          "title": "Isla Mujeres & departure",
+          "cost": "MXN 1,500–2,500/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Ferry from Cancún to <strong>Isla Mujeres</strong> and its calm Playa Norte beach."
+            ],
+            [
+              "Afternoon",
+              "Back to Cancún."
+            ],
+            [
+              "Evening",
+              "Fly out from Cancún International Airport."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +193,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Mexican visa is required, applied for through the Mexican Embassy in New Delhi. You can usually enter without one if you hold a valid US, UK, Canadian, Japanese or Schengen visa, or permanent residence in one of those countries; you then get an entry permit (FMM) on arrival. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Mexican Peso (MXN).</strong> Exchange rate: 1 USD ≈ 20 MXN. ATMs widespread. Tipping customary (10-15% at restaurants).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: MXN 400-800 (hostels, budget hotels)</li>\n<li>Food: MXN 300-600 (street food, taquerias, markets)</li>\n<li>Transport: MXN 100-200 (buses, metro)</li>\n<li>Activities: MXN 150-400 (museums, tours, attractions)</li>\n<li><strong>Total: MXN 1000-2000/day (~$50-100 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Street tacos safest with visible preparation - watch them made.</li>\n<li>Tap water not potable in most areas - drink bottled water.</li>\n<li>Petty theft in tourist areas - keep valuables secure.</li>\n<li>English limited outside major tourist areas - learn basic Spanish.</li>\n<li>Altitude in Mexico City (2250m) - allow acclimatization time.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Mexican visa is required, applied for through the Mexican Embassy in New Delhi. You can usually enter without one if you hold a valid US, UK, Canadian, Japanese or Schengen visa, or permanent residence in one of those countries; you then get an entry permit (FMM) on arrival. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Mexican Peso (MXN).</strong> See today's rupee rate near the top of this guide. ATMs widespread. Tipping customary (10-15% at restaurants).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Street tacos safest with visible preparation - watch them made.</li>\n<li>Tap water not potable in most areas - drink bottled water.</li>\n<li>Petty theft in tourist areas - keep valuables secure.</li>\n<li>English limited outside major tourist areas - learn basic Spanish.</li>\n<li>Altitude in Mexico City (2250m) - allow acclimatization time.</li>\n</ul>"
     }
   ],
   "related": [

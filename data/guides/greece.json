@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Greece?",
-      "html": "<p><strong>Greece</strong> is ancient history and island life in one trip: the Acropolis above Athens, the oracle's sanctuary at Delphi, and Santorini's whitewashed villages and caldera sunsets. With more time, ferries hop between Naxos, Paros, Mykonos and Crete.</p>\n<p>Most trips from India connect via the Gulf or Istanbul (about 10–12 hours in total), and Indians need a Schengen visa. Greek food is great for vegetarians, with Greek salad, spanakopita, stuffed tomatoes and fava everywhere. May–June and September–October avoid the summer heat and crowds. This guide covers three days.</p>"
+      "html": "<p><strong>Greece</strong> is ancient history and island life in one trip: the Acropolis above Athens, the oracle's sanctuary at Delphi, and Santorini's whitewashed villages and caldera sunsets. With more time, ferries hop between Naxos, Paros, Mykonos and Crete.</p>\n<p>Most trips from India connect via the Gulf or Istanbul (about 10–12 hours in total), and Indians need a Schengen visa. Greek food is great for vegetarians, with Greek salad, spanakopita, stuffed tomatoes and fava everywhere. May–June and September–October avoid the summer heat and crowds. Plan 3 days in Athens and Delphi, 5 with Santorini, or 7 with Naxos.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Greece Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Greece Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Athens: Acropolis & Ancient Ruins",
+          "title": "Athens: the Acropolis",
+          "cost": "EUR 80–125/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Athens airport. Metro to hotel (EUR 10). Visit Acropolis (EUR 20). See Parthenon, Erechtheion - ancient temples. Grab Greek coffee and loukoumades (fried pastry, EUR 4-6)."
+              "Land in Athens; the metro reaches the centre in about 40 minutes. Visit the <strong>Acropolis</strong> early (book a timed ticket)."
             ],
             [
               "Afternoon",
-              "Explore Acropolis Museum (EUR 9). Walk historic Plaka neighborhood - charming streets, tavernas (free). Visit Temple of Olympian Zeus (EUR 6). Browse local shops and galleries."
+              "The <strong>Acropolis Museum</strong>."
             ],
             [
               "Evening",
-              "Traditional Greek dinner at taverna (EUR 15-25) - moussaka, souvlaki, Greek salad. Greek wine (EUR 4-8 per glass). Evening walk through Syntagma Square. Sunset from Areopagus Hill (free)."
+              "Plaka's lanes and dinner with Acropolis views."
             ]
-          ],
-          "cost": "EUR 65-110/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Delphi Day Trip: Ancient Oracle",
-          "periods": [
-            [
-              "Early Morning",
-              "Coach/rental car to Delphi (EUR 20-40 round trip, 2 hours). Visit Delphi Archaeological Site (EUR 12) - ancient sanctuary of Apollo. Dramatic clifftop setting. Museum included (EUR 6 separate). Breakfast en route (EUR 6-10)."
-            ],
-            [
-              "Afternoon",
-              "Walk Theater of Delphi ruins (included). Visit Delphi Museum to see treasures. Explore nearby town of Delphi (free wandering). Lunch at local taverna (EUR 12-18)."
-            ],
-            [
-              "Evening",
-              "Return to Athens. Dinner (EUR 15-25). Rest from travel day or explore Psyrri district for nightlife."
-            ]
-          ],
-          "cost": "EUR 75-135/day",
-          "note": ""
-        },
-        {
-          "title": "Santorini: Sunset & Island Life",
+          "title": "Delphi",
+          "cost": "EUR 80–130/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Ferry Athens to Santorini (EUR 40-60, 7 hours or fly EUR 50-80, 1 hour). Arrive, check into Oia or Fira. Relax at volcanic black sand beach (free). Grab Greek yogurt with honey (EUR 4-6)."
+              "Coach or tour to <strong>Delphi</strong> (about 2½–3 hours): the Sanctuary of Apollo and the ancient theatre."
             ],
             [
               "Afternoon",
-              "Explore Fira town - whitewashed buildings, blue domes (free wandering). Cable car down to beach (EUR 4) or walk volcanic steps (free). Swimming in Aegean Sea (free). Wine tasting at winery (EUR 15-25)."
+              "The Delphi Museum and its bronze Charioteer."
             ],
             [
               "Evening",
-              "Watch famous Santorini sunset from Oia (free, arrive early). Dinner overlooking caldera (EUR 20-40). Feta saganaki, fresh fish, Santorini wine. Late-night walk through village squares."
+              "Back to Athens."
             ]
-          ],
-          "cost": "EUR 100-180/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Ancient Agora & Cape Sounion",
+          "cost": "EUR 75–120/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The <strong>Ancient Agora</strong>, Temple of Hephaestus and Monastiraki."
+            ],
+            [
+              "Afternoon",
+              "Rest in the heat of the day, or visit the National Archaeological Museum."
+            ],
+            [
+              "Evening",
+              "Sunset at the <strong>Temple of Poseidon</strong> at Cape Sounion (about 1½ hours away), or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Santorini's caldera",
+          "cost": "EUR 100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Ferry from Piraeus (about 5–8 hours) or a short flight to <strong>Santorini</strong>."
+            ],
+            [
+              "Afternoon",
+              "The caldera path from Fira towards Imerovigli."
+            ],
+            [
+              "Evening",
+              "Dinner with caldera views."
+            ]
+          ]
+        },
+        {
+          "title": "Akrotiri, beaches & the Oia sunset",
+          "cost": "EUR 100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The prehistoric town of <strong>Akrotiri</strong>, buried by the volcano, and Red Beach nearby."
+            ],
+            [
+              "Afternoon",
+              "Black-sand Perissa beach, or a caldera boat trip with the hot springs."
+            ],
+            [
+              "Evening",
+              "<strong>Oia sunset</strong> (arrive early for a spot), or fly out on a 5-day trip, usually via Athens."
+            ]
+          ]
+        },
+        {
+          "title": "Naxos: the Portara & Kastro",
+          "cost": "EUR 80–125/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Ferry to <strong>Naxos</strong> (about 1–2 hours)."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Portara</strong> marble gateway and the old town's Venetian Kastro."
+            ],
+            [
+              "Evening",
+              "Sunset at Plaka beach."
+            ]
+          ]
+        },
+        {
+          "title": "Naxos villages & departure",
+          "cost": "EUR 80–125/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The mountain villages of Halki and Apiranthos."
+            ],
+            [
+              "Afternoon",
+              "Ferry or a short flight back to Athens."
+            ],
+            [
+              "Evening",
+              "Fly out from Athens."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Greece visa centre in India (VFS Global or the appointed provider) if Greece is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> Exchange rate: 1 EUR ≈ 1.10 USD. ATMs widely available. Tipping optional (5-10% appreciated).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: EUR 20-40 (hostels, budget hotels)</li>\n<li>Food: EUR 15-30 (tavernas, street food)</li>\n<li>Transport: EUR 3-8 (buses, metro)</li>\n<li>Activities: EUR 15-35 (museums, attractions)</li>\n<li><strong>Total: EUR 55-115/day (~$60-127 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Greek siesta culture - many shops close 2-5pm.</li>\n<li>Dinner typically 8-11pm. Don't expect restaurants full before 9pm.</li>\n<li>Islands can be windy - pack light layers.</li>\n<li>Ferry schedules change seasonally - check in advance.</li>\n<li>Greek hospitality warm and welcoming - locals appreciate effort to speak Greek.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Greece visa centre in India (VFS Global or the appointed provider) if Greece is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> See today's rupee rate near the top of this guide. ATMs widely available. Tipping optional (5-10% appreciated).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Greek siesta culture - many shops close 2-5pm.</li>\n<li>Dinner typically 8-11pm. Don't expect restaurants full before 9pm.</li>\n<li>Islands can be windy - pack light layers.</li>\n<li>Ferry schedules change seasonally - check in advance.</li>\n<li>Greek hospitality warm and welcoming - locals appreciate effort to speak Greek.</li>\n</ul>"
     }
   ],
   "related": [

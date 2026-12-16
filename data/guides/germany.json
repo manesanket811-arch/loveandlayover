@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Germany?",
-      "html": "<p><strong>Germany</strong> pairs big, easy cities with fairy-tale countryside: Berlin's Brandenburg Gate and Wall history, Munich's beer gardens and Marienplatz, and Neuschwanstein Castle in the Bavarian Alps, the castle said to have inspired Disney. Fast, frequent trains let you cover a lot in a short trip.</p>\n<p>Non-stop flights reach Frankfurt and Munich in about 8–9 hours from Delhi, Mumbai and Bengaluru, and Indians need a Schengen visa. December brings the famous Christmas markets. This guide covers three days across Berlin and Bavaria.</p>"
+      "html": "<p><strong>Germany</strong> pairs big, easy cities with fairy-tale countryside: Berlin's Brandenburg Gate and Wall history, Munich's beer gardens and Marienplatz, and Neuschwanstein Castle in the Bavarian Alps, the castle said to have inspired Disney. Fast, frequent trains let you cover a lot in a short trip.</p>\n<p>Non-stop flights reach Frankfurt and Munich in about 8–9 hours from Delhi, Mumbai and Bengaluru, and Indians need a Schengen visa. December brings the famous Christmas markets. Plan 3 days in Berlin and Munich, 5 with Neuschwanstein, or 7 with the castles of the Rhine.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Germany Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Germany Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Berlin: History & Modern Culture",
+          "title": "Berlin: Brandenburg Gate & the Reichstag",
+          "cost": "EUR 95–145/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Berlin Tegel/Brandenburg Airport. S-Bahn to city (EUR 3.40). Visit Brandenburg Gate - free landmark. Walk Berlin Wall Memorial (free). Grab German breakfast - bratwurst and coffee (EUR 6-10)."
+              "Land at Berlin Brandenburg Airport (BER); trains reach the centre in about 30 minutes."
             ],
             [
               "Afternoon",
-              "Museum Island complex (EUR 14-24 combined). Explore Reichstag glass dome (free, book ahead). Walk historic districts - Mitte, Kreuzberg (free). Visit Checkpoint Charlie (free to view, paid museums nearby)."
+              "<strong>Brandenburg Gate</strong>, the <strong>Reichstag</strong> glass dome (free, book online ahead) and the Holocaust Memorial."
             ],
             [
               "Evening",
-              "German dinner - schnitzel or sauerbraten (EUR 15-25). Beer hall experience at Prater Garten (EUR 6-8 per beer). Explore nightlife in Friedrichshain or Neukölln (free bar hopping)."
+              "Dinner in Mitte or Prenzlauer Berg."
             ]
-          ],
-          "cost": "EUR 75-130/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Munich: Bavarian Beer & Culture",
+          "title": "Museum Island & the Berlin Wall",
+          "cost": "EUR 95–145/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Train Berlin to Munich (EUR 40-60, 7 hours). U-Bahn to hotel (EUR 2.90). Visit Marienplatz - historic town square (free). See Neuschwanstein Castle on Alps day trip (EUR 70-90 total with train and entry). English Garden - massive beer garden (free entry, beers EUR 7-9)."
+              "<strong>Museum Island</strong>, a UNESCO site with five world-class museums (some halls close for renovation, so check ahead)."
             ],
             [
               "Afternoon",
-              "Nymphenburg Palace (EUR 11.50). Royal gardens walk (free). Munich Residenz museum (EUR 9). Browse Viktualienmarkt - food and flower market (free browsing, food purchases EUR 5-15)."
+              "The <strong>East Side Gallery</strong>, the longest surviving stretch of the Wall, and Checkpoint Charlie."
             ],
             [
               "Evening",
-              "Traditional Bavarian dinner - schnitzel, pretzels, sauerkraut (EUR 18-30). Hofbräuhaus beer hall (EUR 8-12 per beer, reservations recommended). Lederhosen spotting if Oktoberfest season!"
+              "Currywurst and a walk along the Spree."
             ]
-          ],
-          "cost": "EUR 100-170/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Neuschwanstein Day Trip & Castles",
+          "title": "Fast train to Munich",
+          "cost": "EUR 100–160/day",
+          "note": "",
           "periods": [
             [
-              "Early Morning",
-              "Day trip from Munich to Füssen (train EUR 20 return). Visit Neuschwanstein Castle - King Ludwig's fairy-tale palace (EUR 13 guided tour). Spectacular mountain views. Tour lasts 1.5 hours. Book tickets in advance."
+              "Morning",
+              "ICE high-speed train to Munich (about 4–4½ hours; book early for cheaper fares)."
             ],
             [
               "Afternoon",
-              "Visit Hohenschwangau Castle nearby (EUR 13). Hiking around castles (free). Local Bavarian village exploration (free). Lunch at mountain lodge (EUR 12-20)."
+              "<strong>Marienplatz</strong>, the Glockenspiel and the Viktualienmarkt food market."
             ],
             [
               "Evening",
-              "Return to Munich. Dinner at casual restaurant (EUR 15-25). Sunset photos from castle viewpoints (free). Evening rest after hiking day."
+              "A Bavarian beer hall for pretzels and music (soft drinks are fine), or fly out on a 3-day trip."
             ]
-          ],
-          "cost": "EUR 85-145/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Neuschwanstein Castle",
+          "cost": "EUR 100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to Füssen (about 2 hours) for <strong>Neuschwanstein Castle</strong> (book timed tickets well ahead)."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Marienbrücke</strong> bridge view and Hohenschwangau Castle."
+            ],
+            [
+              "Evening",
+              "Back to Munich."
+            ]
+          ]
+        },
+        {
+          "title": "Nymphenburg & the English Garden",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Nymphenburg Palace</strong> and its gardens."
+            ],
+            [
+              "Afternoon",
+              "The <strong>English Garden</strong>, where surfers ride the Eisbach river wave."
+            ],
+            [
+              "Evening",
+              "Olympic Park views, or fly out from Munich on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "To the Rhine Valley",
+          "cost": "EUR 100–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fast train towards Frankfurt (about 3¼ hours) and on to the Rhine at <strong>Rüdesheim</strong> or Bacharach."
+            ],
+            [
+              "Afternoon",
+              "Rüdesheim's lanes and the cable car up to the Niederwald Monument."
+            ],
+            [
+              "Evening",
+              "Overnight in a riverside town."
+            ]
+          ]
+        },
+        {
+          "title": "Rhine castles cruise & departure",
+          "cost": "EUR 100–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "<strong>Rhine river cruise</strong> past hilltop castles and the Lorelei rock (boats run mainly from spring to autumn)."
+            ],
+            [
+              "Afternoon",
+              "Train to Frankfurt (about 1–1½ hours)."
+            ],
+            [
+              "Evening",
+              "Fly out from Frankfurt Airport."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Germany visa centre in India (VFS Global or the appointed provider) if Germany is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> Exchange rate: 1 EUR ≈ 1.10 USD. ATMs widely available. Tipping not mandatory (5-10% appreciated at restaurants).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: EUR 30-70 (hostels, budget hotels)</li>\n<li>Food: EUR 15-30 (restaurants, street food, markets)</li>\n<li>Transport: EUR 5-10 (local transit)</li>\n<li>Activities: EUR 20-40 (museums, castles, attractions)</li>\n<li><strong>Total: EUR 70-150/day (~$77-165 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Germans value punctuality - trains almost always on time.</li>\n<li>Many shops closed on Sundays - plan accordingly.</li>\n<li>Cash still preferred in some establishments - ATMs widely available.</li>\n<li>Oktoberfest (Sep-Oct) highly crowded and expensive - book in advance.</li>\n<li>Winter weather cold - pack warm layers, especially Nov-Mar.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Germany visa centre in India (VFS Global or the appointed provider) if Germany is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> See today's rupee rate near the top of this guide. ATMs widely available. Tipping not mandatory (5-10% appreciated at restaurants).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Germans value punctuality - trains almost always on time.</li>\n<li>Many shops closed on Sundays - plan accordingly.</li>\n<li>Cash still preferred in some establishments - ATMs widely available.</li>\n<li>Oktoberfest (Sep-Oct) highly crowded and expensive - book in advance.</li>\n<li>Winter weather cold - pack warm layers, especially Nov-Mar.</li>\n</ul>"
     }
   ],
   "related": [

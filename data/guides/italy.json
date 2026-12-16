@@ -23,71 +23,152 @@
     {
       "id": "why-visit",
       "title": "Why Visit Italy?",
-      "html": "<p><strong>Italy</strong> rewards even a short trip: the Colosseum and Roman Forum, the Sistine Chapel in Vatican City, and Florence's Duomo and Renaissance art, with Venice's canals, the Amalfi Coast and Tuscany waiting for a longer visit. And then there's the food: pizza, pasta and gelato, much of it naturally vegetarian.</p>\n<p>Non-stop flights from Delhi to Rome and Milan run on some days (about 9 hours); otherwise it's one stop. Indians need a Schengen visa. Book the Colosseum and Vatican Museums online in advance to skip the long queues. This guide covers three days in Rome and Florence.</p>"
+      "html": "<p><strong>Italy</strong> rewards even a short trip: the Colosseum and Roman Forum, the Sistine Chapel in Vatican City, and Florence's Duomo and Renaissance art, with Venice's canals, the Amalfi Coast and Tuscany waiting for a longer visit. And then there's the food: pizza, pasta and gelato, much of it naturally vegetarian.</p>\n<p>Non-stop flights from Delhi to Rome and Milan run on some days (about 9 hours); otherwise it's one stop. Indians need a Schengen visa. Book the Colosseum and Vatican Museums online in advance to skip the long queues. Plan 3 days in Rome and Florence, 5 with Pisa and Lucca, or 7 with Venice.</p>"
     },
     {
       "id": "itineraries",
-      "title": "3-Day Italy Itinerary",
-      "html": "<p>A 3-day plan with morning, afternoon and evening ideas and an approximate daily cost per person. Use it as a starting point and adjust to your pace. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
+      "title": "Italy Itineraries: 3, 5 or 7 Days",
+      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day, sharing a room; prices change, so check before you book.</p>",
       "after": "",
       "days": [
         {
-          "title": "Rome: Ancient History & Landmarks",
+          "title": "Rome: Colosseum & the Forum",
+          "cost": "EUR 95–145/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Arrive at Rome Fiumicino Airport. Train to city center (EUR 14). Check in. Visit Colosseum (EUR 18 with Forum). Walk through Roman Forum ruins (included). Grab espresso and cornetto breakfast (EUR 3-5)."
+              "Land at Fiumicino; the Leonardo Express train reaches Termini in about 32 minutes."
             ],
             [
               "Afternoon",
-              "Explore Palatine Hill (included with Colosseum pass). Walk to Vatican - St. Peter's Basilica (free entry). Climb dome for views (EUR 10). Walk around Trastevere neighborhood - charming cobblestone streets, ivy-covered buildings."
+              "The <strong>Colosseum</strong>, <strong>Roman Forum</strong> and Palatine Hill (book a timed ticket)."
             ],
             [
               "Evening",
-              "Dinner at family-run trattoria (EUR 20-35) - try pasta carbonara or cacio e pepe. Gelato from artisanal gelateria (EUR 3-5). Evening walk through Spanish Steps and Pantheon area. Roman fountain hopping."
+              "<strong>Trevi Fountain</strong>, the Spanish Steps and gelato."
             ]
-          ],
-          "cost": "EUR 80-120/day",
-          "note": ""
+          ]
         },
         {
-          "title": "Vatican Museums & Art",
-          "periods": [
-            [
-              "Early Morning",
-              "Book Vatican Museums pre-booked ticket (EUR 21, online). Arrive early to beat crowds. Explore Sistine Chapel (included) - see Michelangelo's ceiling. Audio guide available (EUR 9). Tour takes 2-3 hours minimum."
-            ],
-            [
-              "Afternoon",
-              "Visit Galleria Borghese (EUR 13, requires booking). See masterpieces by Caravaggio, Raphael. Walk Villa Borghese gardens (free). Grab lunch at casual pizza place (EUR 12-18) - slice of pizza al taglio. Rest and relax."
-            ],
-            [
-              "Evening",
-              "Sunset from Gianicolo Hill - free panoramic views. Wine tasting and aperitivo at local bar (EUR 8-15 per drink). Dinner with Roman wine (EUR 25-40). Evening stroll through lit-up historic center."
-            ]
-          ],
-          "cost": "EUR 95-145/day",
-          "note": ""
-        },
-        {
-          "title": "Florence: Renaissance Art & Tuscan Landscapes",
+          "title": "Vatican City",
+          "cost": "EUR 95–145/day",
+          "note": "",
           "periods": [
             [
               "Morning",
-              "Train from Rome to Florence (EUR 30-50, 2.5 hours). Check in. Visit Uffizi Gallery (EUR 20, pre-book). See works by Botticelli, Leonardo, Raphael. Grab cappuccino and pastry (EUR 4-6)."
+              "The <strong>Vatican Museums</strong> and the <strong>Sistine Chapel</strong> (book ahead; closed most Sundays)."
             ],
             [
               "Afternoon",
-              "Cross Ponte Vecchio (free) - browse jewelry shops. Climb Duomo bell tower for city views (EUR 18). Walk to Piazzale Michelangelo for sunset panorama (free). Explore leather goods markets (USD 20-60 per item)."
+              "<strong>St Peter's Basilica</strong>, and climb the dome (shoulders and knees must be covered)."
             ],
             [
               "Evening",
-              "Dinner with Tuscan specialties (EUR 25-45) - bistecca alla fiorentina, ribollita. Wine from Chianti region (EUR 5-12 per glass). Evening walk through Oltrarno district galleries and studios."
+              "The Pantheon, Piazza Navona and dinner in Trastevere."
             ]
-          ],
-          "cost": "EUR 110-160/day",
-          "note": ""
+          ]
+        },
+        {
+          "title": "Florence",
+          "cost": "EUR 100–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fast train to Florence (about 1½ hours)."
+            ],
+            [
+              "Afternoon",
+              "The <strong>Duomo</strong> (book the dome climb) and the <strong>Ponte Vecchio</strong>."
+            ],
+            [
+              "Evening",
+              "Sunset at Piazzale Michelangelo, or head home on a 3-day trip (fly from Florence or Pisa, or take the train back to Rome)."
+            ]
+          ]
+        },
+        {
+          "title": "Uffizi & Michelangelo's David",
+          "cost": "EUR 100–150/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The <strong>Uffizi Gallery</strong> (book a time slot)."
+            ],
+            [
+              "Afternoon",
+              "Michelangelo's <strong>David</strong> at the Accademia."
+            ],
+            [
+              "Evening",
+              "Tuscan dinner in the Santo Spirito neighbourhood."
+            ]
+          ]
+        },
+        {
+          "title": "Pisa & Lucca",
+          "cost": "EUR 90–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Train to <strong>Pisa</strong> (about 1 hour) for the Leaning Tower and the Field of Miracles."
+            ],
+            [
+              "Afternoon",
+              "Cycle the Renaissance walls of <strong>Lucca</strong>."
+            ],
+            [
+              "Evening",
+              "Back to Florence, or fly out from Pisa on a 5-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Venice",
+          "cost": "EUR 110–170/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Fast train to Venice (about 2¼ hours)."
+            ],
+            [
+              "Afternoon",
+              "<strong>St Mark's Square</strong>, the Basilica and the Doge's Palace."
+            ],
+            [
+              "Evening",
+              "A vaporetto ride down the Grand Canal at dusk, or a gondola if you splurge."
+            ]
+          ]
+        },
+        {
+          "title": "Murano & Burano, then departure",
+          "cost": "EUR 100–160/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Boat to <strong>Murano</strong>, the glass-making island, and colourful <strong>Burano</strong>."
+            ],
+            [
+              "Afternoon",
+              "The Rialto Bridge and market."
+            ],
+            [
+              "Evening",
+              "Fly out from Venice Marco Polo Airport."
+            ]
+          ]
         }
+      ],
+      "plans": [
+        3,
+        5,
+        7
       ]
     },
     {
@@ -108,7 +189,7 @@
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Italy visa centre in India (VFS Global or the appointed provider) if Italy is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> Exchange rate: 1 EUR ≈ 1.10 USD. ATMs widely available. Tipping not expected but appreciated (round up or 5-10%).</p>\n<h3>Budget Breakdown (per day, budget traveler)</h3>\n<ul>\n<li>Accommodation: EUR 30-60 (hostels, budget hotels, Airbnb)</li>\n<li>Food: EUR 20-40 (mix of street food, casual eateries, gelato)</li>\n<li>Transport: EUR 8-15 (metro/train tickets)</li>\n<li>Activities: EUR 25-50 (museums, attractions, tours)</li>\n<li><strong>Total: EUR 85-165/day (~$94-182 USD)</strong></li>\n</ul>\n<h3>Important Notes</h3>\n<ul>\n<li>Many churches require modest dress - cover shoulders and knees.</li>\n<li>Pickpocketing common in Rome, Florence, Venice - use theft-proof bags.</li>\n<li>Water fountains safe to drink from - refill water bottles.</li>\n<li>Museums often closed Mondays - check hours in advance.</li>\n<li>Italian lunch typically 1-3pm, dinner 8-11pm. Many shops close 1-4pm.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Schengen short-stay visa is required. Apply through the Italy visa centre in India (VFS Global or the appointed provider) if Italy is your main destination, up to 6 months and at least 15 days before you travel. The fee is €90 for adults, processing usually takes about 15 days (longer in summer), and you need travel insurance with at least €30,000 medical cover. The visa allows up to 90 days in any 180-day period across the Schengen area. Rules as of October 2026; always check the official website before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Euro (EUR).</strong> See today's rupee rate near the top of this guide. ATMs widely available. Tipping not expected but appreciated (round up or 5-10%).</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Many churches require modest dress - cover shoulders and knees.</li>\n<li>Pickpocketing common in Rome, Florence, Venice - use theft-proof bags.</li>\n<li>Water fountains safe to drink from - refill water bottles.</li>\n<li>Museums often closed Mondays - check hours in advance.</li>\n<li>Italian lunch typically 1-3pm, dinner 8-11pm. Many shops close 1-4pm.</li>\n</ul>"
     }
   ],
   "related": [
