@@ -50,7 +50,7 @@ const TOOL = { type: 'web_search_20260318', name: 'web_search', max_uses: 3 };
 
 async function ask(system, prompt, maxUses = 3) {
   // Search finds the official page; fetch opens it to read the details (fetch has no per-use fee, only tokens)
-  const tools = [{ ...TOOL, max_uses: maxUses }, { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: 3, max_content_tokens: 8000 }];
+  const tools = [{ ...TOOL, max_uses: maxUses }, { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: 5, max_content_tokens: 8000 }];
   const messages = [{ role: 'user', content: prompt }];
   let res, container;
   for (let i = 0; i < 5; i++) {
