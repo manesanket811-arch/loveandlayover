@@ -71,7 +71,7 @@ ${indexable ? `<meta name="robots" content="index, follow, max-image-preview:lar
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS}
-<link rel="stylesheet" href="/css/core.css?v=3">
+<link rel="stylesheet" href="/css/core.css?v=5">
 <link rel="stylesheet" href="/css/content.css?v=1">
 ${CSS}
 ${head}${HEAD_LINKS}

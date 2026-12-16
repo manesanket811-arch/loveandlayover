@@ -13,9 +13,13 @@ const WHATSAPP = 'https://wa.me/6588964156?text=Hi%20Sanket%20%26%20Nikita%21%20
 // stays out of the pages while it's empty.
 // Weekly email sign-up box (Beehiiv). '' if no newsletter link is set in data/partners.json
 const NEWSLETTER = String(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'partners.json'), 'utf8')).newsletter || '').trim();
+const NEWSLETTER_FORM = String(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'partners.json'), 'utf8')).newsletterForm || '').trim();
+// The Beehiiv form loads only when the box scrolls into view, so it never slows the first paint.
+// The link underneath keeps sign-ups working if the form can't load.
 const newsletterBox = () => NEWSLETTER ? `<aside class="nl-box" aria-label="Weekly email">
-  <div><small>Weekly email</small><b>Singapore this week, in your inbox</b><p>The useful Singapore news, new guides and money tips for Indians, in one short email. Free, and you can unsubscribe any time.</p></div>
-  <a class="btn btn-primary" href="${NEWSLETTER}" target="_blank" rel="noopener" data-newsletter>Subscribe free</a>
+  <div class="nl-text"><small>Weekly email</small><b>Singapore this week, in your inbox</b><p>The useful Singapore news, new guides and money tips for Indians, in one short email. Free, and you can unsubscribe any time.</p></div>
+  <div class="nl-form">${NEWSLETTER_FORM ? `<div class="nl-slot" data-beehiiv-form="${NEWSLETTER_FORM}"></div>` : ''}<a class="${NEWSLETTER_FORM ? 'nl-alt' : 'btn btn-primary'}" href="${NEWSLETTER}" target="_blank" rel="noopener" data-newsletter>${NEWSLETTER_FORM ? 'Or subscribe on Beehiiv →' : 'Subscribe free'}</a></div>
+${NEWSLETTER_FORM ? `<script>(function(){var s=document.currentScript,box=s.parentNode,slot=box.querySelector('.nl-slot');if(!slot)return;function go(){if(slot.dataset.loaded)return;slot.dataset.loaded='1';var j=document.createElement('script');j.async=true;j.src='https://subscribe-forms.beehiiv.com/v3/loader.js';j.setAttribute('data-beehiiv-form',slot.getAttribute('data-beehiiv-form'));slot.appendChild(j);}if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'400px'});o.observe(box);}else go();})();</script>` : ''}
 </aside>` : '';
 const WA_CHANNEL = String(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'partners.json'), 'utf8')).whatsappChannel || '').trim();
 const WA_PATH = 'M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.5';
