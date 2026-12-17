@@ -30,6 +30,8 @@ daily-briefing:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "briefing"'
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "briefing"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
   script:
     - node scripts/daily-briefing.cjs
     - node scripts/build-all.cjs
@@ -41,6 +43,8 @@ update-videos:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "videos"'
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "videos"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
   script:
     - node scripts/fetch-videos.cjs
     - node scripts/build-all.cjs
@@ -51,6 +55,8 @@ update-channel-stats:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "stats"'
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "stats"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
   script:
     - node scripts/fetch-channel-stats.cjs
     - node scripts/fetch-fx.cjs
@@ -63,6 +69,8 @@ monthly-events:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "events"'
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "events"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
   script:
     - node scripts/build-month-events.cjs
     - node scripts/build-sitemap.cjs
@@ -78,6 +86,8 @@ visa-watch:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "visa"'
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "visa"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
   script:
     - npm install --no-save --no-package-lock @anthropic-ai/sdk@1.21.0
     - node scripts/visa-watch.cjs   # reads its settings from the job variables; never edits the site
