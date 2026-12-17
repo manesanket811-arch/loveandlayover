@@ -56,7 +56,11 @@ jobs:
         with:
           ref: main   # always publish the latest main, including commits made by other workflows
 
+      # enablement: turns GitHub Pages back on (Source: GitHub Actions). Making the repo
+      # private switches Pages off, and making it public again does not switch it back on.
       - uses: actions/configure-pages@v6
+        with:
+          enablement: true
 
       # Tag Datadog RUM and logs with this commit, so errors can be traced to a deploy
       - name: Stamp build version
