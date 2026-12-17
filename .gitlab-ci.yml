@@ -1,0 +1,83 @@
+# GitLab CI: runs the scheduled site jobs that used to run on GitHub Actions.
+# Each job clones the latest GitHub main, runs the same scripts, and pushes its results back to
+# GitHub (ci/push-back.sh). GitHub keeps serving the site: its "Deploy site" workflow runs on each push.
+#
+# Starts a job from: a GitLab schedule (SCHEDULE_JOB=<name>), a manual run or the Cloudflare
+# clock's pipeline trigger (RUN_JOB=<name>).
+# Variables (masked, set in Settings → CI/CD): ANTHROPIC_API_KEY, YT_API_KEY, GITHUB_PUSH_TOKEN,
+# GSC_SERVICE_ACCOUNT_JSON (monthly report only).
+
+image: node:22
+
+stages: [run]
+
+.site-job:
+  stage: run
+  resource_group: site-data   # one job pushes at a time
+  interruptible: false
+  variables:
+    GIT_STRATEGY: none
+    GITHUB_REPOSITORY: manesanket811-arch/loveandlayover
+  before_script:
+    - git clone -q "https://github.com/${GITHUB_REPOSITORY}.git" work
+    - cd work
+    - git config user.email "site-automation@users.noreply.github.com"
+    - git config user.name "Site automation"
+    - export PUSH_URL="https://x-access-token:${GITHUB_PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+daily-briefing:
+  extends: .site-job
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "briefing"'
+    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "briefing"'
+  script:
+    - node scripts/daily-briefing.cjs
+    - node scripts/build-all.cjs
+    - node scripts/check-site.cjs
+    - PRESERVE="data/news-daily" REBUILD="node scripts/build-all.cjs" ci/push-back.sh "Daily briefing $(TZ=Asia/Singapore date +%Y-%m-%d)" data/news-daily site
+
+update-videos:
+  extends: .site-job
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "videos"'
+    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "videos"'
+  script:
+    - node scripts/fetch-videos.cjs
+    - node scripts/build-all.cjs
+    - PRESERVE="site/videos-data.json" REBUILD="node scripts/build-all.cjs" ci/push-back.sh "chore: update YouTube videos" .
+
+update-channel-stats:
+  extends: .site-job
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "stats"'
+    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "stats"'
+  script:
+    - node scripts/fetch-channel-stats.cjs
+    - node scripts/fetch-fx.cjs
+    - node scripts/build-media-kit.cjs
+    - node scripts/build-transfer-calc.cjs
+    - PRESERVE="data/channel-stats.json data/fx.json" REBUILD="node scripts/build-media-kit.cjs && node scripts/build-transfer-calc.cjs" ci/push-back.sh "chore: update media kit numbers" data/channel-stats.json data/fx.json site/media-kit.html site/sgd-to-inr-transfer-calculator.html
+
+monthly-events:
+  extends: .site-job
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "events"'
+    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "events"'
+  script:
+    - node scripts/build-month-events.cjs
+    - node scripts/build-sitemap.cjs
+    - node scripts/build-search-index.cjs
+    - PRESERVE="site/singapore-this-month.html site/singapore-events" REBUILD="node scripts/build-month-events.cjs && node scripts/build-sitemap.cjs && node scripts/build-search-index.cjs" ci/push-back.sh "chore: update monthly Singapore events page" site/singapore-this-month.html site/singapore-events site/sitemap.xml site/search-index.json
+
+visa-watch:
+  extends: .site-job
+  variables:
+    GITHUB_TOKEN: $GITHUB_PUSH_TOKEN   # the script opens its issue with this (needs issues: write)
+    ONLY: ""
+    FORCE: ""
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "visa"'
+    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "visa"'
+  script:
+    - npm install --no-save --no-package-lock @anthropic-ai/sdk@1.21.0
+    - node scripts/visa-watch.cjs   # reads its settings from the job variables; never edits the site
