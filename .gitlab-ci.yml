@@ -7,6 +7,14 @@
 # Variables (masked, set in Settings → CI/CD): ANTHROPIC_API_KEY, YT_API_KEY, GITHUB_PUSH_TOKEN,
 # GSC_SERVICE_ACCOUNT_JSON (monthly report only).
 
+spec:
+  inputs:
+    job:
+      description: "Which job to run from a schedule or a manual run"
+      type: string
+      default: none
+      options: [none, briefing, stats, events, videos, visa]
+---
 image: node:22
 
 stages: [run]
@@ -27,8 +35,8 @@ stages: [run]
 daily-briefing:
   extends: .site-job
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "briefing"'
-    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "briefing"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && "$[[ inputs.job ]]" == "briefing"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.job ]]" == "briefing"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: manual
   script:
@@ -40,8 +48,8 @@ daily-briefing:
 update-videos:
   extends: .site-job
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "videos"'
-    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "videos"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && "$[[ inputs.job ]]" == "videos"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.job ]]" == "videos"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: manual
   script:
@@ -52,8 +60,8 @@ update-videos:
 update-channel-stats:
   extends: .site-job
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "stats"'
-    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "stats"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && "$[[ inputs.job ]]" == "stats"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.job ]]" == "stats"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: manual
   script:
@@ -66,8 +74,8 @@ update-channel-stats:
 monthly-events:
   extends: .site-job
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "events"'
-    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "events"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && "$[[ inputs.job ]]" == "events"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.job ]]" == "events"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: manual
   script:
@@ -83,8 +91,8 @@ visa-watch:
     ONLY: ""
     FORCE: ""
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "visa"'
-    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "visa"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && "$[[ inputs.job ]]" == "visa"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.job ]]" == "visa"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: manual
   script:
