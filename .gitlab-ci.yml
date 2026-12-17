@@ -29,7 +29,7 @@ daily-briefing:
   extends: .site-job
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "briefing"'
-    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "briefing"'
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "briefing"'
   script:
     - node scripts/daily-briefing.cjs
     - node scripts/build-all.cjs
@@ -40,7 +40,7 @@ update-videos:
   extends: .site-job
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "videos"'
-    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "videos"'
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "videos"'
   script:
     - node scripts/fetch-videos.cjs
     - node scripts/build-all.cjs
@@ -50,7 +50,7 @@ update-channel-stats:
   extends: .site-job
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "stats"'
-    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "stats"'
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "stats"'
   script:
     - node scripts/fetch-channel-stats.cjs
     - node scripts/fetch-fx.cjs
@@ -62,7 +62,7 @@ monthly-events:
   extends: .site-job
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "events"'
-    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "events"'
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "events"'
   script:
     - node scripts/build-month-events.cjs
     - node scripts/build-sitemap.cjs
@@ -77,7 +77,7 @@ visa-watch:
     FORCE: ""
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "visa"'
-    - if: '($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "trigger") && $RUN_JOB == "visa"'
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|api)$/ && $RUN_JOB == "visa"'
   script:
     - npm install --no-save --no-package-lock @anthropic-ai/sdk@1.21.0
     - node scripts/visa-watch.cjs   # reads its settings from the job variables; never edits the site
