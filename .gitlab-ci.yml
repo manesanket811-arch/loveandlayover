@@ -13,7 +13,6 @@ stages: [run]
 
 .site-job:
   stage: run
-  resource_group: site-data   # one job pushes at a time
   interruptible: false
   variables:
     GIT_STRATEGY: none

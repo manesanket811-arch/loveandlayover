@@ -12,7 +12,7 @@ if [ ${#paths[@]} -eq 0 ]; then echo "Nothing to commit"; exit 0; fi
 git add -A -- "${paths[@]}"
 if git diff --staged --quiet; then echo "No changes"; exit 0; fi
 git commit -q -m "$msg"
-for i in 1 2 3 4; do
+for i in 1 2 3 4 5 6 7 8; do
   if err=$(git push -q "$PUSH_URL" HEAD:main 2>&1); then echo "Pushed to GitHub main"; exit 0; fi
   # show git's reason, with the token blanked out
   echo "$err" | sed "s|${GITHUB_PUSH_TOKEN:-@@none@@}|[token]|g" >&2
@@ -27,6 +27,6 @@ for i in 1 2 3 4; do
   git add -A -- "${paths[@]}" 2>/dev/null || true
   if git diff --staged --quiet; then echo "Nothing left to push"; exit 0; fi
   git commit -q -m "$msg"
-  sleep 5
+  sleep $(( (RANDOM % 10) + 3 ))   # random wait, so parallel jobs do not retry together
 done
 echo "Gave up after retries" >&2; exit 1
