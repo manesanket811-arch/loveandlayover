@@ -1,9 +1,6 @@
 name: Daily Singapore briefing
 
 on:
-  schedule:
-    # Every day at 8:17 AM Singapore time (00:17 UTC). Not on the hour: GitHub drops many top-of-hour schedules.
-    - cron: '17 0 * * *'
   workflow_dispatch:
 
 concurrency:
