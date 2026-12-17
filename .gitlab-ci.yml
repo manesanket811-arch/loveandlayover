@@ -34,7 +34,7 @@ daily-briefing:
     - node scripts/daily-briefing.cjs
     - node scripts/build-all.cjs
     - node scripts/check-site.cjs
-    - PRESERVE="data/news-daily" REBUILD="node scripts/build-all.cjs" ci/push-back.sh "Daily briefing $(TZ=Asia/Singapore date +%Y-%m-%d)" data/news-daily site
+    - 'PRESERVE="data/news-daily" REBUILD="node scripts/build-all.cjs" ci/push-back.sh "Daily briefing $(TZ=Asia/Singapore date +%Y-%m-%d)" data/news-daily site'
 
 update-videos:
   extends: .site-job
@@ -44,7 +44,7 @@ update-videos:
   script:
     - node scripts/fetch-videos.cjs
     - node scripts/build-all.cjs
-    - PRESERVE="site/videos-data.json" REBUILD="node scripts/build-all.cjs" ci/push-back.sh "chore: update YouTube videos" .
+    - 'PRESERVE="site/videos-data.json" REBUILD="node scripts/build-all.cjs" ci/push-back.sh "chore: update YouTube videos" .'
 
 update-channel-stats:
   extends: .site-job
@@ -56,7 +56,7 @@ update-channel-stats:
     - node scripts/fetch-fx.cjs
     - node scripts/build-media-kit.cjs
     - node scripts/build-transfer-calc.cjs
-    - PRESERVE="data/channel-stats.json data/fx.json" REBUILD="node scripts/build-media-kit.cjs && node scripts/build-transfer-calc.cjs" ci/push-back.sh "chore: update media kit numbers" data/channel-stats.json data/fx.json site/media-kit.html site/sgd-to-inr-transfer-calculator.html
+    - 'PRESERVE="data/channel-stats.json data/fx.json" REBUILD="node scripts/build-media-kit.cjs && node scripts/build-transfer-calc.cjs" ci/push-back.sh "chore: update media kit numbers" data/channel-stats.json data/fx.json site/media-kit.html site/sgd-to-inr-transfer-calculator.html'
 
 monthly-events:
   extends: .site-job
@@ -67,7 +67,7 @@ monthly-events:
     - node scripts/build-month-events.cjs
     - node scripts/build-sitemap.cjs
     - node scripts/build-search-index.cjs
-    - PRESERVE="site/singapore-this-month.html site/singapore-events" REBUILD="node scripts/build-month-events.cjs && node scripts/build-sitemap.cjs && node scripts/build-search-index.cjs" ci/push-back.sh "chore: update monthly Singapore events page" site/singapore-this-month.html site/singapore-events site/sitemap.xml site/search-index.json
+    - 'PRESERVE="site/singapore-this-month.html site/singapore-events" REBUILD="node scripts/build-month-events.cjs && node scripts/build-sitemap.cjs && node scripts/build-search-index.cjs" ci/push-back.sh "chore: update monthly Singapore events page" site/singapore-this-month.html site/singapore-events site/sitemap.xml site/search-index.json'
 
 visa-watch:
   extends: .site-job
