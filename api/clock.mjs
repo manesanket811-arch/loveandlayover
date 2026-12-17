@@ -11,8 +11,12 @@ const REPO = 'manesanket811-arch/loveandlayover';
 export function dueJobs(now) {
   const h = now.getUTCHours(), day = now.getUTCDay(), date = now.getUTCDate();
   const jobs = [];
-  // The five jobs below now run on GitLab (its own schedules), so the clock no longer starts them.
+  if (h === 0 || h === 2) jobs.push('daily-briefing.yml');          // 8:17 AM SGT, retry 10:17 (no-op if done)
+  if (h === 16) jobs.push('monthly-events.yml');                    // 00:17 SGT, switches the month page on the 1st
+  if (h === 22) jobs.push('update-channel-stats.yml');              // 6:17 AM SGT, media kit numbers and FX rate
+  if (day === 5 && h === 11) jobs.push('update-videos.yml');        // Fridays 7:17 PM SGT
   if (day === 1 && h === 1) jobs.push('lighthouse-weekly.yml', 'site-health.yml');  // Mondays 9:17 AM SGT
+  if (date === 10 && h === 2) jobs.push('visa-watch.yml');          // 10th of the month, 10:17 AM SGT
   return jobs;
 }
 

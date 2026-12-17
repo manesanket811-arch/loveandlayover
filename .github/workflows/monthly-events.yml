@@ -7,6 +7,8 @@ name: Monthly Singapore events page
 # The month data itself is researched and added by a monthly scheduled Claude task.
 
 on:
+  schedule:
+    - cron: '7 16 * * *'   # 00:07 Singapore time (UTC+8)
   workflow_dispatch:
 
 concurrency:

@@ -1,6 +1,9 @@
 name: Monthly visa watch
 
 on:
+  schedule:
+    # 10th of each month, 10:23 AM Singapore time (02:23 UTC). Backup: the Cloudflare clock starts it too.
+    - cron: '23 2 10 * *'
   workflow_dispatch:
     inputs:
       only:
