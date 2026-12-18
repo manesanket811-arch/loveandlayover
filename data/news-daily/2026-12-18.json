@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-18",
+  "items": [
+    {
+      "topic": "Transport",
+      "headline": "New signs on back of 660 electric buses will show when buses stop or open doors",
+      "summary": "The Land Transport Authority is adding electronic signs to the rear of 660 new electric buses, which will start running progressively in the coming weeks. The signs will show when a bus is stopping, opening its doors, or deploying a wheelchair ramp. They will also remind motorists to keep a safe distance when a bus is reversing and to take extra care when overtaking.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/transport/new-signs-on-back-of-buses-to-alert-motorists-when-bus-is-stopping-doors-opening-ramp-in-use"
+    },
+    {
+      "topic": "Singapore",
+      "headline": "Data breach may have exposed details of about 38,000 Drinkies.sg customers",
+      "summary": "Asia Pacific Breweries (Singapore), which runs the online alcohol delivery platform Drinkies.sg, says about 38,000 users may have had their personal data exposed in a cloud storage cyberbreach. The company could not rule out that some data was downloaded, and it has notified the Personal Data Protection Commission and affected customers. Customers aged 18 and above can order through the site and app.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-data-of-about-38000-drinkies-sg-customers-possibly-exposed-after-data-breach"
+    },
+    {
+      "topic": "Rules",
+      "headline": "Multi-agency blitz leads to 641 arrests over drink-driving, drugs and illegal jobs",
+      "summary": "A multi-agency enforcement blitz between 16 November and 13 December saw 641 people arrested over offences including drink-driving. The operations also targeted drugs, e-vaporisers, illegal employment and fire safety violations, and Traffic Police checked car-sharing vehicle lessees. Of 60 motorists tested for alcohol island-wide, 14 were arrested for drink-driving after failing the breathalyser test.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/anti-crime-blitz-in-spore-sees-2037-investigated-over-various-offences-641-arrests-made"
+    }
+  ]
+}
