@@ -16,6 +16,7 @@ const STEPS = [
   'build-salary-calc',     // singapore-salary-calculator.html
   'build-move-planner',    // singapore-move-planner.html (personal move plan, issue #52)
   'build-month-events',    // singapore-this-month.html + singapore-events/*
+  'build-directory',       // singapore-directory.html from data/directory.json (only once it has listings)
   'build-redirects',       // forwarding pages for retired URLs
   'apply-site-chrome',     // shared header/footer on hand-written pages
   'build-guides',          // destinations/<slug>.html
