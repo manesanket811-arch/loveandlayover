@@ -4,7 +4,7 @@ name: Monthly stale-content check
 # and open one issue for them. No issue is opened when every guide is within the window.
 on:
   schedule:
-    - cron: '0 1 1 * *'   # 01:00 UTC = 9:00 AM Singapore time on the 1st
+    - cron: '13 1 1 * *'   # 01:13 UTC = 9:13 AM Singapore time on the 1st (not on the hour: GitHub drops many top-of-hour schedules)
   workflow_dispatch:
 
 permissions:
