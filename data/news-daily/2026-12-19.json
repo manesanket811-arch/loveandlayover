@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-19",
+  "items": [
+    {
+      "topic": "Singapore",
+      "headline": "Flu season rising in Singapore; CDA urges vaccination for seniors and at-risk people",
+      "summary": "The Communicable Diseases Agency has launched a forecasting hub that can estimate Covid-19 and flu spikes up to four weeks ahead. It says flu activity is rising in the December to March season and is urging vaccination, especially for seniors and people with health risks.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/health/how-disease-forecasting-is-helping-singapore-stay-ahead-of-flu-and-covid-19"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Seedly data breach: check your password and watch out for scam calls",
+      "summary": "Personal finance platform Seedly has disclosed a cybersecurity incident that exposed some users' names, emails and phone numbers. Linked bank account details and transaction records may also have been accessed, although Seedly says there is no evidence passwords were compromised. The company is contacting affected users directly and advises changing passwords and staying alert to suspicious calls, emails and messages.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/seedly-hit-by-data-breach-some-users-financial-account-details-personal-information-exposed"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Access Apprenticeships offers paid 18-month roles for disadvantaged polytechnic grads",
+      "summary": "Access Singapore has launched an 18-month pilot apprenticeship for polytechnic graduates from disadvantaged backgrounds. The first seven apprentices were picked from almost 200 applicants and earn $2,700 to $3,200, with full-time paid jobs, training and rotations at firms including bp Singapore. Access plans to expand to 30 to 40 places across 15 companies in 2027.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/parenting-education/apprenticeship-pilot-gives-poly-grads-a-structured-start-to-their-careers"
+    },
+    {
+      "topic": "Events",
+      "headline": "World Zoroastrian Congress comes to Singapore from 28 to 30 December",
+      "summary": "Singapore's Parsi Zoroastrian Association of Southeast Asia will host the 13th World Zoroastrian Congress at the Marina Bay Sands Expo & Convention Centre. It runs from Dec 28 to 30 and is the first time the congress has been held in Singapore and South-east Asia. President Tharman Shanmugaratnam is expected at the opening ceremony on Dec 28.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/big-hearted-tiny-parsi-community-to-celebrate-world-congress-in-singapore"
+    }
+  ]
+}
