@@ -76,7 +76,20 @@ async function writeItems(articles) {
   const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
   if (!json) throw new Error(`model reply had no JSON (stop_reason ${data.stop_reason}): ${text.slice(0, 200)}`);
-  return JSON.parse(json).items || [];
+  try { return JSON.parse(json).items || []; }
+  catch (e) { throw new BadReply(`reply was not valid JSON (${e.message})`); }
+}
+
+// A reply that doesn't parse is retried (up to 3 tries in all); API errors are not.
+class BadReply extends Error {}
+async function writeItemsWithRetry(articles) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await writeItems(articles); }
+    catch (e) {
+      if (!(e instanceof BadReply) || attempt >= 3) throw e;
+      console.log(`attempt ${attempt}: ${e.message}; trying again`);
+    }
+  }
 }
 
 function relatedOk(r) { return r && /^\/[\w\-/.]+\.html$/.test(r) && fs.existsSync(path.join(SITE_DIR, r)); }
@@ -123,7 +136,7 @@ if (require.main !== module) return;
   if (articles.length < 3) throw new Error('fewer than 3 readable articles today; nothing written');
 
   // 3. Draft, then check every item
-  const drafted = await writeItems(articles);
+  const drafted = await writeItemsWithRetry(articles);
   console.log(`drafted: ${drafted.length} items`);
   const readUrls = new Map(articles.map(a => [a.url, a]));
   const kept = [];
