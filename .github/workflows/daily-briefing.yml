@@ -43,9 +43,20 @@ jobs:
           fi
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git commit -m "Daily briefing $(date -d '+8 hours' +%Y-%m-%d)"
+          msg="Daily briefing $(date -d '+8 hours' +%Y-%m-%d)"
+          git commit -q -m "$msg"
           for i in 1 2 3; do
-            git pull --no-rebase && git push && exit 0
+            if git pull -q --no-rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            # main moved on and the generated pages clashed: keep today's briefing, then rebuild the site on top of the latest main
+            git merge --abort 2>/dev/null || true
+            cp -r data/news-daily "$RUNNER_TEMP/news-daily"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            rm -rf data/news-daily && cp -r "$RUNNER_TEMP/news-daily" data/news-daily
+            node scripts/build-all.cjs
+            git add data/news-daily site
+            if git diff --staged --quiet; then echo "Nothing left to push"; exit 0; fi
+            git commit -q -m "$msg"
             sleep 5
           done
           exit 1
