@@ -1,0 +1,56 @@
+{
+  "_readme": "Public places in Singapore that Indian visitors and residents search for. These are landmarks, not businesses, so no owner consent is needed. Keep descriptions to facts that can be checked. Leave out opening hours and prices (they change): point readers to the official link instead. Optional: official (https link), mrt (nearest MRT), tip.",
+  "intro": "Singapore has a long Indian history, and these are the places most people ask us about: Little India's shops and temples, the markets, and a few temples that are worth a visit even if you're just passing through.",
+  "places": [
+    {
+      "name": "Little India",
+      "area": "Serangoon Road and nearby streets",
+      "what": "Singapore's historic Indian quarter, with spice and sari shops, sweet shops, jewellers and temples along Serangoon Road.",
+      "mrt": "Little India (Downtown and North East lines)",
+      "tip": "Busiest on weekends and in the run-up to Deepavali, when the streets are lit up.",
+      "official": "https://www.visitsingapore.com"
+    },
+    {
+      "name": "Tekka Centre",
+      "area": "Buffalo Road, Little India",
+      "what": "A market and food centre with fresh produce, spices and Indian, Chinese and Malay food stalls under one roof.",
+      "mrt": "Little India (Downtown and North East lines)",
+      "tip": "Go early for the freshest vegetables and the best choice of breakfast stalls."
+    },
+    {
+      "name": "Mustafa Centre",
+      "area": "Syed Alwi Road, Little India",
+      "what": "A large shopping centre known for groceries, spices, gold, electronics and clothing, with many Indian brands.",
+      "mrt": "Farrer Park or Little India (short walk)",
+      "tip": "Good for a big grocery run; check the opening hours on its website before you go, as they can vary."
+    },
+    {
+      "name": "Sri Veeramakaliamman Temple",
+      "area": "Serangoon Road, Little India",
+      "what": "A Hindu temple on Serangoon Road, known for its colourful carvings and its place in the area's history.",
+      "mrt": "Little India (Downtown and North East lines)",
+      "tip": "Remove your shoes at the entrance and dress modestly (covered shoulders and knees).",
+      "official": "https://www.visitsingapore.com"
+    },
+    {
+      "name": "Sri Srinivasa Perumal Temple",
+      "area": "Serangoon Road, Little India",
+      "what": "A Hindu temple dedicated to Vishnu, and the start of the Thaipusam procession route in some years.",
+      "mrt": "Little India (Downtown and North East lines)",
+      "tip": "Visit in the morning or evening for the quieter times; festival days are busy."
+    },
+    {
+      "name": "Sri Mariamman Temple",
+      "area": "South Bridge Road, Chinatown",
+      "what": "The oldest Hindu temple in Singapore, with its famous gopuram (tower) and the Thimithi fire-walking festival held in its grounds.",
+      "mrt": "Chinatown (Downtown and North East lines)",
+      "tip": "Remove your shoes and dress modestly. It is a short walk from Chinatown's hawker centres."
+    }
+  ],
+  "related": [
+    { "label": "Singapore travel guide", "href": "/destinations/singapore.html" },
+    { "label": "Indian groceries in Singapore", "href": "/blog/indian-groceries-in-singapore.html" },
+    { "label": "Your first 30 days in Singapore", "href": "/blog/first-30-days-in-singapore.html" },
+    { "label": "What's on in Singapore this month", "href": "/singapore-this-month.html" }
+  ]
+}

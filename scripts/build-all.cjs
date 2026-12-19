@@ -17,6 +17,7 @@ const STEPS = [
   'build-move-planner',    // singapore-move-planner.html (personal move plan, issue #52)
   'build-month-events',    // singapore-this-month.html + singapore-events/*
   'build-directory',       // singapore-directory.html from data/directory.json (only once it has listings)
+  'build-indian-places',   // singapore-indian-places.html from data/singapore-indian-places.json
   'build-redirects',       // forwarding pages for retired URLs
   'apply-site-chrome',     // shared header/footer on hand-written pages
   'build-guides',          // destinations/<slug>.html
