@@ -95,11 +95,7 @@
     var links = el('div', { 'class': 'll-video-links' });
     links.appendChild(el('a', { 'class': 'll-sub', href: CHANNEL_SUBSCRIBE, target: '_blank', rel: 'noopener' }, 'Subscribe on YouTube'));
     links.appendChild(el('a', { href: '/videos/' + encodeURIComponent(v.id) + '.html' }, 'About this video →'));
-    if (keywords.indexOf('singapore') !== -1) {
-      links.appendChild(el('a', { href: '/videos/life-in-singapore.html' }, 'Our Life in Singapore series →'));
-    } else {
-      links.appendChild(el('a', { href: '/videos.html' }, 'All videos →'));
-    }
+    links.appendChild(el('a', { href: '/videos.html' }, 'All videos →'));
     box.appendChild(links);
   }
 

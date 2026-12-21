@@ -17,12 +17,11 @@ const isShort = (v) => v.duration === '< 1 min';
 const clean = (t) => t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s*\|\s*$/, '').replace(/\s{2,}/g, ' ').trim() || t;
 const thumb = (v) => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const seriesDay = (v) => { const m = v.title.match(/(?:^|\D)(\d{1,2})\s*\/\s*30\b/) || `${v.fullDescription || v.description || ''}`.match(/\bday (\d{1,2}) of (?:my|our) daily vlog series/i); return m ? parseInt(m[1], 10) : null; };
+const seriesDay = () => null; // the 30-day series was retired (Dec 2026)
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 
 // Topic tags from the title (the data's own "type" is mostly just "Travel")
 const TAGS = [
-  ['series', (v) => seriesDay(v) !== null],
   ['singapore', (v) => /singapore|sentosa|marina|changi|hdb|condo|mrt|hawker|sg\b/i.test(v.title)],
   ['trips', (v) => /trip|travel|bali|bintan|malaysia|genting|thailand|vietnam|dubai|japan|india|goa|pune|mumbai|kerala|resort|day trip|itinerary/i.test(v.title) || /Day Trip|Destination Guide/.test(v.type)],
   ['food', (v) => /food|eat|biryani|bhaji|cafe|café|restaurant|street food|cook|recipe|dosa|chai|dinner|lunch|breakfast/i.test(v.title) || v.type === 'Food Tour'],

@@ -97,7 +97,7 @@ ${WA_CHANNEL ? `          <a href="${WA_CHANNEL}" target="_blank" rel="noopener"
       ${col('Move', [['Moving to Singapore', '/move.html'], ['Getting a job', '/blog/how-to-get-a-job-in-singapore.html'], ['Salary &amp; EP calculator', '/singapore-salary-calculator.html'], ['COMPASS calculator', '/compass-score-calculator.html'], ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html']])}
       ${col('Live', [['Living in Singapore', '/live.html'], ['SGD to INR calculator', '/sgd-to-inr-transfer-calculator.html'], ['Singapore news', '/singapore-news.html'], ['This month in Singapore', '/singapore-this-month.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html']])}
       ${col('Travel', [['Travel guides', '/travel.html'], ['Trip cost calculator', '/singapore-trip-cost-calculator.html'], ['Changi layover planner', '/changi-layover-planner.html'], ['Destinations', '/destinations/'], ['Visa checker', '/visa-checker.html'], ['Trip finder quiz', '/trip-finder.html']])}
-      ${col('More', [['All free tools', '/tools.html'], ['Videos', '/videos.html'], ['Life in Singapore series', '/videos/life-in-singapore.html'], ['Blog', '/blog.html'], ['About us', '/about.html']])}
+      ${col('More', [['All free tools', '/tools.html'], ['Videos', '/videos.html'], ['Blog', '/blog.html'], ['About us', '/about.html']])}
       ${col('Brands', [['Media kit', '/media-kit.html'], ['Indian creators in Singapore', '/indian-creators-singapore.html'], ['Work with us', '/work-with-us.html']])}
     </div>
     <div class="ftr-bottom">

@@ -137,7 +137,6 @@ const body = `
       <span class="kicker">Latest video</span>
       <h3>${esc(latest.title.replace(/\s*[|#].*$/, ''))}</h3>
       <p><b data-count>${floorK(stats.youtube.views)}</b> views on our channel. New vlogs on life in Singapore and travel every week.</p>
-      <a class="series" href="/videos/life-in-singapore.html"><small>Series</small><b>Life in Singapore: 30-day vlog</b>Watch from day 1 →</a>
     </div>
   </div>
   <div class="wrap">

@@ -63,11 +63,8 @@ function descriptionLines(v) {
 }
 
 // Day number in the 30-day series ("day 19/30", "Vlog 14/30", "9/30", "day24/30")
-function seriesDay(v) {
-  const m = v.title.match(/(?:^|\D)(\d{1,2})\s*\/\s*30\b/)
-    || `${v.fullDescription || v.description || ''}`.match(/\bday (\d{1,2}) of (?:my|our) daily vlog series/i);
-  return m ? parseInt(m[1], 10) : null;
-}
+// The 30-day "Life in Singapore" series was retired (Dec 2026): episodes are ordinary videos.
+function seriesDay() { return null; }
 
 // ---------- guide catalog (for "related guides" links) ----------
 const STOP = new Set(['guide', 'itinerary', 'food', 'budget', 'travel', 'day', 'tips', 'first', 'timer', 'layover', 'index']);
@@ -366,14 +363,8 @@ ${isJobVideo(v) ? '' : planBox(related)}
     name: 'Life in Singapore — 30-Day Vlog Series',
     itemListElement: series.map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${pageUrl(v)}` })),
   };
-  fs.writeFileSync(path.join(OUT_DIR, `${SERIES_SLUG}.html`), layout({
-    title: 'Life in Singapore: 30-Day Couple Vlog | Love and Layovers',
-    description: 'Vlogs of an Indian couple living in Singapore: routines, dates, food and festivals. Watch all episodes of our 30-day series in order.',
-    canonical: `/videos/${SERIES_SLUG}.html`,
-    image: latest ? thumb(latest) : `${SITE}/public/images/banner.png`,
-    head: ldScript(ld),
-    body,
-  }));
+  // Old series URL: forward to the videos page
+  fs.writeFileSync(path.join(OUT_DIR, `${SERIES_SLUG}.html`), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/videos.html"><link rel="canonical" href="https://www.loveandlayover.in/videos.html"><title>Videos | Love and Layovers</title></head><body><a href="/videos.html">Watch our videos</a></body></html>');
 }
 
 // ---------- video sitemap ----------
@@ -381,8 +372,6 @@ const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>${SITE}/videos/${SERIES_SLUG}.html</loc>
-  </url>
 ${videos.map(v => `  <url>
     <loc>${SITE}${pageUrl(v)}</loc>
     <video:video>

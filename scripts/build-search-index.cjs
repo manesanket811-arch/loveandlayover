@@ -50,10 +50,9 @@ function imageOf(url, html) {
 
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-// Long videos (Shorts titles are mostly hashtags, so they'd only clutter results) and the series page
+// Long videos (Shorts titles are mostly hashtags, so they'd only clutter results)
 const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos-data.json'), 'utf8'));
 for (const v of videos) if (v.duration !== '< 1 min' && fs.existsSync(path.join(ROOT, 'videos', `${v.id}.html`))) urls.push(`${SITE}/videos/${v.id}.html`);
-if (fs.existsSync(path.join(ROOT, 'videos', 'life-in-singapore.html'))) urls.push(`${SITE}/videos/life-in-singapore.html`);
 
 const index = [];
 for (const url of urls) {

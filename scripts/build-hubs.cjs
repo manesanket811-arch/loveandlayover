@@ -186,7 +186,7 @@ const videoBand = (v, kicker, text) => v ? `<section class="sec sec-ink">
   <div class="wrap vid">
     <a class="player" href="/videos/${v.id}.html" aria-label="Watch ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"></a>
     <div><span class="kicker">${kicker}</span><h3>${esc(v.title.replace(/\s*[|#].*$/, ''))}</h3><p>${text}</p>
-      <a class="series" href="/videos/life-in-singapore.html"><small>Series</small><b>Life in Singapore: 30-day vlog</b>Watch from day 1 →</a></div>
+      </div>
   </div>
 </section>` : '';
 
