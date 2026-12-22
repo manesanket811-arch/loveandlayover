@@ -1,5 +1,7 @@
 // Generate sitemap.xml for the hand-written pages, with <lastmod> taken from
-// each file's last git commit (so Google sees real update dates).
+// each file's last git commit (so Google sees real update dates). A page that has changed but isn't
+// committed yet gets today's date, so the commit already has the right sitemap and "Rebuild site"
+// has nothing left to change.
 // Video pages live in sitemap_videos.xml (scripts/build-video-pages.cjs).
 // Pages with <meta name="robots" content="noindex…"> are left out.
 // Run by .github/workflows/update-videos.yml (checkout needs full history).
@@ -20,9 +22,18 @@ function pages() {
   return list.filter(f => !SKIP.has(f) && !/<meta name="robots" content="noindex/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
 }
 
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+const today = new Date().toISOString().slice(0, 10);  // UTC, like the commits made here and on GitHub
+let changed = new Set();
+try {
+  changed = new Set([...git('diff', '--name-only', '--relative', 'HEAD').split('\n'), ...git('ls-files', '--others', '--exclude-standard').split('\n')].filter(Boolean));
+} catch (e) { /* not a git checkout */ }
+
+// No --follow: git would take a new page for a copy of a similar one and return the older page's date
 function lastmod(file) {
+  if (changed.has(file)) return today;
   try {
-    const d = execFileSync('git', ['log', '-1', '--follow', '--diff-filter=AM', '--format=%cs', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
+    const d = git('log', '-1', '--diff-filter=AM', '--format=%cs', '--', file).trim();
     if (d) return d;
   } catch (e) { /* not a git checkout */ }
   return fs.statSync(path.join(ROOT, file)).mtime.toISOString().slice(0, 10);
