@@ -9,11 +9,11 @@ function visaText(d){const es=(d.g.sections.find(s=>s.id==='essentials')||{}).ht
  let t=m?m[2].trim():'';t=t.charAt(0).toUpperCase()+t.slice(1);
  return t.replace(/\s*Rules as of [^.]*\.?\s*(always|Always)[^.]*\./,'').replace(/\s*(Rules|Requirements) (change|can change)[^.]*\./i,'').replace(/<a [^>]*>([^<]*)<\/a>/g,'$1').trim();}
 const sec=(type)=>G.filter(d=>d.visaType===type).sort((a,b)=>a.name.localeCompare(b.name)).map(d=>
- `<div class="place"><h3>${d.name} <small>Best ${d.best.replace(/-/g,'–')}</small></h3><p>${visaText(d)}</p><div class="facts"><span>About ₹${fmt(d.inr.lo)}–${fmt(d.inr.hi)} a day</span><span><a href="/destinations/${d.slug}.html">${d.name} guide</a></span></div></div>`).join('\n');
+ `<div class="place"><h3>${d.name} <small>Best ${d.best.replace(/-/g,'–')}</small></h3><p>${visaText(d)}</p><div class="facts"><span>About ${fmt(d.inr.lo)}–${fmt(d.inr.hi)} a day</span><span><a href="/destinations/${d.slug}.html">${d.name} guide</a></span></div></div>`).join('\n');
 const names=t=>G.filter(d=>d.visaType===t).map(d=>d.name).sort();
 const list=a=>a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const body=`<p class="lead">An Indian passport opens more doors than many people think. Across the countries we cover, a good number let Indians in without arranging a visa in advance, a few give a visa on arrival, and many others offer an online e-visa. Here's the full list, with what each one actually needs.</p>
-<div class="tip"><b>Check before you book</b>Visa rules change, sometimes with little notice. Everything here was reviewed in ${'November 2026'}, but always confirm on the official government or embassy website before you pay for flights.</div>
+<div class="tip"><b>Check before you book</b>Visa rules change, sometimes with little notice. Everything here was reviewed in ${'December 2026'}, but always confirm on the official government or embassy website before you pay for flights.</div>
 
 <h2>The quick list</h2>
 <div class="table-wrap">
@@ -51,7 +51,7 @@ ${sec('evisa')}
 <h2>Which one should you pick?</h2>
 <p>For a first trip abroad with no visa fuss, Thailand, Nepal and Hong Kong are easy wins. For a short luxury trip, Qatar and the Maldives are close to home. Not sure? Try our <a href="/trip-finder.html">trip finder quiz</a> or browse every <a href="/destinations/">destination guide</a>, where you can filter by easy visa and the best time to go.</p>`;
 const free=names('free'),arr=names('arrival'),ev=names('evisa');
-const p={slug:'visa-free-countries-for-indians',title:'Visa-Free Countries for Indians: Easy Trips in 2026',
+const p={slug:'visa-free-countries-for-indians',title:'Visa-Free Countries for Indians: Easy Trips in 2027',
 description:'Which countries can Indians visit without a visa, with a visa on arrival or a quick e-visa? Full list with entry rules, best time and daily costs.',
 h1:'Visa-Free and Visa-on-Arrival Countries for Indians',h1Html:'<em style="font-style:italic;color:#f0a559">Visa-Free</em> and Visa-on-Arrival Countries for Indians',
 crumb:'Visa-free countries',dek:'Where an Indian passport can take you with little or no paperwork, with entry rules, the best months and costs in rupees.',
