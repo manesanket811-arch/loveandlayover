@@ -15,6 +15,7 @@ const STEPS = [
   'build-news',            // singapore-news.html + homepage news strip
   'build-salary-calc',     // singapore-salary-calculator.html
   'build-move-planner',    // singapore-move-planner.html (personal move plan, issue #52)
+  'build-malaysia-trip',   // malaysia-trip-checker.html (issue #76)
   'build-month-events',    // singapore-this-month.html + singapore-events/*
   'build-directory',       // singapore-directory.html from data/directory.json (only once it has listings)
   'build-indian-places',   // singapore-indian-places.html from data/singapore-indian-places.json

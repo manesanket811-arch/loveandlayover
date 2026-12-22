@@ -15,6 +15,7 @@ Facts checked 22 December 2026: no extension announced. Check the guide once mor
 >
 > Going in early January? Apply this week.
 >
+> Check your own dates 👉 https://www.loveandlayover.in/malaysia-trip-checker.html
 > Documents and steps 👉 https://www.loveandlayover.in/blog/malaysia-visa-for-indians-2027.html
 > हिंदी में 👉 https://www.loveandlayover.in/blog/malaysia-visa-hindi.html
 
@@ -22,6 +23,7 @@ Facts checked 22 December 2026: no extension announced. Check the guide once mor
 
 > 🇲🇾 From today, Indian passport holders need a visa to enter Malaysia, JB day trips included. There's no visa on arrival, so get it approved before you travel.
 >
+> Check your trip 👉 https://www.loveandlayover.in/malaysia-trip-checker.html
 > How to apply 👉 https://www.loveandlayover.in/blog/malaysia-visa-for-indians-2027.html
 
 ## Reel (about 30 seconds): post by 27 December

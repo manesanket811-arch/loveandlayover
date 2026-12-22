@@ -41,6 +41,7 @@ const TOOLS = {
   trip: { j: 'travel', ic: 'trip', name: 'Singapore trip cost', d: 'Your trip budget from India, in rupees.', url: '/singapore-trip-cost-calculator.html', cta: 'Plan my budget' },
   layover: { j: 'travel', ic: 'layover', name: 'Changi layover planner', d: 'Airside, Jewel or the city: a plan for your layover.', url: '/changi-layover-planner.html', cta: 'Plan my layover' },
   visa: { j: 'travel', ic: 'visa', name: 'Visa checker for Indians', d: 'Visa-free, on arrival or e-visa, for any country.', url: '/visa-checker.html', cta: 'Check a visa' },
+  malaysia: { j: 'travel', ic: 'visa', name: 'Malaysia trip checker', d: 'Your dates in, your answer out: visa, last day to apply and cost.', url: '/malaysia-trip-checker.html', cta: 'Check my trip' },
   finder: { j: 'travel', ic: 'finder', name: 'Trip finder quiz', d: 'Six questions, destination ideas that fit.', url: '/trip-finder.html', cta: 'Find my trip' },
 };
 const J = { move: 'Move', live: 'Live', travel: 'Travel' };
@@ -227,7 +228,7 @@ const live = page({
   lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
   chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['Public holidays 2027', B('singapore-public-holidays-2027')], ['Today\'s news', '/singapore-news.html']],
   body: [
-    sec('', 'Free tools', 'Handy every week', tools(['transfer', 'news', 'month'], 3)),
+    sec('', 'Free tools', 'Handy every week', tools(['transfer', 'malaysia', 'news', 'month'])),
     sec('sec-sand', 'Guides', 'Find what you need', topicCards([
       { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
       { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('singapore-school-holidays-2027')] },
@@ -255,7 +256,7 @@ const travel = page({
   lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and itineraries we have actually done.',
   chips: [['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
   body: [
-    sec('', 'Free tools', 'Plan your trip', tools(['trip', 'layover', 'visa', 'finder'])),
+    sec('', 'Free tools', 'Plan your trip', tools(['trip', 'malaysia', 'layover', 'visa', 'finder', 'transfer'], 3)),
     sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
       { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
       { id: 'near', label: 'Trips from Singapore', urls: [B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },

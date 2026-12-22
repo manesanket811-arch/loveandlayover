@@ -11,7 +11,7 @@ const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html', 
   '/blog/send-money-from-singapore-to-india.html', '/blog/bintan-trip-from-singapore.html', '/destinations/',
   '/destinations/japan.html', '/singapore-news.html', '/about.html', '/work-with-us.html', '/links.html',
   '/singapore-trip-cost-calculator.html', '/singapore-salary-calculator.html', '/singapore-move-planner.html', '/compass-score-calculator.html',
-  '/sgd-to-inr-transfer-calculator.html', '/404.html'];
+  '/sgd-to-inr-transfer-calculator.html', '/malaysia-trip-checker.html', '/404.html'];
 
 let srv, b, base;
 test.before(async () => { srv = await serve(); base = srv.base; b = await browser(); });
