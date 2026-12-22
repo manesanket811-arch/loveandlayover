@@ -3,7 +3,8 @@ name: Deploy site
 # Publishes the site to GitHub Pages. Replaces GitHub's built-in "pages build and
 # deployment" job (which still runs on the deprecated Node.js 20) and needs
 # Settings → Pages → Source set to "GitHub Actions".
-# Commits made by other workflows don't trigger "push", so it also runs after them.
+# Commits made by other workflows don't trigger "push", so it also runs after them. Those
+# follow-up runs stop early when the latest commit is already live (job "check").
 
 on:
   push:
@@ -16,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  deployments: read   # for the "check" job
   pages: write
   id-token: write
 
@@ -24,9 +26,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # After another workflow: is the latest commit already live? If this can't tell, the site is deployed.
+  check:
+    if: github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    outputs:
+      live: ${{ steps.compare.outputs.live }}
+    steps:
+      - id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          head=$(gh api "repos/$REPO/commits/main" --jq .sha) || head=
+          live=
+          # The newest deployment marked "success" is the one being served; older ones are "inactive"
+          for d in $(gh api "repos/$REPO/deployments?environment=github-pages&per_page=5" --jq '.[] | "\(.id):\(.sha)"'); do
+            if [ "$(gh api "repos/$REPO/deployments/${d%%:*}/statuses?per_page=1" --jq '.[0].state')" = success ]; then live=${d#*:}; break; fi
+          done
+          echo "Latest commit: ${head:-unknown}, live: ${live:-unknown}"
+          if [ -n "$head" ] && [ "$head" = "$live" ]; then
+            echo "live=true" >> "$GITHUB_OUTPUT"
+            echo "Already live, nothing to deploy." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   # Calculator, content and browser smoke tests (tests/). A failing test stops the deploy,
   # so a broken change never reaches the live site.
   test:
+    needs: check
+    if: ${{ !cancelled() && needs.check.outputs.live != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -47,6 +75,7 @@ jobs:
 
   deploy:
     needs: test
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

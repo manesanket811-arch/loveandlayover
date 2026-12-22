@@ -39,7 +39,7 @@ To add or edit a blog post, change its file in `data/posts/` (not the HTML in `s
 
 | Workflow | When | What it does |
 |---|---|---|
-| Deploy site | every change to `main` | publishes `site/` to GitHub Pages |
+| Deploy site | every change to `main`, and after the workflows that commit to it | runs the tests and publishes `site/` to GitHub Pages; a follow-up run stops early if the latest commit is already live |
 | Rebuild site | changes to `data/` or `scripts/` | regenerates all pages |
 | Update YouTube Videos | Fridays 7:30 PM SGT | fetches new videos and builds their pages |
 | Deploy payment API | manual, or on changes to `api/` or `data/shop.json` | deploys the Razorpay Worker (needs Actions secrets, see `api/README.md`) |
