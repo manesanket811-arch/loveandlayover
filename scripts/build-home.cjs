@@ -58,6 +58,17 @@ const fest = FD.pick(FESTIVALS, process.env.FEST_DATE || todaySg);
 const festRibbon = fest ? `<a class="fest-ribbon fr-${fest.deco}" href="${fest.url}" data-fest-from="${fest.from}" data-fest-to="${fest.to}"><span aria-hidden="true">${fest.emoji}</span><span>${esc(fest.text)}</span><b>${esc(fest.cta)} →</b></a>` : '';
 // If the site hasn't been rebuilt since a festival ended, hide its decorations in the browser
 const festJs = fest ? `<script>(function(){var r=document.querySelector('.fest-ribbon');if(!r)return;var d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});if(d<r.getAttribute('data-fest-from')||d>r.getAttribute('data-fest-to')){r.remove();var x=document.querySelector('.fest-deco');if(x)x.remove();}})();</script>` : '';
+// Time-limited notice above the hero (issue #75), from data/alerts.json. The browser re-checks the date,
+// so the wording switches and the strip goes away on time even if the site hasn't been rebuilt.
+const { pickAlert } = require('./site-alert.cjs');
+const alert = pickAlert(JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'alerts.json'), 'utf8')).alerts, process.env.FEST_DATE || todaySg);
+const alertBar = alert ? `<style>
+.ab { background: #7a2410; color: #fff; } .ab a { display: flex; align-items: center; justify-content: center; gap: 6px 14px; padding: 11px 0; color: #fff; font-size: .92rem; font-weight: 600; line-height: 1.4; }
+.ab b { flex: none; text-decoration: underline; text-underline-offset: 3px; } .ab a:hover b { text-decoration-thickness: 2px; }
+@media (max-width: 760px) { .ab a { flex-direction: column; align-items: flex-start; font-size: .88rem; } }
+</style>
+<aside class="ab" aria-label="Notice" data-sec="alert" data-to="${alert.to}" data-texts='${esc(JSON.stringify(alert.texts)).replace(/'/g, '&#39;')}'><div class="wrap"><a href="${alert.url}"><span>${esc(alert.text)}</span><b>${esc(alert.cta)} →</b></a></div></aside>
+<script>(function(){var a=document.querySelector('.ab'),d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});if(d>a.getAttribute('data-to')){a.remove();return;}var s=a.querySelector('span');JSON.parse(a.getAttribute('data-texts')).forEach(function(t){if(d>=t.from&&s.textContent!==t.text)s.textContent=t.text;});})();</script>` : '';
 const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 const SLIDES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/assets/self/slides/couple-${i}.webp`);
@@ -79,6 +90,7 @@ const proof = `<div class="proof" data-sec="proof">
       <div class="pf-logos" aria-label="Brands we've worked with"><div class="pf-track">${proofLogos}<span class="pf-dup" aria-hidden="true">${proofLogos.replace(/alt="[^"]*"/g, 'alt=""')}</span></div></div>
     </div>`;
 const body = `
+${alertBar}
 <section class="hero home-hero" data-sec="hero"${fest ? ` data-fest="${fest.deco}"` : ''}>
   ${FD.decoration(fest)}
   <div class="wrap">

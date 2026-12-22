@@ -1,0 +1,22 @@
+{
+  "_readme": "Time-limited notices in a strip at the top of the homepage. The first one showing today (Singapore date) is used. 'texts' switch by date: the latest entry whose 'from' has passed is shown. After 'to' the strip disappears by itself. One notice at a time.",
+  "alerts": [
+    {
+      "id": "malaysia-visa-2027",
+      "from": "2026-12-22",
+      "to": "2027-01-31",
+      "url": "/blog/malaysia-visa-for-indians-2027.html",
+      "cta": "See what you need",
+      "texts": [
+        {
+          "from": "2026-12-22",
+          "text": "Indian passport? Visa-free entry to Malaysia ends on 31 December, JB day trips included."
+        },
+        {
+          "from": "2027-01-01",
+          "text": "Indian passport? You now need a visa for Malaysia, even for a JB day trip."
+        }
+      ]
+    }
+  ]
+}
