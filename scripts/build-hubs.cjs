@@ -37,6 +37,7 @@ const TOOLS = {
   salary: { j: 'move', ic: 'salary', name: 'Salary & EP calculator', d: 'Take-home pay, EP eligibility and savings, in S$ and rupees.', url: '/singapore-salary-calculator.html', cta: 'Check my offer' },
   compass: { j: 'move', ic: 'compass', name: 'COMPASS score calculator', d: 'Estimate your Employment Pass points. 40 to pass.', url: '/compass-score-calculator.html', cta: 'Estimate my score' },
   transfer: { j: 'live', ic: 'transfer', name: 'SGD to INR transfer calculator', d: "Today's rate and the hidden cost of any transfer quote.", url: '/sgd-to-inr-transfer-calculator.html', cta: 'Check my transfer' },
+  leave: { j: 'live', ic: 'month', name: 'Leave planner 2027', d: 'The best days to take leave around the public holidays.', url: '/singapore-leave-planner.html', cta: 'Plan my leave' },
   month: { j: 'live', ic: 'month', name: 'Things to do this month', d: 'Events, festivals and free things to do in Singapore.', url: '/singapore-this-month.html', cta: "See what's on" },
   news: { j: 'live', ic: 'news', name: 'Daily Singapore briefing', d: 'The news that matters to Indians in Singapore, every morning.', url: '/singapore-news.html', cta: 'Read today' },
   trip: { j: 'travel', ic: 'trip', name: 'Singapore trip cost', d: 'Your trip budget from India, in rupees.', url: '/singapore-trip-cost-calculator.html', cta: 'Plan my budget' },
@@ -227,9 +228,9 @@ const live = page({
   title: 'Living in Singapore as an Indian: Money, Family, Life', desc: 'Living in Singapore as an Indian: sending money home, groceries, schools, healthcare, festivals, rules and daily news. Guides and free tools.',
   h1: 'Life in Singapore, <em>made easier</em>', crumb: 'Live', kicker: 'Living in Singapore as an Indian',
   lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
-  chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['Public holidays 2027', B('singapore-public-holidays-2027')], ['Today\'s news', '/singapore-news.html']],
+  chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['Leave planner 2027', '/singapore-leave-planner.html'], ['Today\'s news', '/singapore-news.html']],
   body: [
-    sec('', 'Free tools', 'Handy every week', tools(['transfer', 'malaysia', 'news', 'month'])),
+    sec('', 'Free tools', 'Handy every week', tools(['leave', 'transfer', 'malaysia', 'news'])),
     sec('sec-sand', 'Guides', 'Find what you need', topicCards([
       { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
       { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('singapore-school-holidays-2027')] },
@@ -257,7 +258,7 @@ const travel = page({
   lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and itineraries we have actually done.',
   chips: [['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
   body: [
-    sec('', 'Free tools', 'Plan your trip', tools(['trip', 'malaysia', 'layover', 'visa', 'finder', 'transfer'], 3)),
+    sec('', 'Free tools', 'Plan your trip', tools(['trip', 'leave', 'malaysia', 'layover', 'visa', 'finder'], 3)),
     sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
       { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
       { id: 'near', label: 'Trips from Singapore', urls: [B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },

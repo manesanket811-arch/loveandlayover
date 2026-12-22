@@ -24,6 +24,7 @@ const EXTRA = [
   { file: 'media-kit.jpg', title: 'Love & Layovers media kit', kicker: 'For brands · Singapore creators', hero: 'singapore-hero', lang: 'en' },
   { file: 'compass-score-calculator.jpg', title: 'COMPASS Score Calculator', kicker: 'Singapore Employment Pass · Free tool', hero: 'singapore-hero', lang: 'en' },
   { file: 'tools.jpg', title: 'Free tools for your Singapore plans', kicker: 'Calculators & planners · Free', hero: 'singapore-hero', lang: 'en' },
+  { file: 'singapore-leave-planner.jpg', title: '3 days of leave, 9 days off', kicker: 'Leave planner 2027 · Free tool', hero: 'gardens-by-the-bay-hero', lang: 'en' },
   { file: 'changi-layover-planner.jpg', title: 'Changi Layover Planner', kicker: 'Free tool · Singapore layovers', hero: 'jewel-changi-hero', lang: 'en' },
 ];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');

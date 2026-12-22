@@ -16,6 +16,7 @@ const STEPS = [
   'build-salary-calc',     // singapore-salary-calculator.html
   'build-salary-by-job',   // singapore-salary-by-job.html from data/salary-by-job.json (issue #83)
   'build-move-planner',    // singapore-move-planner.html (personal move plan, issue #52)
+  'build-leave-planner',   // singapore-leave-planner.html (issue #87)
   'build-malaysia-trip',   // malaysia-trip-checker.html (issue #76)
   'build-month-events',    // singapore-this-month.html + singapore-events/*
   'build-directory',       // singapore-directory.html from data/directory.json (only once it has listings)
