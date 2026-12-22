@@ -8,7 +8,8 @@ Run automatically before every deploy (`.github/workflows/deploy-pages.yml`). A 
 | `calculators.test.cjs` | Trip cost, salary & EP, COMPASS, SGD to INR and the guide trip budget calculators, with answers worked out by hand from the published rules |
 | `malaysia-trip.test.cjs` | The Malaysia trip checker's visa rule, apply-by dates and costs worked out by hand, and the page itself |
 | `work-pass-2027.test.cjs` | EP and S Pass minimums for every age against MOM's tables, the salary calculator's switch on 1 January 2027, and dated text in posts |
-| `smoke.test.cjs` | 22 key pages at phone and desktop width: no JavaScript errors, no sideways scrolling, plus the menu, headline, video and tools filters and search |
+| `salary-by-job.test.cjs` | Salary by job: the official figures, job names and groups, search, the 2027 pass check worked out by hand, and the page itself |
+| `smoke.test.cjs` | 23 key pages at phone and desktop width: no JavaScript errors, no sideways scrolling, plus the menu, headline, video and tools filters and search |
 | `seo.test.cjs` | Every page has a title, description and language; canonical links on indexable pages; noindex only where intended; valid structured data; no duplicate titles; Hindi posts marked Hindi; sitemap lists only real, indexable pages |
 | `partners.test.cjs` | evisas.com always uses `?ref=LOVEANDLAYOVER`, is marked sponsored and shows the code; Wise and WhatsApp Channel links match `data/partners.json`; every Klook link carries our affiliate id |
 | `briefing.test.cjs` | The daily briefing's off-topic filter and item checks, on sample stories (no API call) |

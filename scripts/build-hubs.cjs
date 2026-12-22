@@ -33,6 +33,7 @@ function holidays() {
 
 const TOOLS = {
   planner: { j: 'move', ic: 'planner', name: 'Personal move planner', d: 'Your dated checklist from job offer to month 3, with costs.', url: '/singapore-move-planner.html', cta: 'Plan my move' },
+  jobs: { j: 'move', ic: 'salary', name: 'Salary by job', d: 'What 523 jobs pay in Singapore, in S$ and rupees.', url: '/singapore-salary-by-job.html', cta: 'Find my job' },
   salary: { j: 'move', ic: 'salary', name: 'Salary & EP calculator', d: 'Take-home pay, EP eligibility and savings, in S$ and rupees.', url: '/singapore-salary-calculator.html', cta: 'Check my offer' },
   compass: { j: 'move', ic: 'compass', name: 'COMPASS score calculator', d: 'Estimate your Employment Pass points. 40 to pass.', url: '/compass-score-calculator.html', cta: 'Estimate my score' },
   transfer: { j: 'live', ic: 'transfer', name: 'SGD to INR transfer calculator', d: "Today's rate and the hidden cost of any transfer quote.", url: '/sgd-to-inr-transfer-calculator.html', cta: 'Check my transfer' },
@@ -204,10 +205,10 @@ const move = page({
   title: 'Moving to Singapore from India: Step-by-Step Hub', desc: 'Moving to Singapore from India: jobs, Employment Pass and COMPASS, salary, renting and your first month, with free calculators. From an Indian couple.',
   h1: 'Your move to Singapore, <em>step by step</em>', crumb: 'Move', kicker: 'Moving to Singapore from India',
   lead: 'Jobs, work passes, salary, renting and your first month, from an Indian couple who made the move. Free tools to check every number.',
-  chips: [['Move planner', '/singapore-move-planner.html'], ['COMPASS calculator', '/compass-score-calculator.html'], ['Salary &amp; EP', '/singapore-salary-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')], ['हिंदी गाइड', B('moving-to-singapore-hindi')]],
+  chips: [['Move planner', '/singapore-move-planner.html'], ['COMPASS calculator', '/compass-score-calculator.html'], ['Salary by job', '/singapore-salary-by-job.html'], ['Salary &amp; EP', '/singapore-salary-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')], ['हिंदी गाइड', B('moving-to-singapore-hindi')]],
   body: [
     sec('', 'The journey', 'Five steps to your move', `<div class="steps" style="--c:var(--move)">${STEPS.map(([h, p, links]) => `<div class="step"><h3>${h}</h3><p>${p}</p><div class="links">${links.map(([n, u]) => `<a href="${u}">${n} →</a>`).join('')}</div></div>`).join('')}</div>`),
-    sec('sec-sand', 'Free tools', 'Check your numbers', tools(['planner', 'salary', 'compass'], 3), ['All tools', '/tools.html']),
+    sec('sec-sand', 'Free tools', 'Check your numbers', tools(['planner', 'jobs', 'salary', 'compass']), ['All tools', '/tools.html']),
     `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
     videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),

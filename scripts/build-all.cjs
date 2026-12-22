@@ -14,6 +14,7 @@ const STEPS = [
   'apply-call-cta',        // 'Book a free call' button in each post's follow box (after build-posts)
   'build-news',            // singapore-news.html + homepage news strip
   'build-salary-calc',     // singapore-salary-calculator.html
+  'build-salary-by-job',   // singapore-salary-by-job.html from data/salary-by-job.json (issue #83)
   'build-move-planner',    // singapore-move-planner.html (personal move plan, issue #52)
   'build-malaysia-trip',   // malaysia-trip-checker.html (issue #76)
   'build-month-events',    // singapore-this-month.html + singapore-events/*
