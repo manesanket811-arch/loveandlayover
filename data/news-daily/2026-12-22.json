@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-22",
+  "items": [
+    {
+      "topic": "Rules",
+      "headline": "New rules set limits on acupuncture and moxibustion treatments from 2027",
+      "summary": "A new advisory from the Traditional Chinese Medicine Practitioners Board says acupuncture must not use red-hot or hollow needles, and moxibustion must not let burning moxa touch the skin. The advisory was issued on 1 November and takes effect on 1 January 2027. Practitioners who break the rules may face suspension, cancellation or fines.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/health/new-advisory-clarifies-which-acupuncture-and-moxibustion-treatments-are-allowed"
+    },
+    {
+      "topic": "Transport",
+      "headline": "Physical abuse against public transport workers reported in 2026 so far",
+      "summary": "There were 33 reported cases of physical abuse against public transport workers in the first 11 months of 2026, according to the report. The story covers bus captains and the wider sector. It is a reminder of how seriously such incidents are being tracked.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/public-transport-worker-physical-abuse-case-bus-captains-6730091"
+    },
+    {
+      "topic": "Events",
+      "headline": "Tanglin Mall's 30 years of snowfall and its Christmas attractions",
+      "summary": "A CNA feature looks at the business behind the snowfall and Christmas attractions at Tanglin Mall, which has run them for 30 years. The piece explores how the festive displays are put together. It is a look behind the scenes of a long-running seasonal event.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/christmas-attractions-shopping-mall-business-tanglin-6724806"
+    },
+    {
+      "topic": "Singapore",
+      "headline": "AI-assisted scan cuts radiation for a pregnant woman with lymphoma",
+      "summary": "Singapore doctors used a new AI-assisted PET scan to reduce radiation risk for a pregnant woman with stage two Hodgkin's lymphoma. The scan helped her start chemotherapy at 21 weeks, and she gave birth to a healthy baby boy. The case was published in the Journal of Nuclear Medicine.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/health/new-method-cuts-radiation-exposure-for-pregnant-women-with-cancer"
+    }
+  ]
+}
