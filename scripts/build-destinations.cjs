@@ -410,6 +410,5 @@ fs.writeFileSync(path.join(ROOT, 'destinations', 'index.html'), destinationsPage
 fs.writeFileSync(path.join(ROOT, 'visa-checker.html'), visaPage());
 const INDEX = path.join(ROOT, 'index.html');
 const home = fs.readFileSync(INDEX, 'utf8');
-if (!/<!-- month:start -->[\s\S]*?<!-- month:end -->/.test(home)) throw new Error('index.html: add <!-- month:start --><!-- month:end --> where the "Where to go this month" section should go');
-fs.writeFileSync(INDEX, home.replace(/<!-- month:start -->[\s\S]*?<!-- month:end -->/, () => `<!-- month:start -->\n${monthSection()}\n<!-- month:end -->`));
-console.log(`destinations/index.html (${guides.length} guides), visa-checker.html, homepage month section`);
+if (home.includes('<!-- month:start -->')) fs.writeFileSync(INDEX, home.replace(/<!-- month:start -->[\s\S]*?<!-- month:end -->/, () => `<!-- month:start -->\n${monthSection()}\n<!-- month:end -->`)); // the homepage has no month section since issue #81
+console.log(`destinations/index.html (${guides.length} guides), visa-checker.html, homepage`);

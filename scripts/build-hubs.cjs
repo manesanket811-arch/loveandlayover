@@ -280,4 +280,4 @@ if (require.main === module) {
   for (const [slug, html] of [['move', move], ['live', live], ['travel', travel]]) fs.writeFileSync(path.join(ROOT, `${slug}.html`), html);
   console.log('hubs: move.html, live.html, travel.html');
 }
-module.exports = { esc, post, B, TOOLS, toolCard, card, row, sgNow, sec, tools, latestVideo, videoBand, news, videos, blog };
+module.exports = { holidays, fx, esc, post, B, TOOLS, toolCard, card, row, sgNow, sec, tools, latestVideo, videoBand, news, videos, blog };
