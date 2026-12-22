@@ -6,8 +6,8 @@ const path = require('path');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 
-// Rough rupee rates for the "≈ ₹" budget hints. Update now and then; shown as approximate.
-const INR = { 'A$': 55, 'S$': 70, RM: 19.5, EUR: 95, '€': 95, IDR: 0.0053, EGP: 1.75, ISK: 0.62, '¥': 0.57, MXN: 4.5, PEN: 23, '₩': 0.062, '฿': 2.5, TRY: 2.1, '₫': 0.0034, LKR: 0.28, 'US$': 85, AED: 23, NPR: 0.625, 'HK$': 10.8, '₱': 1.5, AZN: 50, GEL: 31, KZT: 0.17, UZS: 0.0068, 'NT$': 2.7, QAR: 23, OMR: 220, MOP: 10.6, '₹': 1, CHF: 105, '£': 112, MUR: 1.85, 'NZ$': 50, 'FJ$': 37.5, KGS: 0.97, AMD: 0.22, LAK: 0.0039, BND: 70, KES: 0.66, ZAR: 4.7, JOD: 120, CAD: 61 };
+// Rough rupee rates for the "≈ ₹" budget hints. Update now and then (last: 22 December 2026); shown as approximate.
+const INR = { 'A$': 60, 'S$': 70, RM: 22, EUR: 99, '€': 99, IDR: 0.005, EGP: 1.7, ISK: 0.73, '¥': 0.57, MXN: 4.6, PEN: 26.5, '₩': 0.069, '฿': 2.7, TRY: 1.8, '₫': 0.0035, LKR: 0.28, 'US$': 92.5, AED: 25, NPR: 0.625, 'HK$': 11.8, '₱': 1.45, AZN: 54, GEL: 36, KZT: 0.2, UZS: 0.0077, 'NT$': 2.8, QAR: 25, OMR: 240, MOP: 11.4, '₹': 1, CHF: 107, '£': 118, MUR: 1.95, 'NZ$': 50, 'FJ$': 40, KGS: 1.05, AMD: 0.26, LAK: 0.0041, BND: 70, KES: 0.71, ZAR: 5.2, JOD: 130, CAD: 64 };
 
 // "S$95–150/day" -> [6200, 9800] in rupees (null if it can't be read)
 function rupeeRange(budget = '') {
