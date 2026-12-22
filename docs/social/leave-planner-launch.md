@@ -8,11 +8,11 @@ Checked 22 December 2026 against the Ministry of Manpower's 2027 holiday list. T
 | Date | What | Where |
 |---|---|---|
 | By Sun 27 Dec | Malaysia visa Reel | Instagram, YouTube |
-| Sun 3 Jan, evening | Leave planner message | WhatsApp Channel |
+| Sun 3 Jan, 11 AM | Leave planner message | WhatsApp Channel |
 | Mon 4 Jan, 11 AM | Leave planner Reel and Story | Instagram, YouTube |
 | Tue 5 Jan, 8:30 AM | Leave planner post | LinkedIn (Sanket) |
 | Thu 7 Jan, 11 AM | Salary by job Reel | Instagram, YouTube |
-| Mid-March | Share the Reel again for the May break | Instagram Story, WhatsApp |
+| Mon 15 Mar | Share the Reel again for the May break | Instagram Story, WhatsApp |
 
 ## Reel / Short (about 33 seconds)
 
