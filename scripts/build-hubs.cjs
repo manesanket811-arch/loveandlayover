@@ -232,7 +232,7 @@ const live = page({
   body: [
     sec('', 'Free tools', 'Handy every week', tools(['leave', 'transfer', 'malaysia', 'news'])),
     sec('sec-sand', 'Guides', 'Find what you need', topicCards([
-      { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
+      { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('singapore-income-tax-for-indians'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
       { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('singapore-school-holidays-2027')] },
       { id: 'food', label: 'Food & groceries', urls: [B('indian-groceries-in-singapore'), B('indian-restaurants-singapore'), B('singapore-food-guide')] },
       { id: 'festivals', label: 'Festivals & holidays', urls: [B('singapore-public-holidays-2027'), B('thaipusam-singapore-2027'), B('chinese-new-year-singapore-2027'), B('hari-raya-puasa-singapore-2027'), B('may-2027-long-weekend-singapore'), B('christmas-new-year-singapore-2026')] },

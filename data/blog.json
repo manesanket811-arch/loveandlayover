@@ -43,6 +43,7 @@
         "/blog/singapore-school-holidays-2027.html",
         "/blog/living-in-singapore-as-an-indian.html",
         "/blog/send-money-from-singapore-to-india.html",
+        "/blog/singapore-income-tax-for-indians.html",
         "/blog/nri-guide-for-indians-in-singapore.html",
         "/blog/healthcare-in-singapore-for-expats.html",
         "/blog/schools-for-indian-kids-in-singapore.html",
@@ -531,6 +532,17 @@
       "desc": "NRI status, taxes, NRE and NRO accounts, ITR filing and a first-year checklist.",
       "meta": "9 min read",
       "date": "Nov 2026"
+    },
+    "/blog/singapore-income-tax-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "Singapore skyline at Marina Bay",
+      "chips": [
+        "Tax"
+      ],
+      "title": "Singapore Income Tax for Indians",
+      "desc": "A tax calculator, key dates, who must file, reliefs to claim and tax clearance when you leave a job.",
+      "meta": "10 min read",
+      "date": "Dec 2026"
     },
     "/blog/singapore-pr-for-indians.html": {
       "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",

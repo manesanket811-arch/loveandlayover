@@ -5,7 +5,7 @@ Run automatically before every deploy (`.github/workflows/deploy-pages.yml`). A 
 | File | What it checks |
 |---|---|
 | `content.test.cjs` | Daily briefings, blog posts and guides in `data/`: required fields, title and description length, allowed topics, no em dashes, links and images that exist |
-| `calculators.test.cjs` | Trip cost, salary & EP, COMPASS, SGD to INR and the guide trip budget calculators, with answers worked out by hand from the published rules |
+| `calculators.test.cjs` | Trip cost, salary & EP, income tax, COMPASS, SGD to INR and the guide trip budget calculators, with answers worked out by hand from the published rules |
 | `malaysia-trip.test.cjs` | The Malaysia trip checker's visa rule, apply-by dates and costs worked out by hand, and the page itself |
 | `work-pass-2027.test.cjs` | EP and S Pass minimums for every age against MOM's tables, the salary calculator's switch on 1 January 2027, and dated text in posts |
 | `salary-by-job.test.cjs` | Salary by job: the official figures, job names and groups, search, the 2027 pass check worked out by hand, and the page itself |

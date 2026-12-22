@@ -120,3 +120,60 @@ test('SGD to INR table of common amounts uses the saved rate', async () => {
   assert.ok(row.includes('₹' + Math.round(15000 * sgdInr).toLocaleString('en-IN')), row);
   assert.deepEqual(page.errors, []);
 });
+
+// Singapore income tax (issue #91). Bands: IRAS resident rates from Year of Assessment 2024.
+test('income tax: the maths', () => {
+  const T = require('../site/js/sg-tax.js');
+  // IRAS's own "gross tax payable" figures at the top of each band
+  for (const [income, tax] of [[20000, 0], [30000, 200], [40000, 550], [80000, 3350], [120000, 7950], [160000, 13950], [200000, 21150], [240000, 28750], [280000, 36550], [320000, 44550], [500000, 84150], [1000000, 199150]])
+    assert.equal(Math.round(T.progressive(income)), tax, `tax on S$${income}`);
+  // IRAS's example (Mrs Chua): chargeable income of 70,000 = 2,650
+  assert.equal(Math.round(T.progressive(70000)), 2650);
+  const est = (o) => Math.round(T.estimate({ months: 12, resident: true, ...o }).tax);
+  assert.equal(est({ salary: 6000 }), 2720);
+  assert.equal(est({ salary: 6000, months: 5 }), 180);
+  assert.equal(est({ salary: 6000, months: 5, resident: false }), 4500); // 15% of 30,000
+  assert.equal(est({ salary: 50000, resident: false }), 107150); // 600,000: 84,150 + 100,000 × 23% beats 15%
+  // Reliefs stop at 80,000 a year, and SRS at 35,700
+  assert.equal(T.estimate({ salary: 30000, months: 12, resident: true, spouse: true, kids: 4, parents: 2, srs: 99999 }).relief, 72700);
+  assert.equal(T.estimate({ salary: 30000, months: 12, resident: true, spouse: true, kids: 10, parents: 2, srs: 99999 }).relief, 80000);
+  assert.equal(est({ salary: '', bonus: 'abc' }), 0);
+});
+
+test('income tax: same bands as the salary calculator', () => {
+  const T = require('../site/js/sg-tax.js');
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../scripts/build-salary-calc.cjs'), 'utf8');
+  const bands = Function(`return ${src.match(/^\s*tax: (\[\[.*\]\]),/m)[1]}`)();
+  assert.deepEqual(bands.map((x) => x[1]), T.BANDS.map((x) => x[1]));
+  assert.deepEqual(bands.slice(0, -1).map((x) => x[0]), T.BANDS.slice(0, -1).map((x) => x[0]));
+});
+
+test('income tax: the calculator in the guide', async (t) => {
+  const T = require('../site/js/sg-tax.js');
+  const page = await openPage(b, base);
+  await page.goto(base + '/blog/singapore-income-tax-for-indians.html');
+  assert.equal(await text(page, '#txTax'), 'S$2,720');
+  await t.test('spouse and two children on S$8,000', async () => {
+    // 96,000 − 1,000 − 2,000 − 8,000 = 85,000: 3,350 + 5,000 × 11.5% = 3,925
+    await page.fill('#txSalary', '8000');
+    await page.check('#txSpouse');
+    await page.selectOption('#txKids', '2');
+    assert.equal(await text(page, '#txTax'), 'S$3,925');
+    assert.equal(await text(page, '#txCharge'), 'S$85,000');
+  });
+  await t.test('non-resident: 15%, and the reliefs disappear', async () => {
+    await page.selectOption('#txRes', '0');
+    assert.equal(await text(page, '#txTax'), 'S$14,400');
+    assert.equal(await page.locator('#txReliefs').isVisible(), false);
+  });
+  await t.test('the salary table matches the calculator', async () => {
+    const rows = await page.locator('table:has(th:text-is("Tax for the year")) tr:has(td)').evaluateAll((rs) => rs.map((r) => [...r.cells].map((c) => c.textContent)));
+    assert.equal(rows.length, 7);
+    for (const [salary, tax, , share] of rows) {
+      const r = T.estimate({ salary: +salary.replace(/\D/g, ''), months: 12, resident: true });
+      assert.equal(tax, 'S$' + Math.round(r.tax).toLocaleString('en-SG'), salary);
+      assert.equal(share, (r.tax / r.income * 100).toFixed(1) + '%', salary);
+    }
+  });
+  assert.deepEqual(page.errors, []);
+});

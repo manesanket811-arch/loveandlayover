@@ -8,7 +8,7 @@ const { serve, browser, openPage, SITE } = require('./helpers.cjs');
 
 const videoPage = '/videos/' + fs.readdirSync(path.join(SITE, 'videos')).find((f) => /^[\w-]{11}\.html$/.test(f));
 const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html', videoPage, '/tools.html', '/blog.html',
-  '/blog/send-money-from-singapore-to-india.html', '/blog/bintan-trip-from-singapore.html', '/destinations/',
+  '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-income-tax-for-indians.html', '/blog/bintan-trip-from-singapore.html', '/destinations/',
   '/destinations/japan.html', '/singapore-news.html', '/about.html', '/work-with-us.html', '/links.html',
   '/singapore-trip-cost-calculator.html', '/singapore-salary-calculator.html', '/singapore-salary-by-job.html', '/singapore-move-planner.html', '/compass-score-calculator.html',
   '/sgd-to-inr-transfer-calculator.html', '/malaysia-trip-checker.html', '/singapore-leave-planner.html', '/404.html'];
