@@ -59,17 +59,17 @@ test('dark mode', async (t) => {
       await page.route((u) => !u.href.startsWith(srv.base), (r) => r.abort());
       return { ctx, page };
     };
-    await t.test('follows the device setting (the homepage always opens dark, see home.test.cjs)', async () => {
+    await t.test('follows the device setting', async () => {
       for (const scheme of ['dark', 'light']) {
         const { ctx, page } = await open(scheme);
-        await page.goto(srv.base + '/move.html');
+        await page.goto(srv.base + '/');
         assert.equal(await page.getAttribute('html', 'data-theme'), scheme);
         await ctx.close();
       }
     });
     await t.test('the toggle is remembered across pages and beats the device setting', async () => {
       const { ctx, page } = await open('light');
-      await page.goto(srv.base + '/move.html');
+      await page.goto(srv.base + '/');
       await page.click('#themeBtn');
       assert.equal(await page.getAttribute('html', 'data-theme'), 'dark');
       assert.equal(await page.getAttribute('#themeBtn', 'aria-pressed'), 'true');

@@ -30,7 +30,7 @@ test('welcome back', async (t) => {
       assert.match(await page.locator('.wb b').innerText(), /Japan/);
       assert.equal(await page.getAttribute('.wb a', 'href'), '/destinations/japan.html');
       assert.equal(await page.getAttribute('html', 'data-fav'), 'travel');
-      const first = await page.evaluate(() => [...document.querySelectorAll('.hn-j')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0].querySelector('h2 a').getAttribute('href'));
+      const first = await page.evaluate(() => [...document.querySelectorAll('.home-hero .jc')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)[0].getAttribute('href'));
       assert.equal(first, '/travel.html');
     });
     await t.test('closing it keeps it closed for the visit', async () => {
