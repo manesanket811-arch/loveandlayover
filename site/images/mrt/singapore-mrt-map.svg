@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4784 2626" width="4784" height="2626" role="img" aria-label="Map of Singapore's six MRT lines and their stations, December 2026" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="600" fill="#0b1526">
+<title>Singapore MRT map, December 2026</title>
+<rect width="4784" height="2626" fill="#fffcf7"/>
+<text x="3380" y="182" font-size="76" font-weight="800" font-family="Georgia, serif">Singapore MRT map</text>
+<text x="3380" y="254.8" font-size="33" fill="#46505f">All stations open from 26 December 2026</text>
+<text x="1214.2" y="166.4" font-size="25" fill="#5d6573">RTS Link to Johor Bahru will start here</text>
+<path d="M650 1170L702 1066L780 962" fill="none" stroke="#7b8794" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><text x="790.4" y="891.8" text-anchor="middle" fill="#5d6573" font-size="25">Bukit Panjang LRT</text>
+<path d="M2834 520L2743 442L2652 494" fill="none" stroke="#7b8794" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><text x="2626" y="468" text-anchor="end" fill="#5d6573" font-size="25">Sengkang LRT</text>
+<path d="M2938 416L3042 338L3146 390" fill="none" stroke="#7b8794" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><text x="3172" y="403" text-anchor="start" fill="#5d6573" font-size="25">Punggol LRT</text>
+<g>
+<g fill="none" stroke="#d42e12" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M650 1794L650 806L1066 390L1794 390L1872 468L1872 1430L1716 1586L2080 1586L2295.8 1801.8L2295.8 2340"/></g>
+<g fill="none" stroke="#009645" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M3900 858L3900 1352L3692 1560L2522 1560L2444 1638L2280.2 1801.8L2280.2 2002L2124.2 2158L2002 2158L1950 2106L1768 2106L1456 1794L286 1794L208 1872L208 2444"/><path d="M3692 1560L3952 1560L4056 1456L4550 1456"/></g>
+<g fill="none" stroke="#9900aa" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M1638 2340L1638 2288L1768 2158L1898 2158L1950 2106L2080 1976L2080 1274L2938 416L2938 260"/></g>
+<g fill="none" stroke="#f08c00" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M2080 1586L2184 1586L2392 1794L2860 1794L3068 1586L3068 1378L2626 936L1638 936L1456 1118L1456 1482L1274 1664L1274 2210L1404 2340L1820 2340L1924 2236L2210 2236L2288 2158L2470 2158L2555.8 2072.2L2555.8 1794"/></g>
+<g fill="none" stroke="#0f62c4" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M780 962L780 1066L988 1274L1716 1274L1872 1430L2236 1430L2540.2 1734.2L2540.2 2009.8L2496 2054L2158 2054L2080 1976L2002 1898L2002 1820L2444 1378L3536 1378L3848 1066L4134 1066L4212 1144L4212 1898"/></g>
+<g fill="none" stroke="#9d5b25" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M1196 208L1196 598L1508 910L1508 1066L1716 1274L1638 1352L1638 1508L1716 1586L1716 1820L1950 2054L1950 2106L2236 2106L2288 2158L2340 2210L2600 2210L2808 2002L4108 2002L4212 1898"/></g>
+</g>
+<circle cx="650" cy="1794" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="650" cy="1612" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="650" cy="1430" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="650" cy="1170" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="650" cy="962" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="728" cy="728" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="897" cy="559" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1196" cy="390" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1404" cy="390" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1586" cy="390" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1755" cy="390" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="520" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="624" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="728" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="832" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="936" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1872" cy="1053" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="1170" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="1300" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="1872" cy="1430" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1716" cy="1586" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1898" cy="1586" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="2080" cy="1586" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2288" cy="1794" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2288" cy="1950" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2288" cy="2158" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2288" cy="2327" r="9.5" fill="#fff" stroke="#d42e12" stroke-width="5"/>
+<circle cx="3900" cy="884" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="3900" cy="1066" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="3900" cy="1274" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="3692" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="3536" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="3380" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="3224" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="3068" cy="1560" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2886" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="2730" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="2574" cy="1560" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="2444" cy="1638" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2080" cy="2158" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="1950" cy="2106" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1794" cy="2106" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="1690" cy="2028" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="1586" cy="1924" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="1456" cy="1794" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="1274" cy="1794" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1066" cy="1794" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="871" cy="1794" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="507" cy="1794" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="338" cy="1794" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="1898" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="1986.4" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="2074.8" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="2163.2" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="2251.6" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="2340" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="208" cy="2428.4" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="4212" cy="1456" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="4524" cy="1456" r="9.5" fill="#fff" stroke="#009645" stroke-width="5"/>
+<circle cx="1638" cy="2340" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2080" cy="1976" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2080" cy="1859" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2080" cy="1430" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2080" cy="1300" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2158" cy="1196" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2236" cy="1118" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2314" cy="1040" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2418" cy="936" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2522" cy="832" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2626" cy="728" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2730" cy="624" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2834" cy="520" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2938" cy="416" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2938" cy="273" r="9.5" fill="#fff" stroke="#9900aa" stroke-width="5"/>
+<circle cx="2246.4" cy="1648.4" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2436.2" cy="1794" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2548" cy="1794" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2678" cy="1794" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2821" cy="1794" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2938" cy="1716" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="3016" cy="1638" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="3068" cy="1378" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2925" cy="1235" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2730" cy="1040" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2145" cy="936" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1690" cy="936" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1508" cy="1066" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1456" cy="1274" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1456" cy="1430" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1326" cy="1612" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1274" cy="1924" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1274" cy="2028" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1274" cy="2132" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1300" cy="2236" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1404" cy="2340" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1521" cy="2340" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1794" cy="2340" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="1939.6" cy="2236" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2158" cy="2236" r="9.5" fill="#fff" stroke="#f08c00" stroke-width="5"/>
+<circle cx="2548" cy="1950" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="780" cy="962" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="780" cy="1053" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="839.8" cy="1125.8" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="917.8" cy="1203.8" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="1014" cy="1274" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="1118" cy="1274" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="1222" cy="1274" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="1331.2" cy="1274" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="1716" cy="1274" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="2277.6" cy="1471.6" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2418" cy="2054" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2121.6" cy="2017.6" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2002" cy="1820" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2251.6" cy="1570.4" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2376.4" cy="1445.6" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2548" cy="1378" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2704" cy="1378" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="2886" cy="1378" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="3224" cy="1378" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="3380" cy="1378" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="3536" cy="1378" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="3640" cy="1274" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="3757" cy="1157" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="4095" cy="1066" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="4212" cy="1248" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="4212" cy="1664" r="9.5" fill="#fff" stroke="#0f62c4" stroke-width="5"/>
+<circle cx="4212" cy="1898" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/>
+<circle cx="1196" cy="221" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1196" cy="520" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1232.4" cy="634.4" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1305.2" cy="707.2" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1378" cy="780" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1450.8" cy="852.8" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1508" cy="962" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1638" cy="1391" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1638" cy="1495" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1716" cy="1742" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="1807" cy="1911" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="2038.4" cy="2106" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="2210" cy="2106" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="2483" cy="2210" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="2808" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="2964" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="3120" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="3276" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="3432" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="3588" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="3744" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<circle cx="3926" cy="2002" r="9.5" fill="#fff" stroke="#9d5b25" stroke-width="5"/>
+<g stroke="#fffcf7" stroke-width="8" stroke-linejoin="round" paint-order="stroke">
+<text x="650.0" y="1839.7" text-anchor="middle" font-weight="800">Jurong East</text>
+<text x="632.0" y="1622.4" text-anchor="end">Bukit Batok</text>
+<text x="632.0" y="1440.4" text-anchor="end">Bukit Gombak</text>
+<text x="632.0" y="1180.4" text-anchor="end">Choa Chu Kang</text>
+<text x="632.0" y="972.4" text-anchor="end">Yew Tee</text>
+<text x="710.0" y="738.4" text-anchor="end">Kranji</text>
+<text x="879.0" y="569.4" text-anchor="end">Marsiling</text>
+<text x="1180.5" y="372.5" text-anchor="end" font-weight="800">Woodlands</text>
+<text x="1404.0" y="372" text-anchor="middle">Admiralty</text>
+<text x="1586.0" y="428.7" text-anchor="middle">Sembawang</text>
+<text x="1755.0" y="372" text-anchor="middle">Canberra</text>
+<text x="1890.0" y="530.4" text-anchor="start">Yishun</text>
+<text x="1890.0" y="634.4" text-anchor="start">Khatib</text>
+<text x="1890.0" y="738.4" text-anchor="start">Yio Chu Kang</text>
+<text x="1890.0" y="842.4" text-anchor="start">Ang Mo Kio</text>
+<text x="1856.5" y="974.2" text-anchor="end" font-weight="800">Bishan</text>
+<text x="1890.0" y="1063.4" text-anchor="start">Braddell</text>
+<text x="1890.0" y="1180.4" text-anchor="start">Toa Payoh</text>
+<text x="1890.0" y="1310.4" text-anchor="start">Novena</text>
+<text x="1887.5" y="1468.2" text-anchor="start" font-weight="800">Newton</text>
+<text x="1691.0" y="1596.4" text-anchor="end" font-weight="800">Orchard</text>
+<text x="1898.0" y="1568" text-anchor="middle">Somerset</text>
+<text x="2064.5" y="1624.2" text-anchor="end" font-weight="800">Dhoby Ghaut</text>
+<text x="2263.0" y="1804.4" text-anchor="end" font-weight="800">City Hall</text>
+<text x="2313.0" y="1960.4" text-anchor="start" font-weight="800">Raffles Place</text>
+<text x="2303.5" y="2140.5" text-anchor="start" font-weight="800">Marina Bay</text>
+<text x="2306.0" y="2337.4" text-anchor="start">Marina South Pier</text>
+<text x="3918.0" y="894.4" text-anchor="start">Pasir Ris</text>
+<text x="3915.5" y="1048.5" text-anchor="start" font-weight="800">Tampines</text>
+<text x="3918.0" y="1284.4" text-anchor="start">Simei</text>
+<text x="3692.0" y="1598.7" text-anchor="middle">Tanah Merah</text>
+<text x="3536.0" y="1598.7" text-anchor="middle">Bedok</text>
+<text x="3380.0" y="1542" text-anchor="middle">Kembangan</text>
+<text x="3224.0" y="1598.7" text-anchor="middle">Eunos</text>
+<text x="3083.5" y="1542.5" text-anchor="start" font-weight="800">Paya Lebar</text>
+<text x="2886.0" y="1542" text-anchor="middle">Aljunied</text>
+<text x="2730.0" y="1598.7" text-anchor="middle">Kallang</text>
+<text x="2574.0" y="1542" text-anchor="middle">Lavender</text>
+<text x="2469.0" y="1648.4" text-anchor="start" font-weight="800">Bugis</text>
+<text x="2080.0" y="2196.7" text-anchor="middle">Tanjong Pagar</text>
+<text x="1934.5" y="2144.2" text-anchor="end" font-weight="800">Outram Park</text>
+<text x="1794.0" y="2088" text-anchor="middle">Tiong Bahru</text>
+<text x="1672.0" y="2038.4" text-anchor="end">Redhill</text>
+<text x="1568.0" y="1934.4" text-anchor="end">Queenstown</text>
+<text x="1456.0" y="1776" text-anchor="middle">Commonwealth</text>
+<text x="1258.5" y="1832.2" text-anchor="end" font-weight="800">Buona Vista</text>
+<text x="1066.0" y="1776" text-anchor="middle">Dover</text>
+<text x="871.0" y="1776" text-anchor="middle">Clementi</text>
+<text x="507.0" y="1776" text-anchor="middle">Chinese Garden</text>
+<text x="338.0" y="1832.7" text-anchor="middle">Lakeside</text>
+<text x="226.0" y="1908.4" text-anchor="start">Boon Lay</text>
+<text x="226.0" y="1996.8" text-anchor="start">Pioneer</text>
+<text x="226.0" y="2085.2" text-anchor="start">Joo Koon</text>
+<text x="226.0" y="2173.6" text-anchor="start">Gul Circle</text>
+<text x="226.0" y="2262" text-anchor="start">Tuas Crescent</text>
+<text x="226.0" y="2350.4" text-anchor="start">Tuas West Road</text>
+<text x="226.0" y="2438.8" text-anchor="start">Tuas Link</text>
+<text x="4227.5" y="1438.5" text-anchor="start" font-weight="800">Expo</text>
+<text x="4524.0" y="1494.7" text-anchor="middle">Changi Airport</text>
+<text x="1638.0" y="2385.7" text-anchor="middle" font-weight="800">HarbourFront</text>
+<text x="2055.0" y="1986.4" text-anchor="end" font-weight="800">Chinatown</text>
+<text x="2098.0" y="1869.4" text-anchor="start">Clarke Quay</text>
+<text x="2064.5" y="1412.5" text-anchor="end" font-weight="800">Little India</text>
+<text x="2098.0" y="1310.4" text-anchor="start">Farrer Park</text>
+<text x="2176.0" y="1206.4" text-anchor="start">Boon Keng</text>
+<text x="2254.0" y="1128.4" text-anchor="start">Potong Pasir</text>
+<text x="2332.0" y="1050.4" text-anchor="start">Woodleigh</text>
+<text x="2402.5" y="918.5" text-anchor="end" font-weight="800">Serangoon</text>
+<text x="2540.0" y="842.4" text-anchor="start">Kovan</text>
+<text x="2644.0" y="738.4" text-anchor="start">Hougang</text>
+<text x="2748.0" y="634.4" text-anchor="start">Buangkok</text>
+<text x="2852.0" y="530.4" text-anchor="start">Sengkang</text>
+<text x="2949.2" y="449.3" text-anchor="start">Punggol</text>
+<text x="2956.0" y="283.4" text-anchor="start">Punggol Coast</text>
+<text x="2264.4" y="1658.8" text-anchor="start">Bras Basah</text>
+<text x="2436.2" y="1832.7" text-anchor="middle">Esplanade</text>
+<text x="2563.5" y="1832.2" text-anchor="start" font-weight="800">Promenade</text>
+<text x="2678.0" y="1776" text-anchor="middle">Nicoll Highway</text>
+<text x="2821.0" y="1832.7" text-anchor="middle">Stadium</text>
+<text x="2956.0" y="1726.4" text-anchor="start">Mountbatten</text>
+<text x="3034.0" y="1648.4" text-anchor="start">Dakota</text>
+<text x="3083.5" y="1360.5" text-anchor="start" font-weight="800">MacPherson</text>
+<text x="2943.0" y="1245.4" text-anchor="start">Tai Seng</text>
+<text x="2748.0" y="1050.4" text-anchor="start">Bartley</text>
+<text x="2145.0" y="918" text-anchor="middle">Lorong Chuan</text>
+<text x="1690.0" y="918" text-anchor="middle">Marymount</text>
+<text x="1533.0" y="1076.4" text-anchor="start" font-weight="800">Caldecott</text>
+<text x="1471.5" y="1312.2" text-anchor="start" font-weight="800">Botanic Gardens</text>
+<text x="1438.0" y="1440.4" text-anchor="end">Farrer Road</text>
+<text x="1308.0" y="1622.4" text-anchor="end">Holland Village</text>
+<text x="1256.0" y="1934.4" text-anchor="end">one-north</text>
+<text x="1256.0" y="2038.4" text-anchor="end">Kent Ridge</text>
+<text x="1256.0" y="2142.4" text-anchor="end">Haw Par Villa</text>
+<text x="1282.0" y="2246.4" text-anchor="end">Pasir Panjang</text>
+<text x="1386.0" y="2350.4" text-anchor="end">Labrador Park</text>
+<text x="1521.0" y="2322" text-anchor="middle">Telok Blangah</text>
+<text x="1794.0" y="2378.7" text-anchor="middle" fill="#0a7a4b">Keppel</text>
+<text x="1928.4" y="2223.4" text-anchor="end" fill="#0a7a4b">Cantonment</text>
+<text x="2158.0" y="2274.7" text-anchor="middle" fill="#0a7a4b">Prince Edward Road</text>
+<text x="2573.0" y="1960.4" text-anchor="start" font-weight="800">Bayfront</text>
+<text x="780.0" y="944" text-anchor="middle">Bukit Panjang</text>
+<text x="798.0" y="1063.4" text-anchor="start">Cashew</text>
+<text x="857.8" y="1136.2" text-anchor="start">Hillview</text>
+<text x="935.8" y="1214.2" text-anchor="start">Hume</text>
+<text x="1014.0" y="1312.7" text-anchor="middle">Beauty World</text>
+<text x="1118.0" y="1256" text-anchor="middle">King Albert Park</text>
+<text x="1222.0" y="1312.7" text-anchor="middle">Sixth Avenue</text>
+<text x="1331.2" y="1256" text-anchor="middle">Tan Kah Kee</text>
+<text x="1731.5" y="1256.5" text-anchor="start" font-weight="800">Stevens</text>
+<text x="2259.6" y="1482" text-anchor="end">Rochor</text>
+<text x="2418.0" y="2036" text-anchor="middle">Downtown</text>
+<text x="2139.6" y="2028" text-anchor="start">Telok Ayer</text>
+<text x="1984.0" y="1830.4" text-anchor="end">Fort Canning</text>
+<text x="2269.6" y="1580.8" text-anchor="start">Bencoolen</text>
+<text x="2394.4" y="1456" text-anchor="start">Jalan Besar</text>
+<text x="2548.0" y="1360" text-anchor="middle">Bendemeer</text>
+<text x="2704.0" y="1416.7" text-anchor="middle">Geylang Bahru</text>
+<text x="2886.0" y="1416.7" text-anchor="middle">Mattar</text>
+<text x="3224.0" y="1416.7" text-anchor="middle">Ubi</text>
+<text x="3380.0" y="1360" text-anchor="middle">Kaki Bukit</text>
+<text x="3536.0" y="1416.7" text-anchor="middle">Bedok North</text>
+<text x="3622.0" y="1284.4" text-anchor="end">Bedok Reservoir</text>
+<text x="3739.0" y="1167.4" text-anchor="end">Tampines West</text>
+<text x="4095.0" y="1104.7" text-anchor="middle">Tampines East</text>
+<text x="4230.0" y="1258.4" text-anchor="start">Upper Changi</text>
+<text x="4230.0" y="1674.4" text-anchor="start" fill="#0a7a4b">Xilin</text>
+<text x="4237.0" y="1908.4" text-anchor="start" font-weight="800" fill="#0a7a4b">Sungei Bedok</text>
+<text x="1214.0" y="231.4" text-anchor="start">Woodlands North</text>
+<text x="1214.0" y="530.4" text-anchor="start">Woodlands South</text>
+<text x="1250.4" y="644.8" text-anchor="start">Springleaf</text>
+<text x="1323.2" y="717.6" text-anchor="start">Lentor</text>
+<text x="1396.0" y="790.4" text-anchor="start">Mayflower</text>
+<text x="1468.8" y="863.2" text-anchor="start">Bright Hill</text>
+<text x="1490.0" y="972.4" text-anchor="end">Upper Thomson</text>
+<text x="1620.0" y="1401.4" text-anchor="end">Napier</text>
+<text x="1620.0" y="1505.4" text-anchor="end">Orchard Boulevard</text>
+<text x="1734.0" y="1752.4" text-anchor="start">Great World</text>
+<text x="1789.0" y="1921.4" text-anchor="end">Havelock</text>
+<text x="2038.4" y="2088" text-anchor="middle">Maxwell</text>
+<text x="2210.0" y="2088" text-anchor="middle">Shenton Way</text>
+<text x="2483.0" y="2248.7" text-anchor="middle">Gardens by the Bay</text>
+<text x="2808.0" y="1984" text-anchor="middle">Tanjong Rhu</text>
+<text x="2964.0" y="2040.7" text-anchor="middle">Katong Park</text>
+<text x="3120.0" y="1984" text-anchor="middle">Tanjong Katong</text>
+<text x="3276.0" y="2040.7" text-anchor="middle">Marine Parade</text>
+<text x="3432.0" y="1984" text-anchor="middle">Marine Terrace</text>
+<text x="3588.0" y="2040.7" text-anchor="middle">Siglap</text>
+<text x="3744.0" y="1984" text-anchor="middle">Bayshore</text>
+<text x="3926.0" y="2040.7" text-anchor="middle" fill="#0a7a4b">Bedok South</text>
+</g>
+<path d="M2782 2223h70" stroke="#d42e12" stroke-width="14" stroke-linecap="round"/><text x="2874" y="2233" font-size="29">North-South Line</text>
+<path d="M3666 2223h70" stroke="#009645" stroke-width="14" stroke-linecap="round"/><text x="3758" y="2233" font-size="29">East-West Line</text>
+<path d="M2782 2303.6h70" stroke="#9900aa" stroke-width="14" stroke-linecap="round"/><text x="2874" y="2313.6" font-size="29">North East Line</text>
+<path d="M3666 2303.6h70" stroke="#f08c00" stroke-width="14" stroke-linecap="round"/><text x="3758" y="2313.6" font-size="29">Circle Line</text>
+<path d="M2782 2384.2h70" stroke="#0f62c4" stroke-width="14" stroke-linecap="round"/><text x="2874" y="2394.2" font-size="29">Downtown Line</text>
+<path d="M3666 2384.2h70" stroke="#9d5b25" stroke-width="14" stroke-linecap="round"/><text x="3758" y="2394.2" font-size="29">Thomson-East Coast Line</text>
+<circle cx="2817" cy="2470" r="17" fill="#fff" stroke="#0b1526" stroke-width="6"/><text x="2874" y="2480" font-size="29">Change lines here</text>
+<text x="3758" y="2480" font-size="29" fill="#0a7a4b" font-weight="800">Green name</text><text x="3944" y="2480" font-size="29">= opened in 2026</text>
+<text x="520" y="2548" font-size="25" fill="#5d6573">Drawn by loveandlayover.in, not to scale. Not an official LTA map.</text>
+</svg>

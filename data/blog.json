@@ -13,8 +13,10 @@
         "/blog/singapore-work-culture-and-interview-tips.html",
         "/blog/good-salary-in-singapore.html",
         "/blog/renting-a-flat-in-singapore.html",
+        "/blog/where-to-live-in-singapore-for-indians.html",
         "/blog/first-30-days-in-singapore.html",
         "/blog/dependants-pass-singapore.html",
+        "/blog/losing-or-changing-your-job-in-singapore.html",
         "/blog/singapore-pr-for-indians.html",
         "/blog/sgd-to-inr-singapore-dollar-to-rupee.html"
       ]
@@ -42,11 +44,16 @@
         "/blog/singapore-public-holidays-2027.html",
         "/blog/singapore-school-holidays-2027.html",
         "/blog/living-in-singapore-as-an-indian.html",
+        "/blog/singapore-mrt-map-and-guide.html",
         "/blog/send-money-from-singapore-to-india.html",
         "/blog/singapore-income-tax-for-indians.html",
+        "/blog/indian-passport-renewal-singapore.html",
         "/blog/nri-guide-for-indians-in-singapore.html",
         "/blog/healthcare-in-singapore-for-expats.html",
+        "/blog/having-a-baby-in-singapore-for-indians.html",
         "/blog/schools-for-indian-kids-in-singapore.html",
+        "/blog/preschool-fees-in-singapore.html",
+        "/blog/hiring-a-helper-in-singapore.html",
         "/blog/bringing-parents-to-singapore.html",
         "/blog/indian-groceries-in-singapore.html",
         "/blog/singapore-rules-and-fines.html",
@@ -550,10 +557,10 @@
       "chips": [
         "PR"
       ],
-      "title": "Singapore PR for Indians: How It Works",
-      "desc": "Who can apply, the ICA process, what helps, and National Service and CPF to plan for.",
-      "meta": "8 min read",
-      "date": "Nov 2026"
+      "title": "Singapore PR and Citizenship for Indians",
+      "desc": "Who can apply, fees and timelines, National Service, and what changes when you become a citizen.",
+      "meta": "10 min read",
+      "date": "Dec 2026"
     },
     "/blog/singapore-rules-and-fines.html": {
       "img": "/images/destinations/thumbs/singapore-food.webp",
@@ -584,9 +591,9 @@
         "Family"
       ],
       "title": "Bringing Your Parents to Singapore",
-      "desc": "Visit visa or Long-Term Visit Pass, insurance and tips for a comfortable stay.",
-      "meta": "6 min read",
-      "date": "Nov 2026"
+      "desc": "Visit visa or Long-Term Visit Pass: steps, the S$12,000 rule, fees and insurance.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
     },
     "/blog/schools-for-indian-kids-in-singapore.html": {
       "img": "/images/destinations/thumbs/sentosa-hero.webp",
@@ -597,7 +604,7 @@
       "title": "Schools for Indian Kids in Singapore",
       "desc": "CBSE and IB schools, international school fees and getting into local schools.",
       "meta": "8 min read",
-      "date": "Nov 2026"
+      "date": "Dec 2026"
     },
     "/blog/indian-groceries-in-singapore.html": {
       "img": "/images/destinations/thumbs/little-india-hero.webp",
@@ -821,6 +828,83 @@
       "title": "भारत से सिंगापुर में नौकरी कैसे पाएँ?",
       "desc": "वर्क पास, 2027 की सैलरी, Work Permit वाले काम, एजेंट की फ़ीस और नकली ऑफ़र।",
       "meta": "9 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/where-to-live-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "HDB flats in Singapore",
+      "chips": [
+        "Home"
+      ],
+      "title": "Where to Live in Singapore: Best Areas for Indians",
+      "desc": "Nineteen towns compared by real rents, train line, Indian shops, temples and schools.",
+      "meta": "9 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-mrt-map-and-guide.html": {
+      "img": "/images/destinations/thumbs/jewel-changi-hero.webp",
+      "alt": "The Rain Vortex at Jewel Changi Airport",
+      "chips": [
+        "MRT map"
+      ],
+      "title": "Singapore MRT Map and Guide",
+      "desc": "The latest map with all 149 stations, the new fares, how to pay and how buses work.",
+      "meta": "9 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/indian-passport-renewal-singapore.html": {
+      "img": "/images/destinations/thumbs/merlion-hero.webp",
+      "alt": "The Merlion at Marina Bay",
+      "chips": [
+        "Passport"
+      ],
+      "title": "Indian Passport Renewal and OCI in Singapore",
+      "desc": "Fees, processing times, documents, newborn passports, police certificates and OCI cards.",
+      "meta": "9 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/losing-or-changing-your-job-in-singapore.html": {
+      "img": "/images/destinations/thumbs/clarke-quay-hero.webp",
+      "alt": "Clarke Quay riverside in Singapore",
+      "chips": [
+        "Work pass"
+      ],
+      "title": "Losing or Changing Your Job in Singapore",
+      "desc": "Notice, the 90-day stay, family passes, final pay and appeals on an Employment Pass.",
+      "meta": "9 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/having-a-baby-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",
+      "alt": "Supertree Grove at Gardens by the Bay",
+      "chips": [
+        "Family"
+      ],
+      "title": "Having a Baby in Singapore",
+      "desc": "Hospital costs, maternity leave, and the birth certificate, passport and pass due within 42 days.",
+      "meta": "9 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/preschool-fees-in-singapore.html": {
+      "img": "/images/destinations/thumbs/singapore-zoo-hero.webp",
+      "alt": "An elephant at Singapore Zoo",
+      "chips": [
+        "Family"
+      ],
+      "title": "Preschool and Childcare Fees for Foreigners",
+      "desc": "What foreign families really pay, from official data on 1,500 centres.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/hiring-a-helper-in-singapore.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "HDB flats in Singapore",
+      "chips": [
+        "Family"
+      ],
+      "title": "Hiring a Helper in Singapore",
+      "desc": "Who can hire, the real monthly cost, the S$300 levy and your duties as an employer.",
+      "meta": "8 min read",
       "date": "Dec 2026"
     }
   },

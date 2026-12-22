@@ -198,7 +198,7 @@ const STEPS = [
   ['Get a job offer', 'How Indians find jobs in Singapore, interviews and work culture.', [['Getting a job', B('how-to-get-a-job-in-singapore')], ['Interview tips', B('singapore-work-culture-and-interview-tips')]]],
   ['Check your pass', 'Salary minimums and COMPASS points for the Employment Pass in 2027.', [['COMPASS calculator', '/compass-score-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')]]],
   ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')]]],
-  ['Find a home', 'Renting a flat or room as an Indian professional.', [['Renting guide', B('renting-a-flat-in-singapore')]]],
+  ['Find a home', 'Renting a flat or room as an Indian professional.', [['Where to live', B('where-to-live-in-singapore-for-indians')], ['Renting guide', B('renting-a-flat-in-singapore')]]],
   ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
 ];
 const move = page({
@@ -228,14 +228,15 @@ const live = page({
   title: 'Living in Singapore as an Indian: Money, Family, Life', desc: 'Living in Singapore as an Indian: sending money home, groceries, schools, healthcare, festivals, rules and daily news. Guides and free tools.',
   h1: 'Life in Singapore, <em>made easier</em>', crumb: 'Live', kicker: 'Living in Singapore as an Indian',
   lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
-  chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['Leave planner 2027', '/singapore-leave-planner.html'], ['Today\'s news', '/singapore-news.html']],
+  chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['MRT map', B('singapore-mrt-map-and-guide')], ['Leave planner 2027', '/singapore-leave-planner.html'], ['Today\'s news', '/singapore-news.html']],
   body: [
     sec('', 'Free tools', 'Handy every week', tools(['leave', 'transfer', 'malaysia', 'news'])),
     sec('sec-sand', 'Guides', 'Find what you need', topicCards([
       { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('singapore-income-tax-for-indians'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
-      { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('singapore-school-holidays-2027')] },
+      { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('having-a-baby-in-singapore-for-indians'), B('preschool-fees-in-singapore'), B('hiring-a-helper-in-singapore'), B('singapore-school-holidays-2027')] },
       { id: 'food', label: 'Food & groceries', urls: [B('indian-groceries-in-singapore'), B('indian-restaurants-singapore'), B('singapore-food-guide')] },
       { id: 'festivals', label: 'Festivals & holidays', urls: [B('singapore-public-holidays-2027'), B('thaipusam-singapore-2027'), B('chinese-new-year-singapore-2027'), B('hari-raya-puasa-singapore-2027'), B('may-2027-long-weekend-singapore'), B('christmas-new-year-singapore-2026')] },
+      { id: 'everyday', label: 'Home, travel & papers', urls: [B('singapore-mrt-map-and-guide'), B('where-to-live-in-singapore-for-indians'), B('indian-passport-renewal-singapore'), B('losing-or-changing-your-job-in-singapore'), B('singapore-pr-for-indians')] },
       { id: 'rules', label: 'Rules & changes', urls: [B('singapore-changes-2027-for-indians'), B('singapore-rules-and-fines'), B('driving-in-singapore'), B('rts-link-johor-bahru-singapore')] },
     ], 'var(--live)')),
     sec('', 'Updated every morning', 'Today in Singapore', `<div class="brief">${news.items.slice(0, 3).map((i) => `<a href="/singapore-news.html#briefing"><small>${esc(i.topic)}</small><b>${esc(i.headline)}</b><span>${esc(i.source)}</span></a>`).join('')}</div>`, ['All news', '/singapore-news.html']),
