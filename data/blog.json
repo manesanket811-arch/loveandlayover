@@ -25,6 +25,7 @@
       "title": "Guides in Hindi",
       "intro": "हमारी सबसे ज़रूरी गाइड, अब हिंदी में।",
       "posts": [
+        "/blog/singapore-job-hindi.html",
         "/blog/moving-to-singapore-hindi.html",
         "/blog/singapore-trip-cost-hindi.html",
         "/blog/singapore-visa-hindi.html",
@@ -797,6 +798,17 @@
       ],
       "title": "May 2027 Long Weekends in Singapore",
       "desc": "Hari Raya Haji and Vesak Day: 9 days off on 3 days' leave, trips, and festival tips.",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-job-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "The Singapore skyline at Marina Bay",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "भारत से सिंगापुर में नौकरी कैसे पाएँ?",
+      "desc": "वर्क पास, 2027 की सैलरी, Work Permit वाले काम, एजेंट की फ़ीस और नकली ऑफ़र।",
+      "meta": "9 मिनट",
       "date": "Dec 2026"
     }
   },
