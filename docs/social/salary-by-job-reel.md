@@ -3,7 +3,7 @@
 Page: https://www.loveandlayover.in/singapore-salary-by-job.html
 Figures checked 22 December 2026: Ministry of Manpower, June 2025, citizens and permanent residents, before tax, without bonus. 2027 Employment Pass minimum at age 30, most sectors: S$7,750.
 
-**Post:** between 2 and 5 January, about 11 AM Singapore time. The new pass minimum starts on 1 January, and the Malaysia visa Reel should go out first (by 27 December).
+**Post:** Thursday 7 January, about 11 AM Singapore time, after the Malaysia visa Reel (by 27 December) and the leave planner Reel (Monday 4 January). The new pass minimum starts on 1 January.
 
 ## Script (about 35 seconds)
 
