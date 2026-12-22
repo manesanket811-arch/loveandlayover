@@ -111,3 +111,12 @@ test('trip budget calculator on a destination guide (Japan)', async () => {
   assert.equal(await text(page, '.tbc [data-total]'), '₹80,000 – ₹1.25 lakh');
   assert.deepEqual(page.errors, []);
 });
+
+test('SGD to INR table of common amounts uses the saved rate', async () => {
+  const { sgdInr } = require('../data/fx.json');
+  const page = await openPage(b, base);
+  await page.goto(base + '/sgd-to-inr-transfer-calculator.html');
+  const row = await page.locator('#amounts ~ div table tr', { hasText: 'S$15,000' }).first().innerText();
+  assert.ok(row.includes('₹' + Math.round(15000 * sgdInr).toLocaleString('en-IN')), row);
+  assert.deepEqual(page.errors, []);
+});
