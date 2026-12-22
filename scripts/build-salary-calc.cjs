@@ -1,5 +1,5 @@
 // Build singapore-salary-calculator.html: Singapore salary, Employment Pass and take-home
-// calculator for Indians. Figures match our job and salary guides (as of November 2026).
+// calculator for Indians. Figures match our job and salary guides (checked on MOM's pages 22 December 2026).
 // Update the RULES block when MOM changes the tables, then run:
 //   node scripts/build-salary-calc.cjs
 const fs = require('fs');
@@ -11,12 +11,11 @@ const SITE = 'https://www.loveandlayover.in';
 const URL_ = `${SITE}/singapore-salary-calculator.html`;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// ---- Rules (MOM / IRAS, as of November 2026) ----
+// ---- Rules (MOM eligibility pages, checked 22 December 2026; IRAS, November 2026) ----
 const RULES = {
   // Employment Pass minimum qualifying salary: [youngest band (age 23 and below), age 45+]
   ep: { now: { gen: [5600, 10700], fin: [6200, 11800] }, y2027: { gen: [6000, 11500], fin: [6600, 12700] } },
-  // S Pass: current table [youngest, 45+]; 2027 only the starting figure is announced
-  sp: { now: { gen: [3300, 4800], fin: [3800, 5650] }, y2027: { gen: [3600, null], fin: [4000, null] } },
+  sp: { now: { gen: [3300, 4800], fin: [3800, 5650] }, y2027: { gen: [3600, 5100], fin: [4000, 5650] } },
   dp: 6000, ltvpParents: 12000, compassExempt: 22500, onePass: 30000,
   // Resident income tax (YA2024 onwards): [upper bound of band, rate]
   tax: [[20000, 0], [30000, .02], [40000, .035], [80000, .07], [120000, .115], [160000, .15], [200000, .18], [240000, .19], [280000, .195], [320000, .2], [500000, .22], [1000000, .23], [1e15, .24]],
@@ -28,11 +27,14 @@ const RULES = {
   school: { none: [0, 0], local: [1000, 1000], intl: [1700, 3300] },
 };
 
+// MOM's minimum for one age
+const at = ([lo, hi], age) => 'S$' + Math.round(lo + (hi - lo) * (Math.min(45, Math.max(23, age)) - 23) / 22).toLocaleString('en-US');
+
 const title = 'Singapore Salary & EP Calculator 2026–27 for Indians';
 const desc = 'Check Employment Pass eligibility for 2026 and 2027, take-home pay after tax, family passes and how much you can save in Singapore, in S$ and rupees.';
 const faq = [
-  ['What is the minimum salary for an Employment Pass in 2026?', 'S$5,600 a month for the youngest applicants (S$6,200 in financial services), rising with age to S$10,700 (S$11,800) at 45 and above. From 1 January 2027 it rises to S$6,000 (S$6,600), up to S$11,500 (S$12,700) at 45+.'],
-  ['How accurate is this calculator?', 'The Employment Pass and S Pass minimums are MOM figures at the youngest band and at 45+; for ages in between we estimate a straight line, so confirm with MOM\'s Self-Assessment Tool. Tax uses resident rates before reliefs. Living costs are our estimates from life in Singapore.'],
+  ['What is the minimum salary for an Employment Pass in 2027?', 'For new applications from 1 January 2027, S$6,000 a month for the youngest applicants (S$6,600 in financial services), rising with age to S$11,500 (S$12,700) at 45 and above. For applications before that date it is S$5,600 (S$6,200), up to S$10,700 (S$11,800).'],
+  ['How accurate is this calculator?', 'The Employment Pass and S Pass minimums follow MOM\'s published tables for every age. Passing them doesn\'t guarantee a pass, so confirm with MOM\'s Self-Assessment Tool. Tax uses resident rates before reliefs. Living costs are our estimates from life in Singapore.'],
   ['How much tax will I pay on my Singapore salary?', 'Tax residents pay progressive rates from 0% to 24%. On S$6,000 a month with no bonus, that\'s roughly S$2,800 a year before reliefs, so take-home is about S$5,770 a month. Foreigners don\'t contribute to CPF.'],
   ['What salary do I need to bring my family to Singapore?', 'A fixed monthly salary of at least S$6,000 for a Dependant\'s Pass for your spouse and children, and about S$12,000 to sponsor your parents on a Long-Term Visit Pass.'],
   ['Does the calculator include COMPASS?', 'Not fully. COMPASS also scores your salary against local benchmarks for your sector and age, your qualifications and the employer\'s workforce, which we can\'t see. The calculator tells you if you\'re exempt (S$22,500 a month or more).'],
@@ -117,7 +119,8 @@ ${GA}
   .fam { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; font-size: .9rem; }
   .fam div { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
   .share { display: flex; gap: 10px; flex-wrap: wrap; }
-  .share button, .share a { flex: 1; text-align: center; }
+  .share button, .share a { flex: 1 1 200px; text-align: center; }
+  .calc [hidden] { display: none !important; }
   .note-s { font-size: .78rem; color: var(--muted); }
   @media (max-width: 920px) { .calc { grid-template-columns: 1fr; } .res { position: static; } }
   @media (max-width: 480px) { .grid2, .row2 { grid-template-columns: 1fr; } }
@@ -158,7 +161,7 @@ ${header('')}
       <label><input type="radio" name="sec" value="fin"><span>Financial services</span></label>
     </div></div>
     <div class="f"><label for="when">When is the EP applied for?</label><select id="when" name="w">
-      <option value="now">In 2026 (before 1 January 2027)</option>
+      <option value="now">By 31 December 2026 (new application)</option>
       <option value="y2027">From 1 January 2027 (new application)</option>
       <option value="renew28">Renewal of a pass expiring from 1 January 2028</option>
       <option value="renew">Renewal of a pass expiring before 2028</option>
@@ -195,7 +198,7 @@ ${header('')}
     </div></div>
     <div class="r"><div class="r-head"><small>Monthly costs</small></div><b class="big" id="costs" style="font-size:1.5rem"></b><p id="costText"></p></div>
     <div class="share"><button class="btn btn-ghost" type="button" id="copyLink">Copy link to these results</button><a class="btn btn-primary" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><button class="btn btn-primary" type="button" id="shareImg">📸 Save my result as an image</button></div>
-    <p class="note-s">Estimates only, as of November 2026. Also estimate the COMPASS points test with our <a href="/compass-score-calculator.html">COMPASS score calculator</a>. Confirm work pass eligibility with MOM's <a href="https://www.mom.gov.sg/eservices/services/employment-s-pass-self-assessment-tool" target="_blank" rel="noopener">Self-Assessment Tool</a>. Tax uses resident rates before reliefs.</p>
+    <p class="note-s">Pass minimums checked on MOM's website on 22 December 2026; tax and living costs are estimates. Also estimate the COMPASS points test with our <a href="/compass-score-calculator.html">COMPASS score calculator</a>. Confirm work pass eligibility with MOM's <a href="https://www.mom.gov.sg/eservices/services/employment-s-pass-self-assessment-tool" target="_blank" rel="noopener">Self-Assessment Tool</a>. Tax uses resident rates before reliefs.</p>
   </div>
 </div>
 
@@ -205,13 +208,10 @@ ${header('')}
       <h2 id="how-it-works">How the calculator works</h2>
       <h3>Employment Pass minimum salary</h3>
       <div class="table-wrap"><table>
-        <tr><th></th><th>Applying in 2026</th><th>From 1 Jan 2027</th></tr>
-        <tr><td>Most sectors, youngest applicants</td><td>S$5,600</td><td>S$6,000</td></tr>
-        <tr><td>Most sectors, age 45+</td><td>S$10,700</td><td>S$11,500</td></tr>
-        <tr><td>Financial services, youngest</td><td>S$6,200</td><td>S$6,600</td></tr>
-        <tr><td>Financial services, age 45+</td><td>S$11,800</td><td>S$12,700</td></tr>
+        <tr><th>Age</th><th>Most sectors, before 1 Jan 2027</th><th>Most sectors, from 1 Jan 2027</th><th>Financial services, from 1 Jan 2027</th></tr>
+${[23, 25, 28, 30, 32, 35, 40, 45].map((a) => `        <tr><td>${a === 23 ? '23 or below' : a === 45 ? '45 or above' : a}</td><td>${at(RULES.ep.now.gen, a)}</td><td><strong>${at(RULES.ep.y2027.gen, a)}</strong></td><td>${at(RULES.ep.y2027.fin, a)}</td></tr>`).join('\n')}
       </table></div>
-      <p>The amount rises gradually with age between those points; for ages 24–44 the calculator estimates it on a straight line. The 2027 figures apply to new applications from 1 January 2027 and renewals of passes expiring from 1 January 2028. Your application must also pass <strong>COMPASS</strong>, which scores your salary against local benchmarks, your qualifications and the employer's workforce. Salaries of S$22,500 or more are exempt. More in our <a href="/blog/how-to-get-a-job-in-singapore.html">guide to getting a job in Singapore</a>.</p>
+      <p>The calculator has MOM's figure for every age. The 2027 figures apply to new applications from 1 January 2027 and renewals of passes expiring from 1 January 2028. Your application must also pass <strong>COMPASS</strong>, which scores your salary against local benchmarks, your qualifications and the employer's workforce. Salaries of S$22,500 or more are exempt. More in our <a href="/blog/how-to-get-a-job-in-singapore.html">guide to getting a job in Singapore</a>.</p>
       <h3>Take-home pay</h3>
       <p>Foreigners don't pay into CPF, so your take-home is your salary minus income tax. Once you're a tax resident (usually 183+ days in Singapore in a year), rates run from 0% on the first S$20,000 a year to 24% on income above S$1 million. Tax is paid once a year, so set it aside monthly. Reliefs such as earned income relief would lower it slightly.</p>
       <h3>Living costs</h3>
@@ -242,7 +242,7 @@ ${SCRIPT}
   function interp(range, age) {
     if (age <= 23 || range[1] == null) return range[0];
     if (age >= 45) return range[1];
-    return Math.round((range[0] + (range[1] - range[0]) * (age - 23) / 22) / 10) * 10;
+    return Math.round(range[0] + (range[1] - range[0]) * (age - 23) / 22);
   }
   function tax(annual) {
     var t = 0, prev = 0;
@@ -255,13 +255,13 @@ ${SCRIPT}
     var s = Math.max(0, +$('salary').value || 0), age = Math.min(70, Math.max(18, +$('age').value || 30));
     var sec = val('sec'), when = $('when').value, bonus = +$('bonus').value, hh = val('hh');
     var table = (when === 'y2027' || when === 'renew28') ? 'y2027' : 'now';
-    var label2027 = table === 'y2027' ? '2027 rules' : 'current rules';
+    var label2027 = table === 'y2027' ? '2027 rules' : 'rules before 2027';
     $('kidsRow').hidden = hh !== 'family';
 
     // Employment Pass
-    var epMin = interp(R.ep[table][sec], age), exact = age <= 23 || age >= 45;
-    $('epMin').textContent = (exact ? '' : '≈ ') + sgd(epMin) + ' minimum';
-    var spMin = interp(R.sp[table][sec], age), spTop = R.sp[table][sec][1];
+    var epMin = interp(R.ep[table][sec], age);
+    $('epMin').textContent = sgd(epMin) + ' minimum';
+    var spMin = interp(R.sp[table][sec], age);
     var epOk = s >= epMin;
     if (epOk) badge($('epBadge'), 'ok', 'Meets EP minimum');
     else badge($('epBadge'), 'no', 'Below EP minimum');
@@ -269,9 +269,8 @@ ${SCRIPT}
     if (s >= R.onePass) t += 'At S$30,000+ you may also qualify for the ONE Pass. ';
     if (s >= R.compassExempt) t += 'You are exempt from COMPASS. ';
     else if (epOk) t += 'The application still has to pass COMPASS; a salary well above the minimum scores better. ';
-    else if (s >= spMin) t += 'It may qualify for an S Pass instead (minimum ' + (spTop == null && age > 23 ? 'from ' : '') + sgd(spMin) + (spTop == null && age > 23 ? ', higher with age' : '') + '), subject to the employer\\'s quota. ';
-    else t += 'It is also below the S Pass minimum (' + (spTop == null ? 'from ' : '') + sgd(spMin) + '). ';
-    if (!exact) t += 'Age-based figure estimated; confirm with MOM.';
+    else if (s >= spMin) t += 'It may qualify for an S Pass instead (minimum ' + sgd(spMin) + '), subject to the employer\\'s quota. ';
+    else t += 'It is also below the S Pass minimum (' + sgd(spMin) + '). ';
     $('epText').textContent = t;
 
     // Take-home
@@ -314,9 +313,13 @@ ${SCRIPT}
     $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent('Singapore salary check: ' + sgd(s) + '/month → ' + v + ' (take-home ' + sgd(net) + '). Try it: ' + location.href);
   }
 
+  // From 1 January 2027 (Singapore time) new applications use the 2027 rules, so the earlier option goes
+  if (new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' }) >= '2027-01-01') { $('when').remove(0); $('when').options[0].text = 'New application'; }
+
   // Restore from the URL
   var q = new URLSearchParams(location.search);
   [['s', 'salary'], ['a', 'age'], ['b', 'bonus'], ['w', 'when'], ['h', 'home'], ['k', 'kids'], ['sc', 'school']].forEach(function (m) { if (q.get(m[0]) !== null && $(m[1])) $(m[1]).value = q.get(m[0]); });
+  if (!$('when').value) $('when').selectedIndex = 0; // an old shared link that asked for the 2026 rules
   ['sec', 'hh'].forEach(function (n) { var v = q.get(n), el = v && f.querySelector('[name="' + n + '"][value="' + v + '"]'); if (el) el.checked = true; });
 
   var tracked = false;

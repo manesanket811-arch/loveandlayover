@@ -208,7 +208,7 @@ const move = page({
   body: [
     sec('', 'The journey', 'Five steps to your move', `<div class="steps" style="--c:var(--move)">${STEPS.map(([h, p, links]) => `<div class="step"><h3>${h}</h3><p>${p}</p><div class="links">${links.map(([n, u]) => `<a href="${u}">${n} →</a>`).join('')}</div></div>`).join('')}</div>`),
     sec('sec-sand', 'Free tools', 'Check your numbers', tools(['planner', 'salary', 'compass'], 3), ['All tools', '/tools.html']),
-    `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start next year.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
+    `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
     videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
     sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),

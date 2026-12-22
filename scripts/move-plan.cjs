@@ -16,7 +16,7 @@ function buildPlan(inp, R) {
   function interp(range, age) {
     if (age <= 23 || range[1] == null) return range[0];
     if (age >= 45) return range[1];
-    return Math.round((range[0] + (range[1] - range[0]) * (age - 23) / 22) / 10) * 10;
+    return Math.round(range[0] + (range[1] - range[0]) * (age - 23) / 22); // matches MOM's table to the dollar
   }
   var table = R.ep[y2027 ? 'y2027' : 'now'][inp.sector === 'fin' ? 'fin' : 'gen'];
   var epMin = interp(table, +inp.age || 30);
@@ -24,8 +24,8 @@ function buildPlan(inp, R) {
   var checks = [];
   checks.push({ id: 'ep', ok: salary >= epMin, title: 'Employment Pass salary',
     text: salary >= epMin
-      ? 'S$' + salary.toLocaleString('en-US') + ' meets the estimated minimum of S$' + epMin.toLocaleString('en-US') + ' for your age' + (y2027 ? ' under the 2027 rules' : '') + '. It must also pass COMPASS' + (salary >= R.compassExempt ? ', unless it is S$22,500 or more (you are exempt).' : '.')
-      : 'The estimated minimum for your age' + (y2027 ? ' under the 2027 rules' : '') + ' is S$' + epMin.toLocaleString('en-US') + ' a month. Below that, an Employment Pass is unlikely.' });
+      ? 'S$' + salary.toLocaleString('en-US') + ' meets the minimum of S$' + epMin.toLocaleString('en-US') + ' for your age' + (y2027 ? ' under the 2027 rules' : '') + '. It must also pass COMPASS' + (salary >= R.compassExempt ? ', unless it is S$22,500 or more (you are exempt).' : '.')
+      : 'The minimum for your age' + (y2027 ? ' under the 2027 rules' : '') + ' is S$' + epMin.toLocaleString('en-US') + ' a month. Below that, an Employment Pass is unlikely.' });
   if (withFamily) checks.push({ id: 'dp', ok: salary >= R.dp, title: "Dependant's Pass for your family",
     text: salary >= R.dp ? 'Your salary meets the S$6,000 fixed monthly salary needed for your family to join you.' : "A Dependant's Pass needs a fixed monthly salary of at least S$6,000." });
 

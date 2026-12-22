@@ -10,6 +10,7 @@
 // faq ([question, answer] pairs, optional).
 const fs = require('fs');
 const path = require('path');
+const { timed } = require('./timed.cjs');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn, newsletterBox } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 
@@ -86,7 +87,7 @@ function build(p) {
   // ids on headings and the contents list
   const toc = [];
   const seen = new Set();
-  let body = p.body.trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
+  let body = timed(p.body).trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
     let id = given || slugify(t) || 'section'; while (seen.has(id)) id += '-2'; seen.add(id);
     toc.push([id, strip(t)]);
     return `<h2 id="${id}">${t}</h2>`;

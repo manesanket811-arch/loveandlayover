@@ -28,6 +28,7 @@ test('trip cost calculator', async (t) => {
 
 test('salary and Employment Pass calculator', async (t) => {
   const page = await openPage(b, base);
+  await page.clock.setFixedTime(new Date('2026-12-22T04:00:00Z')); // while both sets of rules can be chosen
   const fill = async ({ salary, age, when = 'now', sec = 'gen', bonus = '0' }) => {
     await page.goto(base + '/singapore-salary-calculator.html');
     await page.selectOption('#bonus', bonus);
@@ -38,9 +39,9 @@ test('salary and Employment Pass calculator', async (t) => {
     await page.locator('#salary').dispatchEvent('change');
   };
   await t.test('S$6,000 at 30, current rules: below the EP minimum, take-home S$5,768', async () => {
-    // EP minimum at 30: 5,600 + (10,700 − 5,600) × 7/22 ≈ 7,220. Tax on 72,000 = 2,790, so (72,000 − 2,790)/12 = 5,767.5
+    // EP minimum at 30: 5,600 + (10,700 − 5,600) × 7/22 = 7,223 (MOM's table). Tax on 72,000 = 2,790, so (72,000 − 2,790)/12 = 5,767.5
     await fill({ salary: 6000, age: 30 });
-    assert.equal(await text(page, '#epMin'), '≈ S$7,220 minimum');
+    assert.equal(await text(page, '#epMin'), 'S$7,223 minimum');
     assert.equal(await text(page, '#epBadge'), 'Below EP minimum');
     assert.equal(await text(page, '#takeHome'), 'S$5,768');
     assert.equal(await text(page, '#dpBadge'), 'Eligible');

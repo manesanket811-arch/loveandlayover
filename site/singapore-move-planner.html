@@ -279,7 +279,7 @@
 
   <div class="out" aria-live="polite">
     <div class="hero-r"><div><small id="cdLabel">Your move</small><b id="cd">Moving 1 Mar 2027</b><p id="cdText">24 steps, from your IPA letter to your first weekend trip.</p></div><div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div></div>
-    <div id="checks"><div class="chk no" style="margin-bottom:10px"><i aria-hidden="true">!</i><div><b>Employment Pass salary: check this</b><p>The estimated minimum for your age under the 2027 rules is S$7,750 a month. Below that, an Employment Pass is unlikely.</p></div></div><div class="chk ok" style="margin-bottom:10px"><i aria-hidden="true">✓</i><div><b>Dependant's Pass for your family: looks fine</b><p>Your salary meets the S$6,000 fixed monthly salary needed for your family to join you.</p></div></div></div>
+    <div id="checks"><div class="chk no" style="margin-bottom:10px"><i aria-hidden="true">!</i><div><b>Employment Pass salary: check this</b><p>The minimum for your age under the 2027 rules is S$7,750 a month. Below that, an Employment Pass is unlikely.</p></div></div><div class="chk ok" style="margin-bottom:10px"><i aria-hidden="true">✓</i><div><b>Dependant's Pass for your family: looks fine</b><p>Your salary meets the S$6,000 fixed monthly salary needed for your family to join you.</p></div></div></div>
     <div class="cards">
       <div class="c"><small>Take-home / month</small><b id="mTake">S$6,683</b><p id="mTakeInr">₹4.7 lakh after tax</p></div>
       <div class="c"><small>Living costs / month</small><b id="mCost">S$3,900–6,300</b><p id="mCostInr">You could save S$383–2,783 a month</p></div>
@@ -346,7 +346,7 @@
 <script src="/js/datadog.js" defer></script>
 <script>
 (function () {
-  var R = {"ep":{"now":{"gen":[5600,10700],"fin":[6200,11800]},"y2027":{"gen":[6000,11500],"fin":[6600,12700]}},"sp":{"now":{"gen":[3300,4800],"fin":[3800,5650]},"y2027":{"gen":[3600,null],"fin":[4000,null]}},"dp":6000,"ltvpParents":12000,"compassExempt":22500,"onePass":30000,"tax":[[20000,0],[30000,0.02],[40000,0.035],[80000,0.07],[120000,0.115],[160000,0.15],[200000,0.18],[240000,0.19],[280000,0.195],[320000,0.2],[500000,0.22],[1000000,0.23],[1000000000000000,0.24]],"inr":70,"rent":{"room":[900,2000],"hdb":[2800,4000],"condo":[3200,5500],"none":[0,0]},"living":{"single":[700,1400],"couple":[1100,2300],"family":[1500,2800]},"extraChild":[400,700],"school":{"none":[0,0],"local":[1000,1000],"intl":[1700,3300]}};
+  var R = {"ep":{"now":{"gen":[5600,10700],"fin":[6200,11800]},"y2027":{"gen":[6000,11500],"fin":[6600,12700]}},"sp":{"now":{"gen":[3300,4800],"fin":[3800,5650]},"y2027":{"gen":[3600,5100],"fin":[4000,5650]}},"dp":6000,"ltvpParents":12000,"compassExempt":22500,"onePass":30000,"tax":[[20000,0],[30000,0.02],[40000,0.035],[80000,0.07],[120000,0.115],[160000,0.15],[200000,0.18],[240000,0.19],[280000,0.195],[320000,0.2],[500000,0.22],[1000000,0.23],[1000000000000000,0.24]],"inr":70,"rent":{"room":[900,2000],"hdb":[2800,4000],"condo":[3200,5500],"none":[0,0]},"living":{"single":[700,1400],"couple":[1100,2300],"family":[1500,2800]},"extraChild":[400,700],"school":{"none":[0,0],"local":[1000,1000],"intl":[1700,3300]}};
   var buildPlan = function buildPlan(inp, R) {
   var B = function (s) { return '/blog/' + s + '.html'; };
   var DAY = 86400000;
@@ -359,7 +359,7 @@
   function interp(range, age) {
     if (age <= 23 || range[1] == null) return range[0];
     if (age >= 45) return range[1];
-    return Math.round((range[0] + (range[1] - range[0]) * (age - 23) / 22) / 10) * 10;
+    return Math.round(range[0] + (range[1] - range[0]) * (age - 23) / 22); // matches MOM's table to the dollar
   }
   var table = R.ep[y2027 ? 'y2027' : 'now'][inp.sector === 'fin' ? 'fin' : 'gen'];
   var epMin = interp(table, +inp.age || 30);
@@ -367,8 +367,8 @@
   var checks = [];
   checks.push({ id: 'ep', ok: salary >= epMin, title: 'Employment Pass salary',
     text: salary >= epMin
-      ? 'S$' + salary.toLocaleString('en-US') + ' meets the estimated minimum of S$' + epMin.toLocaleString('en-US') + ' for your age' + (y2027 ? ' under the 2027 rules' : '') + '. It must also pass COMPASS' + (salary >= R.compassExempt ? ', unless it is S$22,500 or more (you are exempt).' : '.')
-      : 'The estimated minimum for your age' + (y2027 ? ' under the 2027 rules' : '') + ' is S$' + epMin.toLocaleString('en-US') + ' a month. Below that, an Employment Pass is unlikely.' });
+      ? 'S$' + salary.toLocaleString('en-US') + ' meets the minimum of S$' + epMin.toLocaleString('en-US') + ' for your age' + (y2027 ? ' under the 2027 rules' : '') + '. It must also pass COMPASS' + (salary >= R.compassExempt ? ', unless it is S$22,500 or more (you are exempt).' : '.')
+      : 'The minimum for your age' + (y2027 ? ' under the 2027 rules' : '') + ' is S$' + epMin.toLocaleString('en-US') + ' a month. Below that, an Employment Pass is unlikely.' });
   if (withFamily) checks.push({ id: 'dp', ok: salary >= R.dp, title: "Dependant's Pass for your family",
     text: salary >= R.dp ? 'Your salary meets the S$6,000 fixed monthly salary needed for your family to join you.' : "A Dependant's Pass needs a fixed monthly salary of at least S$6,000." });
 
