@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run a private TEST COPY of the website on an Amazon Linux 2023 server.
+# Run a private TEST COPY of the website on an Amazon Linux 2023 or Amazon Linux 2 server.
 #
 #   sudo bash test-site.sh install          set it up on port 8080
 #   sudo bash test-site.sh install 9090     ...or on another port
@@ -9,7 +9,7 @@
 #
 # It runs as its own service with its own Nginx settings, so other sites on the server are not touched.
 # The live site stays on GitHub Pages. The copy is hidden from search engines and doesn't count in analytics.
-set -euo pipefail
+set -Eeuo pipefail
 umask 022
 
 REPO="https://github.com/manesanket811-arch/loveandlayover.git"
@@ -92,6 +92,12 @@ WantedBy=multi-user.target
 EOF
 }
 
+# Amazon Linux 2 keeps Nginx in its "extras" list. On Amazon Linux 2023, yum is another name for dnf.
+install_nginx() {
+  if [ "$1" = amzn-2 ]; then amazon-linux-extras enable nginx1 >/dev/null; yum clean -q metadata >/dev/null; fi
+  yum install -y -q nginx >/dev/null
+}
+
 public_ip() {
   local t
   t=$(curl -s -m 2 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' 2>/dev/null || true)
@@ -107,18 +113,19 @@ check() { # wait up to 10 seconds for the homepage
 }
 
 install_site() {
-  local port="${1:-8080}" ip
+  local port="${1:-8080}" ip os
   if ! [[ "$port" =~ ^[0-9]{2,5}$ ]] || [ "$port" -gt 65535 ]; then die "'$port' isn't a valid port. Try 8080."; fi
   # shellcheck disable=SC1091
-  ( . /etc/os-release; [ "${ID:-}" = amzn ] && [ "${VERSION_ID:-}" = 2023 ] ) || die "this script is written for Amazon Linux 2023."
+  os=$( . /etc/os-release; echo "${ID:-}-${VERSION_ID:-}" )
+  case "$os" in amzn-2023|amzn-2) ;; *) die "this script is written for Amazon Linux 2023 and Amazon Linux 2." ;; esac
   [ ! -e "$DIR" ] || die "it's already installed. Use 'update', or 'remove' first to start again."
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use. Pick another, for example: install 9090"; fi
 
   say "1/4 Installing Nginx and Git (if missing)..."
   mkdir -p "$DIR"
-  trap 'printf "\nThe install did not finish. Run: sudo bash %s remove\n" "$0" >&2' ERR
-  if ! command -v nginx >/dev/null; then dnf install -y -q nginx >/dev/null; touch "$DIR/added-nginx"; fi
-  if ! command -v git >/dev/null; then dnf install -y -q git-core >/dev/null; touch "$DIR/added-git"; fi
+  trap 'printf "\nThe install did not finish. Clean up with: sudo bash %s remove   then try again.\n" "$0" >&2' ERR
+  if ! command -v nginx >/dev/null; then install_nginx "$os"; touch "$DIR/added-nginx"; fi
+  if ! command -v git >/dev/null; then yum install -y -q git-core >/dev/null; touch "$DIR/added-git"; fi
 
   say "2/4 Downloading the site (about 60 MB)..."
   fetch
@@ -156,7 +163,7 @@ update_site() {
 remove_site() {
   if [ ! -e "$DIR" ] && [ ! -e "$UNIT" ]; then say "Nothing to remove."; return; fi
   local extra=""
-  if [ -f "$DIR/added-nginx" ]; then extra="nginx"; fi
+  if [ -f "$DIR/added-nginx" ]; then extra="nginx nginx-core"; fi
   if [ -f "$DIR/added-git" ]; then extra="${extra:+$extra }git-core"; fi
   systemctl disable --quiet --now "$NAME" 2>/dev/null || true
   rm -f "$UNIT" "/var/log/loveandlayover-test.log"
@@ -165,7 +172,7 @@ remove_site() {
   say "Removed the test site. Nothing else on the server was changed."
   if [ -n "$extra" ]; then
     echo "This script had installed: $extra. If nothing else uses it now, remove it with:"
-    echo "  sudo dnf remove $extra"
+    echo "  sudo yum remove $extra"
   fi
   echo "Remember to delete the inbound rule from the security group too."
 }
