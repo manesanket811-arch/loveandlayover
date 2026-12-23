@@ -920,11 +920,11 @@
     "query": "intitle:\"Hummus etc\""
   },
   "pongal-hero": {
-    "title": "A man dancing with fire at a Pongal Festival in Namakkal, Tamil Nadu, India.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:A_man_dancing_with_fire_at_a_Pongal_Festival_in_Namakkal,_Tamil_Nadu,_India.jpg",
-    "artist": "Matthew T Rader",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "query": "intitle:\"Pongal festival\" incategory:Quality_images"
+    "title": "Pongal pot design.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pongal_pot_design.jpg",
+    "artist": "Swethasakthivel",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "query": "intitle:\"Pongal pot\""
   }
 }
