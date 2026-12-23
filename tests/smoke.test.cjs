@@ -56,12 +56,30 @@ test('interactive parts', async (t) => {
   await t.test('videos filter narrows the list', async () => {
     const page = await openPage(b, base);
     await page.goto(base + '/videos.html');
-    const visible = () => page.locator('[data-vlib] .vcard2:visible').count();
+    const visible = () => page.locator('[data-vlib] [data-topic]:visible').count();
     const before = await visible();
-    await page.locator('[data-vfilters] button').filter({ hasText: /shorts/i }).first().click();
+    await page.locator('[data-vfind] button').filter({ hasText: /shorts/i }).first().click();
     await page.waitForTimeout(300);
     const after = await visible();
     assert.ok(before > 0 && after > 0 && after < before, `filter changes the list (${before} → ${after})`);
+  });
+  await t.test('videos: show more, search and the start list work', async () => {
+    const page = await openPage(b, base);
+    await page.goto(base + '/videos.html');
+    const visible = () => page.locator('[data-vlib] [data-topic]:visible').count();
+    const before = await visible();
+    await page.locator('[data-vmore]').first().click();
+    assert.ok(await visible() > before, 'Show more adds videos');
+    await page.fill('[data-vq]', 'bintan');
+    await page.waitForTimeout(400);
+    assert.ok(await visible() >= 1 && await visible() < before, 'search narrows the list');
+    const item = page.locator('.vs-list a[data-play]').nth(1);
+    const id = await item.getAttribute('data-play');
+    await item.click();
+    assert.ok(page.url().endsWith('/videos.html'), 'stays on the page');
+    assert.equal(await page.locator('.vs .lite').getAttribute('data-yt'), id);
+    assert.ok((await page.locator('.vs .lite iframe').getAttribute('src')).includes(id), 'the chosen video plays');
+    assert.equal(await page.locator('[data-now-link]').getAttribute('href'), `/videos/${id}.html`);
   });
   await t.test('tools filter narrows the list', async () => {
     const page = await openPage(b, base);

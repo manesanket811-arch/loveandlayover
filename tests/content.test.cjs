@@ -68,3 +68,15 @@ test('destination guides', async (t) => {
     });
   }
 });
+
+test('videos page: every long video is in one topic, and the hand-picked ids exist', () => {
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+  const videos = read('site/videos-data.json'), topics = read('data/video-topics.json');
+  const ids = new Set(videos.map((v) => v.id));
+  const leads = topics.topics.flatMap((t) => t.lead);
+  for (const id of [...topics.start, ...leads]) assert.ok(ids.has(id), `video ${id} is on the channel`);
+  assert.equal(new Set(leads).size, leads.length, 'no video leads two topics');
+  assert.deepEqual([...topics.order].sort(), topics.topics.map((t) => t.id).sort());
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site/videos.html'), 'utf8');
+  for (const v of videos) assert.equal(html.split(`href="/videos/${v.id}.html" data-topic=`).length - 1, 1, `${v.title} is in the library once`);
+});

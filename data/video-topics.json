@@ -1,0 +1,35 @@
+{
+  "_readme": "Videos page (videos.html, built by scripts/build-videos-index.cjs). \"start\" = the \"New here?\" list beside the player. Each topic is a row: \"lead\" videos come first, then the newest. A new video lands in the first topic whose \"match\" words are in its title; one that matches nothing goes to \"us\". To move a video by hand, add its id to that topic's \"lead\".",
+  "start": ["2DB5GgR9MHA", "DXe-inHBlNk", "ZeGnnENHk5g", "y-SjCYGPm3w", "Cj678RsOeWg"],
+  "topics": [
+    {
+      "id": "trips", "label": "Trips from Singapore", "short": "Trips", "color": "#3557c4",
+      "text": "Ferry rides, bus rides and long weekends across the border.",
+      "links": [["Bintan guide", "/blog/bintan-trip-from-singapore.html"], ["Malaysia visa from 2027", "/blog/malaysia-visa-for-indians-2027.html"]],
+      "match": "malaysia|kuala lumpur|genting|batu caves|penang|johor|bintan|batam|bali|indonesia|thailand|phuket|bangkok|krabi|vietnam|dubai|japan|korea|sri lanka|maldives",
+      "lead": ["6irl1Bz9CHQ", "3tBmUOTjOSc", "bQThThv_GjQ"]
+    },
+    {
+      "id": "move", "label": "Moving and working here", "short": "Moving & jobs", "color": "#a84d14",
+      "text": "Jobs, visas, salary, rent: how we did it and what it costs.",
+      "links": [["How to get a job", "/blog/how-to-get-a-job-in-singapore.html"], ["Salary calculator", "/singapore-salary-calculator.html"]],
+      "match": "\\bjobs?\\b|salary|work visa|work pass|employment pass|\\bEP\\b|cost of living|expenses|\\brent\\b|condo|hdb|moved to|moving to|interview",
+      "lead": ["2DB5GgR9MHA", "ltKE9hrigj0", "DXe-inHBlNk", "ZeGnnENHk5g", "y-SjCYGPm3w"]
+    },
+    {
+      "id": "us", "label": "Just the two of us", "short": "Us two", "color": "#8a2f5b",
+      "text": "Festivals far from home, surprises, and a lot of roasting.",
+      "links": [["Our story", "/about.html"], ["Living here as an Indian", "/blog/living-in-singapore-as-an-indian.html"]],
+      "match": "birthday|anniversary|marriage|surprise|gift|roast|couple|husband|wife|each other|nagpur|diwali|deepavali|padwa|ganesh|ganpati|holi\\b|navratri|independence day|savitri|marathon",
+      "lead": ["Cj678RsOeWg", "PT6v9pt-vMM", "n1s2eLY7A7A", "bdW5V1HNOBw"]
+    },
+    {
+      "id": "singapore", "label": "Out and about in Singapore", "short": "Around Singapore", "color": "#12756b",
+      "text": "Places, food and events we've tried, with honest verdicts.",
+      "links": [["Places to visit", "/blog/places-to-visit-in-singapore.html"], ["What's on this month", "/singapore-this-month.html"]],
+      "match": "singapore|changi|sentosa|marina bay|chinatown|little india|bugis|gardens by the bay|hawker",
+      "lead": ["g3-jSlIxVFU", "rMDfbVHHZyc", "RFB4bFz76ls", "SognX0ReEVo", "ptQYHndTdic"]
+    }
+  ],
+  "order": ["move", "singapore", "trips", "us"]
+}
