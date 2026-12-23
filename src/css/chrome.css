@@ -406,6 +406,11 @@ body { background-color: var(--paper, #fffcf7); }
   .ll-jscrim { position: fixed; inset: 0; z-index: 1490; background: rgba(10,22,40,.4); animation: llFade .2s ease both; }
   html:has(.ll-jump.show) button.to-top { bottom: 70px; }
 }
+@media (max-width: 760px) {   /* destination guides: sit above the fixed Subscribe bar */
+  html:has(.action-bar) .ll-jump { bottom: 78px; transform: translate(-50%, 160px); }
+  html:has(.action-bar) .ll-jump.show { transform: translate(-50%, 0); }
+  html:has(.action-bar):has(.ll-jump.show) button.to-top { bottom: 132px; }
+}
 @keyframes llUp { from { transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {

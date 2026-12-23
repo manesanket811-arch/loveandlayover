@@ -53,6 +53,23 @@ test('interactive parts', async (t) => {
     const box = await page.locator('#siteNav').boundingBox();
     assert.ok(box && box.x >= 0 && box.x + box.width <= 391, 'menu fits the screen');
   });
+  await t.test('phones: the jump button clears the Subscribe bar, and speaks Hindi on Hindi guides', async () => {
+    const page = await openPage(b, base, 390);
+    const jump = async (url) => {
+      await page.goto(base + url);
+      await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; const c = document.querySelector('.toc'); scrollTo(0, c.getBoundingClientRect().bottom + scrollY + 40); });
+      await page.locator('.ll-jump.show').waitFor();
+      await page.waitForTimeout(500);
+      return page.locator('.ll-jump').boundingBox();
+    };
+    const box = await jump('/destinations/malaysia.html'), bar = await page.locator('.action-bar').boundingBox();
+    assert.ok(box.y + box.height <= bar.y, `button ends at ${Math.round(box.y + box.height)}, bar starts at ${Math.round(bar.y)}`);
+    const top = await page.locator('button.to-top').boundingBox();
+    assert.ok(top.y + top.height <= box.y, 'the back-to-top button sits above it');
+    await jump('/blog/singapore-tax-hindi.html');
+    await page.locator('.ll-jump').click();
+    assert.equal(await page.locator('.ll-jsheet h3').textContent(), 'विषय सूची');
+  });
   await t.test('videos filter narrows the list', async () => {
     const page = await openPage(b, base);
     await page.goto(base + '/videos.html');

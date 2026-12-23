@@ -544,11 +544,11 @@
   var tocLinks = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
   var heads = tocLinks.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
   var current = -1;
-  var jumpBtn = null, jumpLabel = null;
+  var jumpBtn = null, jumpLabel = null, hindi = document.documentElement.lang === 'hi', jumpText = hindi ? 'किसी भाग पर जाएँ' : 'Jump to section';
   var setActive = function (i) {
     if (i === current) return; current = i;
     tocLinks.forEach(function (a, k) { a.classList.toggle('active', k === i); });
-    if (jumpLabel) jumpLabel.textContent = i >= 0 ? tocLinks[i].textContent.replace(/^\d+\s*/, '') : 'Jump to section';
+    if (jumpLabel) jumpLabel.textContent = i >= 0 ? tocLinks[i].textContent.replace(/^\d+\s*/, '') : jumpText;
   };
   if (tocLinks.length >= 3) {
     var tick = false;
@@ -565,12 +565,12 @@
     };
     // Phones: floating "Jump to section" with a sheet of the contents
     jumpBtn = document.createElement('button'); jumpBtn.type = 'button'; jumpBtn.className = 'll-jump';
-    jumpLabel = document.createElement('span'); jumpLabel.textContent = 'Jump to section'; jumpBtn.appendChild(jumpLabel);
+    jumpLabel = document.createElement('span'); jumpLabel.textContent = jumpText; jumpBtn.appendChild(jumpLabel);
     document.body.appendChild(jumpBtn);
     jumpBtn.addEventListener('click', function () {
       var scrim = document.createElement('div'); scrim.className = 'll-jscrim';
-      var sheet = document.createElement('div'); sheet.className = 'll-jsheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Contents');
-      sheet.innerHTML = '<h3>Contents</h3>' + tocLinks.map(function (a, k) { return '<a href="' + a.getAttribute('href') + '"' + (k === current ? ' class="active"' : '') + '>' + a.textContent.replace(/^\d+\s*/, '') + '</a>'; }).join('');
+      var sheet = document.createElement('div'); sheet.className = 'll-jsheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', hindi ? 'विषय सूची' : 'Contents');
+      sheet.innerHTML = '<h3>' + (hindi ? 'विषय सूची' : 'Contents') + '</h3>' + tocLinks.map(function (a, k) { return '<a href="' + a.getAttribute('href') + '"' + (k === current ? ' class="active"' : '') + '>' + a.textContent.replace(/^\d+\s*/, '') + '</a>'; }).join('');
       var close = function () { scrim.remove(); sheet.remove(); };
       scrim.addEventListener('click', close); sheet.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
       document.body.appendChild(scrim); document.body.appendChild(sheet);
