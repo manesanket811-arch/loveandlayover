@@ -1,4 +1,4 @@
-// Median HDB rents by area for the area finder (issue #98): writes "rents" and "months" in data/areas.json.
+// Median HDB rents by area for the area finder (issue #99): writes "rents" and "months" in data/areas.json.
 // Source: "Renting Out of Flats", HDB, data.gov.sg (Singapore Open Data Licence).
 //   node scripts/update-area-rents.cjs              download the file and use the latest six full months
 //   node scripts/update-area-rents.cjs rent.csv     use a file you already have

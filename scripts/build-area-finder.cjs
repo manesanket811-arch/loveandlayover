@@ -1,4 +1,4 @@
-// Area finder (issue #98): singapore-area-finder.html. Data in data/areas.json, matching in area-finder.cjs.
+// Area finder (issue #99): singapore-area-finder.html. Data in data/areas.json, matching in area-finder.cjs.
 //   node scripts/build-area-finder.cjs
 const fs = require('fs');
 const path = require('path');

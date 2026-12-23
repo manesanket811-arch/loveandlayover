@@ -1,4 +1,4 @@
-// Which area of Singapore suits me? (issue #98). travel() and suggest() also run in the page
+// Which area of Singapore suits me? (issue #99). travel() and suggest() also run in the page
 // (build-area-finder.cjs), so keep them self-contained.
 // Train minutes: 1.42 per stop + 0.59 per km, fitted to every hop in SBS Transit's official first and last train
 // tables for the North East and Downtown lines. The older North-South and East-West lines are slower: 17% more, so that

@@ -1,5 +1,5 @@
 {
- "_readme": "Area finder (issue #98), used by scripts/area-finder.cjs. rents: median monthly rent for whole HDB flats by number of rooms, written by scripts/update-area-rents.cjs. stations: the MRT stations people in the area use. Locations: MRT exits from LTA (data.gov.sg, Singapore Open Data Licence), newer stations from Wikipedia; temples and schools from OpenStreetMap contributors (ODbL).",
+ "_readme": "Area finder (issue #99), used by scripts/area-finder.cjs. rents: median monthly rent for whole HDB flats by number of rooms, written by scripts/update-area-rents.cjs. stations: the MRT stations people in the area use. Locations: MRT exits from LTA (data.gov.sg, Singapore Open Data Licence), newer stations from Wikipedia; temples and schools from OpenStreetMap contributors (ODbL).",
  "checked": "2026-12-23",
  "months": [
   "2026-06",
