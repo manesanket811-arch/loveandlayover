@@ -1,7 +1,7 @@
 # Brand outreach kit
 
 Everything you need to be found by, and to approach, brands with real budgets.
-Swap anything in [square brackets] for your own words. Keep the 45K+ and 17+ wording; for YouTube use the live figures on the media kit (151K+ views, 5.5K+ average views per video as of December 2026).
+Swap anything in [square brackets] for your own words. Keep the 45K+ and 20+ wording; for YouTube use the live figures on the media kit (151K+ views, 5.5K+ average views per video as of December 2026).
 
 Key links:
 - Media kit: https://www.loveandlayover.in/media-kit.html
@@ -63,7 +63,7 @@ Register on agencies and creator platforms that run paid campaigns in Singapore.
 - **In-app marketplaces:** Instagram's creator marketplace (where available), TikTok One / Creator Marketplace if you post on TikTok, YouTube BrandConnect once eligible.
 
 **Short profile (about 300 characters)**
-> Sanket & Nikita, an Indian couple in Singapore. YouTube vlogs, Reels and guides for Indians in Singapore and travellers from India, in English and Hindi. 151K+ YouTube views, 45K+ community, 17+ brand partners. Media kit: loveandlayover.in/media-kit.html
+> Sanket & Nikita, an Indian couple in Singapore. YouTube vlogs, Reels and guides for Indians in Singapore and travellers from India, in English and Hindi. 151K+ YouTube views, 45K+ community, 20+ brand partners. Media kit: loveandlayover.in/media-kit.html
 
 **Long profile**
 > Love and Layovers is Sanket & Nikita, an Indian couple living in Singapore. We create YouTube vlogs, Instagram Reels and practical website guides for Indians living in Singapore, people moving from India, and travellers from India.

@@ -79,7 +79,7 @@ const LOGOS = [
   ['imagica-logo.webp', 'Imagica'], ['serrano.webp', 'Serrano Resort'], ['tomacado.webp', 'Tomacado'], ['kailashparbat.webp', 'Kailash Parbat'],
   ['bikanerwala.webp', 'Bikanerwala'], ['biryanibykilo.webp', 'Biryani by Kilo'], ['maujicafe.webp', 'Mauji Cafe'], ['banglorecafe.webp', 'Bangalore Cafe'],
   ['wetnjoy.webp', "Wet'n Joy"], ['pratha%20Jewellery.webp', 'Pratha Jewellery'],
-  ['balajibhawan.webp', 'Balaji Bhawan'], ['copperchimney.webp', 'Copper Chimney'], ['pandaremit.webp', 'Panda Remit'], ['klook.webp', 'Klook'], ['evisas.webp', 'evisas.com'],
+  ['balajibhawan.webp', 'Balaji Bhawan'], ['copperchimney.webp', 'Copper Chimney'], ['pandaremit.webp', 'Panda Remit'], ['klook.webp', 'Klook'], ['evisas.webp', 'evisas.com'], ['theparentcompany.webp', 'The Parent Company'],
 ];
 // Six cards; only guides with a card in data/blog.json, or the grid is left with a hole
 const featured = [...new Set([...blog.featured, '/blog/where-to-live-in-singapore-for-indians.html', '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-trip-cost-from-india.html'])].filter((u) => blog.posts[u]).slice(0, 6);
@@ -90,7 +90,7 @@ const hindi = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).pos
 // Proof strip under the hero (issue #59): numbers already on the site and our partners' logos
 const proofLogos = LOGOS.map(([f, a]) => `<span class="pf-logo"><img src="/assets/brands/${f}" alt="${esc(a)}" loading="lazy" width="120" height="84"></span>`).join('');
 const proof = `<div class="proof" data-sec="proof">
-      <div class="pf-stats"><span><b data-count>${floorK(stats.youtube.views)}</b> YouTube views</span><span><b data-count>45K+</b> community</span><span><b data-count>17+</b> brand partners</span></div>
+      <div class="pf-stats"><span><b data-count>${floorK(stats.youtube.views)}</b> YouTube views</span><span><b data-count>45K+</b> community</span><span><b data-count>20+</b> brand partners</span></div>
       <div class="pf-logos" aria-label="Brands we've worked with"><div class="pf-track">${proofLogos}<span class="pf-dup" aria-hidden="true">${proofLogos.replace(/alt="[^"]*"/g, 'alt=""')}</span></div></div>
     </div>`;
 const body = `

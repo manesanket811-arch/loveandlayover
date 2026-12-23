@@ -3,7 +3,7 @@
 Covers nine pages: five Hindi guides, Hari Raya Puasa 2027, the May 2027 long weekends, the Free tools hub and the COMPASS calculator.
 Swap anything in [square brackets] for your own words or numbers; nothing personal is filled in for you.
 
-Rules: **one idea, one link, one call to action.** Keep the 45K+ and 17+ wording if you mention the channel, and add no other numbers about yourselves. Use S$1 ≈ ₹70 if you quote rupees.
+Rules: **one idea, one link, one call to action.** Keep the 45K+ and 20+ wording if you mention the channel, and add no other numbers about yourselves. Use S$1 ≈ ₹70 if you quote rupees.
 
 Links (use the full address in WhatsApp and Pinterest, "link in bio" on Instagram):
 
@@ -203,4 +203,4 @@ Second post: share the Hindi moving guide with a line about [your own experience
 - Share the result image from the COMPASS and salary calculators in Stories (the tools make the card for you).
 - Reply to comments for the first hour.
 - Mention that the COMPASS result is an estimate every time.
-- Do not add follow or income numbers beyond the existing 45K+ and 17+ wording.
+- Do not add follow or income numbers beyond the existing 45K+ and 20+ wording.

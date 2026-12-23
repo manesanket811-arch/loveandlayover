@@ -58,7 +58,7 @@ test('brand partners: the same list on every page that shows them (issue #95)', 
     return [...new Set([...html.matchAll(/src="\/assets\/brands\/([^"]+)"/g)].map((m) => m[1]))].sort();
   };
   const home = list('index.html');
-  assert.ok(home.length >= 17);
+  assert.ok(home.length >= 20, "the site says 20+ brand partners");
   for (const f of ['about.html', 'work-with-us.html', 'media-kit.html', 'indian-creators-singapore.html']) assert.deepEqual(list(f), home, f);
   for (const x of home) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'assets', 'brands', decodeURIComponent(x))), x);
 });

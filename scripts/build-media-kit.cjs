@@ -67,7 +67,7 @@ ${updated ? `      <p class="kit-asof">Updated ${longDate(updated)}</p>` : ''}
       <h3>Community</h3>
       <div class="kit-stats">
 ${tile('45K+', 'Community reach across our spaces')}
-${tile('17+', 'Brand partners so far')}
+${tile('20+', 'Brand partners so far')}
 ${tile('4', 'Channels', 'YouTube + 3 Instagram accounts')}
       </div>
     </div>
