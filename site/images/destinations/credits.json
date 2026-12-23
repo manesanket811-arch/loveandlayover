@@ -918,5 +918,13 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "query": "intitle:\"Hummus etc\""
+  },
+  "pongal-hero": {
+    "title": "A man dancing with fire at a Pongal Festival in Namakkal, Tamil Nadu, India.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_man_dancing_with_fire_at_a_Pongal_Festival_in_Namakkal,_Tamil_Nadu,_India.jpg",
+    "artist": "Matthew T Rader",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Pongal festival\" incategory:Quality_images"
   }
 }
