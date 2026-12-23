@@ -15,9 +15,11 @@
         "/blog/renting-a-flat-in-singapore.html",
         "/blog/where-to-live-in-singapore-for-indians.html",
         "/blog/first-30-days-in-singapore.html",
+        "/blog/bank-account-singapore-for-indians.html",
         "/blog/dependants-pass-singapore.html",
         "/blog/losing-or-changing-your-job-in-singapore.html",
         "/blog/singapore-pr-for-indians.html",
+        "/blog/study-in-singapore-from-india.html",
         "/blog/sgd-to-inr-singapore-dollar-to-rupee.html"
       ]
     },
@@ -27,6 +29,7 @@
       "title": "Guides in Hindi",
       "intro": "हमारी सबसे ज़रूरी गाइड, अब हिंदी में।",
       "posts": [
+        "/blog/singapore-jankari-hindi.html",
         "/blog/singapore-job-hindi.html",
         "/blog/moving-to-singapore-hindi.html",
         "/blog/singapore-trip-cost-hindi.html",
@@ -50,6 +53,7 @@
         "/blog/singapore-income-tax-for-indians.html",
         "/blog/indian-passport-renewal-singapore.html",
         "/blog/nri-guide-for-indians-in-singapore.html",
+        "/blog/gold-limit-singapore-to-india.html",
         "/blog/healthcare-in-singapore-for-expats.html",
         "/blog/having-a-baby-in-singapore-for-indians.html",
         "/blog/schools-for-indian-kids-in-singapore.html",
@@ -77,6 +81,7 @@
         "/blog/places-to-visit-in-singapore.html",
         "/blog/singapore-5-day-itinerary.html",
         "/blog/singapore-trip-cost-from-india.html",
+        "/blog/gst-refund-singapore-tourists.html",
         "/blog/singapore-honeymoon-itinerary.html",
         "/blog/singapore-with-parents-and-kids.html",
         "/blog/singapore-in-december.html",
@@ -116,6 +121,7 @@
         "/blog/malaysia-visa-for-indians-2027.html",
         "/blog/visa-free-countries-for-indians.html",
         "/blog/singapore-visa-for-indians.html",
+        "/blog/what-you-cannot-bring-to-singapore.html",
         "/blog/singapore-flights-from-india.html",
         "/singapore-trip-cost-calculator.html",
         "/visa-checker.html",
@@ -298,7 +304,7 @@
         "Food"
       ],
       "title": "Best Indian Restaurants in Singapore",
-      "desc": "Banana-leaf thalis, Mumbai street food, biryani and fine dining, plus veg and Jain tips.",
+      "desc": "By area and by craving: Little India, the city, the east and Changi, plus veg and Jain tips.",
       "meta": "6 min read",
       "date": "Dec 2026"
     },
@@ -615,8 +621,8 @@
         "Food"
       ],
       "title": "Where to Buy Indian Groceries in Singapore",
-      "desc": "Mustafa, Tekka, Little India, supermarkets and online delivery.",
-      "meta": "6 min read",
+      "desc": "Addresses by area: Little India, Jurong, Yishun, Sengkang, Punggol, Tampines and online.",
+      "meta": "7 min read",
       "date": "Dec 2026"
     },
     "/blog/healthcare-in-singapore-for-expats.html": {
@@ -928,6 +934,72 @@
       "title": "Hiring a Helper in Singapore",
       "desc": "Who can hire, the real monthly cost, the S$300 levy and your duties as an employer.",
       "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/gold-limit-singapore-to-india.html": {
+      "img": "/images/destinations/thumbs/little-india-hero.webp",
+      "alt": "Temple sculptures in Little India, Singapore",
+      "chips": [
+        "Money"
+      ],
+      "title": "How much gold can you take from Singapore to India?",
+      "desc": "40 g, 20 g, duty on bars and coins, and the ₹75,000 shopping limit.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/what-you-cannot-bring-to-singapore.html": {
+      "img": "/images/destinations/thumbs/jewel-changi-hero.webp",
+      "alt": "The indoor waterfall at Jewel Changi Airport",
+      "chips": [
+        "Rules"
+      ],
+      "title": "What you can't bring to Singapore from India",
+      "desc": "Khus khus, gutkha, gum, meat and egg, plus medicine and cash limits.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/gst-refund-singapore-tourists.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "ArtScience Museum and the Marina Bay skyline, Singapore",
+      "chips": [
+        "Shopping"
+      ],
+      "title": "How to get a GST refund in Singapore",
+      "desc": "Who can claim, what to do at Changi and how much comes back.",
+      "meta": "5 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/study-in-singapore-from-india.html": {
+      "img": "/images/destinations/thumbs/clarke-quay-hero.webp",
+      "alt": "Colourful shophouses at Clarke Quay, Singapore",
+      "chips": [
+        "Study"
+      ],
+      "title": "Studying in Singapore from India",
+      "desc": "Fees, entry marks, part-time work and the three-year bond.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/bank-account-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "ArtScience Museum and the Marina Bay skyline, Singapore",
+      "chips": [
+        "Money"
+      ],
+      "title": "How to open a bank account in Singapore",
+      "desc": "Which bank takes your approval letter, papers, fees and credit cards.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-jankari-hindi.html": {
+      "img": "/images/destinations/thumbs/merlion-hero.webp",
+      "alt": "The Merlion statue at Marina Bay, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर की पूरी जानकारी हिंदी में",
+      "desc": "दूरी, उड़ान, समय का अंतर, करेंसी, भाषा और नियम।",
+      "meta": "6 मिनट",
       "date": "Dec 2026"
     }
   },

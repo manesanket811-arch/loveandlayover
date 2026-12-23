@@ -200,7 +200,7 @@ const STEPS = [
   ['Check your pass', 'Salary minimums and COMPASS points for the Employment Pass in 2027.', [['COMPASS calculator', '/compass-score-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')]]],
   ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')]]],
   ['Find a home', 'Renting a flat or room as an Indian professional.', [['Area finder', '/singapore-area-finder.html'], ['Where to live', B('where-to-live-in-singapore-for-indians')], ['Renting guide', B('renting-a-flat-in-singapore')]]],
-  ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
+  ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Bank account', B('bank-account-singapore-for-indians')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
 ];
 const move = page({
   slug: 'move', journey: 'move', color: 'var(--move)', img: 'singapore-hdb-hero', pass: ['IND', 'India', 'SIN', 'Singapore', 'Move', 'M1', 'One way'],
@@ -237,8 +237,8 @@ const live = page({
       { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('having-a-baby-in-singapore-for-indians'), B('preschool-fees-in-singapore'), B('hiring-a-helper-in-singapore'), B('singapore-school-holidays-2027')] },
       { id: 'food', label: 'Food & groceries', urls: [B('indian-groceries-in-singapore'), B('indian-restaurants-singapore'), B('singapore-food-guide')] },
       { id: 'festivals', label: 'Festivals & holidays', urls: [B('singapore-public-holidays-2027'), B('pongal-singapore-2027'), B('thaipusam-singapore-2027'), B('chinese-new-year-singapore-2027'), B('hari-raya-puasa-singapore-2027'), B('may-2027-long-weekend-singapore'), B('christmas-new-year-singapore-2026')] },
-      { id: 'everyday', label: 'Home, travel & papers', urls: [B('singapore-mrt-map-and-guide'), B('where-to-live-in-singapore-for-indians'), B('indian-passport-renewal-singapore'), B('losing-or-changing-your-job-in-singapore'), B('singapore-pr-for-indians')] },
-      { id: 'rules', label: 'Rules & changes', urls: [B('singapore-changes-2027-for-indians'), B('singapore-rules-and-fines'), B('driving-in-singapore'), B('rts-link-johor-bahru-singapore')] },
+      { id: 'everyday', label: 'Home, travel & papers', urls: [B('singapore-mrt-map-and-guide'), B('where-to-live-in-singapore-for-indians'), B('bank-account-singapore-for-indians'), B('gold-limit-singapore-to-india'), B('indian-passport-renewal-singapore'), B('losing-or-changing-your-job-in-singapore'), B('singapore-pr-for-indians')] },
+      { id: 'rules', label: 'Rules & changes', urls: [B('singapore-changes-2027-for-indians'), B('singapore-rules-and-fines'), B('what-you-cannot-bring-to-singapore'), B('driving-in-singapore'), B('rts-link-johor-bahru-singapore')] },
     ], 'var(--live)')),
     sec('', 'Updated every morning', 'Today in Singapore', `<div class="brief">${news.items.slice(0, 3).map((i) => `<a href="/singapore-news.html#briefing"><small>${esc(i.topic)}</small><b>${esc(i.headline)}</b><span>${esc(i.source)}</span></a>`).join('')}</div>`, ['All news', '/singapore-news.html']),
     videoBand(latestVideo(), 'Latest video', 'Our everyday life in Singapore, the good and the expensive.'),
@@ -262,7 +262,7 @@ const travel = page({
   body: [
     sec('', 'Free tools', 'Plan your trip', tools(['trip', 'leave', 'malaysia', 'layover', 'visa', 'finder'], 3)),
     sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
-      { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
+      { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('what-you-cannot-bring-to-singapore'), B('gst-refund-singapore-tourists'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
       { id: 'near', label: 'Trips from Singapore', urls: [B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },
       { id: 'asia', label: 'Asia & beyond', urls: [...asia, B('visa-free-countries-for-indians')] },
       { id: 'hindi', label: 'हिंदी', urls: [B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },

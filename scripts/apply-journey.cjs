@@ -13,7 +13,7 @@ for (const s of blog.sections) {
   const j = SECTION[s.id];
   if (j) for (const u of s.posts) if (!byUrl[u]) byUrl[u] = j;
 }
-const HINDI = { 'singapore-job-hindi': 'move', 'moving-to-singapore-hindi': 'move', 'singapore-salary-hindi': 'move', 'singapore-tax-hindi': 'move', 'singapore-trip-cost-hindi': 'travel', 'singapore-visa-hindi': 'travel', 'malaysia-visa-hindi': 'travel' };
+const HINDI = { 'singapore-jankari-hindi': 'travel', 'singapore-job-hindi': 'move', 'moving-to-singapore-hindi': 'move', 'singapore-salary-hindi': 'move', 'singapore-tax-hindi': 'move', 'singapore-trip-cost-hindi': 'travel', 'singapore-visa-hindi': 'travel', 'malaysia-visa-hindi': 'travel' };
 const PAGES = {
   'move.html': 'move', 'singapore-salary-calculator.html': 'move', 'compass-score-calculator.html': 'move', 'singapore-move-planner.html': 'move', 'singapore-salary-by-job.html': 'move', 'singapore-area-finder.html': 'move',
   'live.html': 'live', 'sgd-to-inr-transfer-calculator.html': 'live', 'singapore-news.html': 'live', 'singapore-this-month.html': 'live', 'singapore-leave-planner.html': 'live',
