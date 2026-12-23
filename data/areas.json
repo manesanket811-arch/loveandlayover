@@ -1,5 +1,5 @@
 {
- "_readme": "Area finder (issue #99), used by scripts/area-finder.cjs. rents: median monthly rent for whole HDB flats by number of rooms, written by scripts/update-area-rents.cjs. stations: the MRT stations people in the area use. Locations: MRT exits from LTA (data.gov.sg, Singapore Open Data Licence), newer stations from Wikipedia; temples and schools from OpenStreetMap contributors (ODbL).",
+ "_readme": "Area finder (issue #99), used by scripts/area-finder.cjs. rents, all (Singapore) and months: median monthly rent for whole HDB flats by number of rooms, written by scripts/update-area-rents.cjs every month. Guides use them through scripts/rents.cjs. stations: the MRT stations people in the area use. Locations: MRT exits from LTA (data.gov.sg, Singapore Open Data Licence), newer stations from Wikipedia; temples and schools from OpenStreetMap contributors (ODbL).",
  "checked": "2026-12-23",
  "months": [
   "2026-06",
@@ -321,7 +321,7 @@
     "Bras Basah"
    ],
    "good": "You could walk to many offices.",
-   "think": "The highest HDB rents, and few flats come up.",
+   "think": "Some of the highest HDB rents, and few flats come up.",
    "rents": {
     "3": 3300,
     "4": 4500,
@@ -451,7 +451,7 @@
    "stations": [
     "Bukit Panjang"
    ],
-   "good": "The lowest rents for a 4-room flat, with a direct Downtown line train to Little India and the city.",
+   "good": "Among the lowest rents, with a direct Downtown line train to Little India and the city.",
    "think": "Many blocks need the small LRT train first.",
    "rents": {
     "3": 2600,
@@ -1196,5 +1196,10 @@
    1.3167,
    103.9483
   ]
+ },
+ "all": {
+  "3": 2900,
+  "4": 3400,
+  "5": 3500
  }
 }

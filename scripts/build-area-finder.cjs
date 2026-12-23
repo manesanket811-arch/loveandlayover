@@ -5,15 +5,17 @@ const path = require('path');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS } = require('./site-chrome.cjs');
 const { SITE_DIR: ROOT } = require('./paths.cjs');
 const { DATA, travel, suggest } = require('./area-finder.cjs');
-const { months, areas } = require('../data/areas.json');
+const { months, areas, all } = require('../data/areas.json');
+const { period, cheap: by, sgd, list: names } = require('./rents.cjs');
 
 const SITE = 'https://www.loveandlayover.in';
 const FILE = 'singapore-area-finder.html';
 const URL_ = `${SITE}/${FILE}`;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const sgd = (n) => 'S$' + Math.round(n).toLocaleString('en-US');
-const mon = (m) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const PERIOD = `${mon(months[0])} to ${mon(months[1])}`;
+const PERIOD = period();
+// Starting budgets: the middle rent across Singapore, to the nearest S$50
+const r50 = (n) => Math.round(n / 50) * 50;
+const START = { share: r50(all['4'] / 3) + 50, 3: r50(all['3']), 4: r50(all['4']), 5: r50(all['5']) };
 const about = (m) => (m < 3 ? 'in the same area' : `about ${Math.max(5, Math.round(m / 5) * 5)} min`);
 
 // Offices people look for: [station, label]
@@ -38,9 +40,7 @@ const ANCHOR = {
 // Static tables: the lowest 4-room rents within 40 minutes of each big office area
 const POP = [['Raffles Place', 'Raffles Place and the city'], ['one-north', 'one-north'], ['Expo', 'Changi Business Park'], ['Labrador Park', 'Mapletree Business City'], ['Jurong East', 'Jurong East']];
 const near = POP.map(([s, label]) => [label, suggest({ size: '4', budget: 99999, offices: [s], max: 40, care: [] }, DATA).filter((r) => r.rideOk).sort((a, b) => a.rent - b.rent || a.worst - b.worst).slice(0, 5)]);
-const by = (k) => areas.filter((a) => a.rents[k]).sort((a, b) => a.rents[k] - b.rents[k]);
 const low = by('4'), cheap = low.slice(0, 3), dear = low.at(-1);
-const names = (l) => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0];
 
 const title = 'Which Area of Singapore Suits Me? Free Area Finder';
 const desc = 'Enter your rent budget, office and what matters to you. Get the three Singapore areas that fit, with official HDB rents and train times. Free.';
@@ -153,7 +153,7 @@ ${header('move')}
   <form class="panel" id="af" onsubmit="return false" aria-label="What you need">
     <h2>What you need</h2>
     <div class="f two"><span class="lbl">Your home</span>${seg('size', [['share', 'Shared flat'], ['3', '2-bedroom'], ['4', '3-bedroom'], ['5', 'Bigger 3-bedroom']], '4')}<small id="sizeN"></small></div>
-    <div class="f"><label for="budget">Rent you can pay each month</label><div class="step"><button type="button" id="less" aria-label="S$50 less">−</button><output id="budgetN" for="budget">S$3,400</output><button type="button" id="more" aria-label="S$50 more">+</button><input type="range" id="budget" min="800" max="6000" step="50" value="3400"></div></div>
+    <div class="f"><label for="budget">Rent you can pay each month</label><div class="step"><button type="button" id="less" aria-label="S$50 less">−</button><output id="budgetN" for="budget">${sgd(START[4])}</output><button type="button" id="more" aria-label="S$50 more">+</button><input type="range" id="budget" min="800" max="6000" step="50" value="${START[4]}"></div></div>
     <div class="f"><label for="o1">Your office</label><select id="o1">${officeOptions('Raffles Place', "I don't know yet, or I work from home")}</select></div>
     <div class="f"><label for="o2">Your partner's office</label><select id="o2">${officeOptions('', 'No second office')}</select></div>
     <div class="f"><span class="lbl">Longest train ride</span>${seg('max', [['30', '30 min'], ['45', '45 min'], ['60', '1 hour']], '45')}</div>
@@ -185,7 +185,7 @@ ${l.map((r) => `<tr><td><strong>${esc(r.name)}</strong></td><td>${sgd(r.rent)}</
       </table></div>`).join('\n')}
       <h2 id="how">How we work it out</h2>
       <ul>
-        <li><strong>Rent:</strong> the middle rent for whole HDB flats approved from ${PERIOD}, from HDB's open data. Half of the flats cost less and half cost more. A shared flat is a third of the 4-room rent.</li>
+        <li><strong>Rent:</strong> the middle rent for whole HDB flats approved from ${PERIOD}, from HDB's open data, refreshed every month. Half of the flats cost less and half cost more. A shared flat is a third of the 4-room rent.</li>
         <li><strong>Train ride:</strong> an estimate based on SBS Transit's official timetable, published journey times and the distance between stations. We add 5 minutes for each change.</li>
         <li><strong>Temples and schools:</strong> the straight-line distance from the MRT station. The schools are GIIS, DPS, NPS and Yuvabharathi.</li>
         <li><strong>Order:</strong> areas within your budget and ride time come first. Then a shorter ride, a lower rent and the things you ticked move an area up.</li>
@@ -221,7 +221,7 @@ ${SCRIPT}
   var ride = function (m) { return m < 3 ? 'Same area' : 'About ' + Math.max(5, Math.round(m / 5) * 5) + ' min'; };
   var change = function (n) { return n ? n + ' change' + (n > 1 ? 's' : '') : 'no change'; };
   var SIZE = { share: ['a room in a shared flat', 'Three people sharing a 4-room HDB flat. This is your share.'], 3: ['a 3-room flat', 'A "3-room" HDB flat: 2 bedrooms and a hall.'], 4: ['a 4-room flat', 'A "4-room" HDB flat: 3 bedrooms and a hall.'], 5: ['a 5-room flat', 'A "5-room" HDB flat: 3 bedrooms and a bigger hall.'] };
-  var START = { share: 1200, 3: 2900, 4: 3400, 5: 3700 };
+  var START = ${JSON.stringify(START)};
   var link = function () {
     var p = new URLSearchParams({ h: pick('size'), r: $('budget').value, o: $('o1').value, m: pick('max') });
     if ($('o2').value) p.set('p', $('o2').value); if (care().length) p.set('c', care().join('-'));

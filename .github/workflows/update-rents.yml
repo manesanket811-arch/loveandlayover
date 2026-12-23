@@ -1,0 +1,46 @@
+name: Monthly HDB rents
+
+# Refreshes the rents in data/areas.json from HDB's open data, then rebuilds the area finder and the
+# "Where to live" guide (issue #100). HDB updates its file around the 2nd. If the file looks wrong the
+# job fails and the site keeps the old rents; GitHub emails the owner about failed runs.
+on:
+  schedule:
+    # 5th of each month, 11:23 AM Singapore time (03:23 UTC). The Cloudflare clock starts it too.
+    - cron: '23 3 5 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-rents
+  cancel-in-progress: false
+
+jobs:
+  rents:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # build-sitemap reads each page's last commit date
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Update the rents
+        run: node scripts/update-area-rents.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash   # stops the job if the script fails, even with tee
+
+      - name: Rebuild and commit
+        run: |
+          if git diff --quiet -- data; then echo "Nothing new"; exit 0; fi
+          node scripts/build-all.cjs
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git commit -m "chore: monthly HDB rents"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

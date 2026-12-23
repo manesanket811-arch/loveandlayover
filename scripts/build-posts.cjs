@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { timed } = require('./timed.cjs');
+const rents = require('./rents.cjs');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn, newsletterBox } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 
@@ -79,7 +80,7 @@ function build(p) {
   const og = SITE + (fs.existsSync(path.join(ROOT, ogFile)) ? ogFile : img);
   const modified = p.modified || p.published;
   const [y, mo] = modified.split('-');
-  const faq = p.faq || [];
+  const faq = (p.faq || []).map(([q, a]) => [q, rents.fill(a)]);
   const lang = p.lang || 'en', T = UI[lang] || UI.en;
   // hreflang links between language versions: "alternates": { "en": "/blog/x.html", "hi": "/blog/y.html" }
   const alt = p.alternates ? Object.entries(p.alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${p.alternates.en || u0(p)}">\n` : '';
@@ -87,7 +88,7 @@ function build(p) {
   // ids on headings and the contents list
   const toc = [];
   const seen = new Set();
-  let body = timed(p.body).trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
+  let body = rents.fill(timed(p.body)).trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
     let id = given || slugify(t) || 'section'; while (seen.has(id)) id += '-2'; seen.add(id);
     toc.push([id, strip(t)]);
     return `<h2 id="${id}">${t}</h2>`;
