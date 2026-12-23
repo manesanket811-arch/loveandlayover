@@ -50,6 +50,19 @@ for (const file of files()) {
     h = h.replace(m[0], `class="${m[1]}" style="--hero-img: url('${full}')"`);
     pages++;
   }
+  // Tools and "This month": the photo is in the page's own <style>. Give phones the small copy and
+  // load it early (a photo named only in CSS is found late).
+  h = h.replace(/\n?<!-- tool-hero -->[\s\S]*?<!-- \/tool-hero -->/, '');
+  const s = !m && h.match(/\.([\w-]+) \{ background: [^;{}]*url\('\/images\/destinations\/([\w-]+-hero\.webp)'\)/);
+  if (s && h.includes(`<section class="${s[1]}"`) && fs.existsSync(path.join(MDIR, s[2]))) {
+    h = h.replace('</head>', `<!-- tool-hero -->
+<link rel="preload" as="image" href="/images/destinations/m/${s[2]}" type="image/webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="/images/destinations/${s[2]}" type="image/webp" media="(min-width: 761px)">
+<style>@media (max-width: 760px) { .${s[1]} { background-image: url('/images/destinations/m/${s[2]}'); } }</style>
+<!-- /tool-hero -->
+</head>`);
+    pages++;
+  }
   if (h !== before) { fs.writeFileSync(p, h); changed++; }
 }
 console.log(`mobile hero photos on ${pages} pages (${changed} files changed)`);

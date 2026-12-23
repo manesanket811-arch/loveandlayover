@@ -827,3 +827,17 @@
   });
   [].forEach.call(document.querySelectorAll('[data-share="whatsapp"]'), function (a) { a.addEventListener('click', function () { track('share', { method: 'whatsapp', page_path: location.pathname }); }); });
 })();
+
+/* ---------- Guides: videos are a picture until tapped (markup: scripts/video-embed.cjs) ---------- */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.pv-play[data-video]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  var id = a.getAttribute('data-video'), f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+  f.title = (a.getAttribute('aria-label') || 'Video').replace(/^Play video: /, '');
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
+  a.parentNode.replaceChild(f, a); f.focus();
+  if (window.gtag) window.gtag('event', 'video_play', { video_id: id, placement: 'guide' });
+});

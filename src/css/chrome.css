@@ -327,6 +327,8 @@ body { background-color: var(--paper, #fffcf7); }
 /* Reading: links, headings, tips and notes */
 .post-body a:not(.btn):not([class*="klook"]):not(.partner-tag) { color: var(--jc); text-decoration-color: color-mix(in srgb, var(--jc) 40%, transparent); }
 .post-body a:not(.btn):not([class*="klook"]):hover { text-decoration-color: currentColor; }
+html:not([data-theme="dark"]) .post-body :is(.tip, .note) a:not(.btn):not([class*="klook"]):not(.partner-tag) { color: color-mix(in srgb, var(--jc) 84%, #000); }  /* easier to read on the tinted boxes */
+html[data-theme="dark"] .post-body a:not(.btn):not([class*="klook"]):not(.partner-tag) { color: color-mix(in srgb, var(--jc) 55%, #fff); }
 .post-body h2 { position: relative; }
 .post-body h2::before { content: ''; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--jc); margin-bottom: 14px; }
 .post-body .tip { background: var(--jc-soft); border-left: 0; border-radius: 16px; padding: 18px 20px 18px 54px; position: relative; }

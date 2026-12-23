@@ -70,6 +70,24 @@ test('interactive parts', async (t) => {
     await page.locator('.ll-jump').click();
     assert.equal(await page.locator('.ll-jsheet h3').textContent(), 'विषय सूची');
   });
+  await t.test('light pages on phones: no YouTube player before a tap, small photos, small rupee font', async () => {
+    const page = await openPage(b, base, 390);
+    const urls = []; page.on('request', (r) => urls.push(r.url()));
+    await page.goto(base + '/blog/singapore-job-hindi.html');
+    await page.locator('.pv-play').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    assert.ok(!urls.some((u) => /youtube(-nocookie)?\.com/.test(u)), 'YouTube waits for a tap');
+    const id = await page.locator('.pv-play').first().getAttribute('data-video');
+    await page.locator('.pv-play').first().click();
+    assert.ok((await page.locator('.pv-frame iframe').first().getAttribute('src')).includes(id), 'the video plays on the page');
+    urls.length = 0;
+    await page.goto(base + '/singapore-salary-calculator.html');
+    await page.waitForTimeout(800);
+    const heroes = urls.filter((u) => u.includes('-hero.webp'));
+    assert.ok(heroes.length && heroes.every((u) => u.includes('/m/')), `phone photos only: ${heroes}`);
+    const fonts = urls.filter((u) => u.endsWith('.woff2'));
+    assert.ok(fonts.some((u) => u.includes('currency')) && !fonts.some((u) => u.includes('latin-ext')), 'the rupee sign uses its own small file');
+  });
   await t.test('videos filter narrows the list', async () => {
     const page = await openPage(b, base);
     await page.goto(base + '/videos.html');
