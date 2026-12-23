@@ -17,7 +17,7 @@ test('proof strip sits between the hero text and the departure board, with real 
   const p = home.indexOf('class="proof"'), b = home.indexOf('class="dboard"');
   assert.ok(p > 0 && p < b, 'proof before the board');
   assert.match(home, /<b data-count>45K\+<\/b> community/);
-  assert.match(home, /<b data-count>14\+<\/b> brand partners/);
+  assert.match(home, /<b data-count>17\+<\/b> brand partners/);
 });
 test('hero links to the newsletter box on the page', () => {
   assert.match(home, /class="hero-nl" href="#newsletter"/);
