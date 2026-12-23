@@ -133,5 +133,6 @@ jobs:
         env:
           BEFORE: ${{ steps.before.outputs.sha }}
         run: |
+          set -o pipefail   # so a failed send shows as failed here, not as a pass
           git fetch -q --depth=1 origin "$BEFORE"
-          node scripts/indexnow.cjs "$BEFORE" | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/indexnow.cjs "$BEFORE" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
