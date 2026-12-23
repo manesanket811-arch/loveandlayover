@@ -38,3 +38,11 @@ test('journey map and Klook picks moved to the Travel hub', () => {
   assert.match(travel, /<!-- klook:start -->\s*<section class="section klook-home"[\s\S]*?<!-- klook:end -->/);
   assert.ok(!home.includes('klook-home') && !home.includes('journey:start'), 'not on the homepage any more');
 });
+test('guides section: all six cards are there, and the new guides row works (issue #94)', () => {
+  const g = home.slice(home.indexOf('data-sec="guides"')), sec = g.slice(0, g.indexOf('</section>'));
+  assert.equal((sec.match(/<a class="card/g) || []).length, 6, 'a missing card leaves a hole in the grid');
+  const row = sec.slice(sec.indexOf('New guides'), sec.indexOf('lang="hi"'));
+  const links = [...row.matchAll(/href="\/blog\/([\w-]+)\.html"/g)].map((m) => m[1]);
+  assert.ok(links.length >= 6 && new Set(links).size === links.length);
+  for (const s of links) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'blog', `${s}.html`)), s);
+});

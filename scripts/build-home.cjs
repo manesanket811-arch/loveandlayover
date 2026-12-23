@@ -80,7 +80,10 @@ const LOGOS = [
   ['bikanerwala.webp', 'Bikanerwala'], ['biryanibykilo.webp', 'Biryani by Kilo'], ['maujicafe.webp', 'Mauji Cafe'], ['banglorecafe.webp', 'Bangalore Cafe'],
   ['wetnjoy.webp', "Wet'n Joy"], ['pratha%20Jewellery.webp', 'Pratha Jewellery'],
 ];
-const featured = [...new Set([...blog.featured, '/blog/singapore-changes-2027-for-indians.html', '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-trip-cost-from-india.html'])].slice(0, 6);
+// Six cards; only guides with a card in data/blog.json, or the grid is left with a hole
+const featured = [...new Set([...blog.featured, '/blog/where-to-live-in-singapore-for-indians.html', '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-trip-cost-from-india.html'])].filter((u) => blog.posts[u]).slice(0, 6);
+// 'New guides' row under the cards (issue #94): short names, newest first
+const NEW_GUIDES = [['MRT map and fares', 'singapore-mrt-map-and-guide'], ['Where to live', 'where-to-live-in-singapore-for-indians'], ['Income tax', 'singapore-income-tax-for-indians'], ['Passport renewal and OCI', 'indian-passport-renewal-singapore'], ['Losing or changing your job', 'losing-or-changing-your-job-in-singapore'], ['Having a baby', 'having-a-baby-in-singapore-for-indians'], ['Preschool fees', 'preschool-fees-in-singapore'], ['Hiring a helper', 'hiring-a-helper-in-singapore']];
 const hindi = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).posts;
 
 // Proof strip under the hero (issue #59): numbers already on the site and our partners' logos
@@ -100,7 +103,7 @@ ${alertBar}
       <h1>Singapore without the guesswork: <em>real costs, real&nbsp;jobs, real&nbsp;life</em></h1>
       <p class="lead">Moving here, living here or just visiting: honest guides, free tools and vlogs from an Indian couple who made the move.</p>
       <form class="search" action="/blog.html" role="search" data-home-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Try: EP salary, rent, send money, trip cost…" aria-label="Search the site" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>
-      <div class="hero-pop"><span>Popular:</span><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
+      <div class="hero-pop"><span>Popular:</span><a href="/blog/singapore-mrt-map-and-guide.html">MRT map</a><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
       <a class="hero-nl" href="#newsletter" data-nl-jump><span aria-hidden="true">✉</span> Get our free weekly Singapore email <b>→</b></a>
     </div>
     <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" loading="lazy"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
@@ -136,7 +139,8 @@ ${alertBar}
   <div class="wrap">
     <div class="sec-h"><div><span class="kicker">Start here</span><h2>Our most useful guides</h2></div><a class="more" href="/blog.html">All guides →</a></div>
     <div class="cards big">${featured.map((u) => card(u)).join('')}</div>
-    <div class="hindi-line"><span lang="hi">हिंदी में पढ़ें</span>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
+    <div class="hindi-line"><span>New guides</span>${NEW_GUIDES.map(([n, s]) => `<a href="/blog/${s}.html">${n}</a>`).join('')}</div>
+    <div class="hindi-line" style="margin-top:14px"><span lang="hi">हिंदी में पढ़ें</span>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
   </div>
 </section>
 

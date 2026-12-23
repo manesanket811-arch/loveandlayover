@@ -34,11 +34,11 @@ const ICON_SEARCH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 const JOURNEYS = [
   { key: 'move', label: 'Move', href: '/move.html', blurb: 'Jobs, passes, salary', links: [
       ['Moving to Singapore from India', '/blog/moving-to-singapore-from-india.html'], ['Getting a job', '/blog/how-to-get-a-job-in-singapore.html'],
-      ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html'], ['Renting a flat', '/blog/renting-a-flat-in-singapore.html'],
-      ['First 30 days', '/blog/first-30-days-in-singapore.html'], ['Dependant\'s Pass', '/blog/dependants-pass-singapore.html']],
+      ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html'], ['Renting a flat', '/blog/renting-a-flat-in-singapore.html'], ['Where to live', '/blog/where-to-live-in-singapore-for-indians.html'],
+      ['First 30 days', '/blog/first-30-days-in-singapore.html'], ['Dependant\'s Pass', '/blog/dependants-pass-singapore.html'], ['Changing or losing your job', '/blog/losing-or-changing-your-job-in-singapore.html']],
     tool: ['planner', 'Move planner', 'Your dated checklist from job offer to month 3.', '/singapore-move-planner.html'] },
   { key: 'live', label: 'Live', href: '/live.html', blurb: 'Money, family, life', links: [
-      ['Send money to India', '/blog/send-money-from-singapore-to-india.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html'],
+      ['Send money to India', '/blog/send-money-from-singapore-to-india.html'], ['Income tax', '/blog/singapore-income-tax-for-indians.html'], ['MRT map and fares', '/blog/singapore-mrt-map-and-guide.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html'],
       ['Schools for Indian kids', '/blog/schools-for-indian-kids-in-singapore.html'], ['Healthcare', '/blog/healthcare-in-singapore-for-expats.html'],
       ['Public holidays 2027', '/blog/singapore-public-holidays-2027.html'], ['Things to do this month', '/singapore-this-month.html']],
     tool: ['transfer', 'SGD to INR transfer calculator', 'Today\'s rate and the hidden cost of any transfer quote.', '/sgd-to-inr-transfer-calculator.html'] },
@@ -94,8 +94,8 @@ function footer() {
 ${WA_CHANNEL ? `          <a href="${WA_CHANNEL}" target="_blank" rel="noopener" data-wa-channel aria-label="Follow our WhatsApp Channel">${WA_ICON(14)} Channel</a>\n` : ''}          <a href="${WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${WA_ICON(14)} WhatsApp</a>
         </div>
       </div>
-      ${col('Move', [['Moving to Singapore', '/move.html'], ['Getting a job', '/blog/how-to-get-a-job-in-singapore.html'], ['Salary &amp; EP calculator', '/singapore-salary-calculator.html'], ['COMPASS calculator', '/compass-score-calculator.html'], ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html']])}
-      ${col('Live', [['Living in Singapore', '/live.html'], ['SGD to INR calculator', '/sgd-to-inr-transfer-calculator.html'], ['Singapore news', '/singapore-news.html'], ['This month in Singapore', '/singapore-this-month.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html']])}
+      ${col('Move', [['Moving to Singapore', '/move.html'], ['Getting a job', '/blog/how-to-get-a-job-in-singapore.html'], ['Salary &amp; EP calculator', '/singapore-salary-calculator.html'], ['COMPASS calculator', '/compass-score-calculator.html'], ['Where to live', '/blog/where-to-live-in-singapore-for-indians.html'], ['What changes in 2027', '/blog/singapore-changes-2027-for-indians.html']])}
+      ${col('Live', [['Living in Singapore', '/live.html'], ['SGD to INR calculator', '/sgd-to-inr-transfer-calculator.html'], ['MRT map', '/blog/singapore-mrt-map-and-guide.html'], ['Singapore news', '/singapore-news.html'], ['This month in Singapore', '/singapore-this-month.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html']])}
       ${col('Travel', [['Travel guides', '/travel.html'], ['Trip cost calculator', '/singapore-trip-cost-calculator.html'], ['Changi layover planner', '/changi-layover-planner.html'], ['Destinations', '/destinations/'], ['Visa checker', '/visa-checker.html'], ['Trip finder quiz', '/trip-finder.html']])}
       ${col('More', [['All free tools', '/tools.html'], ['Videos', '/videos.html'], ['Blog', '/blog.html'], ['About us', '/about.html']])}
       ${col('Brands', [['Media kit', '/media-kit.html'], ['Indian creators in Singapore', '/indian-creators-singapore.html'], ['Work with us', '/work-with-us.html']])}
