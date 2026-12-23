@@ -225,7 +225,7 @@ const move = page({
 
 // ---------- Live ----------
 const live = page({
-  slug: 'live', journey: 'live', color: 'var(--live)', img: 'little-india-hero', pass: ['SIN', 'Singapore', 'IND', 'Home, always', 'Live', 'L1', 'Return any time'],
+  slug: 'live', journey: 'live', color: 'var(--live)', img: 'singapore-hero', pass: ['SIN', 'Singapore', 'IND', 'Home, always', 'Live', 'L1', 'Return any time'],
   title: 'Living in Singapore as an Indian: Money, Family, Life', desc: 'Living in Singapore as an Indian: sending money home, groceries, schools, healthcare, festivals, rules and daily news. Guides and free tools.',
   h1: 'Life in Singapore, <em>made easier</em>', crumb: 'Live', kicker: 'Living in Singapore as an Indian',
   lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
