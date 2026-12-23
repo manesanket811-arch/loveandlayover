@@ -50,3 +50,15 @@ test('newsletter sign-up uses our Beehiiv page and form, and appears where expec
     await t.test(u, () => assert.ok(forms.some(([p]) => p === u), 'has the sign-up form'));
   await t.test('/links.html', () => assert.ok(links.some(([p]) => p === '/links.html'), 'has the sign-up link'));
 });
+
+test('brand partners: the same list on every page that shows them (issue #95)', () => {
+  const fs = require('fs'), path = require('path');
+  const list = (f) => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
+    return [...new Set([...html.matchAll(/src="\/assets\/brands\/([^"]+)"/g)].map((m) => m[1]))].sort();
+  };
+  const home = list('index.html');
+  assert.ok(home.length >= 17);
+  for (const f of ['about.html', 'work-with-us.html', 'media-kit.html', 'indian-creators-singapore.html']) assert.deepEqual(list(f), home, f);
+  for (const x of home) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'assets', 'brands', decodeURIComponent(x))), x);
+});
