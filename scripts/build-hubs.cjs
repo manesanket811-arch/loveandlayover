@@ -33,6 +33,7 @@ function holidays() {
 
 const TOOLS = {
   planner: { j: 'move', ic: 'planner', name: 'Personal move planner', d: 'Your dated checklist from job offer to month 3, with costs.', url: '/singapore-move-planner.html', cta: 'Plan my move' },
+  area: { j: 'move', ic: 'area', name: 'Area finder', d: 'Three areas that fit your rent, office and family.', url: '/singapore-area-finder.html', cta: 'Find my area' },
   jobs: { j: 'move', ic: 'salary', name: 'Salary by job', d: 'What 523 jobs pay in Singapore, in S$ and rupees.', url: '/singapore-salary-by-job.html', cta: 'Find my job' },
   salary: { j: 'move', ic: 'salary', name: 'Salary & EP calculator', d: 'Take-home pay, EP eligibility and savings, in S$ and rupees.', url: '/singapore-salary-calculator.html', cta: 'Check my offer' },
   compass: { j: 'move', ic: 'compass', name: 'COMPASS score calculator', d: 'Estimate your Employment Pass points. 40 to pass.', url: '/compass-score-calculator.html', cta: 'Estimate my score' },
@@ -198,7 +199,7 @@ const STEPS = [
   ['Get a job offer', 'How Indians find jobs in Singapore, interviews and work culture.', [['Getting a job', B('how-to-get-a-job-in-singapore')], ['Interview tips', B('singapore-work-culture-and-interview-tips')]]],
   ['Check your pass', 'Salary minimums and COMPASS points for the Employment Pass in 2027.', [['COMPASS calculator', '/compass-score-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')]]],
   ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')]]],
-  ['Find a home', 'Renting a flat or room as an Indian professional.', [['Where to live', B('where-to-live-in-singapore-for-indians')], ['Renting guide', B('renting-a-flat-in-singapore')]]],
+  ['Find a home', 'Renting a flat or room as an Indian professional.', [['Area finder', '/singapore-area-finder.html'], ['Where to live', B('where-to-live-in-singapore-for-indians')], ['Renting guide', B('renting-a-flat-in-singapore')]]],
   ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
 ];
 const move = page({
@@ -209,7 +210,7 @@ const move = page({
   chips: [['Move planner', '/singapore-move-planner.html'], ['COMPASS calculator', '/compass-score-calculator.html'], ['Salary by job', '/singapore-salary-by-job.html'], ['Salary &amp; EP', '/singapore-salary-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')], ['हिंदी गाइड', B('moving-to-singapore-hindi')]],
   body: [
     sec('', 'The journey', 'Five steps to your move', `<div class="steps" style="--c:var(--move)">${STEPS.map(([h, p, links]) => `<div class="step"><h3>${h}</h3><p>${p}</p><div class="links">${links.map(([n, u]) => `<a href="${u}">${n} →</a>`).join('')}</div></div>`).join('')}</div>`),
-    sec('sec-sand', 'Free tools', 'Check your numbers', tools(['planner', 'jobs', 'salary', 'compass']), ['All tools', '/tools.html']),
+    sec('sec-sand', 'Free tools', 'Check your numbers', tools(['planner', 'jobs', 'salary', 'compass', 'area', 'transfer'], 3), ['All tools', '/tools.html']),
     `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
     videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
@@ -230,7 +231,7 @@ const live = page({
   lead: 'Money, family, festivals and the rules that matter, plus the news every morning. Everything we wish we had known when we arrived.',
   chips: [['Send money home', '/sgd-to-inr-transfer-calculator.html'], ['Indian groceries', B('indian-groceries-in-singapore')], ['MRT map', B('singapore-mrt-map-and-guide')], ['Leave planner 2027', '/singapore-leave-planner.html'], ['Today\'s news', '/singapore-news.html']],
   body: [
-    sec('', 'Free tools', 'Handy every week', tools(['leave', 'transfer', 'malaysia', 'news'])),
+    sec('', 'Free tools', 'Handy every week', tools(['area', 'leave', 'transfer', 'malaysia', 'month', 'news'], 3)),
     sec('sec-sand', 'Guides', 'Find what you need', topicCards([
       { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('singapore-income-tax-for-indians'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
       { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('having-a-baby-in-singapore-for-indians'), B('preschool-fees-in-singapore'), B('hiring-a-helper-in-singapore'), B('singapore-school-holidays-2027')] },

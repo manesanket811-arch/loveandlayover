@@ -10,6 +10,7 @@ Run automatically before every deploy (`.github/workflows/deploy-pages.yml`). A 
 | `mrt.test.cjs` | The MRT map and guide: station counts, every station on its line, no overlapping names, guide and map in step |
 | `work-pass-2027.test.cjs` | EP and S Pass minimums for every age against MOM's tables, the salary calculator's switch on 1 January 2027, and dated text in posts |
 | `salary-by-job.test.cjs` | Salary by job: the official figures, job names and groups, search, the 2027 pass check worked out by hand, and the page itself |
+| `area-finder.test.cjs` | The area finder: train times against published ones, rents against the area guide, the matching rules, and the page itself |
 | `leave-planner.test.cjs` | The leave planner: public holiday dates, the best breaks worked out by hand, school holiday and blocked month choices, and the page itself |
 | `smoke.test.cjs` | 24 key pages at phone and desktop width: no JavaScript errors, no sideways scrolling, plus the menu, headline, video and tools filters and search |
 | `seo.test.cjs` | Every page has a title, description and language; canonical links on indexable pages; noindex only where intended; valid structured data; no duplicate titles; Hindi posts marked Hindi; sitemap lists only real, indexable pages |

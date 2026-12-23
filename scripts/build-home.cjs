@@ -125,7 +125,7 @@ ${alertBar}
 <section class="sec sec-sand" data-sec="tools" style="margin-top:clamp(40px,6vw,72px)">
   <div class="wrap">
     <div class="sec-h"><div><span class="kicker">Free tools</span><h2>Plan it in 30 seconds</h2></div><a class="more" href="/tools.html">All ${toolCount} tools →</a></div>
-    ${tools(['planner', 'salary', 'transfer', 'trip'])}
+    ${tools(['planner', 'area', 'salary', 'trip'])}
   </div>
 </section>
 

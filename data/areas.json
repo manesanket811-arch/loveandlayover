@@ -1,0 +1,1200 @@
+{
+ "_readme": "Area finder (issue #98), used by scripts/area-finder.cjs. rents: median monthly rent for whole HDB flats by number of rooms, written by scripts/update-area-rents.cjs. stations: the MRT stations people in the area use. Locations: MRT exits from LTA (data.gov.sg, Singapore Open Data Licence), newer stations from Wikipedia; temples and schools from OpenStreetMap contributors (ODbL).",
+ "checked": "2026-12-23",
+ "months": [
+  "2026-06",
+  "2026-11"
+ ],
+ "littleIndiaStreets": [
+  "BUFFALO RD",
+  "ROWELL RD",
+  "CHANDER RD",
+  "KLANG LANE",
+  "KERBAU RD",
+  "VEERASAMY RD",
+  "SELEGIE RD",
+  "RACE COURSE RD",
+  "FARRER PK RD",
+  "OWEN RD",
+  "CAMBRIDGE RD",
+  "DORSET RD",
+  "GLOUCESTER RD",
+  "KENT RD",
+  "TESSENSOHN RD"
+ ],
+ "areas": [
+  {
+   "id": "woodlands",
+   "name": "Woodlands",
+   "town": "WOODLANDS",
+   "stations": [
+    "Woodlands",
+    "Marsiling",
+    "Admiralty"
+   ],
+   "good": "Among the lowest rents, with Causeway Point mall and the bus to Johor Bahru.",
+   "think": "It is the far north, so most offices are a long ride.",
+   "rents": {
+    "3": 2500,
+    "4": 3100,
+    "5": 3350
+   }
+  },
+  {
+   "id": "sembawang",
+   "name": "Sembawang and Canberra",
+   "town": "SEMBAWANG",
+   "stations": [
+    "Sembawang",
+    "Canberra"
+   ],
+   "good": "Quiet, newer flats and low rents.",
+   "think": "Only the North-South line, and a long ride to the city.",
+   "rents": {
+    "4": 3200,
+    "5": 3300
+   }
+  },
+  {
+   "id": "yishun",
+   "name": "Yishun",
+   "town": "YISHUN",
+   "stations": [
+    "Yishun",
+    "Khatib"
+   ],
+   "good": "Low rents, a big mall at the station and three Hindu temples in the town.",
+   "think": "The North-South line is full in the morning.",
+   "rents": {
+    "3": 2700,
+    "4": 3100,
+    "5": 3400
+   }
+  },
+  {
+   "id": "ang-mo-kio",
+   "name": "Ang Mo Kio",
+   "town": "ANG MO KIO",
+   "stations": [
+    "Ang Mo Kio",
+    "Yio Chu Kang",
+    "Mayflower"
+   ],
+   "good": "A complete, established town with good food centres.",
+   "think": "Many flats are older.",
+   "rents": {
+    "3": 2800,
+    "4": 3500,
+    "5": 3800
+   }
+  },
+  {
+   "id": "bishan",
+   "name": "Bishan",
+   "town": "BISHAN",
+   "stations": [
+    "Bishan",
+    "Marymount",
+    "Upper Thomson"
+   ],
+   "good": "In the middle of the island, with the North-South and Circle lines and a big park.",
+   "think": "Popular, so flats go quickly.",
+   "rents": {
+    "3": 3000,
+    "4": 3700,
+    "5": 4025
+   }
+  },
+  {
+   "id": "toa-payoh",
+   "name": "Toa Payoh",
+   "town": "TOA PAYOH",
+   "stations": [
+    "Toa Payoh",
+    "Braddell",
+    "Potong Pasir"
+   ],
+   "good": "Close to the city, with everything in the town centre.",
+   "think": "Older or smaller flats for the same money.",
+   "rents": {
+    "3": 3000,
+    "4": 3800,
+    "5": 4000
+   }
+  },
+  {
+   "id": "serangoon",
+   "name": "Serangoon",
+   "town": "SERANGOON",
+   "stations": [
+    "Serangoon",
+    "Lorong Chuan"
+   ],
+   "good": "Two lines at one station and the NEX mall, so it works for offices in different places.",
+   "think": "Flats next to the station go quickly.",
+   "rents": {
+    "3": 2850,
+    "4": 3500,
+    "5": 3675
+   }
+  },
+  {
+   "id": "hougang",
+   "name": "Hougang and Kovan",
+   "town": "HOUGANG",
+   "stations": [
+    "Hougang",
+    "Kovan"
+   ],
+   "good": "Calm, good value and close to DPS International School.",
+   "think": "Only the North East line.",
+   "rents": {
+    "3": 2750,
+    "4": 3250,
+    "5": 3450
+   }
+  },
+  {
+   "id": "sengkang",
+   "name": "Sengkang",
+   "town": "SENGKANG",
+   "stations": [
+    "Sengkang",
+    "Buangkok"
+   ],
+   "good": "Newer flats at low rents, with a Hindu temple on Rivervale Crescent.",
+   "think": "Many blocks need the small LRT train first.",
+   "rents": {
+    "3": 2880,
+    "4": 3200,
+    "5": 3300
+   }
+  },
+  {
+   "id": "punggol",
+   "name": "Punggol",
+   "town": "PUNGGOL",
+   "stations": [
+    "Punggol",
+    "Punggol Coast"
+   ],
+   "good": "New flats by the water, and the GIIS campus is here.",
+   "think": "Near the end of the line, and many blocks need the LRT first.",
+   "rents": {
+    "3": 2900,
+    "4": 3300,
+    "5": 3300
+   }
+  },
+  {
+   "id": "pasir-ris",
+   "name": "Pasir Ris",
+   "town": "PASIR RIS",
+   "stations": [
+    "Pasir Ris"
+   ],
+   "good": "Big flats, a beach park and a relaxed feel.",
+   "think": "The last stop in the east, so the city is a long ride.",
+   "rents": {
+    "3": 2850,
+    "4": 3400,
+    "5": 3550
+   }
+  },
+  {
+   "id": "tampines",
+   "name": "Tampines",
+   "town": "TAMPINES",
+   "stations": [
+    "Tampines",
+    "Tampines East",
+    "Tampines West",
+    "Simei"
+   ],
+   "good": "Three malls at the station, two lines, and close to Changi Business Park.",
+   "think": "A long ride if you work in the west.",
+   "rents": {
+    "3": 2900,
+    "4": 3500,
+    "5": 3700
+   }
+  },
+  {
+   "id": "bedok",
+   "name": "Bedok",
+   "town": "BEDOK",
+   "stations": [
+    "Bedok",
+    "Tanah Merah",
+    "Kembangan",
+    "Bedok North",
+    "Bedok Reservoir",
+    "Kaki Bukit"
+   ],
+   "good": "Good value in the east, near East Coast Park and NPS International School.",
+   "think": "Many flats are older.",
+   "rents": {
+    "3": 2800,
+    "4": 3400,
+    "5": 3700
+   }
+  },
+  {
+   "id": "marine-parade",
+   "name": "Marine Parade",
+   "town": "MARINE PARADE",
+   "stations": [
+    "Marine Parade",
+    "Marine Terrace"
+   ],
+   "good": "The beach, Katong food streets and a direct line to the city.",
+   "think": "Few HDB flats. Most homes here are condos.",
+   "rents": {
+    "3": 3000,
+    "4": 3500,
+    "5": 4400
+   }
+  },
+  {
+   "id": "geylang",
+   "name": "Geylang and Paya Lebar",
+   "town": "GEYLANG",
+   "stations": [
+    "Paya Lebar",
+    "Aljunied",
+    "MacPherson",
+    "Eunos",
+    "Dakota",
+    "Ubi"
+   ],
+   "good": "Central, with three lines close by and many places to eat late.",
+   "think": "Some streets near Aljunied are a red-light area, so visit in the evening first.",
+   "rents": {
+    "3": 2900,
+    "4": 3800,
+    "5": 4000
+   }
+  },
+  {
+   "id": "kallang",
+   "name": "Kallang and Whampoa",
+   "town": "KALLANG/WHAMPOA",
+   "stations": [
+    "Boon Keng",
+    "Bendemeer",
+    "Kallang",
+    "Lavender",
+    "Geylang Bahru"
+   ],
+   "good": "Close to the city and one or two stops from Little India.",
+   "think": "Rents are higher for the location.",
+   "rents": {
+    "3": 3000,
+    "4": 3900,
+    "5": 4000
+   }
+  },
+  {
+   "id": "little-india",
+   "name": "Little India and Farrer Park",
+   "town": "LITTLE INDIA",
+   "stations": [
+    "Little India",
+    "Farrer Park"
+   ],
+   "good": "Indian food, groceries and temples downstairs.",
+   "think": "Busy and noisy, above all on Sundays, and few flats come up.",
+   "rents": {
+    "3": 3200,
+    "4": 3750
+   }
+  },
+  {
+   "id": "city",
+   "name": "City centre and Chinatown",
+   "town": "CENTRAL",
+   "stations": [
+    "Chinatown",
+    "Outram Park",
+    "Tanjong Pagar",
+    "Bugis",
+    "Bras Basah"
+   ],
+   "good": "You could walk to many offices.",
+   "think": "The highest HDB rents, and few flats come up.",
+   "rents": {
+    "3": 3300,
+    "4": 4500,
+    "5": 5100
+   }
+  },
+  {
+   "id": "bukit-merah",
+   "name": "Bukit Merah and Tiong Bahru",
+   "town": "BUKIT MERAH",
+   "stations": [
+    "Tiong Bahru",
+    "Redhill",
+    "HarbourFront",
+    "Telok Blangah"
+   ],
+   "good": "Very close to the city, with some of the best hawker centres.",
+   "think": "High rents for older flats.",
+   "rents": {
+    "3": 3000,
+    "4": 4000,
+    "5": 4400
+   }
+  },
+  {
+   "id": "queenstown",
+   "name": "Queenstown",
+   "town": "QUEENSTOWN",
+   "stations": [
+    "Queenstown",
+    "Commonwealth",
+    "Buona Vista"
+   ],
+   "good": "Between the city and one-north.",
+   "think": "Among the highest HDB rents.",
+   "rents": {
+    "3": 3100,
+    "4": 4300,
+    "5": 4500
+   }
+  },
+  {
+   "id": "clementi",
+   "name": "Clementi",
+   "town": "CLEMENTI",
+   "stations": [
+    "Clementi",
+    "Dover"
+   ],
+   "good": "Next to NUS and close to one-north.",
+   "think": "Rents are high because students and staff want to live here.",
+   "rents": {
+    "3": 3100,
+    "4": 4000,
+    "5": 4300
+   }
+  },
+  {
+   "id": "jurong-east",
+   "name": "Jurong East",
+   "town": "JURONG EAST",
+   "stations": [
+    "Jurong East",
+    "Chinese Garden"
+   ],
+   "good": "Big malls, two lines and a Murugan temple.",
+   "think": "A long ride if you work in the east.",
+   "rents": {
+    "3": 2850,
+    "4": 3500,
+    "5": 3800
+   }
+  },
+  {
+   "id": "jurong-west",
+   "name": "Jurong West and Boon Lay",
+   "town": "JURONG WEST",
+   "stations": [
+    "Boon Lay",
+    "Lakeside",
+    "Pioneer"
+   ],
+   "good": "Best for jobs in Jurong and Tuas, and for NTU.",
+   "think": "Far from the city and the east.",
+   "rents": {
+    "3": 2800,
+    "4": 3500,
+    "5": 3800
+   }
+  },
+  {
+   "id": "bukit-batok",
+   "name": "Bukit Batok",
+   "town": "BUKIT BATOK",
+   "stations": [
+    "Bukit Batok",
+    "Bukit Gombak"
+   ],
+   "good": "Lower rents, with hills and parks nearby.",
+   "think": "Only the North-South line. You change at Jurong East for most offices.",
+   "rents": {
+    "3": 2700,
+    "4": 3350,
+    "5": 3700
+   }
+  },
+  {
+   "id": "choa-chu-kang",
+   "name": "Choa Chu Kang",
+   "town": "CHOA CHU KANG",
+   "stations": [
+    "Choa Chu Kang",
+    "Yew Tee"
+   ],
+   "good": "Low rents for bigger flats.",
+   "think": "A long ride to the city and the east.",
+   "rents": {
+    "3": 2700,
+    "4": 3100,
+    "5": 3300
+   }
+  },
+  {
+   "id": "bukit-panjang",
+   "name": "Bukit Panjang",
+   "town": "BUKIT PANJANG",
+   "stations": [
+    "Bukit Panjang"
+   ],
+   "good": "The lowest rents for a 4-room flat, with a direct Downtown line train to Little India and the city.",
+   "think": "Many blocks need the small LRT train first.",
+   "rents": {
+    "3": 2600,
+    "4": 3000,
+    "5": 3300
+   }
+  }
+ ],
+ "temples": [
+  [
+   "Sri Siva Krishna Temple",
+   1.44,
+   103.7796
+  ],
+  [
+   "Sri Vairavimada Kaliamman Temple",
+   1.335,
+   103.8591
+  ],
+  [
+   "Sri Muneeswaran Temple",
+   1.2957,
+   103.7985
+  ],
+  [
+   "Sri Arulmigu Murugan Temple",
+   1.3415,
+   103.7387
+  ],
+  [
+   "Sri Ruthra Kaliamman Temple",
+   1.2814,
+   103.814
+  ],
+  [
+   "Sri Senpaga Vinayagar Temple",
+   1.3055,
+   103.9025
+  ],
+  [
+   "Sri Darma Muneeswaran Temple",
+   1.3697,
+   103.8716
+  ],
+  [
+   "Sri Sivan Temple",
+   1.3185,
+   103.8887
+  ],
+  [
+   "Sri Siva Durga Temple",
+   1.3319,
+   103.8668
+  ],
+  [
+   "Sri Manmatha Karuneshvarar Temple",
+   1.3088,
+   103.866
+  ],
+  [
+   "Sri Arasakesari Sivan Temple",
+   1.406,
+   103.7548
+  ],
+  [
+   "Sri Murugan Hill Temple",
+   1.3771,
+   103.7616
+  ],
+  [
+   "Sree Ramar Temple",
+   1.3882,
+   103.9874
+  ],
+  [
+   "Loyang Tua Pek Kong (Hindu shrine)",
+   1.3713,
+   103.9698
+  ],
+  [
+   "Holy Tree Sri Balasubramaniar Temple",
+   1.4429,
+   103.8328
+  ],
+  [
+   "Sree Maha Mariamman Temple",
+   1.4236,
+   103.8309
+  ],
+  [
+   "Arulmigu Velmurugan Gnana Muneeswarar Temple",
+   1.3907,
+   103.9068
+  ],
+  [
+   "Sri Veeramakaliamman Temple",
+   1.3076,
+   103.8524
+  ],
+  [
+   "Sri Srinivasa Perumal Temple",
+   1.3143,
+   103.8551
+  ],
+  [
+   "Sri Thendayuthapani Temple",
+   1.294,
+   103.8434
+  ],
+  [
+   "Sri Mariamman Temple",
+   1.2827,
+   103.8452
+  ],
+  [
+   "Sri Krishnan Temple",
+   1.3006,
+   103.8526
+  ],
+  [
+   "Sri Layan Sithi Vinayagar Temple",
+   1.2812,
+   103.8416
+  ]
+ ],
+ "schools": [
+  [
+   "GIIS",
+   1.3901,
+   103.9118
+  ],
+  [
+   "DPS International School",
+   1.3543,
+   103.8838
+  ],
+  [
+   "NPS International School",
+   1.3294,
+   103.9176
+  ],
+  [
+   "Yuvabharathi International School",
+   1.3294,
+   103.7238
+  ]
+ ],
+ "stations": {
+  "Jurong East": [
+   1.3332,
+   103.7424
+  ],
+  "Bukit Batok": [
+   1.3492,
+   103.7497
+  ],
+  "Bukit Gombak": [
+   1.359,
+   103.752
+  ],
+  "Choa Chu Kang": [
+   1.3853,
+   103.7445
+  ],
+  "Yew Tee": [
+   1.3975,
+   103.7473
+  ],
+  "Kranji": [
+   1.425,
+   103.7621
+  ],
+  "Marsiling": [
+   1.4327,
+   103.7741
+  ],
+  "Woodlands": [
+   1.4362,
+   103.7876
+  ],
+  "Admiralty": [
+   1.4404,
+   103.8009
+  ],
+  "Sembawang": [
+   1.4489,
+   103.82
+  ],
+  "Canberra": [
+   1.4432,
+   103.8297
+  ],
+  "Yishun": [
+   1.4294,
+   103.835
+  ],
+  "Khatib": [
+   1.4174,
+   103.8329
+  ],
+  "Yio Chu Kang": [
+   1.3817,
+   103.8448
+  ],
+  "Ang Mo Kio": [
+   1.3696,
+   103.8497
+  ],
+  "Bishan": [
+   1.3509,
+   103.8487
+  ],
+  "Braddell": [
+   1.3408,
+   103.8468
+  ],
+  "Toa Payoh": [
+   1.3327,
+   103.8473
+  ],
+  "Novena": [
+   1.3205,
+   103.8439
+  ],
+  "Newton": [
+   1.3128,
+   103.8381
+  ],
+  "Orchard": [
+   1.3038,
+   103.8319
+  ],
+  "Somerset": [
+   1.3004,
+   103.8388
+  ],
+  "Dhoby Ghaut": [
+   1.2994,
+   103.8455
+  ],
+  "City Hall": [
+   1.2932,
+   103.8524
+  ],
+  "Raffles Place": [
+   1.2837,
+   103.8514
+  ],
+  "Marina Bay": [
+   1.2755,
+   103.8551
+  ],
+  "Marina South Pier": [
+   1.271,
+   103.863
+  ],
+  "Pasir Ris": [
+   1.3729,
+   103.9492
+  ],
+  "Tampines": [
+   1.3543,
+   103.9438
+  ],
+  "Simei": [
+   1.3427,
+   103.9538
+  ],
+  "Tanah Merah": [
+   1.327,
+   103.9458
+  ],
+  "Bedok": [
+   1.324,
+   103.9294
+  ],
+  "Kembangan": [
+   1.321,
+   103.9129
+  ],
+  "Eunos": [
+   1.3195,
+   103.9029
+  ],
+  "Paya Lebar": [
+   1.3178,
+   103.8922
+  ],
+  "Aljunied": [
+   1.3164,
+   103.8825
+  ],
+  "Kallang": [
+   1.3117,
+   103.8717
+  ],
+  "Lavender": [
+   1.3074,
+   103.8628
+  ],
+  "Bugis": [
+   1.2999,
+   103.8566
+  ],
+  "Tanjong Pagar": [
+   1.2765,
+   103.8464
+  ],
+  "Outram Park": [
+   1.2807,
+   103.8391
+  ],
+  "Tiong Bahru": [
+   1.2861,
+   103.8272
+  ],
+  "Redhill": [
+   1.2894,
+   103.8171
+  ],
+  "Queenstown": [
+   1.2949,
+   103.8059
+  ],
+  "Commonwealth": [
+   1.3024,
+   103.7984
+  ],
+  "Buona Vista": [
+   1.3069,
+   103.7907
+  ],
+  "Dover": [
+   1.3116,
+   103.7784
+  ],
+  "Clementi": [
+   1.3148,
+   103.7654
+  ],
+  "Chinese Garden": [
+   1.342,
+   103.7328
+  ],
+  "Lakeside": [
+   1.3441,
+   103.7211
+  ],
+  "Boon Lay": [
+   1.3385,
+   103.7057
+  ],
+  "Pioneer": [
+   1.3376,
+   103.6971
+  ],
+  "Joo Koon": [
+   1.3277,
+   103.6786
+  ],
+  "Gul Circle": [
+   1.3189,
+   103.6599
+  ],
+  "Tuas Crescent": [
+   1.321,
+   103.6491
+  ],
+  "Tuas West Road": [
+   1.33,
+   103.6395
+  ],
+  "Tuas Link": [
+   1.3407,
+   103.637
+  ],
+  "Expo": [
+   1.3352,
+   103.9624
+  ],
+  "Changi Airport": [
+   1.3568,
+   103.9883
+  ],
+  "HarbourFront": [
+   1.2654,
+   103.8215
+  ],
+  "Chinatown": [
+   1.2846,
+   103.8441
+  ],
+  "Clarke Quay": [
+   1.2886,
+   103.8466
+  ],
+  "Little India": [
+   1.3067,
+   103.8493
+  ],
+  "Farrer Park": [
+   1.3122,
+   103.8543
+  ],
+  "Boon Keng": [
+   1.3191,
+   103.8614
+  ],
+  "Potong Pasir": [
+   1.3317,
+   103.869
+  ],
+  "Woodleigh": [
+   1.339,
+   103.8708
+  ],
+  "Serangoon": [
+   1.3503,
+   103.8733
+  ],
+  "Kovan": [
+   1.36,
+   103.8848
+  ],
+  "Hougang": [
+   1.3714,
+   103.8925
+  ],
+  "Buangkok": [
+   1.383,
+   103.8932
+  ],
+  "Sengkang": [
+   1.3917,
+   103.8955
+  ],
+  "Punggol": [
+   1.4048,
+   103.9022
+  ],
+  "Punggol Coast": [
+   1.4153,
+   103.9111
+  ],
+  "Bras Basah": [
+   1.297,
+   103.8505
+  ],
+  "Esplanade": [
+   1.2932,
+   103.8557
+  ],
+  "Promenade": [
+   1.2932,
+   103.8603
+  ],
+  "Nicoll Highway": [
+   1.2999,
+   103.8638
+  ],
+  "Stadium": [
+   1.3029,
+   103.8753
+  ],
+  "Mountbatten": [
+   1.3064,
+   103.8829
+  ],
+  "Dakota": [
+   1.3085,
+   103.8886
+  ],
+  "MacPherson": [
+   1.3259,
+   103.8896
+  ],
+  "Tai Seng": [
+   1.3354,
+   103.888
+  ],
+  "Bartley": [
+   1.3429,
+   103.8796
+  ],
+  "Lorong Chuan": [
+   1.3516,
+   103.8639
+  ],
+  "Marymount": [
+   1.3484,
+   103.8396
+  ],
+  "Caldecott": [
+   1.3375,
+   103.84
+  ],
+  "Botanic Gardens": [
+   1.3226,
+   103.8154
+  ],
+  "Farrer Road": [
+   1.3175,
+   103.8077
+  ],
+  "Holland Village": [
+   1.311,
+   103.7959
+  ],
+  "one-north": [
+   1.2998,
+   103.7875
+  ],
+  "Kent Ridge": [
+   1.2935,
+   103.7846
+  ],
+  "Haw Par Villa": [
+   1.2831,
+   103.782
+  ],
+  "Pasir Panjang": [
+   1.276,
+   103.792
+  ],
+  "Labrador Park": [
+   1.2721,
+   103.8024
+  ],
+  "Telok Blangah": [
+   1.2707,
+   103.8099
+  ],
+  "Keppel": [
+   1.27,
+   103.8311
+  ],
+  "Cantonment": [
+   1.2728,
+   103.8367
+  ],
+  "Prince Edward Road": [
+   1.2733,
+   103.8472
+  ],
+  "Bayfront": [
+   1.2821,
+   103.8592
+  ],
+  "Bukit Panjang": [
+   1.3786,
+   103.7621
+  ],
+  "Cashew": [
+   1.3698,
+   103.7642
+  ],
+  "Hillview": [
+   1.3623,
+   103.7674
+  ],
+  "Hume": [
+   1.3544,
+   103.7692
+  ],
+  "Beauty World": [
+   1.3411,
+   103.7757
+  ],
+  "King Albert Park": [
+   1.3358,
+   103.7838
+  ],
+  "Sixth Avenue": [
+   1.3312,
+   103.7967
+  ],
+  "Tan Kah Kee": [
+   1.3257,
+   103.8078
+  ],
+  "Stevens": [
+   1.3201,
+   103.8258
+  ],
+  "Rochor": [
+   1.3038,
+   103.8527
+  ],
+  "Downtown": [
+   1.2796,
+   103.8528
+  ],
+  "Telok Ayer": [
+   1.2822,
+   103.8487
+  ],
+  "Fort Canning": [
+   1.2926,
+   103.8443
+  ],
+  "Bencoolen": [
+   1.2984,
+   103.8499
+  ],
+  "Jalan Besar": [
+   1.3052,
+   103.8553
+  ],
+  "Bendemeer": [
+   1.3137,
+   103.8631
+  ],
+  "Geylang Bahru": [
+   1.3213,
+   103.8717
+  ],
+  "Mattar": [
+   1.3269,
+   103.8832
+  ],
+  "Ubi": [
+   1.3299,
+   103.8992
+  ],
+  "Kaki Bukit": [
+   1.3351,
+   103.9093
+  ],
+  "Bedok North": [
+   1.3345,
+   103.9185
+  ],
+  "Bedok Reservoir": [
+   1.3365,
+   103.9332
+  ],
+  "Tampines West": [
+   1.3453,
+   103.9386
+  ],
+  "Tampines East": [
+   1.3561,
+   103.9553
+  ],
+  "Upper Changi": [
+   1.3415,
+   103.9613
+  ],
+  "Xilin": [
+   1.3289,
+   103.965
+  ],
+  "Sungei Bedok": [
+   1.3203,
+   103.9569
+  ],
+  "Woodlands North": [
+   1.4485,
+   103.7853
+  ],
+  "Woodlands South": [
+   1.427,
+   103.794
+  ],
+  "Springleaf": [
+   1.3981,
+   103.8182
+  ],
+  "Lentor": [
+   1.3847,
+   103.8366
+  ],
+  "Mayflower": [
+   1.372,
+   103.8368
+  ],
+  "Bright Hill": [
+   1.3632,
+   103.8329
+  ],
+  "Upper Thomson": [
+   1.3545,
+   103.8328
+  ],
+  "Napier": [
+   1.3066,
+   103.8195
+  ],
+  "Orchard Boulevard": [
+   1.303,
+   103.8238
+  ],
+  "Great World": [
+   1.2943,
+   103.8331
+  ],
+  "Havelock": [
+   1.2884,
+   103.8337
+  ],
+  "Maxwell": [
+   1.2807,
+   103.844
+  ],
+  "Shenton Way": [
+   1.2775,
+   103.8509
+  ],
+  "Gardens by the Bay": [
+   1.2792,
+   103.8679
+  ],
+  "Tanjong Rhu": [
+   1.2973,
+   103.8735
+  ],
+  "Katong Park": [
+   1.298,
+   103.8861
+  ],
+  "Tanjong Katong": [
+   1.2994,
+   103.8975
+  ],
+  "Marine Parade": [
+   1.3038,
+   103.9068
+  ],
+  "Marine Terrace": [
+   1.3067,
+   103.9151
+  ],
+  "Siglap": [
+   1.3099,
+   103.93
+  ],
+  "Bayshore": [
+   1.3128,
+   103.9416
+  ],
+  "Bedok South": [
+   1.3167,
+   103.9483
+  ]
+ }
+}
