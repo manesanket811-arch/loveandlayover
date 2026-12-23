@@ -18,7 +18,7 @@ const wrap = (rows) => `<div class="table-wrap"><table style="min-width:0">\n${r
 const table = (group) => {
   const l = D.items.filter((i) => i.group === group);
   if (!l.length) throw new Error('prices: no group ' + group);
-  return wrap(['<tr><th>Item</th><th>Price</th><th>In rupees</th><th>1-year change</th></tr>',
+  return wrap(['<tr><th>Item</th><th>Price</th><th>Rupees</th><th>1 year</th></tr>',
     ...l.map((i) => `<tr><td><strong>${i.name}</strong><br>${i.unit}</td><td>${sgd(i.now)}</td><td>${inr(i.now)}</td><td>${change(i)}</td></tr>`)]);
 };
 function movers(d = D) {
