@@ -36,7 +36,7 @@ ${sec('free')}
 ${sec('arrival')}
 
 <h2>Countries with an online e-visa</h2>
-<p>Apply online before you travel. Many are quick and simple, like Vietnam, Sri Lanka and Azerbaijan. Others are stricter: Japan asks for the same documents as a regular visa, and Turkey's e-visa is only for Indians who hold certain other visas. Always use the official government website, as many look-alike sites charge extra.</p>
+<p>Apply online before you travel. Many are quick and simple, like <a href="/blog/vietnam-travel-guide.html">Vietnam</a>, Sri Lanka and Azerbaijan. Others are stricter: Japan asks for the same documents as a regular visa, and Turkey's e-visa is only for Indians who hold certain other visas. Always use the official government website, as many look-alike sites charge extra.</p>
 ${sec('evisa')}
 
 <h2>Tips for smooth entry</h2>
