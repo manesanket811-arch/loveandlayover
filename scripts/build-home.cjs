@@ -79,7 +79,7 @@ const LOGOS = [
   ['imagica-logo.webp', 'Imagica'], ['serrano.webp', 'Serrano Resort'], ['tomacado.webp', 'Tomacado'], ['kailashparbat.webp', 'Kailash Parbat'],
   ['bikanerwala.webp', 'Bikanerwala'], ['biryanibykilo.webp', 'Biryani by Kilo'], ['maujicafe.webp', 'Mauji Cafe'], ['banglorecafe.webp', 'Bangalore Cafe'],
   ['wetnjoy.webp', "Wet'n Joy"], ['pratha%20Jewellery.webp', 'Pratha Jewellery'],
-  ['balajibhawan.webp', 'Balaji Bhawan'], ['pandaremit.webp', 'Panda Remit'], ['klook.webp', 'Klook'], ['evisas.webp', 'evisas.com'],
+  ['balajibhawan.webp', 'Balaji Bhawan'], ['copperchimney.webp', 'Copper Chimney'], ['pandaremit.webp', 'Panda Remit'], ['klook.webp', 'Klook'], ['evisas.webp', 'evisas.com'],
 ];
 // Six cards; only guides with a card in data/blog.json, or the grid is left with a hole
 const featured = [...new Set([...blog.featured, '/blog/where-to-live-in-singapore-for-indians.html', '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-trip-cost-from-india.html'])].filter((u) => blog.posts[u]).slice(0, 6);
