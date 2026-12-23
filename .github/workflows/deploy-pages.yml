@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', 'server/**', '*.md', 'tests/README.md']   # notes that aren't part of the site
   workflow_run:
-    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images', 'Monthly HDB rents', 'Monthly grocery prices', 'Daily Singapore briefing']
+    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images', 'Monthly HDB rents', 'Monthly grocery prices', 'Update media kit numbers and exchange rate', 'Daily Singapore briefing']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -38,7 +38,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_START: ${{ github.event.workflow_run.created_at }}
         run: |
+          # The early morning numbers (6:17 AM SGT) go live with the 8:17 AM briefing. Started by hand: publish now.
+          if [ "$RUN_NAME" = "Update media kit numbers and exchange rate" ] && { [ "$RUN_EVENT" = schedule ] || [ "${RUN_START:11:2}" = 22 ]; }; then
+            echo "live=true" >> "$GITHUB_OUTPUT"
+            echo "Goes live with the morning briefing." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           head=$(gh api "repos/$REPO/commits/main" --jq .sha) || head=
           live=
           # The newest deployment marked "success" is the one being served; older ones are "inactive"

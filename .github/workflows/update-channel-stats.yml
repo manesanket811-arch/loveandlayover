@@ -17,6 +17,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # build-sitemap reads each page's last commit date
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -32,14 +34,15 @@ jobs:
       - name: Fetch the SGD to INR rate
         run: node scripts/fetch-fx.cjs
 
-      - name: Rebuild the media kit numbers and transfer calculator rate
+      # Everything, because the homepage, videos, media kit and brand pages all show these numbers
+      - name: Rebuild the pages
         run: |
-          node scripts/build-media-kit.cjs
-          node scripts/build-transfer-calc.cjs
+          if git diff --quiet -- data; then echo "Nothing new"; exit 0; fi
+          node scripts/build-all.cjs
 
       - name: Commit and push changes
         run: |
-          git add data/channel-stats.json data/fx.json site/media-kit.html site/sgd-to-inr-transfer-calculator.html 2>/dev/null || true
+          git add -A
           if git diff --staged --quiet; then
             echo "No changes"
             exit 0
