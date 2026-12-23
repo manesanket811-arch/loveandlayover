@@ -214,7 +214,7 @@ const move = page({
     `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
     videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
-    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('singapore-job-hindi'), B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),
+    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('singapore-job-hindi'), B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-tax-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),
   ].join('\n'),
   faqs: [
     ['What salary do I need for an Employment Pass in 2027?', 'From 1 January 2027 the minimum is S$6,000 a month for new applications (S$6,600 in financial services), rising with age. You also need 40 COMPASS points.'],

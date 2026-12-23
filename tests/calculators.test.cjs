@@ -177,3 +177,19 @@ test('income tax: the calculator in the guide', async (t) => {
   });
   assert.deepEqual(page.errors, []);
 });
+
+test('income tax: the Hindi guide', async () => {
+  const T = require('../site/js/sg-tax.js');
+  const page = await openPage(b, base);
+  await page.goto(base + '/blog/singapore-tax-hindi.html');
+  assert.equal(await text(page, '#txTax'), 'S$2,720');
+  assert.match(await text(page, '#txInr'), /^करीब ₹1,90,400/); assert.match(await text(page, '#txNote'), /अलग रखें/);
+  await page.selectOption('#txRes', '0'); assert.match(await text(page, '#txNote'), /नॉन-रेज़िडेंट/);
+  const rows = await page.locator('table:has(th:text-is("साल का टैक्स")) tr:has(td)').evaluateAll((rs) => rs.map((r) => [...r.cells].map((c) => c.textContent)));
+  assert.equal(rows.length, 9);
+  for (const [salary, tax, , share] of rows) {
+    const r = T.estimate({ salary: +salary.replace(/\D/g, ''), months: 12, resident: true });
+    assert.equal(tax, 'S$' + Math.round(r.tax).toLocaleString('en-SG'), salary); assert.equal(parseFloat(share), +(r.tax / r.income * 100).toFixed(1), salary);
+  }
+  assert.deepEqual(page.errors, []);
+});
