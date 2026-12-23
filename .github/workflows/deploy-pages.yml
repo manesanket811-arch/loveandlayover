@@ -86,6 +86,18 @@ jobs:
         with:
           ref: main   # always publish the latest main, including commits made by other workflows
 
+      # Which commit is live now? Used after the deploy to work out which pages changed.
+      - name: Note the commit that is live now
+        id: before
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for d in $(gh api "repos/$REPO/deployments?environment=github-pages&per_page=5" --jq '.[] | "\(.id):\(.sha)"'); do
+            if [ "$(gh api "repos/$REPO/deployments/${d%%:*}/statuses?per_page=1" --jq '.[0].state')" = success ]; then echo "sha=${d#*:}" >> "$GITHUB_OUTPUT"; break; fi
+          done
+
       # enablement: turns GitHub Pages back on (Source: GitHub Actions). Making the repo
       # private switches Pages off, and making it public again does not switch it back on.
       - uses: actions/configure-pages@v6
@@ -112,3 +124,14 @@ jobs:
       - id: deployment-retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      # Bing and other search engines hear about new and changed pages (Google doesn't take part).
+      # A problem here never fails the deploy.
+      - name: Tell search engines about changed pages (IndexNow)
+        if: steps.before.outputs.sha != ''
+        continue-on-error: true
+        env:
+          BEFORE: ${{ steps.before.outputs.sha }}
+        run: |
+          git fetch -q --depth=1 origin "$BEFORE"
+          node scripts/indexnow.cjs "$BEFORE" | tee -a "$GITHUB_STEP_SUMMARY"
