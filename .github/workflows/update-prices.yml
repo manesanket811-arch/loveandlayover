@@ -1,0 +1,46 @@
+name: Monthly grocery prices
+
+# Refreshes data/prices.json from the Singapore Department of Statistics, then rebuilds the "Grocery
+# prices" guide (issue #111). New figures come out around the 23rd. If the table looks wrong the job
+# fails and the site keeps the old prices; GitHub emails the owner about failed runs.
+on:
+  schedule:
+    # 27th of each month, 11:23 AM Singapore time (03:23 UTC). The Cloudflare clock starts it too.
+    - cron: '23 3 27 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # build-sitemap reads each page's last commit date
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Update the prices
+        run: node scripts/update-prices.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash   # stops the job if the script fails, even with tee
+
+      - name: Rebuild and commit
+        run: |
+          if git diff --quiet -- data; then echo "Nothing new"; exit 0; fi
+          node scripts/build-all.cjs
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git commit -m "chore: monthly grocery prices"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

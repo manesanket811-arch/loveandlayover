@@ -60,6 +60,7 @@
         "/blog/preschool-fees-in-singapore.html",
         "/blog/hiring-a-helper-in-singapore.html",
         "/blog/bringing-parents-to-singapore.html",
+        "/blog/singapore-grocery-prices-in-rupees.html",
         "/blog/indian-groceries-in-singapore.html",
         "/blog/singapore-rules-and-fines.html",
         "/blog/driving-in-singapore.html"
@@ -1000,6 +1001,17 @@
       "title": "सिंगापुर की पूरी जानकारी हिंदी में",
       "desc": "दूरी, उड़ान, समय का अंतर, करेंसी, भाषा और नियम।",
       "meta": "6 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-grocery-prices-in-rupees.html": {
+      "img": "/images/destinations/thumbs/singapore-food.webp",
+      "alt": "A bowl of laksa noodle soup",
+      "chips": [
+        "Money"
+      ],
+      "title": "What groceries and food cost in Singapore",
+      "desc": "Milk, rice, vegetables, hawker food and petrol in S$ and rupees, updated every month.",
+      "meta": "5 min read",
       "date": "Dec 2026"
     }
   },

@@ -1,0 +1,126 @@
+{
+ "_readme": "Official average prices in S$, for the guide singapore-grocery-prices-in-rupees. 'now' and 'year' (a year earlier) are written by scripts/update-prices.cjs from SingStat table M213761; 'source' must match the table's row names. 'basket' is our own example: how many of each unit one person (one) and a family of four (four) buys in a month.",
+ "month": "2026-11",
+ "items": [
+  { "id": "rice", "group": "basics", "name": "Thai rice", "unit": "5 kg", "source": "Premium Thai Rice (Per 5 Kilogram)", "now": 14.58, "year": 14.62 },
+  { "id": "milk", "group": "basics", "name": "Fresh milk", "unit": "1 litre", "source": "Fresh Milk (Per Litre)", "now": 3.71, "year": 3.74 },
+  { "id": "eggs", "group": "basics", "name": "Eggs", "unit": "10", "source": "Hen Eggs (Per 10)", "now": 3.31, "year": 3.3 },
+  { "id": "bread", "group": "basics", "name": "Wholemeal bread", "unit": "400 g", "source": "Wholemeal Bread (Per 400 Gram)", "now": 2.86, "year": 2.85 },
+  { "id": "oil", "group": "basics", "name": "Cooking oil", "unit": "2 kg", "source": "Cooking Oil (Per 2 Kilogram)", "now": 6.34, "year": 6.31 },
+  { "id": "sugar", "group": "basics", "name": "White sugar", "unit": "2 kg", "source": "White Sugar (Per 2 Kilogram)", "now": 3.56, "year": 3.49 },
+  { "id": "cheese", "group": "basics", "name": "Cheese", "unit": "12 slices", "source": "Cheese (Per 12 Slices)", "now": 7, "year": 6.67 },
+  { "id": "noodles", "group": "basics", "name": "Instant noodles", "unit": "5 packets", "source": "Instant Noodles (Per 5 Packets)", "now": 3.8, "year": 3.97 },
+  { "id": "coffeejar", "group": "basics", "name": "Instant coffee", "unit": "200 g", "source": "Instant Coffee (Per 200 Gram)", "now": 12.65, "year": 12.37 },
+  { "id": "onions", "group": "veg", "name": "Small onions", "unit": "1 kg", "source": "Small Onions (Per Kilogram)", "now": 5.75, "year": 5.64 },
+  { "id": "tomatoes", "group": "veg", "name": "Tomatoes", "unit": "1 kg", "source": "Tomatoes (Per Kilogram)", "now": 3.3, "year": 2.56 },
+  { "id": "potatoes", "group": "veg", "name": "Potatoes", "unit": "1 kg", "source": "Potatoes (Per Kilogram)", "now": 3.16, "year": 3.02 },
+  { "id": "carrots", "group": "veg", "name": "Carrots", "unit": "1 kg", "source": "Carrots (Per Kilogram)", "now": 2.25, "year": 2.25 },
+  { "id": "cabbage", "group": "veg", "name": "Cabbage", "unit": "1 kg", "source": "Cabbage (Per Kilogram)", "now": 2.91, "year": 2.8 },
+  { "id": "broccoli", "group": "veg", "name": "Broccoli", "unit": "1 kg", "source": "Broccoli (Per Kilogram)", "now": 7.38, "year": 6.93 },
+  { "id": "ginger", "group": "veg", "name": "Ginger", "unit": "1 kg", "source": "Old Ginger (Per Kilogram)", "now": 6.11, "year": 6.83 },
+  { "id": "bananas", "group": "veg", "name": "Bananas", "unit": "1 kg", "source": "Bananas (Per Kilogram)", "now": 2.8, "year": 2.84 },
+  { "id": "papaya", "group": "veg", "name": "Papaya", "unit": "1 kg", "source": "Papaya (Per Kilogram)", "now": 2.89, "year": 2.71 },
+  { "id": "watermelon", "group": "veg", "name": "Watermelon", "unit": "1 kg", "source": "Watermelon (Per Kilogram)", "now": 1.75, "year": 1.86 },
+  { "id": "grapes", "group": "veg", "name": "Grapes", "unit": "1 kg", "source": "Grapes (Per Kilogram)", "now": 20.04, "year": 16.07 },
+  { "id": "apple", "group": "veg", "name": "Apple", "unit": "one", "source": "Apple (Each)", "now": 0.55, "year": 0.57 },
+  { "id": "orange", "group": "veg", "name": "Orange", "unit": "one", "source": "Orange (Each)", "now": 0.78, "year": 0.63 },
+  { "id": "chicken", "group": "meat", "name": "Whole chicken, chilled", "unit": "1 kg", "source": "Whole Chicken, Chilled (Per Kilogram)", "now": 8.68, "year": 8.61 },
+  { "id": "mutton", "group": "meat", "name": "Mutton, chilled", "unit": "1 kg", "source": "Mutton, Chilled (Per Kilogram)", "now": 26.29, "year": 24.75 },
+  { "id": "prawns", "group": "meat", "name": "Medium prawns", "unit": "1 kg", "source": "Medium Prawns (Per Kilogram)", "now": 18.58, "year": 16.22 },
+  { "id": "pomfret", "group": "meat", "name": "White pomfret", "unit": "1 kg", "source": "White Pomfret (Per Kilogram)", "now": 23.97, "year": 18.95 },
+  { "id": "mackerel", "group": "meat", "name": "Spanish mackerel", "unit": "1 kg", "source": "Spanish Mackerel (Batang) (Per Kilogram)", "now": 13.55, "year": 12.82 },
+  { "id": "seabass", "group": "meat", "name": "Sea bass", "unit": "1 kg", "source": "Sea Bass (Per Kilogram)", "now": 12.39, "year": 10.88 },
+  { "id": "salmon", "group": "meat", "name": "Salmon", "unit": "1 kg", "source": "Salmon (Per Kilogram)", "now": 36.59, "year": 34.83 },
+  { "id": "coffee", "group": "out", "name": "Coffee or tea with milk", "unit": "cup", "source": "Coffee/Tea With Condensed Milk (Per Cup)", "now": 1.46, "year": 1.4 },
+  { "id": "prata", "group": "out", "name": "Plain roti prata", "unit": "piece", "source": "Roti Prata (Plain) (Per Piece)", "now": 1.3, "year": 1.27 },
+  { "id": "briyani", "group": "out", "name": "Chicken briyani", "unit": "plate", "source": "Chicken Nasi Briyani (Per Plate)", "now": 7.15, "year": 6.96 },
+  { "id": "chickenrice", "group": "out", "name": "Chicken rice", "unit": "plate", "source": "Chicken Rice (Per Plate)", "now": 4.25, "year": 4.14 },
+  { "id": "mixedrice", "group": "out", "name": "Rice with 1 meat and 2 vegetables", "unit": "plate", "source": "Economical Rice (1 Meat & 2 Vegetables) (Per Plate)", "now": 3.82, "year": 3.74 },
+  { "id": "laksa", "group": "out", "name": "Laksa", "unit": "bowl", "source": "Laksa (Per Bowl)", "now": 4.84, "year": 4.68 },
+  { "id": "meerebus", "group": "out", "name": "Mee rebus", "unit": "bowl", "source": "Mee Rebus (Per Bowl)", "now": 4.2, "year": 4.04 },
+  { "id": "softdrink", "group": "out", "name": "Canned drink with ice", "unit": "can", "source": "Canned Drink With Ice (Per Can)", "now": 1.84, "year": 1.77 },
+  { "id": "detergent", "group": "home", "name": "Laundry liquid", "unit": "1 kg", "source": "Laundry Liquid Detergent (Per Kilogram)", "now": 3.51, "year": 3.55 },
+  { "id": "tissue", "group": "home", "name": "Toilet paper", "unit": "10 rolls", "source": "Toilet Paper (10 Rolls)", "now": 5.86, "year": 5.98 },
+  { "id": "diapers", "group": "home", "name": "Baby nappies", "unit": "60 pieces", "source": "Baby Diapers (60 Pieces Per Pack)", "now": 22.03, "year": 21.74 },
+  { "id": "formula", "group": "home", "name": "Infant milk powder", "unit": "100 g", "source": "Infant Milk Powder (Per 100 Gram)", "now": 7.63, "year": 7.28 },
+  { "id": "lpg", "group": "home", "name": "Cooking gas (LPG)", "unit": "1 kg", "source": "Liquefied Petroleum Gas (LPG) (Per Kilogram)", "now": 3.04, "year": 2.85 },
+  { "id": "petrol", "group": "home", "name": "Petrol, 95 octane", "unit": "1 litre", "source": "Petrol, 95 Octane (Per Litre)", "now": 3.12, "year": 2.48 }
+ ],
+ "basket": [
+  [
+   "rice",
+   0.5,
+   2
+  ],
+  [
+   "milk",
+   5,
+   16
+  ],
+  [
+   "eggs",
+   2,
+   6
+  ],
+  [
+   "bread",
+   3,
+   8
+  ],
+  [
+   "oil",
+   0.5,
+   1.5
+  ],
+  [
+   "sugar",
+   0.25,
+   0.75
+  ],
+  [
+   "onions",
+   1.5,
+   4
+  ],
+  [
+   "tomatoes",
+   1.5,
+   5
+  ],
+  [
+   "potatoes",
+   1.5,
+   5
+  ],
+  [
+   "carrots",
+   1,
+   2
+  ],
+  [
+   "cabbage",
+   1,
+   3
+  ],
+  [
+   "ginger",
+   0.1,
+   0.3
+  ],
+  [
+   "bananas",
+   2,
+   5
+  ],
+  [
+   "apple",
+   8,
+   24
+  ],
+  [
+   "papaya",
+   1,
+   3
+  ]
+ ]
+}

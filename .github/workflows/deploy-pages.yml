@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', 'server/**', '*.md', 'tests/README.md']   # notes that aren't part of the site
   workflow_run:
-    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images', 'Monthly HDB rents', 'Daily Singapore briefing']
+    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images', 'Monthly HDB rents', 'Monthly grocery prices', 'Daily Singapore briefing']
     types: [completed]
     branches: [main]
   workflow_dispatch:
