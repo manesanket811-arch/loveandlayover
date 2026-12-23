@@ -67,6 +67,7 @@
       "intro": "Itineraries, food, costs and tips for a trip to the city we call home.",
       "posts": [
         "/blog/best-time-to-visit-singapore-from-india.html",
+        "/blog/pongal-singapore-2027.html",
         "/blog/thaipusam-singapore-2027.html",
         "/blog/chinese-new-year-singapore-2027.html",
         "/blog/hari-raya-puasa-singapore-2027.html",
@@ -684,6 +685,16 @@
       "meta": "9 min read",
       "date": "Nov 2026"
     },
+    "/blog/pongal-singapore-2027.html": {
+      "img": "/images/destinations/thumbs/pongal-hero.webp",
+      "alt": "Hand-painted clay pots for Pongal",
+      "chips": [
+        "Events"
+      ],
+      "title": "Pongal 2027 in Singapore",
+      "desc": "Friday 15 January: the free open house, Little India lights and cattle, and celebrating at home.",
+      "date": "Dec 2026"
+    },
     "/blog/thaipusam-singapore-2027.html": {
       "img": "/images/destinations/thumbs/little-india-hero.webp",
       "alt": "Little India, Singapore",
@@ -711,7 +722,7 @@
         "Events"
       ],
       "title": "Chinese New Year in Singapore 2027",
-      "desc": "Dates, public holidays, the Chinatown light-up, River Hongbao, Chingay and what closes.",
+      "desc": "6 and 7 February: your days off, Chingay tickets, Chinatown, what's open and vegetarian food.",
       "date": "Nov 2026"
     },
     "/blog/singapore-public-holidays-2027.html": {

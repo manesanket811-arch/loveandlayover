@@ -67,6 +67,7 @@ const PHOTOS = {
   'japan-hero': 'Kiyomizu-dera temple in Kyoto, Japan, in autumn',
   'jewel-changi-hero': 'The Rain Vortex waterfall at Jewel Changi Airport',
   'johor-causeway-hero': 'The Johor–Singapore Causeway',
+  'pongal-hero': 'Hand-painted clay pots for Pongal',
   'little-india-hero': 'Sri Veeramakaliamman Temple in Little India, Singapore',
   'malaysia-hero': 'Petronas Twin Towers in Kuala Lumpur, Malaysia',
   'malaysia-food': 'Nasi lemak with sambal, egg and peanuts',
