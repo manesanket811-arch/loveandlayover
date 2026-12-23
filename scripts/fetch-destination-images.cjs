@@ -91,7 +91,7 @@ const WANT = {
   'malaysia-food': ['Nasi lemak', 'Roti canai', 'Char kway teow'],
   'australia-hero': ['Sydney Opera House', 'Uluru', 'Twelve Apostles'],
   // Singapore blog posts
-  'pongal-hero': ['Pongal pot', 'Thai Pongal', 'Pongal festival', 'Pongal celebration', 'Pongal Singapore', 'Pongal kolam', 'Pongal'],
+  'pongal-hero': ['Pongal pot', 'Pongal pots', 'Thai Pongal', 'Pongal cooking', 'Pongal kolam', 'Sugarcane Pongal'],
   'little-india-hero': ['Sri Veeramakaliamman', 'Little India Arcade', 'Deepavali Little India', 'Tekka Centre'],
   'universal-studios-singapore-hero': ['Universal Globe', 'Universal Studios Singapore globe', 'Universal Studios Singapore entrance', 'Resorts World Sentosa'],
   'sentosa-hero': ['Palawan Beach', 'Siloso Beach', 'Tanjong Beach', 'Sentosa Island'],
