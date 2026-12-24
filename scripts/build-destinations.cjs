@@ -229,7 +229,7 @@ function visaText(d) {
   const es = (d.g.sections.find(s => s.id === 'essentials') || {}).html || '';
   const m = es.match(/<(p|li)>\s*<strong>[^<]*(?:Entry|Visa|visa)[^<]*<\/strong>:?\s*([\s\S]*?)<\/\1>/);
   const EXTRA = {
-    singapore: 'Indian passport holders need a visa, applied for through an authorised visa agent (no interview; usually 3 to 5 working days, about ₹2,500–3,500 in total). Everyone must also submit the free SG Arrival Card within 3 days before arrival. See our <a href="/blog/singapore-visa-for-indians.html">step-by-step Singapore visa guide</a>.',
+    singapore: 'Indian passport holders need a visa, applied for through an authorised visa agent (no interview; usually 3 to 5 working days, up to ₹3,400 in total). Everyone must also submit the free SG Arrival Card within 3 days before arrival. See our <a href="/blog/singapore-visa-for-indians.html">step-by-step Singapore visa guide</a>.',
     india: 'Indian citizens don\'t need a visa to travel within India. Most foreign visitors need an e-Visa.',
   };
   let t = EXTRA[d.slug] || (m ? m[2].trim() : esc(d.visa));

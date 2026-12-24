@@ -171,6 +171,7 @@
   /* read time · date · authors on one compact line instead of three chips */
   .post-meta-row { gap: 4px 0; margin-top: 14px; }
   .post-meta-row span { background: none; border: 0; backdrop-filter: none; padding: 0; font-size: .8rem; opacity: .92; }
+  .post-meta-row span:first-child:not(.by) { background: none; }
   .post-meta-row span + span::before { content: '·'; margin: 0 7px; }
   .post-meta-row span:last-child { flex-basis: 100%; }
   .post-meta-row span:last-child::before { content: none; }
