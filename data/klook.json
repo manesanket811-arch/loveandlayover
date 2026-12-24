@@ -22,6 +22,21 @@
       "blurb": "Bundle several attractions in one pass. Worth it if you plan three or more paid sights.",
       "url": "https://www.klook.com/activity/69622-klook-pass-singapore/"
     },
+    "sg-hotels": {
+      "name": "Hotels in Singapore",
+      "blurb": "Compare rooms and prices for your dates. Check if service charge and GST are included.",
+      "url": "https://www.klook.com/hotels/city/6-singapore-hotels/"
+    },
+    "sg-zoo": {
+      "name": "Singapore Zoo tickets",
+      "blurb": "Day tickets for the open-concept zoo at Mandai. Check if you need to reserve a date.",
+      "url": "https://www.klook.com/activity/141-singapore-zoo-singapore/"
+    },
+    "sg-birds": {
+      "name": "Bird Paradise tickets",
+      "blurb": "Walk-in aviaries at Mandai. Easy to join with the Night Safari on the same day.",
+      "url": "https://www.klook.com/activity/123-bird-paradise-singapore/"
+    },
     "my-petronas": {
       "name": "PETRONAS Twin Towers Skybridge & observation deck",
       "blurb": "Timed entry to the bridge and level 86. Slots sell out, so book a few days ahead.",
@@ -390,6 +405,27 @@
         "bintan-spa"
       ],
       "before": "<h2 id=\"a-2-day-bintan-itinerary\""
+    },
+    "where-to-stay-in-singapore-for-indians": {
+      "items": [
+        "sg-hotels",
+        "sg-pass"
+      ]
+    },
+    "singapore-attraction-tickets-worth-it": {
+      "items": [
+        "sg-uss",
+        "sg-gardens",
+        "sg-safari",
+        "sg-pass"
+      ]
+    },
+    "night-safari-or-singapore-zoo": {
+      "items": [
+        "sg-safari",
+        "sg-zoo",
+        "sg-birds"
+      ]
     }
   },
   "home": [

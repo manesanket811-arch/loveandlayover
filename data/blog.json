@@ -86,6 +86,11 @@
         "/blog/places-to-visit-in-singapore.html",
         "/blog/singapore-5-day-itinerary.html",
         "/blog/singapore-trip-cost-from-india.html",
+        "/blog/where-to-stay-in-singapore-for-indians.html",
+        "/blog/singapore-attraction-tickets-worth-it.html",
+        "/blog/night-safari-or-singapore-zoo.html",
+        "/blog/singapore-sim-card-and-money-for-indians.html",
+        "/blog/what-to-buy-in-singapore.html",
         "/blog/gst-refund-singapore-tourists.html",
         "/blog/singapore-honeymoon-itinerary.html",
         "/blog/singapore-with-parents-and-kids.html",
@@ -96,7 +101,8 @@
         "/blog/singapore-budget-travel.html",
         "/blog/singapore-layover-guide.html",
         "/blog/singapore-malaysia-7-day-itinerary.html",
-        "/blog/singapore-to-malaysia-by-bus-or-train.html"
+        "/blog/singapore-to-malaysia-by-bus-or-train.html",
+        "/blog/cruise-from-singapore-for-indians.html"
       ]
     },
     {
@@ -1060,6 +1066,72 @@
       "title": "Emergency numbers and what to do",
       "desc": "Police, ambulance, High Commission and more. Tap to call.",
       "meta": "6 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/where-to-stay-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/clarke-quay-hero.webp",
+      "alt": "Boat Quay shophouses along the Singapore River",
+      "chips": [
+        "Hotels"
+      ],
+      "title": "Where to stay in Singapore",
+      "desc": "Seven areas compared by price in rupees, food and trains.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-attraction-tickets-worth-it.html": {
+      "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",
+      "alt": "Supertree Grove at Gardens by the Bay, Singapore",
+      "chips": [
+        "Tickets"
+      ],
+      "title": "Which attraction tickets are worth it?",
+      "desc": "Prices in rupees, what to skip, what is free and when a pass saves money.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/night-safari-or-singapore-zoo.html": {
+      "img": "/images/destinations/thumbs/singapore-zoo-hero.webp",
+      "alt": "An Asian elephant at Singapore Zoo",
+      "chips": [
+        "Family"
+      ],
+      "title": "Night Safari, Zoo or River Wonders?",
+      "desc": "Which park to choose, ticket prices and the S$2.50 bus.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/what-to-buy-in-singapore.html": {
+      "img": "/images/destinations/thumbs/little-india-hero.webp",
+      "alt": "Sri Veeramakaliamman Temple in Little India, Singapore",
+      "chips": [
+        "Shopping"
+      ],
+      "title": "What to buy in Singapore",
+      "desc": "Gifts for every budget, the best shops and what customs allows.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-sim-card-and-money-for-indians.html": {
+      "img": "/images/destinations/thumbs/jewel-changi-hero.webp",
+      "alt": "The Rain Vortex at Jewel Changi Airport",
+      "chips": [
+        "Practical"
+      ],
+      "title": "SIM card, UPI and money",
+      "desc": "Which SIM to buy, where UPI works and how much cash to carry.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/cruise-from-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "Singapore skyline at Marina Bay",
+      "chips": [
+        "Cruise"
+      ],
+      "title": "Cruises from Singapore",
+      "desc": "Three ships compared: cost in rupees, visas and vegetarian food.",
+      "meta": "8 min read",
       "date": "Dec 2026"
     }
   },

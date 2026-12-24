@@ -13,10 +13,10 @@ test('trip cost calculator', async (t) => {
   const page = await openPage(b, base);
   await t.test('mid-range, 2 people, 4 nights, flights, visa, USS + Gardens at ₹70', async () => {
     // flights 2×23,000 + visa 2×3,000 + hotel 220×4×70 + food 50×5×2×70 + transport 15×5×2×70
-    // + tickets (88+50)×2×70 + extras 2×8,000 = ₹1,94,420, shown rounded to ₹1,94,400
+    // + tickets (88+46)×2×70 + extras 2×8,000 = ₹1,93,860, shown rounded to ₹1,93,900
     await page.goto(base + '/singapore-trip-cost-calculator.html?n=4&p=2&s=mid&f=early&fl=1&v=1&a=uss.gardens&r=70');
-    assert.equal(await text(page, '#total'), '₹1,94,400');
-    assert.equal(await text(page, '#perPerson'), '₹97,200 per person');
+    assert.equal(await text(page, '#total'), '₹1,93,900');
+    assert.equal(await text(page, '#perPerson'), '₹96,900 per person');
   });
   await t.test('budget, 1 person, 3 nights, no flights or visa, at ₹60', async () => {
     // hostel 45×3×60 + food 30×4×60 + transport 10×4×60 + extras 4,000 = ₹21,700
