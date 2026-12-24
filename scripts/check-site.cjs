@@ -83,7 +83,7 @@ async function checkBrowser() {
     fs.createReadStream(f).pipe(res);
   }).listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   // Third-party requests (analytics, YouTube, weather/rates APIs) are blocked: we only test our own pages
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());

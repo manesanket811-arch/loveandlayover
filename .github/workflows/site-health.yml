@@ -31,6 +31,7 @@ jobs:
     needs: once
     if: needs.once.outputs.skip != 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       issues: write
@@ -42,10 +43,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install browser
-        run: |
-          npm install --no-save --no-package-lock playwright@1.49.1
-          npx playwright install --with-deps chromium
+      - name: Get the test browser ready
+        run: bash scripts/ci-browser.sh
 
       - name: Check the site
         id: check

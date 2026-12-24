@@ -31,6 +31,7 @@ jobs:
   check:
     if: github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     outputs:
       live: ${{ steps.compare.outputs.live }}
     steps:
@@ -66,6 +67,7 @@ jobs:
     needs: check
     if: ${{ !cancelled() && needs.check.outputs.live != 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 12   # normally about 1 minute
     steps:
       - uses: actions/checkout@v6
         with:
@@ -75,18 +77,18 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright and Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
-          npx playwright install --with-deps chromium
+      - name: Get the test browser ready
+        run: bash scripts/ci-browser.sh
 
       - name: Run the tests
+        timeout-minutes: 5
         run: node --test tests/*.test.cjs
 
   deploy:
     needs: test
     if: ${{ !cancelled() && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # normally under 1 minute
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
