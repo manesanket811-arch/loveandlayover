@@ -24,10 +24,10 @@ Then `node scripts/build-all.cjs`, `node scripts/check-site.cjs`, commit and pus
 
 ### Key facts to fill in (from the announcement only)
 - Opening date: [ ]
-- Fare, one way, in S$ and RM: [ ]  (₹ at S$1 ≈ ₹70)
-- Operating hours: [ ]
+- Fare, one way: S$9 from Singapore (₹630), RM9 from JB (about S$2.80). Announced 22 December 2026
+- Operating hours: 6am to midnight, every day
 - Frequency at peak: [ ]
-- How to pay: [card / app / ticket?]
+- How to pay: card at the gate (accepted cards still to be announced), RTS Link app or website, ticket machine. No booking
 - Can foreigners use the automated immigration lanes? [ ]
 - Baggage rules: [ ]
 
@@ -38,7 +38,7 @@ Then `node scripts/build-all.cjs`, `node scripts/check-site.cjs`, commit and pus
 ### WhatsApp Channel (announcement day)
 > 🚆 It's official: the RTS Link to JB opens on [date]!
 > ⏱️ 5 minutes from Woodlands North to Bukit Chagar
-> 💰 Fare: [S$X / RMX] one way
+> 💰 Fare: S$9 from Singapore, RM9 from JB
 > 🛂 Indians still need a Malaysia visa + MDAC
 > Everything you need to know 👉 https://www.loveandlayover.in/blog/rts-link-johor-bahru-singapore.html
 
@@ -46,7 +46,7 @@ Then `node scripts/build-all.cjs`, `node scripts/check-site.cjs`, commit and pus
 - **Slide 1:** "The RTS Link opens [date] 🚆"
 - **Slide 2:** "5 minutes, Woodlands North → JB"
 - **Slide 3:** "Clear both immigrations before you board"
-- **Slide 4:** "Fare [S$X]"
+- **Slide 4:** "S$9 there, RM9 back"
 - **Slide 5:** "Indians: Malaysia visa needed from 1 Jan 2027"
 - **Caption:**
   > The train we've all been waiting for 🙌 The RTS Link opens on [date]. Here's how it works, what it costs and what Indian passport holders need.
