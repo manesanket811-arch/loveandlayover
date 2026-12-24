@@ -5,7 +5,7 @@
   "h1": "South Korea Travel Guide 2027",
   "country": "South Korea",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "₩110,000–170,000/day",
@@ -35,11 +35,11 @@
             ],
             [
               "Afternoon",
-              "Head to Myeongdong district via Seoul Metro Line 4. Shop at Korean beauty stores (Etude House, Innisfree, Laneige — prices are lower than international duty-free). Walk through the pedestrian shopping zone. Grab street food: tteokbokki (spicy rice cakes, ₩3,000–5,000), hotteok (sweet pancakes, ₩2,000), or corn cheese at street stalls."
+              "Head to Myeongdong district via Seoul Metro Line 4. Shop at Korean beauty stores and ask for the tourist tax refund at the till. Walk through the pedestrian shopping zone. Grab street food: tteokbokki (spicy rice cakes, ₩3,000–5,000), hotteok (sweet pancakes, ₩2,000), or corn cheese at street stalls."
             ],
             [
               "Evening",
-              "Dinner at a Korean BBQ restaurant (₩8,000–15,000 per person) or visit Myeongdong's food courts. Explore Lotte Young Plaza or duty-free shops. Walk along the nearby Cathedral area for photos. Return to hotel and rest."
+              "Dinner at a Korean BBQ restaurant (about ₩15,000–25,000 per person) or Myeongdong's food stalls. Walk along the nearby Cathedral area for photos. Return to hotel and rest."
             ]
           ],
           "cost": "₩35,000–50,000/day",
@@ -50,7 +50,7 @@
           "periods": [
             [
               "Morning",
-              "Visit Gyeongbokgung Palace (₩3,000 entry). Watch the Changing of the Guard ceremony (11 AM daily). Walk through the palace grounds and nearby Bukchon Hanok Village—traditional Korean houses and cafes. Grab coffee at one of the many trendy cafes (₩4,000–6,000)."
+              "Visit Gyeongbokgung Palace (₩3,000 entry). The changing of the guard is usually at 10 AM and 2 PM. The palace is closed on Tuesdays. Then walk to nearby Bukchon Hanok Village, with its traditional houses. People live here: visitors are allowed in the main lanes only from 10 AM to 5 PM, and there's a ₩100,000 fine outside those hours. Grab coffee at one of the many trendy cafes (₩4,000–6,000)."
             ],
             [
               "Afternoon",
@@ -65,19 +65,19 @@
           "note": ""
         },
         {
-          "title": "Namsan Tower, Bukchon & Insadong",
+          "title": "Namsan Tower & Insadong",
           "periods": [
             [
               "Morning",
-              "Visit N Seoul Tower or Namsan Park for panoramic city views. Or, visit Deoksu Palace. Enjoy a final Korean breakfast: kimbap and miso soup at a local restaurant (₩5,000–7,000)."
+              "Go up <strong>N Seoul Tower</strong> on Namsan for a view of the city, or visit <strong>Deoksugung</strong> Palace (closed on Mondays)."
             ],
             [
               "Afternoon",
-              "Shopping at Doota or Lotte World Mall. Pick up Korean snacks to take home: ginseng, dried seaweed, instant ramyeon, honey butter chips, etc. Last-minute souvenirs from duty-free at Incheon Airport."
+              "Walk through the tea houses and craft shops of <strong>Insadong</strong>. Pick up dried seaweed, ginseng and snacks to take home."
             ],
             [
               "Evening",
-              "Wander the hanok houses of <strong>Bukchon Hanok Village</strong> and the tea houses and craft shops of <strong>Insadong</strong>, then dinner at Gwangjang Market (bindaetteok and kimbap)."
+              "Dinner at <strong>Gwangjang Market</strong> (bindaetteok and kimbap; ask for them without meat), then a walk along the Cheonggyecheon stream."
             ]
           ],
           "cost": "₩35,000–55,000/day",
@@ -169,17 +169,17 @@
     {
       "id": "food",
       "title": "Korean Food You Must Try",
-      "html": "<p>South Korea's food scene is legendary. Here's what to eat:</p>\n<ul>\n<li><strong>Korean BBQ (Gogi-gui)</strong> — Grill meat at your table. Budget ₩12,000–20,000 per person. Go to Gangnam or Itaewon for best options.</li>\n<li><strong>Bibimbap</strong> — Mixed rice with vegetables and egg. ₩8,000–12,000. Traditional version at Insadong.</li>\n<li><strong>Tteokbokki</strong> — Spicy rice cakes in gochujang sauce. ₩3,000–5,000 at any street stall.</li>\n<li><strong>Korean Fried Chicken (Chimaek)</strong> — Chicken with beer. ₩10,000–15,000. Chains like Kyochon and Bonchon are excellent.</li>\n<li><strong>Kimbap</strong> — Korean seaweed rolls with vegetables. ₩3,000–6,000. Grab from convenience stores or restaurants.</li>\n<li><strong>Kimchi Jjigae</strong> — Kimchi stew. ₩6,000–10,000. Comfort food in Korean restaurants.</li>\n<li><strong>Hotteok</strong> — Sweet pancakes filled with brown sugar and cinnamon. ₩2,000–3,000 at street carts.</li>\n<li><strong>Samgyetang</strong> — Ginseng chicken soup. ₩12,000–18,000. Famous at Samchon Gomtang in Seoul.</li>\n</ul>"
+      "html": "<p>South Korea's food scene is legendary. Here's what to eat:</p>\n<ul>\n<li><strong>Korean BBQ (Gogi-gui)</strong> — Grill meat at your table. About ₩15,000–25,000 per person.</li>\n<li><strong>Bibimbap</strong> — Mixed rice with vegetables and egg. ₩8,000–12,000. Traditional version at Insadong.</li>\n<li><strong>Tteokbokki</strong> — Spicy rice cakes in gochujang sauce. ₩3,000–5,000 at any street stall.</li>\n<li><strong>Korean Fried Chicken (Chimaek)</strong> — Chicken with beer. ₩10,000–15,000. Chains like Kyochon and Bonchon are excellent.</li>\n<li><strong>Kimbap</strong> — Korean seaweed rolls with vegetables. ₩3,000–6,000. Grab from convenience stores or restaurants.</li>\n<li><strong>Kimchi Jjigae</strong> — Kimchi stew. ₩6,000–10,000. Comfort food in Korean restaurants.</li>\n<li><strong>Hotteok</strong> — Sweet pancakes filled with brown sugar and cinnamon. ₩2,000–3,000 at street carts.</li>\n<li><strong>Samgyetang</strong> — Ginseng chicken soup. ₩12,000–18,000. A famous place is Tosokchon, near Gyeongbokgung Palace.</li>\n</ul>"
     },
     {
       "id": "best-time",
       "title": "Best Time to Visit",
-      "html": "<p><strong>Spring (April–May):</strong> Cherry blossoms bloom, mild weather, perfect for walking tours. Peak season — expect crowds.</p>\n<p><strong>Fall (September–October):</strong> Crisp weather, beautiful foliage, comfortable for sightseeing. Highly recommended.</p>\n<p><strong>Summer (June–August):</strong> Hot and humid, monsoon season (June–July). Fewer tourists, deals on hotels.</p>\n<p><strong>Winter (November–March):</strong> Cold and dry. Great for K-pop concerts and winter activities, but bundle up. Fewer visitors = cheaper rates.</p>"
+      "html": "<p><strong>Spring (April–May):</strong> Cherry blossoms bloom, mild weather, perfect for walking tours. Peak season — expect crowds.</p>\n<p><strong>Autumn (September–November):</strong> Crisp weather, red leaves from late October in Seoul, comfortable for sightseeing. Highly recommended.</p>\n<p><strong>Summer (June–August):</strong> Hot and humid, monsoon rain from late June to July. Fewer tourists, deals on hotels.</p>\n<p><strong>Winter (November–March):</strong> Cold and dry. Great for K-pop concerts and winter activities, but bundle up. Fewer visitors = cheaper rates.</p>"
     },
     {
       "id": "getting-around",
       "title": "Getting Around Seoul",
-      "html": "<p><strong>Seoul Metro:</strong> World-class subway system. Safe, cheap, and efficient. A single ride starts at ₩1,550 with a T-money card and rises with distance. Get a T-money card (rechargeable transit card, ₩2,500–4,000) from convenience stores for convenience.</p>\n<p><strong>Buses:</strong> Extensive network covering all of Seoul. T-money card works on buses too. Slower than metro but useful for specific routes.</p>\n<p><strong>Taxis:</strong> Affordable. The base fare is about ₩4,800. Avoid during rush hours (7–9 AM, 5–7 PM). Use Kakao Taxi or Naver Taxi apps (with card payment).</p>\n<p><strong>Bikes:</strong> Seoul Bike sharing stations throughout the city. Cheap and fun way to explore. Download the app to unlock bikes.</p>"
+      "html": "<p><strong>Seoul Metro:</strong> World-class subway system. Safe, cheap, and efficient. A single ride starts at ₩1,550 with a T-money card and rises with distance. Get a T-money card (rechargeable transit card, ₩2,500–4,000) from convenience stores for convenience.</p>\n<p><strong>Buses:</strong> Extensive network covering all of Seoul. T-money card works on buses too. Slower than metro but useful for specific routes.</p>\n<p><strong>Taxis:</strong> Affordable. The base fare is about ₩4,800. Avoid during rush hours (7–9 AM, 5–7 PM). Use the Kakao T app.</p>\n<p><strong>Bikes:</strong> Seoul Bike sharing stations throughout the city. Cheap and fun way to explore. Download the app to unlock bikes.</p>"
     },
     {
       "id": "essentials",

@@ -5,7 +5,7 @@
   "h1": "India Travel Guide 2027",
   "country": "India",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "₹2,000–3,500/day",
@@ -36,34 +36,34 @@
           "periods": [
             [
               "Morning",
-              "Arrive at Delhi airport. Take prepaid taxi or Uber to your hotel in Connaught Place or Paharganj (₹300–600). Check in and freshen up. Visit Red Fort (UNESCO site, usually about ₹50 for Indians). Until 21 March 2027, several Delhi monuments have special ticket rules for the India Biennale, so check the Archaeological Survey (ASI) ticket website first. Explore the centuries-old structure and gardens."
+              "Arrive at Delhi airport. The Airport Express metro reaches New Delhi station in about 20 minutes, or take a prepaid taxi or Uber. Visit the <strong>Red Fort</strong> (UNESCO site, usually about ₹50 for Indians; closed on Mondays). Until 21 March 2027, several Delhi monuments have special ticket rules for the India Biennale, so check the Archaeological Survey (ASI) ticket website first."
             ],
             [
               "Afternoon",
-              "Walk to the iconic Jama Masjid (free, beautiful courtyard). Visit Chandni Chowk market (chaotic, colorful, authentic). Try street food: samosas (5-10), jalebi (10-20), lassi (30-50). Shop at spice markets and old Delhi bookstalls."
+              "Walk to <strong>Jama Masjid</strong> (dress modestly), then eat your way through <strong>Chandni Chowk</strong>: parathas, jalebi, chaat and lassi (₹30–150 each). The spice market at Khari Baoli is next door."
             ],
             [
               "Evening",
-              "Visit Raj Ghat (Mahatma Gandhi's memorial, free). Watch sunset from Feroz Shah Kotla ruins (free). Dinner at Karim's (famous street restaurant, 150-300) or a rooftop restaurant in New Delhi (500-1,000)."
+              "Visit <strong>Raj Ghat</strong>, Mahatma Gandhi's memorial (free). Dinner at Karim's near Jama Masjid, or at a rooftop restaurant in New Delhi (₹500–1,000)."
             ]
           ],
           "cost": "₹2,000–3,000/day",
           "note": ""
         },
         {
-          "title": "Agra: Taj Mahal & Red Fort",
+          "title": "Agra: Taj Mahal & Agra Fort",
           "periods": [
             [
-              "Early Morning",
-              "Take train from Delhi to Agra (3 hours, 200-800 depending on class). Or drive (5-6 hours). Breakfast at hotel. Rest briefly. Start early to visit Taj Mahal at sunrise (₹50 for Indians plus ₹200 to enter the main mausoleum; closed on Fridays; best at 6–7am for soft light and fewer people)."
+              "Morning",
+              "Take an early train from Delhi. The fastest takes about 1 hour 40 minutes, others 2–3 hours. By car it's about 3–4 hours on the expressway. The <strong>Taj Mahal</strong> costs ₹50 for Indians, plus ₹200 to enter the main mausoleum. It's closed on Fridays."
             ],
             [
               "Afternoon",
-              "Explore Agra Fort (₹50 for Indians), where Shah Jahan was imprisoned. Walk through marble halls and water gardens. Rest at hotel. Visit local marble inlay workshops to see artisans work (free, though they'll try to sell)."
+              "<strong>Agra Fort</strong> (₹50 for Indians), where Shah Jahan was kept prisoner. Marble inlay workshops nearby show how the craft is done, but expect a sales talk."
             ],
             [
               "Evening",
-              "Watch Taj Mahal at sunset (included in ticket, different view). Dinner at a rooftop restaurant overlooking the monument (400-800). Walk the Yamuna riverside promenade."
+              "Watch the sunset over the Taj from <strong>Mehtab Bagh</strong>, the garden across the river (separate ticket). Want to see the Taj at sunrise? Come the evening before and stay the night."
             ]
           ],
           "cost": "₹2,500–3,500/day",
@@ -74,15 +74,15 @@
           "periods": [
             [
               "Morning",
-              "Train or drive from Agra to Jaipur (4.5 hours by train, 300-1,200). Visit Hawa Mahal (Palace of Winds, 300, iconic pink facade). Walk through the old city markets (free, shops have traditional crafts)."
+              "Train or drive from Agra to Jaipur (about 4–5 hours). See <strong>Hawa Mahal</strong>, the Palace of Winds. The best photo is from the cafés across the road."
             ],
             [
               "Afternoon",
-              "City Palace (400, still home to the royal family, stunning architecture). Jantar Mantar (ancient astronomical observation site, 300). Walk through local bazaars and have lunch at a traditional Rajasthani thali restaurant (150-300)."
+              "The <strong>City Palace</strong>, where the royal family still lives, and <strong>Jantar Mantar</strong>, the 18th-century observatory. Lunch at a Rajasthani thali restaurant (₹200–500)."
             ],
             [
               "Evening",
-              "Visit Albert Hall Museum (250) or relax at a local spa/massage center (500-1,000 for full body Ayurvedic massage). Traditional Rajasthani dinner with folk dance performances (800-1,500)."
+              "<strong>Albert Hall Museum</strong>, lit up after dark, then a Rajasthani dinner with folk dance (₹800–1,500). State-run sights in Jaipur, such as Hawa Mahal, Jantar Mantar and Albert Hall, were reported to cost ₹100 for Indians from January 2026."
             ]
           ],
           "cost": "₹2,000–3,000/day",
@@ -174,7 +174,7 @@
     {
       "id": "food",
       "title": "India Food Guide",
-      "html": "<p>Indian cuisine is diverse, flavorful, and incredibly affordable. From street food to fine dining, India offers regional specialties—North Indian curries, South Indian dosas, street snacks, and ancient Ayurvedic cooking traditions. Every region has unique flavors and culinary secrets.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Butter Chicken (Murgh Makhani)</strong> – Tender chicken in creamy tomato sauce. Cost: 250-400</li>\n<li><strong>Biryani</strong> – Rice cooked with meat and aromatic spices. Cost: 200-350</li>\n<li><strong>Dosa</strong> – South Indian crepe with lentil batter, savory. Cost: 50-150</li>\n<li><strong>Samosa</strong> – Fried triangular pastry with spiced potato or meat. Cost: 5-15</li>\n<li><strong>Tandoori Chicken</strong> – Marinated and clay-oven baked. Cost: 250-400</li>\n<li><strong>Paneer Tikka</strong> – Cottage cheese marinated and grilled. Cost: 150-300</li>\n<li><strong>Masala Dosa</strong> – South Indian specialty with lentil crepe and sambar. Cost: 80-200</li>\n<li><strong>Chai</strong> – Spiced tea, an Indian ritual. Cost: 10-30 per cup</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Chandni Chowk</strong> (Delhi) – Street food hub, paratas, chaats, sweets</li>\n<li><strong>Karim's</strong> (Delhi) – Famous Mughlai food since 1913</li>\n<li><strong>Local Thali Restaurants</strong> – Affordable complete meals with vegetables, breads, rice, lentils</li>\n<li><strong>Street Food Stalls</strong> – Pani puri, chaat, samosas, dahi bhalle (budget-friendly)</li>\n</ul>"
+      "html": "<p>Indian cuisine is diverse, flavorful, and incredibly affordable. From street food to fine dining, India offers regional specialties—North Indian curries, South Indian dosas, street snacks, and ancient Ayurvedic cooking traditions. Every region has unique flavors and culinary secrets.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Butter Chicken (Murgh Makhani)</strong> – Tender chicken in creamy tomato sauce. Cost: ₹250–400</li>\n<li><strong>Biryani</strong> – Rice cooked with meat and aromatic spices. Cost: ₹200–350</li>\n<li><strong>Dosa</strong> – Crisp South Indian crepe of rice and lentil batter. Cost: ₹50–150</li>\n<li><strong>Samosa</strong> – Fried triangular pastry with spiced potato or meat. Cost: ₹5–15</li>\n<li><strong>Tandoori Chicken</strong> – Marinated and clay-oven baked. Cost: ₹250–400</li>\n<li><strong>Paneer Tikka</strong> – Cottage cheese marinated and grilled. Cost: ₹150–300</li>\n<li><strong>Masala Dosa</strong> – Dosa filled with spiced potato, with sambar and chutney. Cost: ₹80–200</li>\n<li><strong>Chai</strong> – Spiced tea, an Indian ritual. Cost: ₹10–30 per cup</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Chandni Chowk</strong> (Delhi) – Street food hub, paratas, chaats, sweets</li>\n<li><strong>Karim's</strong> (Delhi) – Famous Mughlai food since 1913</li>\n<li><strong>Local Thali Restaurants</strong> – Affordable complete meals with vegetables, breads, rice, lentils</li>\n<li><strong>Street Food Stalls</strong> – Pani puri, chaat, samosas, dahi bhalle (budget-friendly)</li>\n</ul>"
     },
     {
       "id": "best-time",
@@ -184,12 +184,12 @@
     {
       "id": "getting-around",
       "title": "Getting Around India",
-      "html": "<h3>Trains (Best for Long Distances)</h3>\n<p><strong>Indian Railways:</strong> Extensive network, affordable. Book at indianrailways.gov.in. Classes: Sleeper (cheapest), AC 2-tier, AC 3-tier. 300-2,000 for 8-hour journeys depending on class.</p>\n<h3>Buses</h3>\n<p><strong>Intercity buses:</strong> Cheaper than trains. Deluxe sleeper buses common. Book through apps like MakeMyTrip or Redbus. 200-800 depending on distance.</p>\n<h3>Flights</h3>\n<p><strong>For long distances:</strong> IndiGo, SpiceJet, Air India. Book in advance. 3,000-8,000 for major routes.</p>\n<h3>Local Transport</h3>\n<p><strong>Metros:</strong> Delhi, Mumbai, Bangalore have metro systems. 5-30 per ride. Fast and efficient.</p>\n<p><strong>Taxis/Autos:</strong> Autorickshaws (3-wheeled) are cheap and ubiquitous. 30-100 for short distances. Use Ola/Uber in cities.</p>\n<h3>Taxis & Rideshare</h3>\n<p>Ola and Uber available in major cities. Generally affordable. Negotiate prices with auto-rickshaws.</p>"
+      "html": "<h3>Trains (best for long distances)</h3>\n<p>Book on the official IRCTC website or app (irctc.co.in). Bookings open 60 days ahead, and popular trains fill up fast. AC chair car, AC 3-tier and AC 2-tier are the comfortable choices. Vande Bharat and Shatabdi trains are the quickest between Delhi, Agra and Jaipur.</p>\n<h3>Buses</h3>\n<p>AC sleeper buses connect most cities. Compare them on redBus and choose a well-rated operator.</p>\n<h3>Flights</h3>\n<p>IndiGo, Air India, Akasa Air and SpiceJet cover the long routes. Book a few weeks ahead for fares of about ₹3,000–8,000.</p>\n<h3>In the city</h3>\n<p>Delhi, Mumbai, Bengaluru, Jaipur and many other cities have a metro. Use Uber, Ola or Rapido for cabs and autos, so you know the fare before you get in.</p>"
     },
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Indian citizens:</strong> no visa needed; carry a government photo ID for flights and hotels. Rules as of December 2026.</p>\n<p><strong>Foreign visitors:</strong> most nationalities can apply for an Indian e-Visa online at the official indianvisaonline.gov.in portal. Check eligibility and fees for your passport before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Indian Rupee (₹).</strong> See today's rupee rate near the top of this guide.</p>\n<p><strong>ATMs:</strong> Widespread in cities and towns. ICICI, HDFC, SBI are reliable. Withdraw cash in advance for remote areas.</p>\n<p><strong>Tipping:</strong> NOT expected. 10% optional in fine dining restaurants. Staff are appreciated but not dependent on tips.</p>\n<h3>Getting a SIM Card</h3>\n<p>Buy at airport or any Airtel/Jio/Vodafone store. Prepaid plans: 300-600 for 7-28 days unlimited data. Requires photo ID and address proof.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Drink only bottled water. Street water is unsafe for visitors.</li>\n<li>Respect local customs: Remove shoes at temples, dress modestly.</li>\n<li>Haggling is expected at markets and shops.</li>\n<li>Street food is safe if it's busy and freshly cooked. Look for crowds.</li>\n<li>Cash is king. Many places don't accept cards.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Indian citizens:</strong> no visa needed; carry a government photo ID for flights and hotels. Rules as of December 2026.</p>\n<p><strong>Foreign visitors:</strong> most nationalities can apply for an Indian e-Visa online at the official indianvisaonline.gov.in portal. Check eligibility and fees for your passport before you apply.</p>\n<h3>Currency & Money</h3>\n<p><strong>Indian Rupee (₹).</strong> See today's rupee rate near the top of this guide.</p>\n<p><strong>ATMs:</strong> Widespread in cities and towns. ICICI, HDFC, SBI are reliable. Withdraw cash in advance for remote areas.</p>\n<p><strong>Tipping:</strong> NOT expected. 10% optional in fine dining restaurants. Staff are appreciated but not dependent on tips.</p>\n<h3>Getting a SIM Card</h3>\n<p>Buy at airport or any Airtel/Jio/Vodafone store. Prepaid plans: about ₹300–600 for 7-28 days unlimited data. Requires photo ID and address proof.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Drink filtered or bottled water, not tap water.</li>\n<li>Respect local customs: Remove shoes at temples, dress modestly.</li>\n<li>Haggling is expected at markets and shops.</li>\n<li>Street food is safe if it's busy and freshly cooked. Look for crowds.</li>\n<li>Indians can pay almost everywhere by UPI. Foreign visitors should carry some cash, as small shops may not take cards.</li>\n</ul>"
     }
   ],
   "related": [

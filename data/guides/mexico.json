@@ -5,7 +5,7 @@
   "h1": "Mexico Travel Guide 2027",
   "country": "Mexico",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "MXN 1,400–2,200/day",
@@ -183,12 +183,12 @@
     {
       "id": "best-time",
       "title": "Best Time to Visit Mexico",
-      "html": "<p><strong>Best overall:</strong> November-April (dry, warm 22-28°C, perfect weather)</p>\n<p><strong>Hurricane season:</strong> June-October (hot, humid, rain risk, lower prices)</p>\n<p><strong>Avoid:</strong> September (peak hurricane season)</p>\n<p><strong>Budget tip:</strong> May, August, September (off-season, lowest prices, more rain)</p>"
+      "html": "<p><strong>Best overall:</strong> November-April (dry, warm 22-28°C, perfect weather)</p>\n<p><strong>Hurricane season:</strong> June-October (hot, humid, rain risk, lower prices)</p>\n<p><strong>Avoid:</strong> September (peak hurricane season)</p>\n<p><strong>Budget tip:</strong> May and early June (lower prices, before the hurricane season builds up)</p>"
     },
     {
       "id": "getting-around",
       "title": "Getting Around Mexico",
-      "html": "<h3>Buses</h3>\n<p>Extensive intercity bus network. First-class buses comfortable and safe. Mexico City to Cancun takes 27 hours or more, so fly that leg.</p>\n<h3>Domestic Flights</h3>\n<p>Cheap flights available. Mexico City to Cancun: MXN 800-1500 round trip. Book in advance for best prices.</p>\n<h3>Metro & Local Transit</h3>\n<p>Mexico City metro very affordable. Single ticket: MXN 5. Buses also cheap (MXN 5-8).</p>\n<h3>Taxis & Ride-share</h3>\n<p>Uber available in major cities. Traditional taxis negotiable fare. Ride costs: MXN 30-100 per trip.</p>"
+      "html": "<h3>Buses</h3>\n<p>Extensive intercity bus network. First-class buses comfortable and safe. Mexico City to Cancun takes 27 hours or more, so fly that leg.</p>\n<h3>Domestic Flights</h3>\n<p>Cheap flights available. Mexico City to Cancún often costs MXN 1,500–3,500 return, plus bags. Book in advance for best prices.</p>\n<h3>Metro & Local Transit</h3>\n<p>Mexico City metro very affordable. Single ticket: MXN 5. Buses also cheap (MXN 5-8).</p>\n<h3>Taxis & Ride-share</h3>\n<p>Uber available in major cities. Use Uber or DiDi, or an official taxi stand, rather than hailing a cab on the street.</p>"
     },
     {
       "id": "essentials",

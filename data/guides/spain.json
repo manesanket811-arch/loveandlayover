@@ -5,7 +5,7 @@
   "h1": "Spain Travel Guide 2027",
   "country": "Spain",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "EUR 90–135/day",
@@ -99,7 +99,7 @@
             ],
             [
               "Afternoon",
-              "<strong>Retiro Park</strong> and its Crystal Palace."
+              "<strong>Retiro Park</strong> and its boating lake. The Crystal Palace is closed for repairs until 2027."
             ],
             [
               "Evening",
@@ -174,7 +174,7 @@
     {
       "id": "food",
       "title": "Spain Food Guide",
-      "html": "<p>Spanish cuisine is regional, vibrant, and celebrates fresh ingredients. Tapas culture allows trying many dishes affordably. Spanish wine (especially Rioja and Tempranillo) pairs perfectly with food.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Paella Valenciana</strong> – Saffron rice with seafood or chicken. Cost: EUR 14-25</li>\n<li><strong>Tapas Platter</strong> – Mixed small plates: jamón, queso, aceitunas. Cost: EUR 8-15</li>\n<li><strong>Patatas Bravas</strong> – Crispy fried potatoes with spicy sauce. Cost: EUR 5-8</li>\n<li><strong>Gambas al Ajillo</strong> – Garlic shrimp. Cost: EUR 12-18</li>\n<li><strong>Churros con Chocolate</strong> – Fried pastry with hot chocolate. Cost: EUR 4-6</li>\n<li><strong>Jamón Ibérico</strong> – Cured Iberian ham. Cost: EUR 4-8 per serving</li>\n<li><strong>Gazpacho</strong> – Cold tomato soup (summer). Cost: EUR 5-9</li>\n<li><strong>Flan</strong> – Caramel custard dessert. Cost: EUR 5-7</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Tapas Bars</strong> – Traditional social eating experience</li>\n<li><strong>Mercados (Markets)</strong> – Fresh produce, local specialties, casual dining</li>\n<li><strong>Marisquerías</strong> – Seafood specialist restaurants</li>\n<li><strong>Churrerías</strong> – For churros and hot chocolate breakfasts</li>\n</ul>"
+      "html": "<p>Spanish cuisine is regional, vibrant, and celebrates fresh ingredients. Tapas culture allows trying many dishes affordably. Spanish wine (especially Rioja and Tempranillo) pairs perfectly with food.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Paella Valenciana</strong> – Saffron rice with chicken, rabbit and beans; other versions use seafood. Cost: EUR 14-25</li>\n<li><strong>Tapas Platter</strong> – Mixed small plates: jamón, queso, aceitunas. Cost: EUR 8-15</li>\n<li><strong>Patatas Bravas</strong> – Crispy fried potatoes with spicy sauce. Cost: EUR 5-8</li>\n<li><strong>Gambas al Ajillo</strong> – Garlic shrimp. Cost: EUR 12-18</li>\n<li><strong>Churros con Chocolate</strong> – Fried pastry with hot chocolate. Cost: EUR 4-6</li>\n<li><strong>Jamón Ibérico</strong> – Cured Iberian ham. Cost: EUR 4-8 per serving</li>\n<li><strong>Gazpacho</strong> – Cold tomato soup (summer). Cost: EUR 5-9</li>\n<li><strong>Flan</strong> – Caramel custard dessert. Cost: EUR 5-7</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Tapas Bars</strong> – Traditional social eating experience</li>\n<li><strong>Mercados (Markets)</strong> – Fresh produce, local specialties, casual dining</li>\n<li><strong>Marisquerías</strong> – Seafood specialist restaurants</li>\n<li><strong>Churrerías</strong> – For churros and hot chocolate breakfasts</li>\n</ul>"
     },
     {
       "id": "best-time",

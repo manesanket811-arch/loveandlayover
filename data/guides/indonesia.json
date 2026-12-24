@@ -5,7 +5,7 @@
   "h1": "Indonesia Travel Guide 2027",
   "country": "Indonesia",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "IDR 600k-1M/day",
@@ -36,53 +36,53 @@
           "periods": [
             [
               "Morning",
-              "Arrive at Yogyakarta Airport. Taxi to city center (IDR 150k). Explore Malioboro Street tourist hub with shops and street food (IDR 30-50k). Visit Kraton Palace - Sultan's residence, free/IDR 50k."
+              "Land at Yogyakarta International Airport (YIA). It's about 45 km from the city: the airport train takes about 40 minutes and is much cheaper than a taxi. Walk along <strong>Malioboro</strong> and visit the <strong>Kraton</strong>, the sultan's palace (small entry fee)."
             ],
             [
               "Afternoon",
-              "Explore Water Castle (Taman Sari) - IDR 80k. Grab lunch at local restaurant (IDR 40-80k). Walk traditional neighborhoods."
+              "<strong>Taman Sari</strong>, the old royal water castle (small entry fee), and the lanes around it. Lunch at a local restaurant (IDR 40–80k)."
             ],
             [
               "Evening",
-              "Attend Ramayana Ballet performance (IDR 150-250k). Traditional puppet shadow play (Wayang). Dinner at street vendors (IDR 50-100k)."
+              "See the <strong>Ramayana Ballet</strong> at Prambanan (about IDR 150–250k, on selected evenings) or a shadow puppet show in the city."
             ]
           ],
           "cost": "IDR 700k-1M/day",
           "note": ""
         },
         {
-          "title": "Borobudur Sunrise & Temples",
+          "title": "Borobudur & nearby temples",
           "periods": [
             [
-              "Pre-dawn",
-              "Wake 3:30 AM. Organized tour to Borobudur (IDR 400k, 1 hour). Hike for sunrise viewing over one of world's largest Buddhist temples."
+              "Early Morning",
+              "Leave about 4 AM to watch the sunrise over the valley from <strong>Setumbu Hill</strong>, then go on to <strong>Borobudur</strong>, one of the world's largest Buddhist temples (about 1 hour from the city)."
+            ],
+            [
+              "Morning",
+              "To climb the temple itself you need a timed ticket with a guide, and daily numbers are limited. Book on the official website a few days ahead. A cheaper ticket covers only the grounds."
             ],
             [
               "Afternoon",
-              "Explore Borobudur complex (IDR 400k) - Buddha statues, stone carvings, five terraces. Visit Mendut and Pawon temples. Lunch at warung (IDR 40-60k)."
-            ],
-            [
-              "Evening",
-              "Return to city. Visit batik workshops - watch artisans create patterns. Batik-making class optional (IDR 100-200k). Dinner (IDR 60-100k)."
+              "Visit the smaller Mendut and Pawon temples, have lunch at a warung (IDR 40–60k), then try a batik class back in the city (about IDR 100–200k)."
             ]
           ],
           "cost": "IDR 900k-1.3M/day",
           "note": ""
         },
         {
-          "title": "Mount Merapi & Villages",
+          "title": "Merapi jeep tour & villages",
           "periods": [
             [
-              "Early Morning",
-              "Guided Mount Merapi volcanic trek (IDR 300-400k with guide). Hike black sand landscape with crater views. 2-3 hour trek. Coffee break (IDR 20k)."
+              "Morning",
+              "Take a <strong>jeep tour</strong> on the lower slopes of Mount Merapi from Kaliurang, past villages covered by the 2010 eruption. Don't try to climb the volcano: it's active, at alert level 3 of 4 in December 2026, with a no-go zone around the top."
             ],
             [
               "Afternoon",
-              "Visit traditional Javanese village. Meet locals, see traditional homes. Lunch with family (IDR 40-70k). Learn about agriculture - rice paddies, coconut trees."
+              "Visit the Ullen Sentalu museum of Javanese art, or a village near the volcano. Lunch at a local warung (IDR 40–70k)."
             ],
             [
               "Evening",
-              "Return to city. Visit Beringharjo Market for crafts and souvenirs. Dinner at restaurant (IDR 60-100k)."
+              "Back in the city, shop at <strong>Beringharjo Market</strong> and have dinner nearby (IDR 60–100k)."
             ]
           ],
           "cost": "IDR 750k-1M/day",
@@ -179,12 +179,12 @@
     {
       "id": "getting-around",
       "title": "Getting Around Indonesia",
-      "html": "<h3>Domestic Flights</h3>\n<p>Best for island hopping. Garuda, Lion Air, Batik Air. Book in advance. IDR 200-600k one-way.</p>\n<h3>Buses & Taxis</h3>\n<p>Long-distance buses connect cities (IDR 100-300k). Gojek and Grab in major cities (IDR 20-60k).</p>\n<h3>Organized Tours</h3>\n<p>Full-day private tours: IDR 400-600k including transportation and guide.</p>"
+      "html": "<h3>Domestic Flights</h3>\n<p>Best for island hopping. Garuda, Lion Air, Batik Air. Book in advance. Short flights often cost IDR 600k–1.5M one way.</p>\n<h3>Buses & Taxis</h3>\n<p>Long-distance buses connect cities (IDR 100-300k). Gojek and Grab in major cities (IDR 20-60k).</p>\n<h3>Organized Tours</h3>\n<p>Full-day private tours: IDR 400-600k including transportation and guide.</p>"
     },
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Visa on Arrival (about IDR 500,000, 30 days, extendable once) is available for tourism, or buy it in advance online as an e-VoA on the official Indonesian immigration website. If you visit Bali, there is also a tourist levy of IDR 150,000. Your passport must be valid for at least 6 months. Rules as of December 2026; always check the official website before you apply.</p>\n<div class=\"tip\"><b>Our recommendation: book your visa with evisas.com</b>For our Bintan trip we got our Indonesian visas through <a href=\"https://evisas.com/?ref=LOVEANDLAYOVER\" target=\"_blank\" rel=\"noopener sponsored\">evisas.com</a> before we travelled, and arrival was quick and stress-free. Book your Indonesia visa with them and use our code <strong>LOVEANDLAYOVER</strong> when you book.<br>Apply here: <a href=\"https://evisas.com/?ref=LOVEANDLAYOVER\" target=\"_blank\" rel=\"noopener sponsored\">evisas.com/?ref=LOVEANDLAYOVER</a></div>\n<h3>Currency & Money</h3>\n<p><strong>Indonesian Rupiah (IDR).</strong> See today's rupee rate near the top of this guide. ATMs widespread in cities.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Sunscreen is essential - extreme tropical UV.</li>\n<li>Respect mosque customs - remove shoes, cover shoulders/knees.</li>\n<li>Indonesia mostly Muslim - avoid eating/drinking in public during Ramadan.</li>\n<li>Tap water not potable - drink bottled water.</li>\n<li>Volcanoes are active - check status before trekking.</li>\n</ul>"
+      "html": "<h3>Visa &amp; Entry</h3>\n<p><strong>Visa for Indians:</strong> a Visa on Arrival (about IDR 500,000, 30 days, extendable once) is available for tourism, or buy it in advance online as an e-VoA on the official Indonesian immigration website. If you visit Bali, there is also a tourist levy of IDR 150,000. Your passport must be valid for at least 6 months. Rules as of December 2026; always check the official website before you apply.</p>\n<div class=\"tip\"><b>Our recommendation: book your visa with evisas.com</b>For our Bintan trip we got our Indonesian visas through <a href=\"https://evisas.com/?ref=LOVEANDLAYOVER\" target=\"_blank\" rel=\"noopener sponsored\">evisas.com</a> before we travelled, and arrival was quick and stress-free. Book your Indonesia visa with them and use our code <strong>LOVEANDLAYOVER</strong> when you book.<br>Apply here: <a href=\"https://evisas.com/?ref=LOVEANDLAYOVER\" target=\"_blank\" rel=\"noopener sponsored\">evisas.com/?ref=LOVEANDLAYOVER</a></div>\n<h3>Currency & Money</h3>\n<p><strong>Indonesian Rupiah (IDR).</strong> See today's rupee rate near the top of this guide. ATMs widespread in cities.</p>\n<h3>Important Notes</h3>\n<ul>\n<li>Sunscreen is essential - extreme tropical UV.</li>\n<li>Respect mosque customs - remove shoes, cover shoulders/knees.</li>\n<li>Indonesia mostly Muslim - avoid eating/drinking in public during Ramadan.</li>\n<li>Tap water not potable - drink bottled water.</li>\n<li>Many volcanoes are active. Check the official MAGMA Indonesia website before you go near one, and respect closed areas.</li>\n</ul>"
     }
   ],
   "related": [

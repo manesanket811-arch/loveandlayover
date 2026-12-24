@@ -5,7 +5,7 @@
   "h1": "Portugal Travel Guide 2027",
   "country": "Portugal",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "EUR 75–115/day",
@@ -174,7 +174,7 @@
     {
       "id": "food",
       "title": "Portugal Food Guide",
-      "html": "<p>Portuguese cuisine is hearty, seafood-focused, and underrated. Atlantic fish, olive oil, and spices create simple, delicious dishes. Food is affordable and authentic.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Pasteis de Nata</strong> – Crispy custard pastry. Cost: EUR 2-4 each</li>\n<li><strong>Francesinha</strong> – Portuguese sandwich with meat, beer sauce. Cost: EUR 8-12</li>\n<li><strong>Cataplana</strong> – Seafood stew in copper vessel. Cost: EUR 15-25</li>\n<li><strong>Bacalau à Brás</strong> – Shredded cod, potatoes, eggs. Cost: EUR 12-18</li>\n<li><strong>Caldo Verde</strong> – Kale and potato soup. Cost: EUR 4-7</li>\n<li><strong>Arroz de Marisco</strong> – Seafood rice. Cost: EUR 12-20</li>\n<li><strong>Pão de Queijo</strong> – Cheese bread. Cost: EUR 2-4</li>\n<li><strong>Tarte de Amêndoa</strong> – Almond tart dessert. Cost: EUR 3-6</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Tascas</strong> – Small traditional eateries, authentic local food</li>\n<li><strong>Mercados</strong> – Markets with fresh produce and prepared meals</li>\n<li><strong>Marisqueiras</strong> – Seafood specialist restaurants</li>\n<li><strong>Pastelarias</strong> – Bakeries and pastry shops</li>\n</ul>"
+      "html": "<p>Portuguese cuisine is hearty, seafood-focused, and underrated. Atlantic fish, olive oil, and spices create simple, delicious dishes. Food is affordable and authentic.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Pasteis de Nata</strong> – Crispy custard pastry. Cost: EUR 2-4 each</li>\n<li><strong>Francesinha</strong> – Portuguese sandwich with meat, beer sauce. Cost: EUR 8-12</li>\n<li><strong>Cataplana</strong> – Seafood stew in copper vessel. Cost: EUR 15-25</li>\n<li><strong>Bacalhau à Brás</strong> – Shredded cod, potatoes, eggs. Cost: EUR 12-18</li>\n<li><strong>Caldo Verde</strong> – Kale and potato soup. Cost: EUR 4-7</li>\n<li><strong>Arroz de Marisco</strong> – Seafood rice. Cost: EUR 12-20</li>\n<li><strong>Queijada</strong> – Small sweet cheese tart from Sintra. Cost: EUR 1.50-3</li>\n<li><strong>Tarte de Amêndoa</strong> – Almond tart dessert. Cost: EUR 3-6</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Tascas</strong> – Small traditional eateries, authentic local food</li>\n<li><strong>Mercados</strong> – Markets with fresh produce and prepared meals</li>\n<li><strong>Marisqueiras</strong> – Seafood specialist restaurants</li>\n<li><strong>Pastelarias</strong> – Bakeries and pastry shops</li>\n</ul>"
     },
     {
       "id": "best-time",

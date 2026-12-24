@@ -5,7 +5,7 @@
   "h1": "Singapore Travel Guide 2027",
   "country": "Singapore",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "S$95–150/day",
@@ -40,7 +40,7 @@
             ],
             [
               "Afternoon",
-              "Head up to the Marina Bay Sands SkyPark Observation Deck (about S$32–40). Walk around Gardens by the Bay and the Supertree Grove (free), and snap photos at the Merlion."
+              "Head up to the Marina Bay Sands SkyPark Observation Deck (S$35–39; cheaper before 4.30pm). Walk around Gardens by the Bay and the Supertree Grove (free), and snap photos at the Merlion."
             ],
             [
               "Evening",
@@ -55,7 +55,7 @@
           "periods": [
             [
               "Morning",
-              "Explore Chinatown. Visit Thian Hock Keng Temple (oldest Chinese temple, free). Browse souvenir shops and tea houses. Breakfast at Maxwell Food Centre (Hainanese chicken rice, SGD 4)."
+              "Explore Chinatown. Visit Thian Hock Keng Temple (one of the oldest Chinese temples here, free). Browse souvenir shops and tea houses. Breakfast at Maxwell Food Centre (Hainanese chicken rice, SGD 4)."
             ],
             [
               "Afternoon",
@@ -63,7 +63,7 @@
             ],
             [
               "Evening",
-              "Dinner at Zion Riverside Food Centre (authentic, less touristy). Optional: Visit a local bar or lounge."
+              "Dinner at Zion Riverside Food Centre (fewer tourists). Optional: Visit a local bar or lounge."
             ]
           ],
           "cost": "S$50–80/day",
@@ -74,7 +74,7 @@
           "periods": [
             [
               "Full Day",
-              "Take MRT to Sentosa Island (SGD 4 round trip). Relax at Palawan Beach or adventure at Skyline Luge (SGD 10–25). Visit the Singapore Oceanarium or try Wing Suit Flying if adventurous. Dinner back at Lau Pa Sat (chili crab or satay)."
+              "Take the MRT to HarbourFront, then the Sentosa Express train (about S$4), or walk across the boardwalk for free. Relax at Palawan or Siloso Beach, ride the Skyline Luge, visit the Singapore Oceanarium or try indoor skydiving at iFly. For dinner, go to the satay stalls at Lau Pa Sat, which open in the evening."
             ]
           ],
           "cost": "S$70–110/day",
@@ -166,22 +166,22 @@
     {
       "id": "food",
       "title": "Singapore Food Guide",
-      "html": "<p>Singapore is a food lover's paradise where incredible flavors blend across Chinese, Malay, and Indian cuisines. Hawker centers serve authentic, world-class meals at budget prices, making Singapore an unmissable culinary destination.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Hainanese Chicken Rice</strong> — Poached chicken, fragrant rice, ginger sauce. Cost: SGD 3–5</li>\n<li><strong>Laksa</strong> — Spicy curry noodle soup with coconut milk, seafood. Cost: SGD 4–7</li>\n<li><strong>Chili Crab</strong> — Mud crab in sweet, spicy tomato-chili sauce. Cost: SGD 25–50 (sharing)</li>\n<li><strong>Char Kway Teow</strong> — Stir-fried rice noodles with soy, wok hei. Cost: SGD 3–5</li>\n<li><strong>Kaya Toast</strong> — Butter toast with kaya (coconut jam) and soft-boiled eggs. Cost: SGD 3–5</li>\n<li><strong>Roti Prata</strong> — Flaky Indian flatbread, curry dipping. Cost: SGD 1–3</li>\n</ul>\n<h3>Best Food Centers</h3>\n<ul>\n<li><strong>Maxwell Food Centre</strong> (Chinatown) — Historic hub, famous Tian Tian Hainanese chicken rice</li>\n<li><strong>Lau Pa Sat</strong> (Financial District) — Historic wet market, satay stalls at night</li>\n<li><strong>Zion Riverside Food Centre</strong> — Hidden gem, authentic local spot, less touristy</li>\n<li><strong>Tekka Centre</strong> (Little India) — Indian and Muslim food, excellent roti prata</li>\n</ul>"
+      "html": "<p>Singapore is a food lover's paradise where incredible flavors blend across Chinese, Malay, and Indian cuisines. Hawker centers serve authentic, world-class meals at budget prices, making Singapore an unmissable culinary destination.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Hainanese Chicken Rice</strong> — Poached chicken, fragrant rice, ginger sauce. Cost: SGD 3–5</li>\n<li><strong>Laksa</strong> — Spicy curry noodle soup with coconut milk, seafood. Cost: SGD 4–7</li>\n<li><strong>Chili Crab</strong> — Mud crab in sweet, spicy tomato-chili sauce. Cost: SGD 25–50 (sharing)</li>\n<li><strong>Char Kway Teow</strong> — Stir-fried rice noodles with soy, wok hei. Cost: SGD 3–5</li>\n<li><strong>Kaya Toast</strong> — Butter toast with kaya (coconut jam) and soft-boiled eggs. Cost: SGD 3–5</li>\n<li><strong>Roti Prata</strong> — Flaky Indian flatbread, curry dipping. Cost: SGD 1–3</li>\n</ul>\n<h3>Best Food Centers</h3>\n<ul>\n<li><strong>Maxwell Food Centre</strong> (Chinatown) — Historic hub, famous Tian Tian Hainanese chicken rice</li>\n<li><strong>Lau Pa Sat</strong> (Financial District) — A Victorian market building, now a food court, with satay stalls at night</li>\n<li><strong>Zion Riverside Food Centre</strong> — A riverside food centre with fewer tourists</li>\n<li><strong>Tekka Centre</strong> (Little India) — Indian and Muslim food, excellent roti prata</li>\n</ul>"
     },
     {
       "id": "best-time",
       "title": "Best Time to Visit Singapore",
-      "html": "<p><strong>Best overall:</strong> February–April (dry, 24–31°C, Chinese New Year festivities)</p>\n<p><strong>Budget travelers:</strong> September–October (lowest prices, fewer crowds, 24–30°C)</p>\n<p><strong>Avoid:</strong> May–August (humid, afternoon rain, peak school holidays, higher prices)</p>\n<p><strong>Going in December?</strong> See <a href=\"/blog/singapore-in-december.html\">Singapore weather in December and what's on</a>, from rain patterns to the New Year fireworks.</p>"
+      "html": "<p><strong>Best overall:</strong> February to April. It's the driest part of the year, and Chinese New Year falls in January or February.</p>\n<p><strong>Weather:</strong> about 25–32°C and humid all year. Showers are usually short. November to January is the wettest time.</p>\n<p><strong>Cheaper months:</strong> hotels often cost less in January, July, August and November, outside school holidays and big events.</p>\n<p><strong>Most expensive:</strong> the Formula 1 weekend in autumn, Christmas and New Year, and the June and December school holidays. Book early if your dates fall then.</p>\n<p><strong>Going in December?</strong> See <a href=\"/blog/singapore-in-december.html\">Singapore weather in December and what's on</a>, from rain patterns to the New Year fireworks.</p>"
     },
     {
       "id": "getting-around",
       "title": "Getting Around Singapore",
-      "html": "<h3>MRT (Mass Rapid Transit) — Best Option</h3>\n<p><strong>Cost:</strong> about S$1.40–2.70 per journey from 26 December 2026. Tap in and out with a contactless Visa or Mastercard, or an EZ-Link card.</p>\n<p><strong>Tourist pass:</strong> about S$17 for 1 day, S$24 for 2 days or S$29 for 3 days of unlimited rides. Most visitors spend less by tapping a card.</p>\n<p><strong>Why use it:</strong> Fastest, cheapest, air-conditioned, safe, covers all major attractions.</p>\n<h3>Taxis & Grab (Ride-Share)</h3>\n<p><strong>Taxis:</strong> Metered, flag-down about S$4.40–5.20. Good for late nights or luggage, but expensive for longer distances.</p>\n<p><strong>Grab (app-based):</strong> Cheaper than taxis, surge pricing during peak hours (7–9am, 5–7pm).</p>\n<h3>Walking</h3>\n<p>Singapore is walkable. Chinatown to Marina Bay is a pleasant 1km walk. Downtown areas are pedestrian-friendly.</p>"
+      "html": "<h3>MRT (Mass Rapid Transit) — Best Option</h3>\n<p><strong>Cost:</strong> about S$1.40–2.70 per journey from 26 December 2026. Tap in and out with a contactless Visa or Mastercard, or an EZ-Link card.</p>\n<p><strong>Tourist pass:</strong> about S$17 for 1 day, S$24 for 2 days or S$29 for 3 days of unlimited rides. Most visitors spend less by tapping a card.</p>\n<p><strong>Why use it:</strong> Fastest, cheapest, air-conditioned, safe, covers all major attractions.</p>\n<h3>Taxis & Grab (Ride-Share)</h3>\n<p><strong>Taxis:</strong> Metered, flag-down about S$4.40–5.20. Good for late nights or luggage, but expensive for longer distances.</p>\n<p><strong>Grab (app-based):</strong> Cheaper than taxis, surge pricing during peak hours (7–9am, 5–7pm).</p>\n<h3>Walking</h3>\n<p>Singapore is walkable. Chinatown to Marina Bay is about a 25-minute walk. Downtown areas are pedestrian-friendly.</p>"
     },
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<h3>Visa & Entry</h3>\n<p><strong>For Indian passport holders:</strong> a visa is required, applied for through an authorised visa agent (up to ₹3,400 all-in, a few working days). Apply within 30 days before you travel; the Singapore High Commission in New Delhi lists the authorised agents. Submit the free SG Arrival Card within 3 days before arrival. Full walkthrough: <a href=\"/blog/singapore-visa-for-indians.html\">Singapore visa for Indians, step by step</a>. Rules as of December 2026; check the Singapore High Commission website for the latest rules before you apply.</p>\n<p><strong>Flights:</strong> about 4 hours from Chennai, Kolkata, Kochi and Bengaluru, and about 5½ hours from Delhi and Mumbai. See <a href=\"/blog/singapore-flights-from-india.html\">India to Singapore flight time, direct flights and the cheapest months</a>.</p>\n<p><strong>Travelling with family or adding Malaysia?</strong> See <a href=\"/blog/singapore-with-parents-and-kids.html\">Singapore with parents or kids</a> and our <a href=\"/blog/singapore-malaysia-7-day-itinerary.html\">7-day Singapore and Malaysia itinerary</a>, or read <a href=\"/blog/singapore-to-malaysia-by-bus-or-train.html\">how to get from Singapore to Malaysia by bus, train or flight</a>.</p>\n<h3>Currency & Money</h3>\n<p><strong>Singapore Dollar (SGD).</strong> See today's rupee rate near the top of this guide.</p>\n<p><strong>ATMs:</strong> Widespread, accept Visa/Mastercard. No forex needed.</p>\n<p><strong>Tipping:</strong> NOT expected in hawker centers or casual restaurants. 10% optional in fine dining.</p>\n<h3>Getting a SIM Card</h3>\n<p>Buy at Changi Airport or any convenience store. Prepaid plans: SGD 10–30 for 3–7 days unlimited data.</p>"
+      "html": "<h3>Visa & Entry</h3>\n<p><strong>For Indian passport holders:</strong> a visa is required, applied for through an authorised visa agent (up to ₹3,400 all-in, a few working days). Apply within 30 days before you travel; the Singapore High Commission in New Delhi lists the authorised agents. Submit the free SG Arrival Card within 3 days before arrival. Full walkthrough: <a href=\"/blog/singapore-visa-for-indians.html\">Singapore visa for Indians, step by step</a>. Rules as of December 2026; check the Singapore High Commission website for the latest rules before you apply.</p>\n<p><strong>Flights:</strong> about 4 hours from Chennai, Kolkata, Kochi and Bengaluru, and about 5½ hours from Delhi and Mumbai. See <a href=\"/blog/singapore-flights-from-india.html\">India to Singapore flight time, direct flights and the cheapest months</a>.</p>\n<p><strong>Travelling with family or adding Malaysia?</strong> See <a href=\"/blog/singapore-with-parents-and-kids.html\">Singapore with parents or kids</a> and our <a href=\"/blog/singapore-malaysia-7-day-itinerary.html\">7-day Singapore and Malaysia itinerary</a>, or read <a href=\"/blog/singapore-to-malaysia-by-bus-or-train.html\">how to get from Singapore to Malaysia by bus, train or flight</a>.</p>\n<h3>Currency & Money</h3>\n<p><strong>Singapore Dollar (SGD).</strong> See today's rupee rate near the top of this guide.</p>\n<p><strong>ATMs:</strong> Widespread, accept Visa/Mastercard. Your Indian bank may charge a fee.</p>\n<p><strong>Tipping:</strong> NOT expected in hawker centers or casual restaurants. 10% optional in fine dining.</p>\n<h3>Getting a SIM Card</h3>\n<p>Buy at Changi Airport or any convenience store. Prepaid plans: SGD 10–30 for 3–7 days unlimited data.</p>"
     }
   ],
   "related": [

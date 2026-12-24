@@ -5,7 +5,7 @@
   "h1": "Sri Lanka Travel Guide 2027",
   "country": "Sri Lanka",
   "datePublished": "2026-10-06",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "LKR 15,000–25,000/day",
@@ -119,7 +119,7 @@
           "periods": [
             [
               "Morning",
-              "Take the famous <strong>train from Kandy to Ella</strong> through tea plantations and misty hills (about 6–7 hours). Reserved seats sell out, so book in advance or ask your driver to meet you along the route."
+              "Ride the famous <strong>hill train to Ella</strong> through tea plantations and misty hills. A cyclone damaged the line in November 2025. By October 2026 trains were running again on the Nanu Oya to Ella stretch, the most scenic part, but we could not confirm that they run all the way from Kandy. So go by car to Nanu Oya (near Nuwara Eliya) and take the train from there. Check Sri Lanka Railways for the latest."
             ],
             [
               "Afternoon",
@@ -184,7 +184,7 @@
     {
       "id": "getting-around",
       "title": "Getting Around Sri Lanka",
-      "html": "<p><strong>Car and driver:</strong> the most popular way to do the classic loop. Agree the route and price in advance; your driver arranges their own accommodation.</p>\n<p><strong>Trains:</strong> cheap and scenic, especially Kandy to Ella. Book reserved seats in advance on the official railway e-ticketing site or through an agent.</p>\n<p><strong>Tuk-tuks and taxis:</strong> use the PickMe or Uber apps in Colombo and larger towns, or agree the fare before you get in.</p>\n<p><strong>Buses:</strong> very cheap and go everywhere, but crowded and fast; fine for short trips with light luggage.</p>"
+      "html": "<p><strong>Car and driver:</strong> the most popular way to do the classic loop. Agree the route and price in advance; your driver arranges their own accommodation.</p>\n<p><strong>Trains:</strong> cheap and scenic, especially Nanu Oya to Ella. The line from Kandy was still being repaired after a 2025 cyclone when we last checked. Book reserved seats in advance on the official railway e-ticketing site or through an agent.</p>\n<p><strong>Tuk-tuks and taxis:</strong> use the PickMe or Uber apps in Colombo and larger towns, or agree the fare before you get in.</p>\n<p><strong>Buses:</strong> very cheap and go everywhere, but crowded and fast; fine for short trips with light luggage.</p>"
     },
     {
       "id": "essentials",

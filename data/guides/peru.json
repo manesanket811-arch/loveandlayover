@@ -5,7 +5,7 @@
   "h1": "Peru Travel Guide 2027",
   "country": "Peru",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "PEN 220–360/day",
@@ -174,7 +174,7 @@
     {
       "id": "food",
       "title": "Peru Food Guide",
-      "html": "<p>Peruvian cuisine celebrated globally for innovation and regional diversity. UNESCO-recognized culinary heritage. Fresh seafood, potatoes, quinoa, and native spices create magical dishes.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Ceviche</strong> – Fresh fish cured in lime. Cost: PEN 35-80</li>\n<li><strong>Lomo Saltado</strong> – Stir-fried beef with potatoes. Cost: PEN 40-70</li>\n<li><strong>Causa</strong> – Potato terrine with toppings. Cost: PEN 25-50</li>\n<li><strong>Aji de Gallina</strong> – Creamy chicken stew. Cost: PEN 30-60</li>\n<li><strong>Cuy (Guinea Pig)</strong> – Peruvian specialty. Cost: PEN 60-120</li>\n<li><strong>Anticuchos</strong> – Marinated meat skewers. Cost: PEN 20-40</li>\n<li><strong>Arroz con Pollo</strong> – Rice and chicken. Cost: PEN 25-50</li>\n<li><strong>Mazamorra Morada</strong> – Purple corn dessert. Cost: PEN 10-20</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Cevicherías</strong> – Casual seafood restaurants, authentic</li>\n<li><strong>Markets</strong> – San Isidro Market in Lima, local ingredients</li>\n<li><strong>Street Food</strong> – Anticuchos, street sandwiches, very affordable</li>\n<li><strong>Upscale Restaurants</strong> – Lima's famous gastronomic scene</li>\n</ul>"
+      "html": "<p>Peruvian cuisine celebrated globally for innovation and regional diversity. UNESCO-recognized culinary heritage. Fresh seafood, potatoes, quinoa, and native spices create magical dishes.</p>\n<h3>Must-Try Dishes</h3>\n<ul>\n<li><strong>Ceviche</strong> – Fresh fish cured in lime. Cost: PEN 35-80</li>\n<li><strong>Lomo Saltado</strong> – Stir-fried beef with potatoes. Cost: PEN 40-70</li>\n<li><strong>Causa</strong> – Potato terrine with toppings. Cost: PEN 25-50</li>\n<li><strong>Aji de Gallina</strong> – Creamy chicken stew. Cost: PEN 30-60</li>\n<li><strong>Cuy (Guinea Pig)</strong> – Peruvian specialty. Cost: PEN 60-120</li>\n<li><strong>Anticuchos</strong> – Marinated meat skewers. Cost: PEN 20-40</li>\n<li><strong>Arroz con Pollo</strong> – Rice and chicken. Cost: PEN 25-50</li>\n<li><strong>Mazamorra Morada</strong> – Purple corn dessert. Cost: PEN 10-20</li>\n</ul>\n<h3>Best Food Spots</h3>\n<ul>\n<li><strong>Cevicherías</strong> – Casual seafood restaurants, authentic</li>\n<li><strong>Markets</strong> – Surquillo Market in Lima, next to Miraflores, for fruit and local ingredients</li>\n<li><strong>Street Food</strong> – Anticuchos, street sandwiches, very affordable</li>\n<li><strong>Upscale Restaurants</strong> – Lima's famous gastronomic scene</li>\n</ul>"
     },
     {
       "id": "best-time",
@@ -184,7 +184,7 @@
     {
       "id": "getting-around",
       "title": "Getting Around Peru",
-      "html": "<h3>Trains</h3>\n<p>PeruRail operates luxury and local trains. Cusco-Machu Picchu: PEN 100-300+ depending on class and speed.</p>\n<h3>Buses</h3>\n<p>Extensive intercity buses. Lima-Cusco: PEN 40-100 (about 20 hours or more). First-class buses have reclining seats.</p>\n<h3>Domestic Flights</h3>\n<p>Quick connections between major cities. Lima-Cusco: PEN 200-400. Book in advance for discounts.</p>\n<h3>Local Transport</h3>\n<p>Buses, collectivos, taxis in cities. Bus rides: PEN 1-3. Taxi negotiable or use Uber (available in Lima).</p>"
+      "html": "<h3>Trains</h3>\n<p>PeruRail and Inca Rail run trains to Machu Picchu, mostly from Ollantaytambo. Tourist trains cost from about US$60 each way.</p>\n<h3>Buses</h3>\n<p>Extensive intercity buses. Lima-Cusco: PEN 40-100 (about 20 hours or more). First-class buses have reclining seats.</p>\n<h3>Domestic Flights</h3>\n<p>Quick connections between major cities. Lima-Cusco: PEN 200-400. Book in advance for discounts.</p>\n<h3>Local Transport</h3>\n<p>Buses, collectivos, taxis in cities. Bus rides: PEN 1-3. Taxi negotiable or use Uber (available in Lima).</p>"
     },
     {
       "id": "essentials",

@@ -5,7 +5,7 @@
   "h1": "Japan Travel Guide 2027",
   "country": "Japan",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "¥14,000–22,000/day",
@@ -24,14 +24,14 @@
       "id": "itineraries",
       "title": "Japan Itineraries: 3, 5 or 7 Days",
       "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices and timings change, so check before you book. The daily budget at the top of this guide includes a mid-range hotel shared by two; the day-by-day costs below cover food, local transport and entry fees, with your hotel extra.</p>",
-      "after": "<p><strong>Extend to Kyoto?</strong> Take the Shinkansen from Tokyo to Kyoto (2 hours, ¥13,320). Kyoto offers temples, geisha districts (Gion), bamboo forests, and traditional culture.</p>",
+      "after": "",
       "days": [
         {
           "title": "Arrival & Shibuya Crossing",
           "periods": [
             [
               "Morning",
-              "Arrive at Narita or Haneda Airport. Take the Narita Express (N'EX) train to Tokyo Station (about ¥3,000, 60 mins). Check into your hotel in Shinjuku or Shibuya area. Rest and freshen up."
+              "Arrive at Narita or Haneda Airport. Take the Narita Express (N'EX) train to Tokyo Station (about ¥3,000, 60 mins). The same train goes on to Shibuya and Shinjuku. Leave your bags at the hotel."
             ],
             [
               "Afternoon",
@@ -39,7 +39,7 @@
             ],
             [
               "Evening",
-              "Dinner at a ramen or izakaya restaurant (¥1,000–2,000). Explore neon-lit streets of Shinjuku at night. Experience Tokyo's electric nightlife or visit a karaoke bar."
+              "Dinner at a ramen or izakaya restaurant (¥1,000–2,000). Explore neon-lit streets of Shinjuku at night. Try a karaoke bar if you have the energy."
             ]
           ],
           "cost": "¥5,000–8,000/day",
@@ -65,19 +65,19 @@
           "note": ""
         },
         {
-          "title": "Modern Tokyo & Day Trip",
+          "title": "Mount Fuji day trip",
           "periods": [
             [
               "Morning",
-              "Day trip to Mount Fuji by bullet train (Shinkansen) to Hakone or Kawaguchiko (¥8,000–12,000 round trip). Visit Lake Kawaguchi for Mount Fuji views. Hike around the lake or visit a local shrine."
+              "Take the highway bus from Shinjuku to <strong>Kawaguchiko</strong> (about 2 hours, ¥2,200 each way; book ahead). There's no bullet train to Kawaguchiko. Walk by Lake Kawaguchi for the classic view of Mount Fuji."
             ],
             [
               "Afternoon",
-              "Explore Hakone Open-Air Museum (¥1,500) or relax at an onsen with mountain views (¥2,000–5,000). Have lunch at a local restaurant with scenic views."
+              "Ride the ropeway for a higher view, or walk around Oishi Park on the north shore. Mount Fuji hides behind cloud often, so pick the clearest day of your trip."
             ],
             [
               "Evening",
-              "Return to Tokyo by Shinkansen. Dinner at your favorite spot or try a Japanese BBQ restaurant (¥3,000–5,000)."
+              "Bus back to Tokyo and dinner in Shinjuku. Prefer hot springs? Go to <strong>Hakone</strong> instead, by Odakyu train from Shinjuku."
             ]
           ],
           "cost": "¥8,000–12,000/day (including transport)",
@@ -174,17 +174,17 @@
     {
       "id": "best-time",
       "title": "Best Time to Visit",
-      "html": "<p><strong>Spring (March–May):</strong> Cherry blossoms bloom (peak in early April). Perfect weather, mild temperatures. Peak tourist season—expect crowds and higher prices.</p>\n<p><strong>Fall (September–November):</strong> Cool, crisp weather. Fall foliage stunning. Comfortable for walking. Highly recommended.</p>\n<p><strong>Summer (June–August):</strong> Hot and humid. Typhoon season (June–July). Fewer tourists but physically exhausting.</p>\n<p><strong>Winter (December–February):</strong> Cold and dry (but beautiful). Some ski resorts operate. Lower prices, fewer tourists. Perfect if you enjoy cold weather.</p>"
+      "html": "<p><strong>Spring (March–May):</strong> Cherry blossoms bloom (usually late March to early April in Tokyo). Perfect weather, mild temperatures. Peak tourist season—expect crowds and higher prices.</p>\n<p><strong>Fall (September–November):</strong> Cool, crisp weather. Fall foliage stunning. Comfortable for walking. Highly recommended.</p>\n<p><strong>Summer (June–August):</strong> Hot and humid. The rainy season runs from June to mid-July, and typhoons are most likely from August to October. Fewer tourists but physically exhausting.</p>\n<p><strong>Winter (December–February):</strong> Cold and dry (but beautiful). Some ski resorts operate. Lower prices, fewer tourists. Perfect if you enjoy cold weather.</p>"
     },
     {
       "id": "getting-around",
       "title": "Getting Around Japan",
-      "html": "<p><strong>Japan Railways (JR):</strong> The backbone of Japan's transport. Shinkansen (bullet train) connects major cities. Fast, reliable, and punctual (average delay: 1 minute!). Single tickets suit most first trips. The 7-day Japan Rail Pass costs ¥50,000 on the official website, or ¥53,000 through overseas agents since October 2026.</p>\n<p><strong>Tokyo Metro:</strong> Excellent subway system in Tokyo. A single ride costs ¥150–220 depending on distance. Get a Suica card (rechargeable, ¥2,000 with ¥1,500 balance) from convenience stores or ticket machines.</p>\n<p><strong>Buses:</strong> Useful for exploring rural areas. Most accept Suica cards. Check local schedules before boarding.</p>\n<p><strong>Taxis:</strong> Expensive but abundant. Base fare ¥500, then ¥80 per 1 km. Use only if necessary or for short distances.</p>\n<p><strong>IC Cards:</strong> Suica (Tokyo area) and Icoca (Kyoto area) work on trains, buses, and at convenience stores. Highly convenient.</p>"
+      "html": "<p><strong>Japan Railways (JR):</strong> The backbone of Japan's transport. Shinkansen (bullet train) connects major cities. Fast, reliable, and punctual (average delay: 1 minute!). Single tickets suit most first trips. The 7-day Japan Rail Pass costs ¥50,000 on the official website, or ¥53,000 through overseas agents since October 2026.</p>\n<p><strong>Tokyo Metro:</strong> Excellent subway system in Tokyo. A single ride starts at about ¥180. Get a Suica card (rechargeable, ¥2,000 with ¥1,500 balance) from convenience stores or ticket machines.</p>\n<p><strong>Buses:</strong> Useful for exploring rural areas. Most accept Suica cards. Check local schedules before boarding.</p>\n<p><strong>Taxis:</strong> Expensive but abundant. In Tokyo the fare starts at about ¥500 and rises quickly with distance. Use only if necessary or for short distances.</p>\n<p><strong>IC Cards:</strong> Suica (Tokyo area) and Icoca (Kyoto area) work on trains, buses, and at convenience stores. Highly convenient.</p>"
     },
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<p><strong>Trip cost:</strong> see our <a href=\"/blog/japan-5-day-itinerary.html\">5-day Tokyo and Mt Fuji plan</a>, the <a href=\"/blog/japan-10-day-itinerary.html\">10-day plan</a> and the full <a href=\"/blog/japan-trip-cost-from-india.html\">Japan trip cost from India</a>.</p>\n<p><strong>Visa for Indians:</strong> Indian passport holders need a visa for Japan; there is no visa on arrival. Most travellers apply for a single-entry short-stay tourist visa, which is now often issued as an eVISA, through the Japan Visa Application Centres (VFS Global) or an accredited travel agency, not directly at the embassy. Processing usually takes about 5 working days, so apply 3–4 weeks before you fly. Typical documents: passport valid for your trip, application form, a recent photo, flight and hotel bookings or an itinerary, recent bank statements, and ITR or employment proof. The permitted stay (up to 90 days) is shown on your visa. The visa fee for Indian nationals is ₹500 (for applications from 1 July 2026 to 31 March 2027), plus the VFS Global service charge. Rules as of December 2026; check the <a href=\"https://www.in.emb-japan.go.jp/\" target=\"_blank\" rel=\"noopener\">Embassy of Japan in India website</a> for current requirements.</p>\n<p><strong>Money:</strong> Japanese Yen (¥). ¥1,000 is about ₹570. ATMs at 7-Eleven and post offices accept international cards. Credit cards widely accepted in Tokyo, but carry cash for rural areas and small restaurants.</p>\n<p><strong>Shopping and tax:</strong> since 1 November 2026 you pay the full price in tax-free shops and get the tax back at the airport, so keep your goods and receipts handy. The ¥3,000 departure tax is already in your flight ticket.</p>\n<p><strong>SIM Card:</strong> Buy at airport (Docomo, AU, SoftBank). 7-day tourist plans ¥3,000–4,500 with unlimited data. Extremely reliable coverage nationwide.</p>\n<p><strong>IC Card:</strong> Suica card essential for Tokyo and regional rail travel. ¥2,000 gets you ¥1,500 usable balance.</p>\n<p><strong>Apps:</strong> Google Maps (works perfectly), Tabelog (restaurant reviews), Hyperdia (train schedules), PayPay (mobile payment).</p>\n<p><strong>Language:</strong> English is spoken in major tourist areas but not widespread. Download Google Translate for real-time camera translation.</p>\n<p><strong>Accommodation:</strong> Hotels in Tokyo/Kyoto: ¥4,000–8,000/night for budget options. Capsule hotels: ¥2,000–4,000. Airbnb available but limited.</p>"
+      "html": "<p><strong>Trip cost:</strong> see our <a href=\"/blog/japan-5-day-itinerary.html\">5-day Tokyo and Mt Fuji plan</a>, the <a href=\"/blog/japan-10-day-itinerary.html\">10-day plan</a> and the full <a href=\"/blog/japan-trip-cost-from-india.html\">Japan trip cost from India</a>.</p>\n<p><strong>Visa for Indians:</strong> Indian passport holders need a visa for Japan; there is no visa on arrival. Most travellers apply for a single-entry short-stay tourist visa, which is now often issued as an eVISA, through the Japan Visa Application Centres (VFS Global) or an accredited travel agency, not directly at the embassy. Processing usually takes about 5 working days, so apply 3–4 weeks before you fly. Typical documents: passport valid for your trip, application form, a recent photo, flight and hotel bookings or an itinerary, recent bank statements, and ITR or employment proof. The permitted stay (up to 90 days) is shown on your visa. The visa fee for Indian nationals is ₹500 (for applications from 1 July 2026 to 31 March 2027), plus the VFS Global service charge. Rules as of December 2026; check the <a href=\"https://www.in.emb-japan.go.jp/\" target=\"_blank\" rel=\"noopener\">Embassy of Japan in India website</a> for current requirements.</p>\n<p><strong>Money:</strong> Japanese Yen (¥). ¥1,000 is about ₹570. ATMs at 7-Eleven and post offices accept international cards. Credit cards widely accepted in Tokyo, but carry cash for rural areas and small restaurants.</p>\n<p><strong>Shopping and tax:</strong> since 1 November 2026 you pay the full price in tax-free shops and get the tax back at the airport, so keep your goods and receipts handy. The ¥3,000 departure tax is already in your flight ticket.</p>\n<p><strong>SIM Card:</strong> Buy at airport (Docomo, AU, SoftBank). A 7-day tourist plan costs about ¥3,000–4,500. An eSIM bought before you fly is often cheaper.</p>\n<p><strong>IC Card:</strong> Suica card essential for Tokyo and regional rail travel. ¥2,000 gets you ¥1,500 usable balance.</p>\n<p><strong>Apps:</strong> Google Maps (works perfectly), Tabelog (restaurant reviews), Japan Travel by Navitime (train times).</p>\n<p><strong>Language:</strong> English is spoken in major tourist areas but not widespread. Download Google Translate for real-time camera translation.</p>\n<p><strong>Accommodation:</strong> Simple business hotels in Tokyo and Kyoto often cost ¥9,000–15,000 a night for two, and more in cherry blossom season. Capsule hotels and hostels cost about ¥3,000–6,000 a person.</p>"
     }
   ],
   "related": [

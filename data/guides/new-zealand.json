@@ -5,7 +5,7 @@
   "h1": "New Zealand Travel Guide 2027",
   "country": "New Zealand",
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "NZ$220–340/day",
@@ -51,7 +51,7 @@
           "periods": [
             [
               "Morning",
-              "Land in Auckland and take the SkyBus to the city (about 45 minutes). Walk the Viaduct and Wynyard Quarter."
+              "Land in Auckland and take the airport express bus to the city (about 45 minutes). Walk the Viaduct and Wynyard Quarter."
             ],
             [
               "Afternoon",
@@ -192,7 +192,7 @@
     {
       "id": "getting-around",
       "title": "Getting Around New Zealand",
-      "html": "<p><strong>Car hire or campervan:</strong> the most flexible way to see the country. Driving is on the left, like India; you need your Indian licence plus an International Driving Permit (or an approved translation). Roads are winding, so drive times are longer than maps suggest.</p><p><strong>Domestic flights:</strong> Air New Zealand and Jetstar connect Auckland, Rotorua, Queenstown and Christchurch; flying between the islands saves days.</p><p><strong>Coaches and tours:</strong> InterCity buses link the towns, and day tours cover Hobbiton and Milford Sound.</p><p><strong>Scenic trains:</strong> the TranzAlpine across the Southern Alps is one of the world's great train rides.</p>"
+      "html": "<p><strong>Car hire or campervan:</strong> the most flexible way to see the country. Driving is on the left, like India; an Indian licence printed in English works for a visit; if yours isn't in English, carry an International Driving Permit or an approved translation. Roads are winding, so drive times are longer than maps suggest.</p><p><strong>Domestic flights:</strong> Air New Zealand and Jetstar connect Auckland, Rotorua, Queenstown and Christchurch; flying between the islands saves days.</p><p><strong>Coaches and tours:</strong> InterCity buses link the towns, and day tours cover Hobbiton and Milford Sound.</p><p><strong>Scenic trains:</strong> the TranzAlpine across the Southern Alps is one of the world's great train rides.</p>"
     },
     {
       "id": "essentials",

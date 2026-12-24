@@ -5,26 +5,160 @@
   "h1": "Brunei Travel Guide 2027",
   "country": "Brunei",
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
-  "badges": { "budget": "BND 110–180/day", "best": "Feb–Apr", "visa": "Visa needed before travel", "visaType": "visa" },
+  "badges": {
+    "budget": "BND 110–180/day",
+    "best": "Feb–Apr",
+    "visa": "Visa needed before travel",
+    "visaType": "visa"
+  },
   "videoKeywords": "brunei,bandar seri begawan,temburong",
-  "related": ["malaysia", "singapore", "philippines", "laos"],
+  "related": [
+    "malaysia",
+    "singapore",
+    "philippines",
+    "laos"
+  ],
   "readNext": [],
   "filmed": false,
-  "foodImage": { "src": "/images/destinations/brunei-food.webp", "alt": "Ambuyat with dipping sauces in Bandar Seri Begawan", "caption": "Ambuyat, Brunei's national dish" },
+  "foodImage": {
+    "src": "/images/destinations/brunei-food.webp",
+    "alt": "Ambuyat with dipping sauces in Bandar Seri Begawan",
+    "caption": "Ambuyat, Brunei's national dish"
+  },
   "sections": [
-    { "id": "why-visit", "title": "Why Visit Brunei?", "html": "<p><strong>Brunei</strong> is a small, wealthy sultanate on Borneo, and one of the quietest capitals in Asia. Golden-domed mosques, a village of houses on stilts over the river and untouched rainforest make it an unusual short trip, especially from Singapore, just over two hours away.</p><p>Three days covers Bandar Seri Begawan and a day in Ulu Temburong National Park; add two more for the mangroves and proboscis monkeys, or combine Brunei with Sabah in Malaysia. Note that Brunei is a dry country: alcohol isn't sold.</p>" },
-    { "id": "itineraries", "title": "Brunei Itineraries: 3 or 5 Days", "plans": [3, 5], "html": "<p>Pick 3 or 5 days. The 5-day plan builds on the 3-day one. Costs are approximate per person per day; prices change, so check before you book.</p>", "after": "", "days": [
-      { "title": "Omar Ali Saifuddien Mosque & Kampong Ayer", "cost": "BND 80–140/day", "note": "", "periods": [["Morning", "Land at Brunei International Airport (about 15–20 minutes to the city). Visit the <strong>Omar Ali Saifuddien Mosque</strong> and its lagoon (outside prayer times; dress modestly)."], ["Afternoon", "Water taxi to <strong>Kampong Ayer</strong>, the water village on stilts, and its cultural gallery."], ["Evening", "Watch the mosque light up at dusk."]] },
-      { "title": "Royal Regalia & Jame' Asr Mosque", "cost": "BND 80–140/day", "note": "", "periods": [["Morning", "The <strong>Royal Regalia Museum</strong> (free), with the sultan's chariot and coronation gifts."], ["Afternoon", "<strong>Jame' Asr Hassanil Bolkiah Mosque</strong>, with its 29 golden domes."], ["Evening", "<strong>Gadong night market</strong> for satay, noodles and kuih."]] },
-      { "title": "Ulu Temburong National Park", "cost": "BND 150–250/day (tour)", "note": "", "periods": [["Morning", "Drive across the Temburong Bridge, then a longboat upriver into <strong>Ulu Temburong</strong>."], ["Afternoon", "Climb to the rainforest <strong>canopy walk</strong> and swim in the river."], ["Evening", "Back to Bandar Seri Begawan, or fly out on a 3-day trip."]] },
-      { "title": "Jerudong & the Empire", "cost": "BND 80–140/day", "note": "", "periods": [["Morning", "Brunei Museum or the Malay Technology Museum."], ["Afternoon", "Jerudong Park, or the beach at The Empire hotel."], ["Evening", "Dinner at a seaside restaurant."]] },
-      { "title": "Mangroves & proboscis monkeys, then departure", "cost": "BND 80–140/day", "note": "", "periods": [["Morning", "Boat trip into the <strong>mangroves</strong> along the Brunei River to spot proboscis monkeys."], ["Afternoon", "Last views of the Istana Nurul Iman palace from the river."], ["Evening", "Fly out from Brunei International Airport."]] }
-    ] },
-    { "id": "food", "title": "Food to Try in Brunei", "html": "<p>Bruneian food is close to Malay cooking, with rice, noodles, satay and sweet cakes. Everything is halal.</p><ul><li><strong>Ambuyat</strong> — the national dish: a sticky sago starch eaten with a bamboo fork and sour dipping sauces. BND 10–25 for a set.</li><li><strong>Nasi katok</strong> — a small, cheap packet of rice, fried chicken and sambal. BND 1–3.</li><li><strong>Satay and kuih</strong> — skewers and colourful cakes at Gadong night market. BND 1–5.</li><li><strong>Kolo mee</strong> — springy noodles, a local favourite. BND 3–6.</li><li><strong>Roti and curries</strong> — at the many Indian-Muslim eateries. BND 3–8.</li></ul>" },
-    { "id": "best-time", "title": "Best Time to Visit Brunei", "html": "<p><strong>February–April:</strong> the driest months, best for Temburong and boat trips.</p><p><strong>Year-round:</strong> hot and humid (about 30–33°C) with short showers; it rains most from October to January.</p><p><strong>Ramadan and Hari Raya:</strong> some places keep shorter hours during Ramadan; during Hari Raya the sultan's palace opens to visitors for a few days.</p>" },
-    { "id": "getting-around", "title": "Getting Around Brunei", "html": "<p><strong>Taxis and apps:</strong> taxis are few; use the Dart app for rides around Bandar Seri Begawan.</p><p><strong>Water taxis:</strong> small boats cross to Kampong Ayer and run river trips; agree the price first.</p><p><strong>Buses:</strong> a basic public bus network serves the city, mostly by day.</p><p><strong>Tours:</strong> the easiest way to visit Ulu Temburong, which needs a boat and a guide.</p>" },
-    { "id": "essentials", "title": "Travel Essentials", "html": "<p><strong>Visa for Indians:</strong> Indians need a <strong>visa before travel</strong>; there's no visa on arrival. Apply through the Brunei High Commission in New Delhi or an authorised agent, and allow at least one to two weeks. Airlines may refuse boarding without a visa. If you only change planes at Brunei airport and stay airside, you don't need a visa. Rules as of December 2026; always check with the Brunei High Commission before you apply.</p><p><strong>Money:</strong> Brunei dollar (BND), which is equal to the Singapore dollar; Singapore notes are accepted at the same value. Cards work in hotels and malls.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, transport and sights come to about <strong>BND 110–180 a day</strong>, plus tours to Temburong.</p><p><strong>SIM card:</strong> UNN Progresif and other providers sell tourist SIMs at the airport.</p><p><strong>Plugs:</strong> type G (UK-style three square pins), 240V. Bring an adapter.</p><p><strong>Etiquette and safety:</strong> very safe and strict. Alcohol isn't sold (non-Muslim visitors can bring a small, declared amount). Dress modestly, especially at mosques, and be respectful about the royal family.</p>" }
+    {
+      "id": "why-visit",
+      "title": "Why Visit Brunei?",
+      "html": "<p><strong>Brunei</strong> is a small, wealthy sultanate on Borneo, and one of the quietest capitals in Asia. Golden-domed mosques, a village of houses on stilts over the river and untouched rainforest make it an unusual short trip, especially from Singapore, just over two hours away.</p><p>Three days covers Bandar Seri Begawan and a day in Ulu Temburong National Park; add two more for the mangroves and proboscis monkeys, or combine Brunei with Sabah in Malaysia. Note that Brunei is a dry country: alcohol isn't sold.</p>"
+    },
+    {
+      "id": "itineraries",
+      "title": "Brunei Itineraries: 3 or 5 Days",
+      "plans": [
+        3,
+        5
+      ],
+      "html": "<p>Pick 3 or 5 days. The 5-day plan builds on the 3-day one. Costs are approximate per person per day; prices change, so check before you book.</p>",
+      "after": "",
+      "days": [
+        {
+          "title": "Omar Ali Saifuddien Mosque & Kampong Ayer",
+          "cost": "BND 80–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Land at Brunei International Airport (about 15–20 minutes to the city). Visit the <strong>Omar Ali Saifuddien Mosque</strong> and its lagoon (outside prayer times; dress modestly)."
+            ],
+            [
+              "Afternoon",
+              "Water taxi to <strong>Kampong Ayer</strong>, the water village on stilts, and its cultural gallery."
+            ],
+            [
+              "Evening",
+              "Watch the mosque light up at dusk."
+            ]
+          ]
+        },
+        {
+          "title": "Royal Regalia & Jame' Asr Mosque",
+          "cost": "BND 80–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The <strong>Royal Regalia Museum</strong> (free), with the sultan's chariot and coronation gifts."
+            ],
+            [
+              "Afternoon",
+              "<strong>Jame' Asr Hassanil Bolkiah Mosque</strong>, with its 29 golden domes."
+            ],
+            [
+              "Evening",
+              "<strong>Gadong night market</strong> for satay, noodles and kuih."
+            ]
+          ]
+        },
+        {
+          "title": "Ulu Temburong National Park",
+          "cost": "BND 150–250/day (tour)",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive across the Temburong Bridge, then a longboat upriver into <strong>Ulu Temburong</strong>."
+            ],
+            [
+              "Afternoon",
+              "Climb to the rainforest <strong>canopy walk</strong> and swim in the river."
+            ],
+            [
+              "Evening",
+              "Back to Bandar Seri Begawan, or fly out on a 3-day trip."
+            ]
+          ]
+        },
+        {
+          "title": "Jerudong & the Empire",
+          "cost": "BND 80–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "The Malay Technology Museum or the Maritime Museum by the river (check opening days)."
+            ],
+            [
+              "Afternoon",
+              "Jerudong Park, or the beach at The Empire hotel."
+            ],
+            [
+              "Evening",
+              "Dinner at a seaside restaurant."
+            ]
+          ]
+        },
+        {
+          "title": "Mangroves & proboscis monkeys, then departure",
+          "cost": "BND 80–140/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Boat trip into the <strong>mangroves</strong> along the Brunei River to spot proboscis monkeys."
+            ],
+            [
+              "Afternoon",
+              "Last views of the Istana Nurul Iman palace from the river."
+            ],
+            [
+              "Evening",
+              "Fly out from Brunei International Airport."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food to Try in Brunei",
+      "html": "<p>Bruneian food is close to Malay cooking, with rice, noodles, satay and sweet cakes. Everything is halal.</p><ul><li><strong>Ambuyat</strong> — the national dish: a sticky sago starch eaten with a bamboo fork and sour dipping sauces. BND 10–25 for a set.</li><li><strong>Nasi katok</strong> — a small, cheap packet of rice, fried chicken and sambal. BND 1–3.</li><li><strong>Satay and kuih</strong> — skewers and colourful cakes at Gadong night market. BND 1–5.</li><li><strong>Kolo mee</strong> — springy noodles, a local favourite. BND 3–6.</li><li><strong>Roti and curries</strong> — at the many Indian-Muslim eateries. BND 3–8.</li></ul>"
+    },
+    {
+      "id": "best-time",
+      "title": "Best Time to Visit Brunei",
+      "html": "<p><strong>February–April:</strong> the driest months, best for Temburong and boat trips.</p><p><strong>Year-round:</strong> hot and humid (about 30–33°C) with short showers; it rains most from October to January.</p><p><strong>Ramadan and Hari Raya:</strong> some places keep shorter hours during Ramadan; during Hari Raya the sultan's palace opens to visitors for a few days.</p>"
+    },
+    {
+      "id": "getting-around",
+      "title": "Getting Around Brunei",
+      "html": "<p><strong>Taxis and apps:</strong> taxis are few; use the Dart app for rides around Bandar Seri Begawan.</p><p><strong>Water taxis:</strong> small boats cross to Kampong Ayer and run river trips; agree the price first.</p><p><strong>Buses:</strong> a basic public bus network serves the city, mostly by day.</p><p><strong>Tours:</strong> the easiest way to visit Ulu Temburong, which needs a boat and a guide.</p>"
+    },
+    {
+      "id": "essentials",
+      "title": "Travel Essentials",
+      "html": "<p><strong>Visa for Indians:</strong> Indians need a <strong>visa before travel</strong>; there's no visa on arrival. Apply through the Brunei High Commission in New Delhi or an authorised agent, and allow at least one to two weeks. Airlines may refuse boarding without a visa. If you only change planes at Brunei airport and stay airside, you don't need a visa. Rules as of December 2026; always check with the Brunei High Commission before you apply.</p><p><strong>Money:</strong> Brunei dollar (BND), which is equal to the Singapore dollar; Singapore notes are accepted at the same value. Cards work in hotels and malls.</p><p><strong>Daily budget (per person):</strong> a shared mid-range hotel, food, transport and sights come to about <strong>BND 110–180 a day</strong>, plus tours to Temburong.</p><p><strong>SIM card:</strong> Progresif, DST and imagine sell tourist SIMs at the airport.</p><p><strong>Plugs:</strong> type G (UK-style three square pins), 240V. Bring an adapter.</p><p><strong>Etiquette and safety:</strong> very safe and strict. Alcohol isn't sold (non-Muslim visitors can bring a small, declared amount). Dress modestly, especially at mosques, and be respectful about the royal family.</p>"
+    }
   ]
 }

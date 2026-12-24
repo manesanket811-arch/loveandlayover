@@ -5,7 +5,7 @@
   "h1": "Thailand Travel Guide 2027",
   "country": "Thailand",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "฿1,500–2,500/day",
@@ -65,22 +65,22 @@
           "note": ""
         },
         {
-          "title": "Island Escape",
+          "title": "Fly to the islands",
           "periods": [
             [
               "Morning",
-              "Fly to Phuket or Krabi (about 1½ hours from Bangkok). Buses take 12 hours or more. Settle into beachside accommodation. Relax at Kata Beach or Patong Beach."
+              "Fly to Phuket or Krabi (about 1½ hours from Bangkok). Buses take 12 hours or more."
             ],
             [
               "Afternoon",
-              "Island hop tour to Phi Phi Islands or Phang Nga Bay (฿1,000–1,500). See limestone cliffs, crystal-clear water, and limestone caves. Snorkel and swim."
+              "Check in and swim at Kata or Karon beach in Phuket, or Ao Nang in Krabi. The sea is calm from November to April. In the monsoon months, don't swim where you see red flags."
             ],
             [
               "Evening",
-              "Sunset dinner on the beach. Try fresh seafood (grilled fish, prawns ฿200–400). Relax and enjoy beach vibes. Optional: Go diving or try parasailing."
+              "Sunset dinner by the beach (seafood ฿200–400). Boat tours to Phi Phi or Phang Nga Bay (about ฿1,000–1,500) start early in the morning, so book one for the next day if you have the time."
             ]
           ],
-          "cost": "฿1,500–2,500/day (including tours)",
+          "cost": "฿1,500–2,500/day",
           "note": ""
         },
         {
@@ -179,12 +179,12 @@
     {
       "id": "getting-around",
       "title": "Getting Around Thailand",
-      "html": "<p><strong>Bangkok Metro:</strong> BTS Skytrain and MRT subway cover most of Bangkok. Fast and efficient. Fares are about ฿17–65 depending on distance and line. Get a Rabbit card (rechargeable) for convenience.</p>\n<p><strong>Taxis & Tuk-tuks:</strong> Taxis cost ฿35 base fare + ฿5.50 per km. Tuk-tuks are cheaper for short distances (฿40–150). Always use the meter or negotiate upfront.</p>\n<p><strong>Buses:</strong> Extensive network, very cheap (฿5–30). Less comfortable but good for locals and budget travelers.</p>\n<p><strong>Inter-city Transport:</strong> Buses and trains connect Bangkok to other cities. Overnight sleeper trains popular and affordable (฿500–1,500).</p>\n<p><strong>Domestic Flights:</strong> Budget airlines (Thai AirAsia, Nok Air) offer cheap flights between major cities (from ฿300).</p>"
+      "html": "<p><strong>Bangkok Metro:</strong> BTS Skytrain and MRT subway cover most of Bangkok. Fast and efficient. Fares are about ฿17–65 depending on distance and line. Get a Rabbit card (rechargeable) for convenience.</p>\n<p><strong>Taxis & Tuk-tuks:</strong> Taxis cost ฿35 base fare + ฿5.50 per km. Tuk-tuks are fun but often cost more than a taxi, so agree the price first. In taxis, ask for the meter.</p>\n<p><strong>Buses:</strong> Extensive network, very cheap (฿5–30). Less comfortable but good for locals and budget travelers.</p>\n<p><strong>Inter-city Transport:</strong> Buses and trains connect Bangkok to other cities. Overnight sleeper trains popular and affordable (฿500–1,500).</p>\n<p><strong>Domestic Flights:</strong> Budget airlines (Thai AirAsia, Nok Air) offer cheap flights between major cities (from ฿300).</p>"
     },
     {
       "id": "essentials",
       "title": "Travel Essentials",
-      "html": "<p><strong>Visa for Indians:</strong> Indians can visit Thailand <strong>visa-free for up to 30 days</strong> for tourism (cut from 60 days on 15 September 2026). Carry your return ticket and hotel bookings, as immigration can ask for them along with proof of funds (officially ฿20,000 per person). All visitors must also submit the free Thailand Digital Arrival Card (TDAC) online within 72 hours before arrival. Rules as of December 2026; always check with the Royal Thai Embassy before you fly.</p>\n<p><strong>Money:</strong> Thai Baht (฿). ฿100 is about ₹270. Very affordable. ATMs everywhere accept international cards. Most places cash-only, but cards work in malls and hotels.</p>\n<p><strong>SIM Card:</strong> Buy at airport (AIS, DTAC, True Move). Unlimited data plans ฿300–500 for 7 days. Excellent 4G coverage.</p>\n<p><strong>Apps:</strong> Google Maps, Grab (Uber equivalent), Agoda (hotels), Line (messaging).</p>\n<p><strong>Language:</strong> English limited outside tourist areas. Learn basic Thai phrases. Download Google Translate for help.</p>\n<p><strong>Accommodation:</strong> Budget hostels/guesthouses ฿300–600/night. Mid-range hotels ฿800–1,500. Airbnb available.</p>\n<p><strong>Cultural Tips:</strong> Respect the Thai royal family. Cover shoulders and knees in temples. Remove shoes before entering homes and temples. Never step on Thai currency.</p>"
+      "html": "<p><strong>Visa for Indians:</strong> Indians can visit Thailand <strong>visa-free for up to 30 days</strong> for tourism (cut from 60 days on 15 September 2026). Carry your return ticket and hotel bookings, as immigration can ask for them along with proof of funds (officially ฿20,000 per person). All visitors must also submit the free Thailand Digital Arrival Card (TDAC) online within 72 hours before arrival. Rules as of December 2026; always check with the Royal Thai Embassy before you fly.</p>\n<p><strong>Money:</strong> Thai Baht (฿). ฿100 is about ₹270. Very affordable. ATMs everywhere accept international cards. Cards work in malls and hotels. Carry cash for street food, markets and taxis.</p>\n<p><strong>SIM Card:</strong> Buy at the airport (AIS or True). Tourist plans cost about ฿300–500 for 7 days.</p>\n<p><strong>Apps:</strong> Google Maps, Grab (Uber equivalent), Agoda (hotels), Line (messaging).</p>\n<p><strong>Language:</strong> English limited outside tourist areas. Learn basic Thai phrases. Download Google Translate for help.</p>\n<p><strong>Accommodation:</strong> Budget hostels/guesthouses ฿300–600/night. Mid-range hotels ฿800–1,500. Airbnb available.</p>\n<p><strong>Cultural Tips:</strong> Respect the Thai royal family. Cover shoulders and knees in temples. Remove shoes before entering homes and temples. Never step on Thai money, which shows the king. Vapes and e-cigarettes are illegal, so leave them at home.</p>"
     }
   ],
   "related": [

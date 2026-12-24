@@ -148,10 +148,13 @@ function factCards(html) {
 
 // ---------- New sections (issue #62), from data/guide-extras.json ----------
 const EXTRAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'guide-extras.json'), 'utf8')).guides; } catch (e) { return {}; } })();
+// Safety notes and the 'flying via the Gulf' line (issue #121)
+const NOTES = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'travel-notes.json'), 'utf8'));
+const viaGulf = (t) => /Gulf|Dubai|Doha/.test(t || '');
 function gettingThere(g, x) {
   if (!x || !x.fly) return '';
   const card = (from, t) => t ? `<div class="route"><span class="rt-from">${from}</span><span class="rt-line" aria-hidden="true">${icon('layover', 18)}</span><span class="rt-to">${esc(g.country)}</span><p>${t}</p></div>` : '';
-  return `<div class="routes">${card('Singapore', x.fly.sg)}${card('India', x.fly.in)}</div>${x.fly.note ? `<p>${x.fly.note}</p>` : ''}`;
+  return `<div class="routes">${card('Singapore', x.fly.sg)}${card('India', x.fly.in)}</div>${x.fly.note ? `<p>${x.fly.note}</p>` : ''}${viaGulf(x.fly.in) && !NOTES.notes[g.slug] ? `<p>${NOTES.gulf}</p>` : ''}`;
 }
 function whereToStay(x) {
   if (!x || !x.stay || !x.stay.length) return '';
@@ -227,6 +230,7 @@ function build(g) {
   <div><small>Visa for Indians</small><b>${esc(g.badges.visa || 'Check before travel')}</b></div>
   <div><small>Itinerary</small><b>${days && days.plans ? days.plans.join(', ').replace(/, (\d+)$/, ' or $1') + ' days' : `${days ? days.days.length : 0}-day plan`}</b><span>Day by day, with costs</span></div>
 </div></div><div class="gp-stub" aria-hidden="true"><small>From</small><b>India</b><small>To</small><b>${esc(g.country)}</b><i></i></div></div>`);
+  if (NOTES.notes[g.slug]) body.push(`<div class="note"><b>Before you book</b>${NOTES.notes[g.slug]}</div>`);
   body.push(quickFacts(g));
   const city = CITY[g.slug];
   if (city) body.push(`<div class="live" id="live" data-lat="${city[1]}" data-lon="${city[2]}" data-cur="${city[3]}" hidden>
