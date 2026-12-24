@@ -928,20 +928,20 @@
     "query": "intitle:\"Pongal pot\""
   },
   "batam-hero": {
-    "title": "Batam, Indonesia, 2010-12-01, DD 05.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Batam,_Indonesia,_2010-12-01,_DD_05.JPG",
-    "artist": "Diego Delso",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "query": "intitle:\"Batam\" incategory:Quality_images"
+    "title": "Barelang Bridge (34095925856).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Barelang_Bridge_(34095925856).jpg",
+    "artist": "Ivetta Inaray from Jakarta, Indonesia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "query": "intitle:\"Barelang\""
   },
   "singapore-cbd-hero": {
-    "title": "Downtown Core, Singapore - Parliament House of Singapore (MAR 2025) - img 06.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Downtown_Core,_Singapore_-_Parliament_House_of_Singapore_(MAR_2025)_-_img_06.jpg",
-    "artist": "Chainwit.",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "query": "intitle:\"Downtown Core, Singapore\" incategory:Quality_images"
+    "title": "Skylines of the Central Business District, Singapore at dusk.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Central Business District Singapore\" incategory:Featured_pictures_on_Wikimedia_Commons"
   },
   "singapore-port-hero": {
     "title": "MSC Livorno at the Tanjong Pagar Container Terminal, Singapore - 20110227-02.jpg",
@@ -960,11 +960,11 @@
     "query": "intitle:\"Fusionopolis\""
   },
   "singapore-hospital-hero": {
-    "title": "Surau MacAlister, Singapore General Hospital 03.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Surau_MacAlister,_Singapore_General_Hospital_03.jpg",
-    "artist": "M. Adrian Jurhami",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "query": "intitle:\"Singapore General Hospital\""
+    "title": "View from northern shore of Yishun pond looking south, with Khoo Teck Puat Hospital on the middle left.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_northern_shore_of_Yishun_pond_looking_south,_with_Khoo_Teck_Puat_Hospital_on_the_middle_left.jpg",
+    "artist": "Wzhkevin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "query": "intitle:\"Khoo Teck Puat Hospital\""
   }
 }
