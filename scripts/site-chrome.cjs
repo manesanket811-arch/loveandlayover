@@ -111,7 +111,7 @@ ${WA_CHANNEL ? `          <a href="${WA_CHANNEL}" target="_blank" rel="noopener"
 // Theme (issue #57): set data-theme on <html> before the page paints, from the visitor's saved
 // choice or their device setting, so dark mode never flashes white.
 const THEME_INIT = '<script data-theme-init>(function(){var t;try{t=localStorage.getItem("ll-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>';
-const HEAD_LINKS = THEME_INIT + '\n<link rel="stylesheet" href="/css/chrome.css?v=18">';
+const HEAD_LINKS = THEME_INIT + '\n<link rel="stylesheet" href="/css/chrome.css?v=19">';
 // Self-hosted fonts (css/fonts.css). Preload the two files every page needs first.
 const FONTS = '<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/fonts.css?v=1">';
 // Matches the old Google Fonts tags (two preconnects + the stylesheet) so they can be swapped for FONTS
@@ -126,7 +126,7 @@ const GA = `<!-- GA loads on first interaction or 3 s after load, so it never sl
   gtag('js', new Date());
   gtag('config', '${GA_ID}');
 </script>`;
-const SCRIPT = '<script src="/js/site.js?v=14"></script>\n<script src="/js/datadog.js" defer></script>';
+const SCRIPT = '<script src="/js/site.js?v=15"></script>\n<script src="/js/datadog.js" defer></script>';
 
 module.exports = { JOURNEYS, header, footer, HEAD_LINKS, SCRIPT, WHATSAPP, WA_CHANNEL, waChannelBtn, NEWSLETTER, newsletterBox, GA, GA_ID, FONTS, GOOGLE_FONTS };
 

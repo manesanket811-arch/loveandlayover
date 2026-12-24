@@ -185,6 +185,14 @@ button.to-top:hover { border-color: #b5561a; color: #b5561a; }
 button.to-top:focus-visible { outline: 3px solid #b5561a; outline-offset: 3px; }
 @media (max-width: 760px) { button.to-top.above-bar { bottom: 84px; } }
 @media (prefers-reduced-motion: reduce) { button.to-top, .read-progress { transition: none; } }
+/* Chat helper button: sits in the corner, back to top moves above it */
+button.ll-chat-btn { position: fixed; right: 18px; bottom: 18px; z-index: 910; width: 52px; height: 52px; margin: 0; padding: 0; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #8f4213; color: #fff; box-shadow: 0 10px 26px rgba(10, 22, 40, .28); cursor: pointer; }
+button.ll-chat-btn:hover { background: #0b1526; }
+button.ll-chat-btn:focus-visible { outline: 3px solid #b5561a; outline-offset: 3px; }
+.ll-has-chat button.to-top { right: 21px; margin-bottom: 62px; }
+.ll-chat-open button.ll-chat-btn, .ll-chat-open button.to-top { visibility: hidden; }
+@media (max-width: 760px) { button.ll-chat-btn { right: 12px; width: 48px; height: 48px; } .ll-has-chat button.to-top { right: 13px; margin-bottom: 58px; } button.ll-chat-btn.above-bar { bottom: 78px; } }
+@media print { button.ll-chat-btn { display: none; } }
 
 /* ============================================================
    Motion kit (site-wide): page transitions, living header, scroll reveals,
@@ -397,7 +405,7 @@ html[data-theme="dark"] .post-body a:not(.btn):not([class*="klook"]):not(.partne
 /* Phones: floating "Jump to section" */
 .ll-jump { display: none; }
 @media (max-width: 1020px) {
-  .ll-jump { position: fixed; left: 50%; bottom: 14px; z-index: 940; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 120px); padding: 10px 16px; border: 0; border-radius: 999px; background: var(--deep, #0a1628); color: #fff; font: 600 .86rem/1.2 var(--c-sans, 'Inter', sans-serif); box-shadow: 0 12px 30px rgba(10,22,40,.3); transform: translate(-50%, 90px); transition: transform .3s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+  .ll-jump { position: fixed; left: 50%; bottom: 14px; z-index: 940; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 136px); padding: 10px 16px; border: 0; border-radius: 999px; background: var(--deep, #0a1628); color: #fff; font: 600 .86rem/1.2 var(--c-sans, 'Inter', sans-serif); box-shadow: 0 12px 30px rgba(10,22,40,.3); transform: translate(-50%, 90px); transition: transform .3s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
   .ll-jump.show { transform: translate(-50%, 0); }
   .ll-jump span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ll-jump::before { content: '☰'; color: var(--jc); filter: brightness(1.6); }
@@ -406,12 +414,10 @@ html[data-theme="dark"] .post-body a:not(.btn):not([class*="klook"]):not(.partne
   .ll-jsheet a { display: block; padding: 12px 4px; border-bottom: 1px solid var(--line, #ece4d9); color: var(--ink, #0a1628); font-weight: 600; text-decoration: none; }
   .ll-jsheet a.active { color: var(--jc); }
   .ll-jscrim { position: fixed; inset: 0; z-index: 1490; background: rgba(10,22,40,.4); animation: llFade .2s ease both; }
-  html:has(.ll-jump.show) button.to-top { bottom: 70px; }
 }
 @media (max-width: 760px) {   /* destination guides: sit above the fixed Subscribe bar */
   html:has(.action-bar) .ll-jump { bottom: 78px; transform: translate(-50%, 160px); }
   html:has(.action-bar) .ll-jump.show { transform: translate(-50%, 0); }
-  html:has(.action-bar):has(.ll-jump.show) button.to-top { bottom: 132px; }
 }
 @keyframes llUp { from { transform: translateY(100%); } }
 

@@ -129,6 +129,20 @@
   });
   document.body.appendChild(topBtn);
   if (document.querySelector('.action-bar')) topBtn.classList.add('above-bar');
+
+  // ---------- Chat helper button (issue #124). The panel, its styles and its questions load on the first click. ----------
+  var chatBtn = document.createElement('button'), chatHi = document.documentElement.lang === 'hi', chatFiles;
+  chatBtn.type = 'button'; chatBtn.className = 'll-chat-btn' + (document.querySelector('.action-bar') ? ' above-bar' : '');
+  chatBtn.setAttribute('aria-label', chatHi ? 'सवाल पूछें' : 'Ask a question'); chatBtn.setAttribute('aria-expanded', 'false'); chatBtn.setAttribute('aria-haspopup', 'dialog');
+  chatBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.7-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 10h7M9 13.3h4.5"/></svg>';
+  chatBtn.addEventListener('click', function () {
+    if (!chatFiles) chatFiles = Promise.all([
+      new Promise(function (ok, no) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/chat.css?v=1'; l.onload = ok; l.onerror = no; document.head.appendChild(l); }),
+      new Promise(function (ok, no) { var c = document.createElement('script'); c.src = '/js/chat.js?v=1'; c.onload = ok; c.onerror = no; document.head.appendChild(c); })
+    ]);
+    chatFiles.then(function () { window.LLChat.open(chatBtn); }).catch(function () { chatFiles = null; location.href = '/ask-us.html'; });
+  });
+  document.body.appendChild(chatBtn); root.classList.add('ll-has-chat');
   var ticking = false;
   var onScrollUi = function () {
     ticking = false;

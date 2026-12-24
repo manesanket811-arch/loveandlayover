@@ -44,6 +44,7 @@ const STEPS = [
   'apply-journey',         // journey tag on every header (colours + menu highlight), after all builders
   'build-sitemap',         // sitemap.xml
   'build-search-index',    // search-index.json
+  'build-chat-index',      // chat-index.json: questions and pages for the chat helper
 ];
 
 for (const step of STEPS) {

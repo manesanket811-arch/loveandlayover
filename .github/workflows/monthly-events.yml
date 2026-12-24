@@ -45,7 +45,8 @@ jobs:
           git commit -m "chore: update monthly Singapore events page"
           node scripts/build-sitemap.cjs
           node scripts/build-search-index.cjs
-          git add site/sitemap.xml site/search-index.json
+          node scripts/build-chat-index.cjs
+          git add site/sitemap.xml site/search-index.json site/chat-index.json
           git diff --staged --quiet || git commit -m "chore: refresh sitemap and search index"
           git pull --rebase
           git push
