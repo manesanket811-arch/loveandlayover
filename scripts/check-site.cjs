@@ -87,22 +87,27 @@ async function checkBrowser() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   // Third-party requests (analytics, YouTube, weather/rates APIs) are blocked: we only test our own pages
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
-  for (const page of pages) {
-    if (REDIRECT_PAGES.has(page)) continue;
+  // Four pages at a time: one by one took almost three minutes
+  const queue = pages.filter((page) => !REDIRECT_PAGES.has(page));
+  const openNext = async () => {
+    const page = queue.shift();
+    if (!page) return;
     const p = await ctx.newPage();
     p.on('pageerror', e => errors.push(`JavaScript error on \`/${page}\`: ${e.message.slice(0, 140)}`));
     p.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) errors.push(`Failed request ${r.url().replace(base, '')} (${r.status()}) on \`/${page}\``); });
     try { await p.goto(base + '/' + page, { waitUntil: 'load', timeout: 30000 }); await p.waitForTimeout(250); }
     catch (e) { errors.push(`Page didn't load: \`/${page}\` (${e.message.slice(0, 80)})`); }
     await p.close();
-  }
+    return openNext();
+  };
+  await Promise.all([1, 2, 3, 4].map(openNext));
   await browser.close();
   server.close();
 }
 
 (async () => {
-  await checkExternal();
-  if (process.env.CHECK_BROWSER) await checkBrowser();
+  // Partner links are still checked one by one, to be polite to those sites, but at the same time as our pages
+  await Promise.all([checkExternal(), process.env.CHECK_BROWSER ? checkBrowser() : null]);
   const uniq = (a) => [...new Set(a)];
   const E = uniq(errors), W = uniq(warnings);
   const report = [

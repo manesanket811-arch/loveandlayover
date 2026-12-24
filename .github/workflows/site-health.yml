@@ -78,6 +78,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh label create site-health --color d73a4a --description "Found by the site health check" --force >/dev/null 2>&1 || true
+          [ -s site-health-report.md ] || echo "The check stopped before it could write a report. Open the job log to see why." > site-health-report.md
           open=$(gh issue list --label site-health --state open --json number --jq '.[0].number' || true)
           if [ "${{ steps.check.outcome }}" = "failure" ] || [ "${{ steps.tests.outcome }}" = "failure" ]; then
             if [ -n "$open" ]; then
