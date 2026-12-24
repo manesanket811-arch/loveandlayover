@@ -1,0 +1,244 @@
+{
+  "month": "2027-01",
+  "updated": "2026-12-24",
+  "intro": "January is a big month for Indian festivals in Singapore: Pongal in Little India and the Thaipusam procession, a week apart. It's also art season, with Light to Night and Singapore Art Week, and Chinese New Year flowers start blooming at Gardens by the Bay.",
+  "events": [
+    {
+      "name": "Last days of the Christmas lights",
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "where": "Orchard Road and Gardens by the Bay",
+      "cost": "Orchard Road is free; Christmas Wonderland is ticketed",
+      "desc": "The Orchard Road light-up, Christmas Wonderland and the Christmas Train Show all end on Sunday 3 January.",
+      "tags": [
+        "Festive",
+        "Family"
+      ]
+    },
+    {
+      "name": "Singapore Motorshow",
+      "start": "2027-01-07",
+      "end": "2027-01-10",
+      "where": "Suntec Singapore",
+      "cost": "S$10",
+      "desc": "The 20th edition, with 38 car brands under one roof.",
+      "tags": [
+        "Cars",
+        "Family"
+      ]
+    },
+    {
+      "name": "Jay Chou: Carnival II World Tour",
+      "start": "2027-01-08",
+      "end": "2027-01-10",
+      "where": "National Stadium",
+      "cost": "From S$238; some nights sold out",
+      "desc": "Three nights with the Mandopop star. Expect busy trains around Stadium MRT.",
+      "tags": [
+        "Concert"
+      ]
+    },
+    {
+      "name": "Pongal open house at the Indian Heritage Centre",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "where": "Indian Heritage Centre, Little India",
+      "cost": "Free",
+      "desc": "Free museum entry, pongal and vadai while stocks last, crafts for children and folk dance, 10am to 6pm.",
+      "tags": [
+        "Free",
+        "Indian festival",
+        "Family"
+      ],
+      "top": true,
+      "url": "/blog/pongal-singapore-2027.html"
+    },
+    {
+      "name": "Pongal",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "where": "Little India",
+      "cost": "Free",
+      "desc": "The main day of the Tamil harvest festival. The dates for the street lights and cattle weren't announced when we checked, so look at pongal.sg before you go.",
+      "tags": [
+        "Free",
+        "Indian festival"
+      ],
+      "url": "/blog/pongal-singapore-2027.html"
+    },
+    {
+      "name": "Spring Blossoms flower display",
+      "start": "2027-01-15",
+      "end": "2027-02-28",
+      "where": "Flower Dome, Gardens by the Bay",
+      "cost": "Flower Dome ticket",
+      "desc": "The Chinese New Year flower display for the Year of the Goat.",
+      "tags": [
+        "Festive",
+        "Family"
+      ],
+      "top": true
+    },
+    {
+      "name": "Light to Night Singapore",
+      "start": "2027-01-15",
+      "end": "2027-01-31",
+      "where": "National Gallery Singapore and the Civic District",
+      "cost": "Check each programme",
+      "desc": "Art installations, live music and evening food stalls around the National Gallery. This year's theme is Pop. Power. Play.",
+      "tags": [
+        "Art",
+        "Family"
+      ],
+      "top": true
+    },
+    {
+      "name": "Westlife: 25 The Anniversary World Tour",
+      "start": "2027-01-16",
+      "end": "2027-01-18",
+      "where": "Singapore Indoor Stadium",
+      "cost": "S$138 to S$328; first two nights reported sold out",
+      "desc": "The boy band's 25th anniversary tour. The third night, on Monday 18 January, was added later.",
+      "tags": [
+        "Concert"
+      ]
+    },
+    {
+      "name": "Thaipusam",
+      "start": "2027-01-21",
+      "end": "2027-01-22",
+      "where": "Serangoon Road to Tank Road",
+      "cost": "Free to watch",
+      "desc": "Devotees carry milk pots and kavadis for about 3.2 km. The procession starts at 11.15pm on Thursday 21 January and goes on until 11pm on Friday.",
+      "tags": [
+        "Free",
+        "Indian festival"
+      ],
+      "top": true,
+      "url": "/blog/thaipusam-singapore-2027.html"
+    },
+    {
+      "name": "Singapore Art Week",
+      "start": "2027-01-21",
+      "end": "2027-01-31",
+      "where": "Across the island",
+      "cost": "Many events are free",
+      "desc": "The 15th edition, with more than 100 exhibitions, talks and outdoor artworks.",
+      "tags": [
+        "Art",
+        "Free"
+      ]
+    },
+    {
+      "name": "ART SG",
+      "start": "2027-01-22",
+      "end": "2027-01-24",
+      "where": "Sands Expo and Convention Centre, Marina Bay Sands",
+      "cost": "Ticketed",
+      "desc": "Southeast Asia's big international art fair, open to the public for three days.",
+      "tags": [
+        "Art"
+      ],
+      "url": "https://artsg.com/"
+    },
+    {
+      "name": "Es Devlin: A Memory Palace",
+      "start": "2027-01-23",
+      "end": "2027-08-10",
+      "where": "ArtScience Museum, Marina Bay Sands",
+      "cost": "Ticketed",
+      "desc": "Nine giant installations by the artist and stage designer.",
+      "tags": [
+        "Art",
+        "Family"
+      ]
+    },
+    {
+      "name": "The Great Gatsby: A Jazz Ballet Odyssey",
+      "start": "2027-01-27",
+      "end": "2027-02-04",
+      "where": "Esplanade Theatre",
+      "cost": "S$69 to S$180",
+      "desc": "A dance version of the famous story, in Asia for the first time.",
+      "tags": [
+        "Theatre"
+      ]
+    },
+    {
+      "name": "HSBC SVNS Singapore (rugby sevens)",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "where": "National Stadium",
+      "cost": "From S$89.90 a day; S$38 for ages 5 to 17, students and seniors, plus booking fee",
+      "desc": "Two days of fast, short rugby matches with men's and women's national teams.",
+      "tags": [
+        "Sport",
+        "Family"
+      ]
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day (public holiday)"
+    }
+  ],
+  "tips": [
+    "Neither Pongal nor Thaipusam is a public holiday in Singapore, so apply for leave early if you want the day off.",
+    "Roads around Serangoon Road and Orchard Road close for Thaipusam from 6pm on Thursday 21 January. Take the MRT to Farrer Park or Fort Canning.",
+    "From 1 January 2027, Indian passport holders need a visa for Malaysia. Get it before you book a weekend in Johor Bahru or Kuala Lumpur.",
+    "Chinese New Year is on 6 and 7 February. The Chinatown lights usually come on in January, but the 2027 date wasn't announced when we checked."
+  ],
+  "related": [
+    {
+      "title": "Pongal 2027 in Singapore",
+      "url": "/blog/pongal-singapore-2027.html"
+    },
+    {
+      "title": "Thaipusam 2027 in Singapore",
+      "url": "/blog/thaipusam-singapore-2027.html"
+    },
+    {
+      "title": "Chinese New Year 2027 in Singapore",
+      "url": "/blog/chinese-new-year-singapore-2027.html"
+    },
+    {
+      "title": "Malaysia visa for Indians from 2027",
+      "url": "/blog/malaysia-visa-for-indians-2027.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thaipusam Singapore (official)",
+      "url": "https://www.thaipusam.sg/"
+    },
+    {
+      "title": "Gardens by the Bay: Spring Blossoms",
+      "url": "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/spring-blossoms.html"
+    },
+    {
+      "title": "ART SG (official)",
+      "url": "https://artsg.com/"
+    },
+    {
+      "title": "Little Big Red Dot: Light to Night Singapore 2027",
+      "url": "https://littlebigreddot.com/light-to-night-singapore-2027-pop-power-play-national-gallery/"
+    },
+    {
+      "title": "Little Big Red Dot: Singapore Art Week 2027",
+      "url": "https://littlebigreddot.com/singapore-art-week-2027-21-31-january/"
+    },
+    {
+      "title": "Little Big Red Dot: SVNS Singapore 2027 tickets",
+      "url": "https://littlebigreddot.com/hsbc-svns-singapore-2027-tickets-early-bird-prices-national-stadium/"
+    },
+    {
+      "title": "Sassy Mama: concerts and theatre in 2027",
+      "url": "https://www.sassymamasg.com/whats-on-theatre-musicals-singapore/"
+    },
+    {
+      "title": "OneShift: Singapore Motorshow 2027",
+      "url": "https://www.oneshift.com/articles/news/singapore-motorshow-2027-returns-to-suntec-this-january/"
+    }
+  ]
+}
