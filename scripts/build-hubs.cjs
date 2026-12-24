@@ -258,7 +258,7 @@ const travel = page({
   slug: 'travel', journey: 'travel', color: 'var(--travel)', img: 'gardens-by-the-bay-hero', pass: ['SIN', 'Singapore', 'ASIA', '& beyond', 'Travel', 'T1', 'Open return'],
   title: 'Singapore and Asia Travel Guides for Indians', desc: 'Singapore trips from India and getaways across Asia: trip costs in rupees, visas, itineraries, layovers and free planning tools from an Indian couple.',
   h1: 'Singapore and beyond, <em>planned for you</em>', crumb: 'Travel', kicker: 'Travel guides for Indians',
-  lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and itineraries we have actually done.',
+  lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and day-by-day plans.',
   chips: [['What to do today', '/singapore-today.html'], ['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
   body: [
     sec('', 'Free tools', 'Plan your trip', tools(['today', 'trip', 'malaysia', 'layover', 'visa', 'finder'], 3)),
