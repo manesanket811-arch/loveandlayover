@@ -1,0 +1,60 @@
+{
+  "slug": "electricity-water-internet-bills-singapore",
+  "title": "Singapore Bills: Electricity, Water & Internet (2027)",
+  "description": "Electricity, water, gas, internet and phone bills in Singapore, with the current SP Group rates, typical bills by home in rupees and how to pay less.",
+  "h1": "Electricity, water, internet and phone bills in Singapore",
+  "h1Html": "Electricity, water, internet and phone <em style=\"font-style:italic;color:#f0a559\">bills</em> in Singapore",
+  "crumb": "Home bills",
+  "read": 7,
+  "hero": "singapore-hdb-hero",
+  "dek": "The current rates, what a normal month costs in rupees, how to open an SP account and how to pay less.",
+  "videoKeywords": "expense,cost,rent,condo",
+  "about": [
+    {
+      "@type": "Country",
+      "name": "Singapore"
+    },
+    {
+      "@type": "Thing",
+      "name": "Electricity"
+    },
+    {
+      "@type": "Thing",
+      "name": "Public utility"
+    }
+  ],
+  "related": [
+    "renting-a-flat-in-singapore",
+    "singapore-grocery-prices-in-rupees",
+    "first-30-days-in-singapore"
+  ],
+  "published": "2026-12-24",
+  "modified": "2026-12-24",
+  "body": "<p class=\"lead\"><strong>Plan for about {{bill:total:285:2}} a month for electricity, water and rubbish as a couple in a small HDB flat, and about {{bill:total:391:3}} for a family of three in a 4-room flat.</strong> Add around S$26 to S$30 for home internet and S$8 to S$15 for each phone. Aircon is what makes one home's bill double another's.</p>\n<div class=\"note\"><b>Rates until {{bill:until}}</b>Electricity and gas rates change every three months. This page updates itself in the first week of each new quarter. The examples use average use, so your bill will differ.</div>\n\n<h2>What you pay for</h2>\n<div class=\"table-wrap\"><table style=\"min-width:0\">\n<tr><th>Bill</th><th>Rate with GST</th><th>Who sends it</th></tr>\n<tr><td><strong>Electricity</strong></td><td>{{bill:power}} per unit (kWh)</td><td>SP Group</td></tr>\n<tr><td><strong>Water</strong></td><td>About S$3.53 per 1,000 litres, with taxes and fees</td><td>SP Group</td></tr>\n<tr><td><strong>Gas</strong></td><td>{{bill:gas}} per unit (kWh)</td><td>SP Group. Some homes have no piped gas</td></tr>\n<tr><td><strong>Rubbish collection</strong></td><td>S$10.64 a month for flats and condos, S$35.50 for landed homes</td><td>SP Group</td></tr>\n<tr><td><strong>Home internet</strong></td><td>About S$26 to S$30 a month</td><td>The company you choose</td></tr>\n<tr><td><strong>Mobile</strong></td><td>About S$8 to S$15 a month</td><td>The company you choose</td></tr>\n</table></div>\n<p>SP Group puts electricity, water, gas and rubbish on one monthly bill. HDB flats and condos also have a maintenance fee, but the owner usually pays that.</p>\n\n<h2>A typical electricity bill</h2>\n<p>This is the average use for each type of home, at the rate for {{bill:period}}:</p>\n{{bill:homes}}\n<p><strong>What aircon adds:</strong> an aircon that uses one unit an hour costs about {{bill:kwh:8}} for an 8-hour night. Do that every night and it's about <strong>{{bill:kwh:240}} a month ({{bill:kwh:240:inr}})</strong> for one bedroom.</p>\n\n<h2>A typical water bill</h2>\n<p>People in Singapore use about 141 litres each a day at home. That's roughly <strong>S$15 a person a month (₹1,060)</strong>. If your home uses more than 40,000 litres in a month, the extra costs more.</p>\n\n<h2>Three example homes</h2>\n<div class=\"table-wrap\"><table style=\"min-width:0\">\n<tr><th>Home</th><th>Electricity, water and rubbish</th><th>Rupees</th></tr>\n<tr><td>Couple, 3-room HDB flat</td><td>{{bill:total:285:2}}</td><td>{{bill:total:285:2:inr}}</td></tr>\n<tr><td>Family of three, 4-room HDB flat</td><td>{{bill:total:391:3}}</td><td>{{bill:total:391:3:inr}}</td></tr>\n<tr><td>Family of four, condo</td><td>{{bill:total:546:4}}</td><td>{{bill:total:546:4:inr}}</td></tr>\n</table></div>\n<p>These leave out piped gas. If you <strong>rent a room</strong>, the bills are often shared or already in the rent. Ask before you sign, and ask if there's a limit on aircon.</p>\n\n<h2>Opening an SP account</h2>\n<ol>\n<li><strong>Ask your landlord first.</strong> Some keep the bills in their own name and collect the money from you.</li>\n<li><strong>Get your papers ready:</strong> your FIN (the number on your pass), tenancy agreement, and a bank account or card. You must be 18 or older.</li>\n<li><strong>Apply on the SP website or app</strong> a few days before you move in.</li>\n<li><strong>Pay the deposit.</strong> It is refundable. Guides give S$80 to S$800 for foreigners depending on the home, and it's lower if you pay by GIRO, the automatic bank payment. One 2026 example is S$200 for a 4-room flat.</li>\n<li><strong>Take a photo of the meters</strong> on the day you get the keys.</li>\n</ol>\n<div class=\"tip\"><b>When you move out</b>Close the account with SP a few days before and choose your last day. The deposit comes back after the final bill, and it can take up to 30 business days. Keep your Singapore bank account open until then.</div>\n\n<h2>SP Group or another electricity company?</h2>\n<p>You can stay with SP Group and pay the quarterly rate, or buy from a private company on a fixed plan. The power is the same and your lights won't go off when you switch. A fixed plan helps if you'll stay for the full contract. <strong>If you might move before it ends, check the exit fee first.</strong> Compare plans on the official <a href=\"https://www.openelectricitymarket.sg/\" target=\"_blank\" rel=\"noopener\">Open Electricity Market</a> website.</p>\n\n<h2>Home internet</h2>\n<p>Fibre internet is fast and cheap. These are examples from comparison sites in December 2026:</p>\n<ul>\n<li><strong>WhizComms:</strong> from about S$26 a month</li>\n<li><strong>M1:</strong> S$26.90 a month for a 24-month plan without a router</li>\n<li><strong>SIMBA:</strong> S$29.99 a month</li>\n</ul>\n<p>Before you sign, check four things: the contract length, whether a router is included, the installation fee, and what happens if you move. Most contracts run for two years, so <strong>match it to your lease</strong>. Book early, because installation can take several days.</p>\n\n<h2>Phone plans</h2>\n<p>Get a SIM-only plan with no contract. In December 2026, comparison sites listed:</p>\n<ul>\n<li><strong>MyRepublic:</strong> S$7.20 a month for six months, then S$7.90</li>\n<li><strong>Circles.Life:</strong> S$8 a month</li>\n<li><strong>SIMBA:</strong> S$10 a month</li>\n</ul>\n<p>All of these come with hundreds of GB of data. Two things matter more to Indians than extra data: <strong>roaming in India</strong> and <strong>calls to India</strong>. Compare those first. Offers change every month, so check the company's own page.</p>\n<p>Keep your Indian SIM active too, because Indian banks send codes to it. Our <a href=\"/blog/nri-guide-for-indians-in-singapore.html\">NRI guide</a> explains what to update.</p>\n\n<h2>How to pay less</h2>\n<ul>\n<li><strong>Set aircon to 25°C with a fan.</strong> Use the timer so it turns off before you wake up.</li>\n<li><strong>Clean the filters.</strong> Most leases ask tenants to service the aircon anyway.</li>\n<li><strong>Turn off the water heater</strong> after your shower.</li>\n<li><strong>Fix leaks quickly.</strong> A dripping toilet can waste a lot of water.</li>\n<li><strong>Look for more ticks</strong> on the energy label when you buy an appliance. More ticks means it uses less power.</li>\n<li><strong>Check the SP app</strong> to see your use before the bill arrives.</li>\n</ul>\n\n<h2>Power cut, no water or a gas smell?</h2>\n<ul>\n<li><strong>Power cut:</strong> SP Group, <a href=\"tel:18007788888\">1800 778 8888</a>, 24 hours. First check if your own switch box has tripped.</li>\n<li><strong>Gas leak:</strong> open the windows, don't touch any switches, go outside and call <a href=\"tel:18007521800\">1800 752 1800</a>.</li>\n<li><strong>Water problems:</strong> PUB, <a href=\"tel:18002255782\">1800 225 5782</a>, 24 hours.</li>\n</ul>\n<p>Save these with the other <a href=\"/blog/singapore-emergency-numbers.html\">emergency numbers</a>. For the rest of your budget, see <a href=\"/blog/singapore-grocery-prices-in-rupees.html\">grocery prices in rupees</a> and <a href=\"/blog/good-salary-in-singapore.html\">what a good salary is</a>.</p>\n\n<h2>Sources</h2>\n<ul>\n<li><a href=\"https://www.spgroup.com.sg/our-services/utilities/tariff-information\" target=\"_blank\" rel=\"noopener\">SP Group: electricity, gas and water rates</a></li>\n<li><a href=\"https://www.pub.gov.sg/\" target=\"_blank\" rel=\"noopener\">PUB</a>: 141 litres a person a day in 2025, and water price since April 2025</li>\n<li><a href=\"https://www.nea.gov.sg/\" target=\"_blank\" rel=\"noopener\">NEA</a>: rubbish collection fee since 1 July 2026</li>\n<li>Average use by home, the SP deposit, internet and phone prices come from 2026 guides and comparison sites, not from the companies' own pages.</li>\n</ul>\n",
+  "faq": [
+    [
+      "How much is the electricity bill in Singapore per month?",
+      "About {{bill:kwh:391}} ({{bill:kwh:391:inr}}) for an average 4-room HDB flat and about {{bill:kwh:546}} for an average condo, at the rate valid until {{bill:until}}. Aircon makes the biggest difference."
+    ],
+    [
+      "What is the electricity rate in Singapore?",
+      "{{bill:power}} per unit (kWh) with GST from SP Group, for {{bill:period}}. The rate changes every three months."
+    ],
+    [
+      "How much is the water bill in Singapore?",
+      "Roughly S$15 a person a month at average use of 141 litres a day, including taxes and fees."
+    ],
+    [
+      "Do foreigners pay a deposit to SP Group?",
+      "Yes, usually. Guides give S$80 to S$800 depending on the home, and it is lower if you pay by GIRO. You get it back after your final bill."
+    ],
+    [
+      "How much does home internet cost in Singapore?",
+      "About S$26 to S$30 a month in December 2026 for fast fibre, usually on a two-year contract."
+    ],
+    [
+      "Which is the cheapest phone plan in Singapore?",
+      "In December 2026, comparison sites listed SIM-only plans from about S$7 to S$10 a month with hundreds of GB of data. Check roaming and calls to India before you choose."
+    ]
+  ]
+}

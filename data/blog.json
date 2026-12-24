@@ -10,6 +10,7 @@
         "/blog/moving-to-singapore-from-india.html",
         "/singapore-salary-calculator.html",
         "/blog/how-to-get-a-job-in-singapore.html",
+        "/blog/work-permit-and-s-pass-singapore.html",
         "/blog/singapore-work-culture-and-interview-tips.html",
         "/blog/good-salary-in-singapore.html",
         "/blog/renting-a-flat-in-singapore.html",
@@ -55,14 +56,17 @@
         "/blog/nri-guide-for-indians-in-singapore.html",
         "/blog/gold-limit-singapore-to-india.html",
         "/blog/healthcare-in-singapore-for-expats.html",
+        "/blog/health-insurance-singapore-for-foreigners.html",
         "/blog/having-a-baby-in-singapore-for-indians.html",
         "/blog/schools-for-indian-kids-in-singapore.html",
         "/blog/preschool-fees-in-singapore.html",
         "/blog/hiring-a-helper-in-singapore.html",
         "/blog/bringing-parents-to-singapore.html",
         "/blog/singapore-grocery-prices-in-rupees.html",
+        "/blog/electricity-water-internet-bills-singapore.html",
         "/blog/indian-groceries-in-singapore.html",
         "/blog/singapore-rules-and-fines.html",
+        "/blog/singapore-emergency-numbers.html",
         "/blog/driving-in-singapore.html"
       ]
     },
@@ -1012,6 +1016,50 @@
       "title": "What groceries and food cost in Singapore",
       "desc": "Milk, rice, vegetables, hawker food and petrol in S$ and rupees, updated every month.",
       "meta": "5 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/work-permit-and-s-pass-singapore.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "HDB flats in Singapore",
+      "chips": [
+        "Jobs"
+      ],
+      "title": "Work Permit and S Pass explained",
+      "desc": "Jobs, 2027 salaries, agent fee limits and what your employer must pay.",
+      "meta": "9 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/electricity-water-internet-bills-singapore.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "HDB flats in Singapore",
+      "chips": [
+        "Money"
+      ],
+      "title": "Electricity, water, internet and phone bills",
+      "desc": "Current rates, typical bills in rupees and how to open an SP account.",
+      "meta": "7 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/health-insurance-singapore-for-foreigners.html": {
+      "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",
+      "alt": "Supertree Grove at Gardens by the Bay, Singapore",
+      "chips": [
+        "Health"
+      ],
+      "title": "Health insurance for foreigners",
+      "desc": "Who must insure you, the gaps, rough prices and questions for HR.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-emergency-numbers.html": {
+      "img": "/images/destinations/thumbs/merlion-hero.webp",
+      "alt": "The Merlion at Marina Bay, Singapore",
+      "chips": [
+        "Practical"
+      ],
+      "title": "Emergency numbers and what to do",
+      "desc": "Police, ambulance, High Commission and more. Tap to call.",
+      "meta": "6 min read",
       "date": "Dec 2026"
     }
   },
