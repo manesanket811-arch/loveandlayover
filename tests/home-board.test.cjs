@@ -4,12 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { serve, browser, openPage } = require('./helpers.cjs');
+const { serve, browser, openPage, slowTest } = require('./helpers.cjs');
 const { loadGuides } = require('../scripts/guide-data.cjs');
 
 const LABEL = { free: 'Visa-free', arrival: 'On arrival', evisa: 'E-visa', visa: 'Visa needed' };
 
-test('departure board', async (t) => {
+slowTest('departure board', async (t) => {
   const srv = await serve();
   const b = await browser();
   try {

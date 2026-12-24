@@ -15,7 +15,8 @@ export function dueJobs(now) {
   if (h === 16) jobs.push('monthly-events.yml');                    // 00:17 SGT, switches the month page on the 1st
   if (h === 22) jobs.push('update-channel-stats.yml');              // 6:17 AM SGT, media kit numbers and FX rate
   if (day === 5 && h === 11) jobs.push('update-videos.yml');        // Fridays 7:17 PM SGT
-  if (day === 1 && h === 1) jobs.push('lighthouse-weekly.yml', 'site-health.yml');  // Mondays 9:17 AM SGT
+  if (day === 1 && h === 1) jobs.push('lighthouse-weekly.yml');     // Mondays 9:17 AM SGT
+  if ((day === 1 || day === 4) && h === 1) jobs.push('site-health.yml');  // Mondays and Thursdays 9:17 AM SGT, every test
   if (date === 5 && h === 3) jobs.push('update-rents.yml');         // 5th of the month, 11:17 AM SGT
   if (date === 27 && h === 3) jobs.push('update-prices.yml');       // 27th of the month, 11:17 AM SGT
   if (date === 10 && h === 2) jobs.push('visa-watch.yml');          // 10th of the month, 10:17 AM SGT

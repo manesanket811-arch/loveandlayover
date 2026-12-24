@@ -61,8 +61,8 @@ jobs:
             echo "Already live, nothing to deploy." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # Calculator, content and browser smoke tests (tests/). A failing test stops the deploy,
-  # so a broken change never reaches the live site.
+  # The quick tests (tests/): content, SEO, partner links and calculators. A failing test stops the
+  # deploy. The slow browser tests run on Mondays and Thursdays in site-health.yml (issue #127).
   test:
     needs: check
     if: ${{ !cancelled() && needs.check.outputs.live != 'true' }}
@@ -80,8 +80,10 @@ jobs:
       - name: Get the test browser ready
         run: bash scripts/ci-browser.sh
 
-      - name: Run the tests
+      - name: Run the quick tests
         timeout-minutes: 5
+        env:
+          QUICK: '1'
         run: node --test tests/*.test.cjs
 
   deploy:

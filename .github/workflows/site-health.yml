@@ -1,12 +1,13 @@
 name: Site health check
 
-# Weekly check for broken links, missing anchors and images, dead partner links (Klook,
-# Wise, WhatsApp, YouTube) and JavaScript errors on every page. If anything is broken,
+# Twice a week: broken links, missing anchors and images, dead partner links (Klook, Wise,
+# WhatsApp, YouTube), JavaScript errors on every page, and every test in tests/, including the
+# slow browser tests that are skipped before each publish (issue #127). If anything is broken,
 # opens (or updates) a GitHub issue labelled "site-health"; closes it when all is well.
 
 on:
   schedule:
-    - cron: '17 1 * * 1'   # Mondays 09:17 Singapore time
+    - cron: '17 1 * * 1,4'   # Mondays and Thursdays 09:17 Singapore time
   workflow_dispatch:
 
 jobs:
@@ -53,13 +54,25 @@ jobs:
           CHECK_BROWSER: '1'
         run: node scripts/check-site.cjs
 
+      - name: Run every test
+        id: tests
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          set -o pipefail
+          node --test --test-reporter=tap tests/*.test.cjs | tee test-output.txt
+
+      - name: Add failed tests to the report
+        if: steps.tests.outcome == 'failure'
+        run: node scripts/failed-tests.cjs test-output.txt >> site-health-report.md
+
       - name: Report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh label create site-health --color d73a4a --description "Found by the weekly site health check" --force >/dev/null 2>&1 || true
+          gh label create site-health --color d73a4a --description "Found by the site health check" --force >/dev/null 2>&1 || true
           open=$(gh issue list --label site-health --state open --json number --jq '.[0].number' || true)
-          if [ "${{ steps.check.outcome }}" = "failure" ]; then
+          if [ "${{ steps.check.outcome }}" = "failure" ] || [ "${{ steps.tests.outcome }}" = "failure" ]; then
             if [ -n "$open" ]; then
               gh issue comment "$open" --body-file site-health-report.md
             else
@@ -67,5 +80,5 @@ jobs:
             fi
             exit 1
           elif [ -n "$open" ]; then
-            gh issue close "$open" --comment "Fixed: this week's check found no problems."
+            gh issue close "$open" --comment "Fixed: the latest check found no problems."
           fi

@@ -5,6 +5,12 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = path.join(__dirname, '..', 'site');
+
+// Slow browser tests. QUICK=1 skips them: deploy-pages.yml sets it, so publishing stays fast.
+// The health check (site-health.yml, Mondays and Thursdays) runs everything.
+const test = require('node:test');
+const QUICK = !!process.env.QUICK;
+const slowTest = QUICK ? test.skip : test;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon',
   '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
@@ -38,4 +44,4 @@ async function openPage(b, base, width = 1280) {
   return page;
 }
 
-module.exports = { serve, browser, openPage, SITE };
+module.exports = { serve, browser, openPage, SITE, QUICK, slowTest };

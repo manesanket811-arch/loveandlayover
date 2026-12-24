@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { serve, browser } = require('./helpers.cjs');
+const { serve, browser, slowTest } = require('./helpers.cjs');
 
 const SITE = path.join(__dirname, '..', 'site');
 const htmlFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? htmlFiles(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
@@ -48,7 +48,7 @@ function findProblems() {
   return out;
 }
 
-test('dark mode', async (t) => {
+slowTest('dark mode', async (t) => {
   const srv = await serve();
   const b = await browser();
   try {

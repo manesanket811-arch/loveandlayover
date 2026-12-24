@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { T, DATA, FROM, slot, plan } = require('../scripts/today-plan.cjs');
-const { serve, browser, openPage } = require('./helpers.cjs');
+const { serve, browser, openPage, slowTest } = require('./helpers.cjs');
 const P = Object.fromEntries(T.places.map((p) => [p.id, p]));
 const go = (o) => plan({ start: 540, hours: 9, day: 3, date: '2027-12-01', rain: 0, who: 0, budget: 999, from: 0, like: [], skip: [], ...o }, DATA);
 const ids = (r) => r.stops.map((x) => x.id);
@@ -43,7 +43,7 @@ test('closed days, the Christmas closure and swaps', () => {
   const a = go({}), b = go({ skip: ids(a) }); assert.ok(!ids(a).some((i) => ids(b).includes(i))); assert.equal(go({ skip: T.places.map((p) => p.id) }), null);
   assert.equal(go({ start: 1275, hours: 2, day: 5, from: 5, like: ['views'], skip: T.places.map((p) => p.id).filter((i) => i !== 'spectra') }).stops[0].start, 1320, 'the 10pm show on Friday');
 });
-test('the page', async () => {
+slowTest('the page', async () => {
   const srv = await serve(), b = await browser();
   const period = (text) => ({ timePeriod: { start: '2020-01-01T00:00:00+08:00', end: '2099-01-01T00:00:00+08:00' }, regions: { south: { text } } });
   const open = async (two, day) => {

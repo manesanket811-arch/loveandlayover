@@ -1,6 +1,7 @@
 # Tests
 
-Run automatically before every deploy (`.github/workflows/deploy-pages.yml`). A failing test stops the deploy.
+- **Before every deploy** (`.github/workflows/deploy-pages.yml`): the quick tests, with `QUICK=1`. A failing test stops the deploy.
+- **Mondays and Thursdays** (`.github/workflows/site-health.yml`): every test, including the slow browser ones marked `slowTest` (key pages, the day planner, welcome back, the departure board and dark mode). A failure opens a `site-health` issue.
 
 | File | What it checks |
 |---|---|

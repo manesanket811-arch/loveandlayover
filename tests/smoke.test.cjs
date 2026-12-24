@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { serve, browser, openPage, SITE } = require('./helpers.cjs');
+const { serve, browser, openPage, SITE, QUICK, slowTest } = require('./helpers.cjs');
 
 const videoPage = '/videos/' + fs.readdirSync(path.join(SITE, 'videos')).find((f) => /^[\w-]{11}\.html$/.test(f));
 const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html', videoPage, '/tools.html', '/blog.html',
@@ -14,11 +14,13 @@ const PAGES = ['/', '/move.html', '/live.html', '/travel.html', '/videos.html', 
   '/sgd-to-inr-transfer-calculator.html', '/malaysia-trip-checker.html', '/singapore-leave-planner.html', '/singapore-area-finder.html', '/singapore-today.html', '/404.html'];
 
 let srv, b, base;
-test.before(async () => { srv = await serve(); base = srv.base; b = await browser(); });
-test.after(async () => { await b.close(); srv.server.close(); });
+if (!QUICK) {
+  test.before(async () => { srv = await serve(); base = srv.base; b = await browser(); });
+  test.after(async () => { await b.close(); srv.server.close(); });
+}
 
 for (const width of [390, 1280]) {
-  test(`key pages at ${width}px`, async (t) => {
+  slowTest(`key pages at ${width}px`, async (t) => {
     const page = await openPage(b, base, width);
     for (const p of PAGES) {
       await t.test(p, async () => {
@@ -36,7 +38,7 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('interactive parts', async (t) => {
+slowTest('interactive parts', async (t) => {
   await t.test('homepage headline shows one line, not hidden helper text', async () => {
     const page = await openPage(b, base);
     await page.goto(base + '/');

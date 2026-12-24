@@ -39,13 +39,13 @@ To add or edit a blog post, change its file in `data/posts/` (not the HTML in `s
 
 | Workflow | When | What it does |
 |---|---|---|
-| Deploy site | every change to `main` except documentation (`docs/`, `server/`, README files), and after the workflows that commit to it | runs the tests and publishes `site/` to GitHub Pages; a follow-up run stops early if the latest commit is already live |
+| Deploy site | every change to `main` except documentation (`docs/`, `server/`, README files), and after the workflows that commit to it | runs the quick tests and publishes `site/` to GitHub Pages; a follow-up run stops early if the latest commit is already live |
 | Rebuild site | changes to `data/` or `scripts/` | regenerates all pages |
 | Update YouTube Videos | Fridays 7:30 PM SGT | fetches new videos and builds their pages |
 | Deploy payment API | manual, or on changes to `api/` or `data/shop.json` | deploys the Razorpay Worker (needs Actions secrets, see `api/README.md`) |
 | Minify CSS and JS | changes to `src/` | refreshes `site/css` and `site/js` |
 | Monthly Singapore events page | daily | switches the "this month" page on the 1st |
-| Site health check | Mondays | opens an issue if links, images or pages break |
+| Site health check | Mondays and Thursdays | runs every test and opens an issue if links, images, pages or tests break |
 | Fetch Destination Images | manual | downloads freely licensed photos from Wikimedia Commons |
 
 ## License

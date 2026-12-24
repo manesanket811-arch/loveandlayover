@@ -1,7 +1,7 @@
 // Site health check: broken internal links, missing anchors and images, partner links
 // that stop working, and (with a browser) JavaScript errors and failed requests.
 // Writes a Markdown report to site-health-report.md and exits 1 if anything is broken.
-// Run weekly by .github/workflows/site-health.yml.
+// Run twice a week by .github/workflows/site-health.yml.
 // Usage: node scripts/check-site.cjs            (static checks + partner links)
 //        CHECK_BROWSER=1 node scripts/check-site.cjs   (also loads every page in Chromium)
 const fs = require('fs');

@@ -1,10 +1,9 @@
 // Returning visitors (issue #60): reading history stays in the browser; the homepage shows
 // "Welcome back: continue reading" for an unfinished page and puts the visitor's topic first.
-const test = require('node:test');
 const assert = require('node:assert/strict');
-const { serve, browser, openPage } = require('./helpers.cjs');
+const { serve, browser, openPage, slowTest } = require('./helpers.cjs');
 
-test('welcome back', async (t) => {
+slowTest('welcome back', async (t) => {
   const srv = await serve();
   const b = await browser();
   try {
