@@ -926,5 +926,45 @@
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "query": "intitle:\"Pongal pot\""
+  },
+  "batam-hero": {
+    "title": "Batam, Indonesia, 2010-12-01, DD 05.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Batam,_Indonesia,_2010-12-01,_DD_05.JPG",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "query": "intitle:\"Batam\" incategory:Quality_images"
+  },
+  "singapore-cbd-hero": {
+    "title": "Downtown Core, Singapore - Parliament House of Singapore (MAR 2025) - img 06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Downtown_Core,_Singapore_-_Parliament_House_of_Singapore_(MAR_2025)_-_img_06.jpg",
+    "artist": "Chainwit.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "query": "intitle:\"Downtown Core, Singapore\" incategory:Quality_images"
+  },
+  "singapore-port-hero": {
+    "title": "MSC Livorno at the Tanjong Pagar Container Terminal, Singapore - 20110227-02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MSC_Livorno_at_the_Tanjong_Pagar_Container_Terminal,_Singapore_-_20110227-02.jpg",
+    "artist": "Jacklee.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "query": "intitle:\"Tanjong Pagar Container Terminal\""
+  },
+  "one-north-hero": {
+    "title": "Fusionopolis-onenorth-BuonaVista-Singapore-20090219.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fusionopolis-onenorth-BuonaVista-Singapore-20090219.jpg",
+    "artist": "Kok Leng Yeo from Singapore.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "query": "intitle:\"Fusionopolis\""
+  },
+  "singapore-hospital-hero": {
+    "title": "Surau MacAlister, Singapore General Hospital 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Surau_MacAlister,_Singapore_General_Hospital_03.jpg",
+    "artist": "M. Adrian Jurhami",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "query": "intitle:\"Singapore General Hospital\""
   }
 }
