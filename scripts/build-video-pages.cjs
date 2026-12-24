@@ -102,6 +102,15 @@ for (const dir of ['destinations', 'blog']) {
 const JOB_GUIDES = ['/blog/how-to-get-a-job-in-singapore.html', '/blog/living-in-singapore-as-an-indian.html'];
 const isJobVideo = (v) => /\b(jobs?|employment pass|work (visa|pass)|career|call cent(er|re)|tech job|ep rule|s pass)\b/i.test(v.title);
 
+// Guides chosen by topic (data/video-guides.json); the general match below is only for the rest
+const TOPICS = require('../data/video-guides.json');
+const SITE_PAGES = {};
+const sitePage = (url) => SITE_PAGES[url] ||= guides.find(g => g.url === url) || { url, title: readTitle(path.join(ROOT, url)), terms: [], isDestination: false, isTool: !url.startsWith('/blog/') };
+function topicGuides(v, limit = 4) {
+  const urls = [...(TOPICS.ids[v.id] || []), ...TOPICS.rules.filter(r => new RegExp(r.match, 'i').test(v.title)).flatMap(r => r.links)];
+  return [...new Set(urls)].slice(0, limit).map(sitePage);
+}
+
 function relatedGuides(v, limit = 4) {
   if (isJobVideo(v)) {
     const first = JOB_GUIDES.map(u => guides.find(g => g.url === u)).filter(Boolean);
@@ -121,8 +130,10 @@ function relatedGuides(v, limit = 4) {
 // "Plan this trip" card: the destination this video is about, with its budget, best
 // time, visa label and (where we have them) one or two Klook picks
 const DEST = Object.fromEntries(loadGuides().map(d => [d.slug, d]));
-function planBox(related) {
-  const g = related.find(x => x.isDestination);
+function planBox(related, v) {
+  // The place named in the title, then Singapore, then anything the description mentions
+  const dests = related.filter(x => x.isDestination), title = v.title.toLowerCase();
+  const g = dests.find(x => x.place !== 'india' && x.terms.some(t => title.includes(t))) || dests.find(x => x.place === 'singapore') || dests[0];
   const d = g && DEST[g.url.replace(/^\/destinations\/|\.html$/g, '')];
   if (!d) return '';
   const budget = d.inr ? `${fmt(d.inr.lo)}–${fmt(d.inr.hi).slice(1)}/day` : d.budget;
@@ -243,6 +254,7 @@ for (const v of videos) {
   const fullDesc = lines.join(' ') || `Watch "${title}" by Love and Layovers.`;
   const metaDesc = fullDesc.length <= 155 ? fullDesc : fullDesc.slice(0, 154).replace(/\s+\S*$/, '').replace(/[\s,;:—-]+$/, '') + '…';
   const related = relatedGuides(v);
+  const topic = topicGuides(v), reads = topic.length ? topic : related;
   const more = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v)).slice(0, isShort(v) ? 6 : 8);
   const day = seriesDay(v);
 
@@ -291,9 +303,9 @@ ${chs.length ? `      <h2 class="vh2">Chapters</h2>
       <ol class="vp-chapters" data-chapters>${chs.map(c => `<li><a href="https://www.youtube.com/watch?v=${v.id}&amp;t=${c.start}s" data-t="${c.start}" target="_blank" rel="noopener"><span class="vp-stamp">${esc(c.stamp)}</span><span>${esc(c.label)}</span></a></li>`).join('')}</ol>` : ''}
 ${lines.length ? `      <h2 class="vh2">About this video</h2>
       <div class="vp-desc">${lines.map(l => `<p>${esc(l)}</p>`).join('\n')}</div>` : ''}
-${isJobVideo(v) ? '' : planBox(related)}
-      <h2 class="vh2">${isJobVideo(v) ? 'Read next' : 'Plan your own trip'}</h2>
-      <div class="vp-guides">${(related.length ? related.map(g => [g.title, g.url, g.isDestination ? 'Destination guide' : 'Guide']) : [['Browse all destination guides', '/destinations/', 'Destinations'], ['Take the trip finder quiz', '/trip-finder.html', 'Free tool'], ['Read the blog', '/blog.html', 'Guides']]).map(([t, u, k]) => `<a href="${u}"><small>${k}</small><b>${esc(t)}</b><i aria-hidden="true">→</i></a>`).join('')}</div>
+${isJobVideo(v) ? '' : planBox(related, v)}
+      <h2 class="vh2">${isJobVideo(v) || topic.length ? 'Read next' : 'Plan your own trip'}</h2>
+      <div class="vp-guides">${(reads.length ? reads.map(g => [g.title, g.url, g.isDestination ? 'Destination guide' : g.isTool ? 'Free tool' : 'Guide']) : [['Browse all destination guides', '/destinations/', 'Destinations'], ['Take the trip finder quiz', '/trip-finder.html', 'Free tool'], ['Read the blog', '/blog.html', 'Guides']]).map(([t, u, k]) => `<a href="${u}"><small>${k}</small><b>${esc(t)}</b><i aria-hidden="true">→</i></a>`).join('')}</div>
     </div>
     <aside class="vside">
       <div class="vside-in">

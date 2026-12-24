@@ -157,6 +157,24 @@ function whereToStay(x) {
   if (!x || !x.stay || !x.stay.length) return '';
   return `<div class="stays">${x.stay.map(([area, why, who]) => `<div class="stay"><span class="fc-ic">${icon('bed', 20)}</span><div><h3>${area}</h3><p>${why}</p>${who ? `<small>${who}</small>` : ''}</div></div>`).join('')}</div>`;
 }
+const COSTS = [['/destinations/bali.html#from-india', 'Bali'], ['/blog/vietnam-travel-guide.html', 'Vietnam'], ['/blog/japan-trip-cost-from-india.html', 'Japan'], ['/destinations/egypt.html#from-india', 'Egypt'], ['/destinations/greece.html#from-india', 'Greece'], ['/destinations/portugal.html#from-india', 'Portugal']];
+// "From India": what the whole trip costs, tips and mistakes (guide-extras "india", issue #120)
+function fromIndia(g, x) {
+  const n = x && x.india; if (!n) return '';
+  const list = (l) => `<ul>\n${l.map((t) => `<li>${t}</li>`).join('\n')}\n</ul>`;
+  return `<p>${n.intro}</p>
+<div class="table-wrap"><table style="min-width:0">
+<tr><th>For one person, sharing a room</th><th>Rupees</th></tr>
+${n.rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('\n')}
+<tr><td><strong>Total</strong></td><td><strong>About ${n.total}</strong></td></tr>
+</table></div>
+<p>These are estimates from December 2026, from fare websites and travel guides. Prices change with the season, so check before you book.</p>
+<h3>How to spend less and see more</h3>
+${list(n.tips)}
+<h3>Mistakes to avoid</h3>
+${list(n.mistakes)}
+<p>Compare with other trips from India: ${COSTS.filter(([u]) => !u.includes(`/${g.slug}.html`)).map(([u, t]) => `<a href="${u}">${t}</a>`).join(', ')}.</p>`;
+}
 function vegBox(x) {
   return x && x.veg ? `<div class="vegbox"><span class="fc-ic">${icon('leaf', 22)}</span><div><b>Vegetarian and Indian food</b><p>${x.veg}</p></div></div>` : '';
 }
@@ -196,7 +214,8 @@ function build(g) {
   const whyText = plain(why ? why.html : '');
   const dek = (whyText.match(/^.{40,200}?[.!?](?=\s|$)/) || [whyText.slice(0, 180).replace(/\s+\S*$/, '') + '…'])[0];
   const inr = g.badges.budget ? rupees(g.badges.budget) : null;
-  const faq = g.faq && g.faq.length ? g.faq : autoFaq(g);
+  const faq0 = g.faq && g.faq.length ? g.faq : autoFaq(g), more = (EXTRAS[g.slug] && EXTRAS[g.slug].india && EXTRAS[g.slug].india.faq) || [];
+  const faq = [...more, ...faq0.filter(([q]) => !(more.length && /trip cost per day/.test(q)))];
   const days = g.sections.find(s => s.id === 'itineraries');
 
   const toc = [];
@@ -260,6 +279,8 @@ function build(g) {
       const book = klookBox(KLOOK.guides[g.slug], { heading: `${g.country} tickets & tours we\u2019d book` });
       if (book) { toc.push(['book', 'Tickets & tours']); body.push(book); }
       const stays = whereToStay(X);
+      const ind = fromIndia(g, X);
+      if (ind) { toc.push(['from-india', 'Cost from India']); body.push(`<h2 id="from-india">${esc(g.country)} Trip Cost From India: ${X.india.days} Days</h2>\n${ind}`); }
       if (stays) { toc.push(['where-to-stay', 'Where to stay']); body.push(`<h2 id="where-to-stay">Where to Stay in ${esc(g.country)}</h2>\n${stays}`); }
       continue;
     }

@@ -49,7 +49,7 @@ ${sec('evisa')}
 </ul>
 
 <h2>Which one should you pick?</h2>
-<p>For a first trip abroad with no visa fuss, Thailand, Nepal and Hong Kong are easy wins. For a short luxury trip, Qatar and the Maldives are close to home. Not sure? Try our <a href="/trip-finder.html">trip finder quiz</a> or browse every <a href="/destinations/">destination guide</a>, where you can filter by easy visa and the best time to go.</p>`;
+<p>For a first trip abroad with no visa fuss, Thailand, Nepal and Hong Kong are easy wins. For a short luxury trip, Qatar and the Maldives are close to home. For a full trip cost from India, see <a href="/destinations/bali.html#from-india">Bali</a>, <a href="/blog/vietnam-travel-guide.html">Vietnam</a>, <a href="/blog/japan-5-day-itinerary.html">Japan</a>, <a href="/destinations/egypt.html#from-india">Egypt</a>, <a href="/destinations/greece.html#from-india">Greece</a> and <a href="/destinations/portugal.html#from-india">Portugal</a>. Not sure? Try our <a href="/trip-finder.html">trip finder quiz</a> or browse every <a href="/destinations/">destination guide</a>, where you can filter by easy visa and the best time to go.</p>`;
 const free=names('free'),arr=names('arrival'),ev=names('evisa');
 const p={slug:'visa-free-countries-for-indians',title:'Visa-Free Countries for Indians: Easy Trips in 2027',
 description:'Which countries can Indians visit without a visa, with a visa on arrival or a quick e-visa? Full list with entry rules, best time and daily costs.',

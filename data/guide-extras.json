@@ -1,5 +1,5 @@
 {
-  "_readme": "Extra sections for the destination guides (issue #62), rendered by scripts/build-guides.cjs. fly.sg / fly.in: how you get there from Singapore and from India (approximate flight times; routes change, so wording says 'usually' where flights vary). stay: [area, why, who it suits]. veg: vegetarian and Indian food for Indian travellers. split: rough share of a mid-range day's budget (stay, food, transport, sights); the page turns it into percentages of the guide's daily budget. Written December 2026; check routes and prices before booking.",
+  "_readme": "Extra sections for the destination guides (issue #62), rendered by scripts/build-guides.cjs. fly.sg / fly.in: how you get there from Singapore and from India (approximate flight times; routes change, so wording says 'usually' where flights vary). stay: [area, why, who it suits]. veg: vegetarian and Indian food for Indian travellers. split: rough share of a mid-range day's budget (stay, food, transport, sights); the page turns it into percentages of the guide's daily budget. Written December 2026; check routes and prices before booking. india: \"From India\" section: intro, rows [item, rupees for one person sharing a room], total, tips and mistakes (lists), plus faq [question, answer] pairs added to the page FAQs. All figures are estimates; sources in issue #120.",
   "guides": {
     "armenia": {
       "fly": {
@@ -149,6 +149,57 @@
         "food": 25,
         "transport": 15,
         "sights": 20
+      },
+      "india": {
+        "days": 5,
+        "intro": "A 5-day Bali trip costs about <strong>₹43,000–73,000 a person</strong> from India in mid-range comfort. The flight is often half of that, so book it first.",
+        "rows": [
+          [
+            "Return flights",
+            "₹25,000–45,000"
+          ],
+          [
+            "Visa on arrival (IDR 500,000) and tourist levy (IDR 150,000)",
+            "₹3,250"
+          ],
+          [
+            "Hotel, food, transport and sights, 5 days",
+            "₹15,000–25,000"
+          ]
+        ],
+        "total": "₹43,000–73,000",
+        "tips": [
+          "<strong>Check direct flights first.</strong> Guides list non-stop flights from Delhi and Bengaluru. From other cities, compare one stop through Singapore or Kuala Lumpur.",
+          "<strong>Buy the e-VoA and pay the levy online</strong> on the official websites before you fly. It saves two queues.",
+          "<strong>Fill in the All Indonesia arrival card</strong> online in the three days before you land. It's free.",
+          "<strong>Split your stay:</strong> two or three nights in Ubud, the rest near Seminyak, Uluwatu or Sanur. Traffic makes one base tiring.",
+          "<strong>Hire a driver for the day,</strong> about IDR 500,000 (₹2,500) for the car, not for each person."
+        ],
+        "mistakes": [
+          "Paying for a visa on a look-alike website. The visa is IDR 500,000, and the levy IDR 150,000.",
+          "Riding a scooter without an international licence. Police fine tourists, and insurance may not pay.",
+          "Changing money at a shop with a rate that looks too good. Count the notes yourself before you leave.",
+          "Planning Nusa Penida and Uluwatu on the same day. They're at opposite ends and both need a full day.",
+          "Staying longer than your visa. The fine is IDR 1,000,000 a day for each person."
+        ],
+        "faq": [
+          [
+            "How much does a Bali trip cost from India for 5 days?",
+            "About ₹43,000 to ₹73,000 a person in mid-range comfort, including flights, the visa on arrival, hotel, food and transport."
+          ],
+          [
+            "Are there direct flights from India to Bali?",
+            "Yes, from a few cities. 2026 guides list non-stop flights from Delhi and Bengaluru. Routes change, so check before you plan."
+          ],
+          [
+            "Which month is best for Bali from India?",
+            "April, May, June and September: dry, and quieter than July and August."
+          ],
+          [
+            "Is Bali good for Indian vegetarians?",
+            "Very. Ubud and Canggu are full of vegetarian cafés, and Indian restaurants are common in Kuta and Seminyak."
+          ]
+        ]
       }
     },
     "bhutan": {
@@ -329,6 +380,64 @@
         "food": 20,
         "transport": 15,
         "sights": 30
+      },
+      "india": {
+        "days": 7,
+        "intro": "A 7-day trip to Cairo, Luxor and Aswan costs about <strong>₹1.2–1.9 lakh a person</strong> from India. A Nile cruise is the biggest choice you'll make: it covers your hotel, meals and most transport for three nights.",
+        "rows": [
+          [
+            "Return flights to Cairo",
+            "₹44,000–60,000"
+          ],
+          [
+            "e-Visa (US$30)",
+            "₹2,800"
+          ],
+          [
+            "Cairo: hotel, food, transport and tickets, 4 days",
+            "₹20,000–31,000"
+          ],
+          [
+            "Nile cruise, 3 nights, meals included",
+            "₹46,000–83,000"
+          ],
+          [
+            "Flights inside Egypt",
+            "₹8,000–14,000"
+          ]
+        ],
+        "total": "₹1.2–1.9 lakh",
+        "tips": [
+          "<strong>Check direct flights from Mumbai and Delhi.</strong> They take about 6 to 7 hours, and one-stop flights through the Gulf are not always cheaper.",
+          "<strong>Book the Grand Egyptian Museum online.</strong> It costs EGP 1,830 (₹3,110) for foreign adults since November 2026, with a time slot.",
+          "<strong>Keep a bank card ready.</strong> Big sites don't take cash at the gate. The Giza area costs EGP 700 (₹1,190), and going inside the Great Pyramid is extra.",
+          "<strong>Ask what the cruise includes.</strong> Site tickets, the guide and tips are often separate.",
+          "<strong>Carry small notes.</strong> Tips are expected for many small services."
+        ],
+        "mistakes": [
+          "Counting on a visa on arrival. For most Indians it isn't available. Apply on visa2egypt.gov.eg at least a week before.",
+          "Taking a camel ride without agreeing the full price first, including getting down.",
+          "Visiting Luxor in the afternoon in summer. Temperatures pass 40°C.",
+          "Using a pyramid ticket seller who stops you on the street. Buy only at the gate or on the official website."
+        ],
+        "faq": [
+          [
+            "How much does an Egypt trip cost from India for 7 days?",
+            "About ₹1.2 to ₹1.9 lakh a person with flights, visa, Cairo and a three-night Nile cruise. Without the cruise it can be ₹90,000 to ₹1.3 lakh."
+          ],
+          [
+            "Are there direct flights from India to Egypt?",
+            "Yes, from Mumbai and Delhi to Cairo, in about 6 to 7 hours."
+          ],
+          [
+            "Is a Nile cruise worth it?",
+            "Yes, if you want Luxor, Edfu, Kom Ombo and Aswan without changing hotels. If money is tight, take the train and stay in Luxor instead."
+          ],
+          [
+            "Is Egypt safe for Indian families?",
+            "Millions of tourists visit the main sites every year, and there are police at most of them. Check the Indian government's travel advice before booking, and avoid border areas."
+          ]
+        ]
       }
     },
     "fiji": {
@@ -479,6 +588,56 @@
         "food": 25,
         "transport": 15,
         "sights": 15
+      },
+      "india": {
+        "days": 7,
+        "intro": "A 7-day trip to Athens, Santorini and Naxos costs about <strong>₹1.24–2.0 lakh a person</strong> from India in mid-range comfort. Flights and island hotels decide most of it.",
+        "rows": [
+          [
+            "Return flights, one stop",
+            "₹45,000–80,000"
+          ],
+          [
+            "Schengen visa, centre charge and insurance",
+            "₹12,000–13,000"
+          ],
+          [
+            "Hotel, food, local transport and sights, 7 days",
+            "₹55,000–87,000"
+          ],
+          [
+            "Ferries: Athens, Santorini, Naxos, Athens",
+            "₹12,000–20,000"
+          ]
+        ],
+        "total": "₹1.24–2.0 lakh",
+        "tips": [
+          "<strong>Fly to Athens and back.</strong> A Santorini to Athens flight can cost the same as a fast ferry if you book early.",
+          "<strong>Choose the slow ferry one way.</strong> Piraeus to Santorini costs about €41–60 on a big ship (6 to 11 hours) and €60–110 on a fast one (about 5 hours).",
+          "<strong>Skip the caldera view for one night.</strong> A room in Fira or Karterados costs far less than Oia, and buses run between them.",
+          "<strong>Go in May or October.</strong> The weather is warm, and rooms cost much less than in July and August.",
+          "<strong>Buy the Acropolis ticket early.</strong> It costs €30 (₹2,970) with a fixed time. The old combined ticket was stopped in 2025."
+        ],
+        "mistakes": [
+          "Seeing Athens, Santorini, Mykonos and Crete in one week. Choose two islands at most.",
+          "Forgetting the hotel tax. From April to October it's €5 a room each night in a 3-star hotel and €10 in a 4-star, paid at the hotel.",
+          "Booking the ferry back on the day you fly home. Strong wind can cancel ferries, so return to Athens a day before.",
+          "Planning Santorini in winter. Many hotels and restaurants close from November to March."
+        ],
+        "faq": [
+          [
+            "How much does a Greece trip cost from India for 7 days?",
+            "About ₹1.25 to ₹2 lakh a person in mid-range comfort, with flights, the Schengen visa, hotels, food and ferries."
+          ],
+          [
+            "Is Santorini worth it for Indian honeymooners?",
+            "Yes, for two or three nights. Stay in Fira or Imerovigli if Oia is too expensive, and avoid July and August for lower prices."
+          ],
+          [
+            "Can vegetarians eat well in Greece?",
+            "Yes. Greek salad, spanakopita, stuffed tomatoes, fava and grilled halloumi are on most menus. Ask if a dish is cooked in meat stock."
+          ]
+        ]
       }
     },
     "hong-kong": {
@@ -1170,6 +1329,64 @@
         "food": 25,
         "transport": 10,
         "sights": 20
+      },
+      "india": {
+        "days": 7,
+        "intro": "A 7-day trip to Lisbon, Sintra and Porto costs about <strong>₹1.2–1.75 lakh a person</strong> from India. It's usually cheaper than Paris or Switzerland once you land, but flights take longer.",
+        "rows": [
+          [
+            "Return flights, one stop",
+            "₹50,000–75,000"
+          ],
+          [
+            "Schengen visa, centre charge and insurance",
+            "₹12,000–13,000"
+          ],
+          [
+            "Hotel, food, local transport and sights, 7 days",
+            "₹52,000–80,000"
+          ],
+          [
+            "Lisbon to Porto by train",
+            "₹2,000–3,500"
+          ],
+          [
+            "City tax, 6 nights",
+            "₹1,800–2,400"
+          ]
+        ],
+        "total": "₹1.18–1.74 lakh",
+        "tips": [
+          "<strong>Fly into Lisbon and out of Porto.</strong> You save a train ride and half a day.",
+          "<strong>Book the Lisbon to Porto train early.</strong> The cheapest tickets go first.",
+          "<strong>Plan Belém around tickets.</strong> The Jerónimos cloister costs €18, and its church is free. Belém Tower reopened in May 2026 and costs €15 with a time slot.",
+          "<strong>Go to Sintra on a weekday.</strong> Pena Palace with the park is €20, or €10 for the park alone.",
+          "<strong>Stay near Martim Moniz or Intendente</strong> if you want Indian food and shops nearby."
+        ],
+        "mistakes": [
+          "Adding Spain in the same week. Lisbon and Porto need five days by themselves.",
+          "Driving in Sintra. Roads are narrow and often closed to visitors, so take the train.",
+          "Not counting the city tax: €4 a night in Lisbon and €3 in Porto for each person aged 13 or over.",
+          "Wearing smooth-soled shoes. The stone pavements are steep and slippery, even when dry."
+        ],
+        "faq": [
+          [
+            "How much does a Portugal trip cost from India for 7 days?",
+            "About ₹1.18 to ₹1.74 lakh a person in mid-range comfort, with flights, the Schengen visa, hotels, food and the train to Porto."
+          ],
+          [
+            "Is Portugal cheaper than other European countries for Indians?",
+            "Usually yes on the ground: hotels, food and trains cost less than in France or Switzerland. Flights can cost more, because there are no direct ones from India."
+          ],
+          [
+            "Is there Indian food in Lisbon?",
+            "Yes. The streets around Martim Moniz have many Indian, Nepali and Bangladeshi restaurants and grocery shops."
+          ],
+          [
+            "How many days do you need in Portugal?",
+            "Five days for Lisbon, Sintra and Porto, and seven if you add the Douro Valley or the Algarve."
+          ]
+        ]
       }
     },
     "qatar": {

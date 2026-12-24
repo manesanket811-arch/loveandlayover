@@ -5,7 +5,7 @@
   "h1": "Bali Travel Guide 2027",
   "country": "Bali",
   "datePublished": "2026-01-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "faq": [],
   "badges": {
     "budget": "IDR 600k-1M/day",
@@ -40,7 +40,7 @@
             ],
             [
               "Afternoon",
-              "Explore Tegallalang Rice Terraces (free, 10 mins from town). Walk through iconic emerald-green rice paddies. Grab lunch at local warung (IDR 40-60k). Relax at a cafe overlooking fields. Sunset visit to get best lighting."
+              "Explore Tegallalang Rice Terraces (small entry fee, about 25 minutes from town). Walk through iconic emerald-green rice paddies. Grab lunch at local warung (IDR 40-60k). Relax at a cafe overlooking fields. Sunset visit to get best lighting."
             ],
             [
               "Evening",
@@ -51,22 +51,22 @@
           "note": ""
         },
         {
-          "title": "Tanah Lot Temple & Beach Day",
+          "title": "West coast: Jatiluwih & Tanah Lot sunset",
           "periods": [
             [
-              "Early Morning",
-              "Wake before sunrise. Take organized tour or taxi to Tanah Lot (IDR 300k round trip). Watch sunrise from clifftop temples. The iconic Tanah Lot temple sits on volcanic rock in the sea—stunning photography opportunity."
+              "Morning",
+              "Drive to the <strong>Jatiluwih rice terraces</strong>, part of a UNESCO site (small entry fee), about 1½ hours from Ubud. Walk one of the marked paths before it gets hot."
             ],
             [
               "Afternoon",
-              "Explore nearby attractions: Batukaru Temple, Jatiluwih Rice Terraces (UNESCO site, free). Lunch at seaside warung (IDR 50-80k). Head to Kuta Beach for swimming and sunset. Relax on black sand beach, watch surfers."
+              "Lunch at a warung with a view (IDR 50–80k), then head to the coast. A car with a driver costs about IDR 500k for the day."
             ],
             [
               "Evening",
-              "Dinner at Kuta's beach clubs or traditional restaurants (IDR 80-150k). Watch sunset from beach. Explore Kuta nightlife or beach shacks. Return to Ubud or stay coastal."
+              "Watch the sunset at <strong>Tanah Lot</strong>, the temple on a rock in the sea (entry fee applies). Arrive by 5pm, because the road gets very busy. Dinner on the way back or in Canggu."
             ]
           ],
-          "cost": "IDR 800k-1.2M/day",
+          "cost": "IDR 800k–1.2M/day",
           "note": ""
         },
         {
@@ -78,7 +78,7 @@
             ],
             [
               "Afternoon",
-              "Visit Goa Gajah (Elephant Cave Temple) - ancient carvings (IDR 50k). Explore Tegenungan Waterfall (free). Visit local artisan studios and galleries. Lunch at family-run warung (IDR 40-60k)."
+              "Visit Goa Gajah (Elephant Cave Temple) - ancient carvings (IDR 50k). Explore Tegenungan Waterfall (small entry fee). Visit local artisan studios and galleries. Lunch at family-run warung (IDR 40-60k)."
             ],
             [
               "Evening",
@@ -179,7 +179,7 @@
     {
       "id": "best-time",
       "title": "Best Time to Visit Bali",
-      "html": "<p><strong>Best overall:</strong> April-October (dry season, 25-28°C, sunny, perfect for beaches and temples). This is peak season with most tourists, but the weather is ideal for all activities.</p>\n<p><strong>Budget travelers:</strong> June-August (high season but stable weather, excellent for hiking and water sports). Prices slightly higher but infrastructure is optimal.</p>\n<p><strong>Low season bargains:</strong> January-March (rainy but fewer tourists, hotels offer 30-50% discounts). Still possible to visit with rain jackets and flexibility.</p>\n<p><strong>Avoid:</strong> November-March (monsoon/rainy season, flooding in some areas, lower diving visibility, cyclone risk in northern islands)</p>\n<p><strong>Shoulder season:</strong> March-April, September-October (fewer crowds than peak, good weather, cheaper flights and accommodation than June-August)</p>\n<p><strong>Rainfall patterns:</strong> October-April is wet; May-September is dry. Morning rain in wet season usually clears by afternoon.</p>"
+      "html": "<p><strong>Best overall:</strong> April-October (dry season, 25-28°C, sunny, perfect for beaches and temples). This is peak season with most tourists, but the weather is ideal for all activities.</p>\n<p><strong>Budget travelers:</strong> May, June and September (dry weather, and lower prices than July and August).</p>\n<p><strong>Low season bargains:</strong> January-March (rainy but fewer tourists, hotels offer 30-50% discounts). Still possible to visit with rain jackets and flexibility.</p>\n<p><strong>Avoid:</strong> November-March (monsoon/rainy season, flooding in some areas, lower diving visibility)</p>\n<p><strong>Shoulder season:</strong> March-April, September-October (fewer crowds than peak, good weather, cheaper flights and accommodation than June-August)</p>\n<p><strong>Rainfall patterns:</strong> October-April is wet; May-September is dry. Morning rain in wet season usually clears by afternoon.</p>"
     },
     {
       "id": "getting-around",

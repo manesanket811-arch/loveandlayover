@@ -1,0 +1,33 @@
+{
+  "_readme": "Guides shown under 'Read next' on each video page (scripts/build-video-pages.cjs, issue #120). Rules are tried in order against the video's title: every rule whose 'match' fits adds its links, up to four. A video that matches nothing keeps the general list. 'ids' adds a rule to a video by hand. Links are site paths; the page's own title is used.",
+  "rules": [
+    { "match": "\\bjobs?\\b|call cent(er|re)|tech job", "links": ["/blog/how-to-get-a-job-in-singapore.html", "/singapore-salary-by-job.html", "/blog/singapore-work-culture-and-interview-tips.html", "/blog/work-permit-and-s-pass-singapore.html"] },
+    { "match": "work (visa|pass)|employment pass|\\bEP\\b", "links": ["/blog/singapore-changes-2027-for-indians.html", "/compass-score-calculator.html", "/blog/work-permit-and-s-pass-singapore.html", "/blog/how-to-get-a-job-in-singapore.html"] },
+    { "match": "salary", "links": ["/blog/good-salary-in-singapore.html", "/singapore-salary-calculator.html", "/singapore-salary-by-job.html", "/blog/singapore-income-tax-for-indians.html"] },
+    { "match": "cost of living|expenses", "links": ["/blog/good-salary-in-singapore.html", "/blog/electricity-water-internet-bills-singapore.html", "/blog/singapore-grocery-prices-in-rupees.html", "/singapore-salary-calculator.html"] },
+    { "match": "condo|home tour|house tour|\\bhdb\\b", "links": ["/blog/renting-a-flat-in-singapore.html", "/singapore-area-finder.html", "/blog/where-to-live-in-singapore-for-indians.html", "/blog/electricity-water-internet-bills-singapore.html"] },
+    { "match": "moved to singapore|moving to singapore", "links": ["/blog/moving-to-singapore-from-india.html", "/blog/first-30-days-in-singapore.html", "/singapore-move-planner.html"] },
+    { "match": "christmas wonderland", "links": ["/blog/christmas-new-year-singapore-2026.html", "/blog/singapore-in-december.html", "/blog/singapore-attraction-tickets-worth-it.html", "/singapore-today.html"] },
+    { "match": "bintan", "links": ["/blog/bintan-trip-from-singapore.html", "/blog/cruise-from-singapore-for-indians.html"] },
+    { "match": "malaysia|malyasia|kuala ?lumpur|genting|batu caves|\\bKL\\b", "links": ["/blog/malaysia-visa-for-indians-2027.html", "/malaysia-trip-checker.html", "/blog/singapore-to-malaysia-by-bus-or-train.html", "/blog/singapore-malaysia-7-day-itinerary.html"] },
+    { "match": "bikanervala|bangalore cafe|street food in singapore|indian food", "links": ["/blog/indian-restaurants-singapore.html", "/blog/singapore-food-guide.html"] },
+    { "match": "changi", "links": ["/changi-layover-planner.html", "/blog/singapore-layover-guide.html"] },
+    { "match": "tutu|foodie", "links": ["/blog/singapore-food-guide.html", "/blog/indian-restaurants-singapore.html"] },
+    { "match": "little india|deepavali", "links": ["/singapore-indian-places.html", "/blog/indian-restaurants-singapore.html", "/blog/singapore-public-holidays-2027.html"] },
+    { "match": "diwali|ganesh|ganpati|bappa|janmashtami|tulsi|vatsavitri|shravan|padwa|पाडवा", "links": ["/singapore-indian-places.html", "/blog/living-in-singapore-as-an-indian.html", "/blog/indian-groceries-in-singapore.html", "/blog/singapore-public-holidays-2027.html"] },
+    { "match": "bugis|shopping", "links": ["/blog/what-to-buy-in-singapore.html", "/blog/gst-refund-singapore-tourists.html", "/blog/singapore-budget-travel.html"] },
+    { "match": "iphone|apple store|macbook", "links": ["/blog/what-to-buy-in-singapore.html", "/blog/gst-refund-singapore-tourists.html", "/blog/gold-limit-singapore-to-india.html"] },
+    { "match": "funvee|in (just )?2 hours", "links": ["/blog/places-to-visit-in-singapore.html", "/singapore-today.html", "/blog/singapore-attraction-tickets-worth-it.html", "/blog/singapore-layover-guide.html"] },
+    { "match": "nightlife|clarke quay|all night|glowing dream", "links": ["/singapore-today.html", "/blog/places-to-visit-in-singapore.html", "/blog/where-to-stay-in-singapore-for-indians.html"] },
+    { "match": "chinatown", "links": ["/blog/places-to-visit-in-singapore.html", "/blog/chinese-new-year-singapore-2027.html", "/blog/singapore-food-guide.html"] },
+    { "match": "halloween horror", "links": ["/blog/universal-studios-sentosa-guide.html", "/blog/singapore-attraction-tickets-worth-it.html", "/singapore-this-month.html"] },
+    { "match": "scentopia|perfume", "links": ["/blog/universal-studios-sentosa-guide.html", "/blog/what-to-buy-in-singapore.html", "/singapore-today.html"] },
+    { "match": "gardens by the bay", "links": ["/blog/singapore-attraction-tickets-worth-it.html", "/singapore-today.html", "/blog/places-to-visit-in-singapore.html"] },
+    { "match": "coney island|trails|nature at its peak", "links": ["/singapore-today.html", "/blog/places-to-visit-in-singapore.html", "/blog/singapore-budget-travel.html"] },
+    { "match": "independence day|high commission", "links": ["/blog/indian-passport-renewal-singapore.html", "/blog/nri-guide-for-indians-in-singapore.html", "/blog/singapore-emergency-numbers.html"] },
+    { "match": "cooking|pav bhaji", "links": ["/blog/indian-groceries-in-singapore.html", "/blog/singapore-grocery-prices-in-rupees.html"] },
+    { "match": "day in my life|daily routine|morning routine|life in marathi|weekend things|day 1/30|marathi couple in singapore", "links": ["/blog/living-in-singapore-as-an-indian.html", "/blog/good-salary-in-singapore.html", "/singapore-today.html"] },
+    { "match": "date in singapore|dinner date|birthday in singapore", "links": ["/blog/singapore-honeymoon-itinerary.html", "/singapore-today.html"] }
+  ],
+  "ids": {}
+}
