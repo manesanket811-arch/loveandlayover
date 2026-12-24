@@ -41,6 +41,7 @@ const TOOLS = {
   leave: { j: 'live', ic: 'month', name: 'Leave planner 2027', d: 'The best days to take leave around the public holidays.', url: '/singapore-leave-planner.html', cta: 'Plan my leave' },
   month: { j: 'live', ic: 'month', name: 'Things to do this month', d: 'Events, festivals and free things to do in Singapore.', url: '/singapore-this-month.html', cta: "See what's on" },
   news: { j: 'live', ic: 'news', name: 'Daily Singapore briefing', d: 'The news that matters to Indians in Singapore, every morning.', url: '/singapore-news.html', cta: 'Read today' },
+  today: { j: 'travel', ic: 'today', name: 'What to do today', d: 'A timed Singapore plan for your weather, budget and company.', url: '/singapore-today.html', cta: 'Plan my day' },
   trip: { j: 'travel', ic: 'trip', name: 'Singapore trip cost', d: 'Your trip budget from India, in rupees.', url: '/singapore-trip-cost-calculator.html', cta: 'Plan my budget' },
   layover: { j: 'travel', ic: 'layover', name: 'Changi layover planner', d: 'Airside, Jewel or the city: a plan for your layover.', url: '/changi-layover-planner.html', cta: 'Plan my layover' },
   visa: { j: 'travel', ic: 'visa', name: 'Visa checker for Indians', d: 'Visa-free, on arrival or e-visa, for any country.', url: '/visa-checker.html', cta: 'Check a visa' },
@@ -89,7 +90,7 @@ function sgNow() {
   const lead = news.items[0];
   const hol = holidays();
   return `<div class="sg-now" data-sg-now data-fx="${fx.sgdInr}" data-holidays='${JSON.stringify(hol).replace(/'/g, '&#39;')}'>
-      <div data-now="weather"><small><i class="pulse" aria-hidden="true"></i>Singapore now</small><b>${new Date().getUTCFullYear()}</b><span>Live weather loads here</span></div>
+      <a href="/singapore-today.html" data-now="weather"><small><i class="pulse" aria-hidden="true"></i>Singapore now</small><b>${new Date().getUTCFullYear()}</b><span>See what you can do today →</span></a>
       <a href="/sgd-to-inr-transfer-calculator.html" data-now="fx"><small>S$1 in rupees</small><b>₹${Number(fx.sgdInr).toFixed(2)}</b><span>Check a transfer quote →</span></a>
       <a href="/blog/singapore-public-holidays-2027.html" data-now="holiday"><small>Next public holiday</small><b>See the dates</b><span>Singapore public holidays</span></a>
       <a href="/singapore-news.html#briefing" data-now="news"><small>Today's briefing</small><b style="font-size:1rem;font-family:var(--sans);font-weight:800">${esc(lead.headline)}</b><span>${esc(lead.source)}</span></a>
@@ -258,9 +259,9 @@ const travel = page({
   title: 'Singapore and Asia Travel Guides for Indians', desc: 'Singapore trips from India and getaways across Asia: trip costs in rupees, visas, itineraries, layovers and free planning tools from an Indian couple.',
   h1: 'Singapore and beyond, <em>planned for you</em>', crumb: 'Travel', kicker: 'Travel guides for Indians',
   lead: 'Visiting Singapore, a layover at Changi or a getaway across Asia: costs in rupees, visas and itineraries we have actually done.',
-  chips: [['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
+  chips: [['What to do today', '/singapore-today.html'], ['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
   body: [
-    sec('', 'Free tools', 'Plan your trip', tools(['trip', 'leave', 'malaysia', 'layover', 'visa', 'finder'], 3)),
+    sec('', 'Free tools', 'Plan your trip', tools(['today', 'trip', 'malaysia', 'layover', 'visa', 'finder'], 3)),
     sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
       { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('what-you-cannot-bring-to-singapore'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
       { id: 'book', label: 'Hotels, tickets & shopping', urls: [B('where-to-stay-in-singapore-for-indians'), B('singapore-attraction-tickets-worth-it'), B('night-safari-or-singapore-zoo'), B('universal-studios-sentosa-guide'), B('singapore-sim-card-and-money-for-indians'), B('what-to-buy-in-singapore'), B('gst-refund-singapore-tourists')] },

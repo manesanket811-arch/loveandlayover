@@ -674,13 +674,13 @@
     } catch (e) {}
     // Weather: NEA 2-hour forecast for the city area (data.gov.sg)
     var wIcon = function (t) { t = t.toLowerCase(); return /thunder/.test(t) ? '⛈️' : /heavy|showers|rain/.test(t) ? '🌧️' : /cloudy/.test(t) && /partly/.test(t) ? '⛅' : /cloud|overcast|hazy|haze|mist/.test(t) ? '☁️' : /night/.test(t) ? '🌙' : '☀️'; };
-    var weatherFail = function () { set('weather', 'Singapore', 'Weather unavailable right now'); };
+    var weatherFail = function () { set('weather', 'Singapore', 'What you can do today →'); };
     if (window.fetch) {
       fetch('https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var items = d && d.data && d.data.items, f = items && items[0] && items[0].forecasts;
         var city = f && (f.filter(function (x) { return x.area === 'City'; })[0] || f[0]);
         if (!city) return weatherFail();
-        set('weather', wIcon(city.forecast) + ' ' + city.forecast, 'Next 2 hours in the city · NEA');
+        set('weather', wIcon(city.forecast) + ' ' + city.forecast, 'Next 2 hours in the city · plan your day →');
       }).catch(weatherFail);
       // Fresher exchange rate when available (same ECB source as the calculator)
       fetch('https://api.frankfurter.dev/v1/latest?base=SGD&symbols=INR').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

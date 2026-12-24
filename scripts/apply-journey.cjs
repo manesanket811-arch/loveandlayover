@@ -17,7 +17,7 @@ const HINDI = { 'singapore-jankari-hindi': 'travel', 'singapore-job-hindi': 'mov
 const PAGES = {
   'move.html': 'move', 'singapore-salary-calculator.html': 'move', 'compass-score-calculator.html': 'move', 'singapore-move-planner.html': 'move', 'singapore-salary-by-job.html': 'move', 'singapore-area-finder.html': 'move',
   'live.html': 'live', 'sgd-to-inr-transfer-calculator.html': 'live', 'singapore-news.html': 'live', 'singapore-this-month.html': 'live', 'singapore-leave-planner.html': 'live',
-  'travel.html': 'travel', 'singapore-trip-cost-calculator.html': 'travel', 'changi-layover-planner.html': 'travel', 'visa-checker.html': 'travel', 'trip-finder.html': 'travel', 'malaysia-trip-checker.html': 'travel',
+  'travel.html': 'travel', 'singapore-trip-cost-calculator.html': 'travel', 'changi-layover-planner.html': 'travel', 'visa-checker.html': 'travel', 'trip-finder.html': 'travel', 'singapore-today.html': 'travel', 'malaysia-trip-checker.html': 'travel',
   'media-kit.html': 'brands', 'work-with-us.html': 'brands', 'indian-creators-singapore.html': 'brands',
   'tools.html': 'tools',
 };
