@@ -112,6 +112,7 @@
       "title": "More trips from India",
       "intro": "Japan, Thailand, Vietnam, Bali, Dubai and the rest of Asia, with costs in rupees.",
       "posts": [
+        "/blog/johor-bahru-day-trip-from-singapore.html",
         "/blog/bintan-trip-from-singapore.html",
         "/blog/japan-10-day-itinerary.html",
         "/blog/japan-5-day-itinerary.html",
@@ -1144,6 +1145,18 @@
       "title": "सिंगापुर का Work Permit और S Pass",
       "desc": "कौन सा काम, कितनी सैलरी, एजेंट की फ़ीस और मदद के नंबर।",
       "meta": "8 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/johor-bahru-day-trip-from-singapore.html": {
+      "img": "/images/destinations/thumbs/johor-causeway-hero.webp",
+      "alt": "The Johor–Singapore Causeway",
+      "chips": [
+        "New",
+        "Day trip"
+      ],
+      "title": "Johor Bahru Day Trip from Singapore for Indians",
+      "desc": "Visa, bus and train fares, the Glass Temple, vegetarian food, Legoland and the cost in rupees.",
+      "meta": "8 min read",
       "date": "Dec 2026"
     }
   },
