@@ -10,6 +10,10 @@
         "/blog/moving-to-singapore-from-india.html",
         "/singapore-salary-calculator.html",
         "/blog/how-to-get-a-job-in-singapore.html",
+        "/blog/it-jobs-in-singapore-for-indians.html",
+        "/blog/nurse-jobs-in-singapore-for-indians.html",
+        "/blog/accountant-finance-jobs-in-singapore-for-indians.html",
+        "/blog/engineer-jobs-in-singapore-for-indians.html",
         "/blog/work-permit-and-s-pass-singapore.html",
         "/blog/singapore-work-culture-and-interview-tips.html",
         "/blog/good-salary-in-singapore.html",
@@ -112,6 +116,7 @@
       "title": "More trips from India",
       "intro": "Japan, Thailand, Vietnam, Bali, Dubai and the rest of Asia, with costs in rupees.",
       "posts": [
+        "/blog/batam-trip-from-singapore.html",
         "/blog/johor-bahru-day-trip-from-singapore.html",
         "/blog/bintan-trip-from-singapore.html",
         "/blog/japan-10-day-itinerary.html",
@@ -1156,6 +1161,66 @@
       ],
       "title": "Johor Bahru Day Trip from Singapore for Indians",
       "desc": "Visa, bus and train fares, the Glass Temple, vegetarian food, Legoland and the cost in rupees.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/batam-trip-from-singapore.html": {
+      "img": "/images/destinations/thumbs/batam-hero.webp",
+      "alt": "The Barelang Bridge in Batam, Indonesia",
+      "chips": [
+        "New",
+        "Weekend trip"
+      ],
+      "title": "Batam Trip from Singapore for Indians",
+      "desc": "The half-price 7-day visa, ferry prices, a full-day plan, vegetarian food and the cost in rupees.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/it-jobs-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/one-north-hero.webp",
+      "alt": "The Fusionopolis towers at one-north, Singapore",
+      "chips": [
+        "New",
+        "Jobs"
+      ],
+      "title": "IT Jobs in Singapore for Indians",
+      "desc": "What tech roles pay, the 2027 Employment Pass numbers and the jobs that get extra visa points.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/nurse-jobs-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-hospital-hero.webp",
+      "alt": "Yishun Pond, with Khoo Teck Puat Hospital behind it, Singapore",
+      "chips": [
+        "New",
+        "Jobs"
+      ],
+      "title": "Nurse Jobs in Singapore for Indian Nurses",
+      "desc": "Salary in rupees, the Nursing Board exam and fees, your work pass and how to avoid fake agents.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/accountant-finance-jobs-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-cbd-hero.webp",
+      "alt": "Singapore's business district and Marina Bay at dusk",
+      "chips": [
+        "New",
+        "Jobs"
+      ],
+      "title": "Accountant and Finance Jobs in Singapore",
+      "desc": "What finance jobs pay, why the pass is harder, and what an Indian CA is worth here.",
+      "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/engineer-jobs-in-singapore-for-indians.html": {
+      "img": "/images/destinations/thumbs/singapore-port-hero.webp",
+      "alt": "A container ship at Tanjong Pagar port, Singapore",
+      "chips": [
+        "New",
+        "Jobs"
+      ],
+      "title": "Engineer Jobs in Singapore for Indians",
+      "desc": "Civil, mechanical, electrical and chip jobs: pay, the right pass and the PE licence.",
       "meta": "8 min read",
       "date": "Dec 2026"
     }

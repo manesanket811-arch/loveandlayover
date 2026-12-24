@@ -195,7 +195,7 @@ ${GROUPS.map((g) => { const l = JOBS.filter((j) => j.group === g).sort((a, b) =>
 ${faq.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
       </div>
       <h2 id="more">Next steps</h2>
-      <p>See <a href="/blog/good-salary-in-singapore.html">what counts as a good salary in Singapore</a>, <a href="/blog/how-to-get-a-job-in-singapore.html">how to get a job here</a>, the <a href="/blog/singapore-salary-hindi.html" lang="hi">हिंदी सैलरी गाइड</a>, the <a href="/blog/singapore-job-hindi.html" lang="hi">हिंदी जॉब गाइड</a> and the <a href="/singapore-move-planner.html">move planner</a>.</p>
+      <p>See <a href="/blog/good-salary-in-singapore.html">what counts as a good salary in Singapore</a>, <a href="/blog/how-to-get-a-job-in-singapore.html">how to get a job here</a>, our guides for <a href="/blog/it-jobs-in-singapore-for-indians.html">IT</a>, <a href="/blog/nurse-jobs-in-singapore-for-indians.html">nurse</a>, <a href="/blog/accountant-finance-jobs-in-singapore-for-indians.html">finance</a> and <a href="/blog/engineer-jobs-in-singapore-for-indians.html">engineer</a> jobs, the <a href="/blog/singapore-salary-hindi.html" lang="hi">हिंदी सैलरी गाइड</a>, the <a href="/blog/singapore-job-hindi.html" lang="hi">हिंदी जॉब गाइड</a> and the <a href="/singapore-move-planner.html">move planner</a>.</p>
     </article>
   </div>
 </section>

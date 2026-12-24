@@ -223,6 +223,9 @@ async function main() {
     fs.mkdirSync(path.join(OUT, 'thumbs'), { recursive: true });
     await sharp(file).resize({ width: 640 }).webp({ quality: 70 }).toFile(path.join(OUT, 'thumbs', `${key}.webp`));
 
+    // An older phone copy would show the previous photo: remove it so it's made again below
+    fs.rmSync(path.join(OUT, 'm', `${key}.webp`), { force: true });
+
     const { thumb, ...credit } = pick;
     credits[key] = credit;
     console.log(`✓ ${key}: ${pick.title} — ${pick.artist} (${pick.license})`);

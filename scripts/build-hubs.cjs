@@ -197,7 +197,7 @@ const videoBand = (v, kicker, text) => v ? `<section class="sec sec-ink">
 
 // ---------- Move ----------
 const STEPS = [
-  ['Get a job offer', 'How Indians find jobs in Singapore, interviews and work culture.', [['Getting a job', B('how-to-get-a-job-in-singapore')], ['Work Permit and S Pass', B('work-permit-and-s-pass-singapore')], ['Interview tips', B('singapore-work-culture-and-interview-tips')]]],
+  ['Get a job offer', 'How Indians find jobs in Singapore, interviews and work culture.', [['Getting a job', B('how-to-get-a-job-in-singapore')], ['IT jobs', B('it-jobs-in-singapore-for-indians')], ['Nurse jobs', B('nurse-jobs-in-singapore-for-indians')], ['Finance jobs', B('accountant-finance-jobs-in-singapore-for-indians')], ['Engineer jobs', B('engineer-jobs-in-singapore-for-indians')], ['Work Permit and S Pass', B('work-permit-and-s-pass-singapore')], ['Interview tips', B('singapore-work-culture-and-interview-tips')]]],
   ['Check your pass', 'Salary minimums and COMPASS points for the Employment Pass in 2027.', [['COMPASS calculator', '/compass-score-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')]]],
   ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')]]],
   ['Find a home', 'Renting a flat or room as an Indian professional.', [['Area finder', '/singapore-area-finder.html'], ['Where to live', B('where-to-live-in-singapore-for-indians')], ['Renting guide', B('renting-a-flat-in-singapore')]]],
@@ -265,7 +265,7 @@ const travel = page({
     sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
       { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('what-you-cannot-bring-to-singapore'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
       { id: 'book', label: 'Hotels, tickets & shopping', urls: [B('where-to-stay-in-singapore-for-indians'), B('singapore-attraction-tickets-worth-it'), B('night-safari-or-singapore-zoo'), B('universal-studios-sentosa-guide'), B('singapore-sim-card-and-money-for-indians'), B('what-to-buy-in-singapore'), B('gst-refund-singapore-tourists')] },
-      { id: 'near', label: 'Trips from Singapore', urls: [B('johor-bahru-day-trip-from-singapore'), B('cruise-from-singapore-for-indians'), B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },
+      { id: 'near', label: 'Trips from Singapore', urls: [B('batam-trip-from-singapore'), B('johor-bahru-day-trip-from-singapore'), B('cruise-from-singapore-for-indians'), B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },
       { id: 'asia', label: 'Asia & beyond', urls: [...asia, B('visa-free-countries-for-indians')] },
       { id: 'hindi', label: 'हिंदी', urls: [B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
     ], 'var(--travel)')),
