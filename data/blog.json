@@ -32,6 +32,7 @@
       "posts": [
         "/blog/singapore-jankari-hindi.html",
         "/blog/singapore-job-hindi.html",
+        "/blog/work-permit-s-pass-hindi.html",
         "/blog/moving-to-singapore-hindi.html",
         "/blog/singapore-trip-cost-hindi.html",
         "/blog/singapore-visa-hindi.html",
@@ -1132,6 +1133,17 @@
       "title": "Cruises from Singapore",
       "desc": "Three ships compared: cost in rupees, visas and vegetarian food.",
       "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/work-permit-s-pass-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "HDB flats in Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर का Work Permit और S Pass",
+      "desc": "कौन सा काम, कितनी सैलरी, एजेंट की फ़ीस और मदद के नंबर।",
+      "meta": "8 मिनट",
       "date": "Dec 2026"
     }
   },
