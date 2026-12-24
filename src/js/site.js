@@ -133,12 +133,15 @@
   // ---------- Chat helper button (issue #124). The panel, its styles and its questions load on the first click. ----------
   var chatBtn = document.createElement('button'), chatHi = document.documentElement.lang === 'hi', chatFiles;
   chatBtn.type = 'button'; chatBtn.className = 'll-chat-btn' + (document.querySelector('.action-bar') ? ' above-bar' : '');
-  chatBtn.setAttribute('aria-label', chatHi ? 'सवाल पूछें' : 'Ask a question'); chatBtn.setAttribute('aria-expanded', 'false'); chatBtn.setAttribute('aria-haspopup', 'dialog');
-  chatBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.7-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 10h7M9 13.3h4.5"/></svg>';
+  chatBtn.setAttribute('aria-label', chatHi ? 'मुझसे कुछ भी पूछें' : 'Ask me anything'); chatBtn.setAttribute('aria-expanded', 'false'); chatBtn.setAttribute('aria-haspopup', 'dialog');
+  // Two faces: a chat bubble with moving dots, and a plane that takes its place on hover
+  chatBtn.innerHTML = '<span class="cb-ico" aria-hidden="true"><svg class="cb-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.3a8 8 0 0 1-11.7 7.1L3.8 20.2l1.7-4.9a8 8 0 1 1 15-4z"/><g fill="currentColor" stroke="none"><circle cx="8.9" cy="11.4" r="1.25"/><circle cx="12.5" cy="11.4" r="1.25"/><circle cx="16.1" cy="11.4" r="1.25"/></g></svg>' +
+    '<svg class="cb-plane" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>' +
+    '<span class="cb-txt">' + (chatHi ? 'मुझसे कुछ भी पूछें' : 'Ask me anything') + '</span>';
   chatBtn.addEventListener('click', function () {
     if (!chatFiles) chatFiles = Promise.all([
-      new Promise(function (ok, no) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/chat.css?v=1'; l.onload = ok; l.onerror = no; document.head.appendChild(l); }),
-      new Promise(function (ok, no) { var c = document.createElement('script'); c.src = '/js/chat.js?v=1'; c.onload = ok; c.onerror = no; document.head.appendChild(c); })
+      new Promise(function (ok, no) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/chat.css?v=2'; l.onload = ok; l.onerror = no; document.head.appendChild(l); }),
+      new Promise(function (ok, no) { var c = document.createElement('script'); c.src = '/js/chat.js?v=2'; c.onload = ok; c.onerror = no; document.head.appendChild(c); })
     ]);
     chatFiles.then(function () { window.LLChat.open(chatBtn); }).catch(function () { chatFiles = null; location.href = '/ask-us.html'; });
   });
@@ -149,6 +152,7 @@
     var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
     var pr = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     if (bar) { bar.style.transform = 'scaleX(' + pr + ')'; plane.style.transform = 'translateX(' + Math.round(pr * (doc.clientWidth - 20)) + 'px)'; plane.classList.toggle('on', pr > 0.01); }
+    chatBtn.classList.toggle('mini', window.scrollY > 160);   // phones: icon only once you scroll
     topBtn.classList.toggle('show', tall() && window.scrollY > window.innerHeight * 1.5);
   };
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScrollUi); } }, { passive: true });

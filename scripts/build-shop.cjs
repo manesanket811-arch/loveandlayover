@@ -300,6 +300,7 @@ ${FREE ? `<h2>Free 1:1 calls</h2>
 <ul>
 <li><strong>Analytics:</strong> we use Google Analytics to understand which pages are read. It uses cookies and collects information such as pages visited, device type and approximate location. It doesn't tell us who you are.</li>
 <li><strong>Saved in your browser only:</strong> your light or dark mode choice, your move planner ticks, and the last few pages you read here (so the homepage can show "Continue reading"). This stays on your device and is never sent to us. Clearing this site's data in your browser removes it.</li>
+<li><strong>Chat box and search:</strong> your question is matched on your own device with the guides on this site. It is not sent to an AI service. We count the words people type through Google Analytics, with email addresses and long numbers removed from chat questions, so we know which guides to write. Please don&rsquo;t type personal details.</li>
 <li><strong>When you book a call:</strong> your name, email, phone number and the payment ID, which Razorpay collects at checkout and shares with us, plus anything you enter when booking a time slot (Google Calendar) or send us by email.</li>
 <li><strong>When you email us:</strong> your email address and message.</li>
 </ul>

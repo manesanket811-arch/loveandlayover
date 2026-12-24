@@ -105,15 +105,15 @@
   // ---------- The panel ----------
   var hi = document.documentElement.lang === 'hi';
   var S = hi ? {
-    title: 'कुछ पूछना है?', sub: 'हमारी गाइड में खोजने वाला हेल्पर', ph: 'अपना सवाल लिखें…', send: 'भेजें', close: 'बंद करें',
+    title: 'मुझसे कुछ भी पूछें', sub: 'हमारी गाइड में खोजने वाला हेल्पर', ph: 'अपना सवाल लिखें…', send: 'भेजें', close: 'बंद करें',
     hello: 'नमस्ते! सिंगापुर, वीज़ा, नौकरी या ट्रिप के बारे में पूछें। मैं हमारी गाइड में से जवाब ढूँढूँगा।', from: 'पूरी गाइड', pages: 'ये पेज भी देखें', only: 'सबसे मिलती-जुलती गाइड', also: 'लोग यह भी पूछते हैं',
     none: 'इसका जवाब हमारी गाइड में नहीं मिला। कम शब्दों में पूछकर देखें, या सीधे हमसे पूछें।', ask: 'संकेत और निकिता से पूछें', thanks: 'खुशी हुई! और कुछ पूछना हो तो लिखें।', wait: 'खोज रहे हैं…', fail: 'अभी खोज नहीं हो पा रही। थोड़ी देर बाद कोशिश करें।',
-    foot: 'यह AI नहीं है, सिर्फ़ हमारी गाइड में खोजता है। निजी जानकारी न लिखें।', chips: ['सिंगापुर वीज़ा की फ़ीस', 'सिंगापुर में सैलरी', 'मलेशिया वीज़ा', 'ट्रिप का खर्च']
+    chips: ['सिंगापुर वीज़ा की फ़ीस', 'सिंगापुर में सैलरी', 'मलेशिया वीज़ा', 'ट्रिप का खर्च']
   } : {
-    title: 'Ask us anything', sub: 'Searches all our guides and tools', ph: 'Type your question…', send: 'Send', close: 'Close chat',
+    title: 'Ask me anything', sub: 'Searches all our guides and tools', ph: 'Type your question…', send: 'Send', close: 'Close chat',
     hello: "Hi! Ask me about Singapore, visas, jobs, costs or a trip. I'll find the answer in our guides.", from: 'Read the full guide', pages: 'These can help too', only: 'The closest guides we have', also: 'People also ask',
     none: "I couldn't find that in our guides. Try fewer words, or ask us directly.", ask: 'Ask Sanket and Nikita', thanks: 'Happy to help! Ask me anything else.', wait: 'Searching…', fail: "Search isn't working right now. Please try again in a moment.",
-    foot: "This isn't AI. It only searches our guides. Please don't type personal details.", chips: ['Singapore visa fee', 'Good salary in Singapore', 'Malaysia visa for JB', 'Cost of a 5-day trip']
+    chips: ['Singapore visa fee', 'Good salary in Singapore', 'Malaysia visa for JB', 'Cost of a 5-day trip']
   };
   var KEY = 'll-chat', ix = null, loading = null, box, log, input, opener;
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -154,8 +154,7 @@
     box.className = 'll-chat'; box.id = 'llChat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', S.title);
     box.innerHTML = '<div class="lc-head"><div><b>' + S.title + '</b><span>' + S.sub + '</span></div><button type="button" class="lc-x" aria-label="' + S.close + '">×</button></div>' +
       '<div class="lc-log" role="log" aria-live="polite" tabindex="0" aria-label="' + S.title + '"></div>' +
-      '<form class="lc-form"><input type="text" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="' + S.ph + '" aria-label="' + S.ph + '"><button type="submit" aria-label="' + S.send + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>' +
-      '<p class="lc-foot">' + S.foot + '</p>';
+      '<form class="lc-form"><input type="text" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="' + S.ph + '" aria-label="' + S.ph + '"><button type="submit" aria-label="' + S.send + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
     document.body.appendChild(box);
     log = box.querySelector('.lc-log'); input = box.querySelector('input');
     box.querySelector('.lc-x').addEventListener('click', close);
