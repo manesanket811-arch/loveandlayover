@@ -71,7 +71,10 @@ jobs:
 
       - name: Add failed tests to the report
         if: steps.tests.outcome == 'failure'
-        run: node scripts/failed-tests.cjs test-output.txt >> site-health-report.md
+        run: |
+          [ -f site-health-report.md ] && sed -i 's/^## Site health check: all good/## Links and pages: all good/' site-health-report.md
+          node scripts/failed-tests.cjs test-output.txt >> site-health-report.md
+          printf '\n[Open the job log](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> site-health-report.md
 
       - name: Report
         env:
