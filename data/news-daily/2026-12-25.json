@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-25",
+  "items": [
+    {
+      "topic": "Transport",
+      "headline": "Zig rides to cost 30 to 40 cents more from 1 January 2027",
+      "summary": "From 1 January 2027, the platform fee on Zig bookings rises from $1 to $1.30 to between $1.30 and $1.70 per booking, including GST. Cross-border taxi bookings stay at $3, and Dial-A-Cab, SMS-A-Cab and street-hail trips are not charged the fee. Grab has also raised its fees, while Ryde has no changes planned yet.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/rides-booked-on-cdgs-zig-app-to-cost-up-to-40-cents-more-from-january-2027"
+    },
+    {
+      "topic": "Rules",
+      "headline": "Amusement rides in Singapore must hold a BCA operating permit",
+      "summary": "The Building and Construction Authority regulates about 95 amusement rides in Singapore, from roller coasters to merry-go-rounds. All new and existing rides, including relocatable ones such as bumper cars and carnival rides, must have a BCA operating permit to be installed or modified.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/slingshot-to-roller-coasters-her-safety-checks-keep-thrill-seekers-safe"
+    },
+    {
+      "topic": "Transport",
+      "headline": "Check LTA alerts as a BKE stretch stayed shut for hours after a Dec 23 incident",
+      "summary": "A segment of the BKE heading towards the PIE remained closed for at least seven hours after the incident on 23 December. LTA alerts were used to share the closure details with road users.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/bus-rampage-what-we-know-so-far"
+    }
+  ]
+}
