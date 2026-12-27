@@ -74,3 +74,13 @@ test('the "how many days" answer reads as places, not travel steps', () => {
     assert.doesNotMatch(m[1], /\b(?:add|adds|and|highlights:) (?:Fly to|To|Train to|Back to)\b/, `${s}: ${m[1].slice(0, 160)}`);
   }
 });
+
+// Issue #132: longer plans for the guides people search for by length
+test('Georgia, Uzbekistan and Macau have a longer fourth plan, with its tab and FAQ answer', () => {
+  for (const [s, n] of [['georgia', 14], ['uzbekistan', 14], ['macau', 10]]) {
+    const html = fs.readFileSync(path.join(SITE, `${s}.html`), 'utf8');
+    assert.match(html, new RegExp(`id="itinerary-${n}" data-plan="${n}"`), `${s}: tab`);
+    assert.match(html, new RegExp(`${n} days leave time for `), `${s}: FAQ`);
+    assert.equal(html.split(`<span class="day-plan">${n}-day plan</span>`).length - 1, n - 7, `${s}: extra days`);
+  }
+});

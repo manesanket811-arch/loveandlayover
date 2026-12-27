@@ -69,7 +69,7 @@ ${FONTS}
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=11">
+<link rel="stylesheet" href="/css/content.css?v=12">
 <style>
   .mh { background: var(--deep, #0b1526) url('/images/destinations/little-india-hero.webp') center / cover; position: relative; color: #fff; }
   @media (max-width: 760px) { .mh { background-image: url('/images/destinations/m/little-india-hero.webp'); } }

@@ -1,11 +1,11 @@
 {
   "slug": "georgia",
-  "title": "Georgia Itinerary 2027: 3, 5 & 7 Days, Budget & Travel Tips",
-  "description": "Georgia in 3, 5 or 7 days: Tbilisi, Mtskheta, Kazbegi, Kakheti wine country and Batumi, with a GEL budget and e-visa rules for Indians.",
+  "title": "Georgia Itinerary 2027: 3, 5, 7 & 14 Days + Travel Tips",
+  "description": "Georgia in 3, 5, 7 or 14 days: Tbilisi, Kazbegi, Kakheti wine country and Batumi, plus Svaneti on two weeks, with a GEL budget and e-visa rules for Indians.",
   "h1": "Georgia Travel Guide 2027",
   "country": "Georgia",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-27",
   "faq": [],
   "badges": {
     "budget": "GEL 150–250/day",
@@ -27,13 +27,14 @@
     },
     {
       "id": "itineraries",
-      "title": "Georgia Itineraries: 3, 5 or 7 Days",
-      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices and timings change, so check before you book.</p>",
+      "title": "Georgia Itineraries: 3, 5, 7 or 14 Days",
+      "html": "<p>Pick 3, 5, 7 or 14 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices and timings change, so check before you book. The 14-day plan adds the mountain villages of Svaneti, Kutaisi and Borjomi. Plan it for <strong>June to September</strong>, because snow can close mountain roads and trails outside summer. We haven't filmed this longer route ourselves; it's put together from official and local travel sources.</p>",
       "after": "",
       "plans": [
         3,
         5,
-        7
+        7,
+        14
       ],
       "days": [
         {
@@ -165,7 +166,140 @@
             ],
             [
               "Evening",
-              "Fly out from Batumi, or take the train back to Tbilisi for your flight."
+              "Ending here? Fly out from Batumi, or take the train back to Tbilisi for your flight. On the 14-day plan, stay one more night in Batumi."
+            ]
+          ]
+        },
+        {
+          "title": "Drive to Mestia in Svaneti",
+          "cost": "GEL 180–280/day (incl. travel)",
+          "note": "Direct vans usually run only in summer, so ask at the bus station the day before.",
+          "periods": [
+            [
+              "Morning",
+              "Leave Batumi early for <strong>Mestia</strong>, the main town of Svaneti. Allow 6 to 7 hours: by private car, or by minibus with a change in Zugdidi."
+            ],
+            [
+              "Afternoon",
+              "The last stretch climbs into the Caucasus, past the Enguri valley. Check in at a family guesthouse."
+            ],
+            [
+              "Evening",
+              "Try <strong>kubdari</strong> (meat-filled bread), or potato and cheese <strong>tashmijabi</strong> if you're vegetarian."
+            ]
+          ]
+        },
+        {
+          "title": "Chalaadi Glacier & Mestia's towers",
+          "cost": "GEL 140–230/day",
+          "note": "Glacier edges drop rocks and ice, so stay back from the face.",
+          "periods": [
+            [
+              "Morning",
+              "Walk to the <strong>Chalaadi Glacier</strong>. From town it's an easy 12 to 16 km round trip; a taxi to the footbridge makes it much shorter."
+            ],
+            [
+              "Afternoon",
+              "See the medieval <strong>Svan stone towers</strong> and the Svaneti museum in Mestia."
+            ],
+            [
+              "Evening",
+              "Early dinner and rest: tomorrow is a long mountain day."
+            ]
+          ]
+        },
+        {
+          "title": "Ushguli",
+          "cost": "GEL 180–280/day",
+          "note": "Ask in Mestia about the road first; heavy rain, snow or landslides can close it.",
+          "periods": [
+            [
+              "Morning",
+              "Ride a shared car to <strong>Ushguli</strong> (UNESCO), one of the highest villages in Europe, about 45 km from Mestia. Allow 1½ to 2 hours each way."
+            ],
+            [
+              "Afternoon",
+              "Walk between the stone towers and up to Lamaria Church, with Mount Shkhara, Georgia's highest peak, behind it."
+            ],
+            [
+              "Evening",
+              "Return to Mestia for the night."
+            ]
+          ]
+        },
+        {
+          "title": "Drive to Kutaisi",
+          "cost": "GEL 160–260/day (incl. travel)",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Travel down from Mestia to <strong>Kutaisi</strong>. The road takes roughly 5 to 7 hours by van."
+            ],
+            [
+              "Afternoon",
+              "Rest, then walk the old centre around the Colchis Fountain and the Green Bazaar."
+            ],
+            [
+              "Evening",
+              "Dinner near the White Bridge over the Rioni river."
+            ]
+          ]
+        },
+        {
+          "title": "Prometheus Cave & Gelati",
+          "cost": "GEL 150–240/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Take the guided walk through <strong>Prometheus Cave</strong> near Tskaltubo (about an hour; some guides list it as closed on Mondays, so check)."
+            ],
+            [
+              "Afternoon",
+              "Visit <strong>Gelati Monastery</strong> (UNESCO), then Bagrati Cathedral above the city."
+            ],
+            [
+              "Evening",
+              "Sunset from the Bagrati hill, then dinner in town."
+            ]
+          ]
+        },
+        {
+          "title": "Borjomi & Rabati Castle",
+          "cost": "GEL 170–270/day (incl. travel)",
+          "note": "With your own car and an early start, you can go on to the cave city of <strong>Vardzia</strong>, about an hour past Akhaltsikhe.",
+          "periods": [
+            [
+              "Morning",
+              "Drive about 130 km to <strong>Borjomi</strong>, the spa town known for its mineral water."
+            ],
+            [
+              "Afternoon",
+              "Continue about 45 minutes to Akhaltsikhe and the restored <strong>Rabati Castle</strong>."
+            ],
+            [
+              "Evening",
+              "Return to Borjomi for the night."
+            ]
+          ]
+        },
+        {
+          "title": "Borjomi & departure",
+          "cost": "GEL 130–220/day (incl. travel)",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Walk through <strong>Borjomi Central Park</strong> and taste the warm mineral water at the spring."
+            ],
+            [
+              "Afternoon",
+              "Take a minibus or car back to Tbilisi (about 2½ to 3 hours)."
+            ],
+            [
+              "Evening",
+              "Last khinkali in Tbilisi before your flight. Book a late flight, or keep a spare night."
             ]
           ]
         }

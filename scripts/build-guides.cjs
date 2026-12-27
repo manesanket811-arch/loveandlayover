@@ -54,8 +54,8 @@ function autoFaq(g) {
       if (!t.length) return 'a slower pace';
       return t.length > 1 ? `${t.slice(0, -1).join(', ')} and ${t[t.length - 1]}` : t[0];
     };
-    const [p1, p2, p3] = it.plans;
-    out.push([`How many days do you need in ${g.country}?`, `${p1} days covers the highlights: ${span(0, p1)}. With ${p2} days you can add ${span(p1, p2)}${p3 ? `, and a full week adds ${span(p2, p3)}` : ''}. Our ${it.plans.join(', ').replace(/, (\d+)$/, ' and $1')}-day itineraries build on each other, so you can stop at any point.`]);
+    const [p1, p2, p3, p4] = it.plans;
+    out.push([`How many days do you need in ${g.country}?`, `${p1} days covers the highlights: ${span(0, p1)}. With ${p2} days you can add ${span(p1, p2)}${p3 ? `, and a full week adds ${span(p2, p3)}` : ''}${p4 ? `. ${p4} days leave time for ${span(p3, p4)}` : ''}. Our ${it.plans.join(', ').replace(/, (\d+)$/, ' and $1')}-day itineraries build on each other, so you can stop at any point.`]);
   }
   const bt = g.sections.find(s => s.id === 'best-time');
   if (g.badges.best) out.push([`When is the best time to visit ${g.country}?`, `${g.badges.best}.${bt ? ' ' + plain((bt.html.match(/<p>[\s\S]*?<\/p>/) || [''])[0]) : ''}`.trim()]);
@@ -397,7 +397,7 @@ ${schema}
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=11">
+<link rel="stylesheet" href="/css/content.css?v=12">
 ${HEAD_LINKS}
 </head>
 <body>

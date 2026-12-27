@@ -78,7 +78,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
   { '@type': 'ListItem', position: 3, name: 'What to do today', item: URL_ }] })}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=9">
-<link rel="stylesheet" href="/css/content.css?v=11">
+<link rel="stylesheet" href="/css/content.css?v=12">
 <style>
   .sh { background: var(--deep, #0b1526) url('/images/destinations/merlion-hero.webp') center / cover; position: relative; color: #fff; }
   @media (max-width: 760px) { .sh { background-image: url('/images/destinations/m/merlion-hero.webp'); } }

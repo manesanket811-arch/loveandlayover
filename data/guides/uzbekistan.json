@@ -1,11 +1,11 @@
 {
   "slug": "uzbekistan",
-  "title": "Uzbekistan Itinerary 2027: 3, 5 & 7 Days + Travel Tips",
-  "description": "Uzbekistan in 3, 5 or 7 days: Tashkent, Samarkand's Registan, Bukhara and Khiva by fast train, with a UZS budget and visa rules for Indians.",
+  "title": "Uzbekistan Itinerary 2027: 3, 5, 7 & 14 Days + Tips",
+  "description": "Uzbekistan in 3, 5, 7 or 14 days: Tashkent, Samarkand, Bukhara and Khiva by train, plus the Fergana Valley, with a UZS budget and visa rules for Indians.",
   "h1": "Uzbekistan Travel Guide 2027",
   "country": "Uzbekistan",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-27",
   "faq": [],
   "badges": {
     "budget": "UZS 600k–1M/day",
@@ -27,13 +27,14 @@
     },
     {
       "id": "itineraries",
-      "title": "Uzbekistan Itineraries: 3, 5 or 7 Days",
-      "html": "<p>Pick 3, 5 or 7 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices and timings change, so check before you book.</p>",
+      "title": "Uzbekistan Itineraries: 3, 5, 7 or 14 Days",
+      "html": "<p>Pick 3, 5, 7 or 14 days. Each longer plan builds on the shorter one: the first days stay the same and the extra days add more places. Costs are approximate per person per day; prices and timings change, so check before you book. The 14-day plan adds the desert fortresses near Khiva, the art museum in Nukus and the <strong>Fergana Valley</strong>, where Babur was born. We haven't filmed this longer route ourselves; it's put together from official and local travel sources.</p>",
       "after": "",
       "plans": [
         3,
         5,
-        7
+        7,
+        14
       ],
       "days": [
         {
@@ -161,11 +162,144 @@
             ],
             [
               "Afternoon",
-              "Fly from Urgench to Tashkent."
+              "Ending here? Fly from Urgench to Tashkent. On the 14-day plan, visit the <strong>Tosh-Hovli Palace</strong> and stay another night in Khiva."
             ],
             [
               "Evening",
-              "Connect to your flight home from Tashkent."
+              "Connect to your flight home from Tashkent, or watch the sunset from Khiva's walls if you're staying on."
+            ]
+          ]
+        },
+        {
+          "title": "Desert fortresses near Khiva",
+          "cost": "UZS 800k–1.3M/day (incl. car)",
+          "note": "It's a long day on the road. Carry water, snacks and sun protection.",
+          "periods": [
+            [
+              "Morning",
+              "Hire a car with a driver and head for <strong>Ayaz-Kala</strong>, a mud-brick fortress above the desert, about 2 hours from Khiva."
+            ],
+            [
+              "Afternoon",
+              "See <strong>Toprak-Kala</strong>, about 30 minutes away, then drive on to Nukus."
+            ],
+            [
+              "Evening",
+              "Simple dinner and an early night in Nukus."
+            ]
+          ]
+        },
+        {
+          "title": "Nukus & the Savitsky Museum",
+          "cost": "UZS 800k–1.4M/day (incl. flight)",
+          "note": "Flights may not run at a handy time every day. Check them before you fix this part of the trip.",
+          "periods": [
+            [
+              "Morning",
+              "Visit the <strong>Savitsky Museum</strong>, famous for the banned Soviet-era art it saved. Tour operators list it as closed on Mondays."
+            ],
+            [
+              "Afternoon",
+              "See the hillside cemetery of <strong>Mizdakhan</strong> outside the city."
+            ],
+            [
+              "Evening",
+              "Fly to Tashkent (about 1½ hours)."
+            ]
+          ]
+        },
+        {
+          "title": "Train to Kokand",
+          "cost": "UZS 600k–1M/day (incl. train)",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Take the morning train from Tashkent over the mountains to <strong>Kokand</strong> in the Fergana Valley (about 4 hours)."
+            ],
+            [
+              "Afternoon",
+              "Visit the tiled <strong>Palace of Khudayar Khan</strong> and the Juma Mosque."
+            ],
+            [
+              "Evening",
+              "Stay in Kokand, or go on to Fergana city."
+            ]
+          ]
+        },
+        {
+          "title": "Rishtan pottery & Margilan silk",
+          "cost": "UZS 600k–1M/day",
+          "note": "The big Kumtepa market near Margilan runs on Thursdays and Sundays.",
+          "periods": [
+            [
+              "Morning",
+              "Meet potters in <strong>Rishtan</strong>, known for its blue and green ceramics."
+            ],
+            [
+              "Afternoon",
+              "Watch silk being reeled, dyed and woven by hand at the <strong>Yodgorlik</strong> workshop in Margilan."
+            ],
+            [
+              "Evening",
+              "Stay in Fergana or Margilan."
+            ]
+          ]
+        },
+        {
+          "title": "Andijan",
+          "cost": "UZS 600k–1M/day (incl. train)",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Go to <strong>Andijan</strong>, birthplace of Babur, the first Mughal emperor. See the Babur house museum and the park named after him."
+            ],
+            [
+              "Afternoon",
+              "Take the afternoon train back to Tashkent. It takes about 4 to 6 hours, depending on the train."
+            ],
+            [
+              "Evening",
+              "Late arrival in Tashkent."
+            ]
+          ]
+        },
+        {
+          "title": "Chimgan mountains & Charvak lake",
+          "cost": "UZS 700k–1.2M/day (incl. car)",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Drive about 2 hours from Tashkent to the <strong>Chimgan mountains</strong>."
+            ],
+            [
+              "Afternoon",
+              "Ride a cable car for views, or relax by the blue <strong>Charvak</strong> reservoir."
+            ],
+            [
+              "Evening",
+              "Back to Tashkent for a last plov dinner."
+            ]
+          ]
+        },
+        {
+          "title": "Back to Tashkent & departure",
+          "cost": "UZS 500k–800k/day",
+          "note": "",
+          "periods": [
+            [
+              "Morning",
+              "Pick up dried fruit, ceramics and silk at Chorsu Bazaar."
+            ],
+            [
+              "Afternoon",
+              "Visit a museum, or ride the metro stations you missed on day 1."
+            ],
+            [
+              "Evening",
+              "Fly home from Tashkent."
             ]
           ]
         }
