@@ -259,7 +259,7 @@
       <ul>
         <li><strong>Entering by 31 December 2026:</strong> visa-free for up to 30 days.</li>
         <li><strong>Entering from 1 January 2027:</strong> an approved visa before you arrive, for every entry. There's no visa on arrival.</li>
-        <li><strong>Either way:</strong> the free Malaysia Digital Arrival Card (MDAC), filled in online within 3 days before each arrival.</li>
+        <li><strong>Either way:</strong> the free Malaysia Digital Arrival Card (MDAC), filled in online within 3 days before each arrival. From 1 January 2027 it <a href="/blog/malaysia-visa-for-indians-2027.html#arrival-card">moves to a new app and portal</a> and adds a health declaration.</li>
       </ul>
       <p>For visa types, documents and how to apply step by step, read our <a href="/blog/malaysia-visa-for-indians-2027.html">Malaysia visa guide for Indians</a> or the <a href="/blog/malaysia-visa-hindi.html" lang="hi">हिंदी गाइड</a>.</p>
       <h2 id="faq">FAQs</h2>
@@ -406,7 +406,7 @@
     var c = [];
     if (visa) c.push('Your approved eVISA, printed, from the official portal (it ends in .gov.my)');
     c.push('A passport valid for at least 6 months from arrival');
-    if (res.mdac) c.push('MDAC arrival card, free, filled in online between ' + fmt(res.mdac[0]) + ' and ' + fmt(res.mdac[1]));
+    if (res.mdac) c.push('MDAC arrival card, free, filled in online between ' + fmt(res.mdac[0]) + ' and ' + fmt(res.mdac[1]) + ($('arrive').value >= '2027-01-01' ? '. Use the MyNIISe app (passport with a chip) or the NIISe portal, and complete the health declaration too' : ''));
     c.push(via === 'land' ? 'Proof you\'re going back, such as your return plans' : 'Your return or onward ticket');
     if (!transit && $('leave').value !== $('arrive').value) c.push('Your hotel booking, or the address where you\'re staying');
     if (home === 'sg') c.push('Your Singapore pass (EP, S Pass or DP), as proof of where you live');

@@ -47,7 +47,10 @@ test('the page', async () => {
     assert.equal(await page.locator('#vTitle').innerText(), 'You need a visa');
     assert.match(await page.locator('#byDate').innerText(), /22 Dec/);
     assert.match(await page.locator('#cost').innerText(), /RM620/);
+    // The arrival card moves to MyNIISe on 1 January 2027 (issue #130)
+    assert.match(await page.locator('main').innerText(), /MyNIISe app .*health declaration too/);
     await page.fill('#arrive', '2026-12-29'); await page.fill('#leave', '2026-12-30');
+    assert.doesNotMatch(await page.locator('main').innerText(), /health declaration too/);
     assert.equal(await page.locator('#vTitle').innerText(), 'No visa needed');
     assert.equal(await page.locator('#visaCards').isVisible(), false);
     await page.check('input[name="v"][value="transit"]', { force: true });
