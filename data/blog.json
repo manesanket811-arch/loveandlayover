@@ -35,6 +35,9 @@
       "intro": "हमारी सबसे ज़रूरी गाइड, अब हिंदी में।",
       "posts": [
         "/blog/singapore-jankari-hindi.html",
+        "/blog/singapore-cost-of-living-hindi.html",
+        "/blog/places-to-visit-in-singapore-hindi.html",
+        "/blog/batam-trip-hindi.html",
         "/blog/singapore-job-hindi.html",
         "/blog/work-permit-s-pass-hindi.html",
         "/blog/moving-to-singapore-hindi.html",
@@ -1222,6 +1225,39 @@
       "title": "Engineer Jobs in Singapore for Indians",
       "desc": "Civil, mechanical, electrical and chip jobs: pay, the right pass and the PE licence.",
       "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-cost-of-living-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "Pinnacle@Duxton public housing towers, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर में रहने का खर्च",
+      "desc": "अकेले, कपल और परिवार का महीने का बजट, रुपये में।",
+      "meta": "7 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/places-to-visit-in-singapore-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "ArtScience Museum and the Marina Bay skyline, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर में घूमने की जगह",
+      "desc": "20 बेस्ट जगहें, टिकट के दाम और 5 दिन का प्लान।",
+      "meta": "8 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/batam-trip-hindi.html": {
+      "img": "/images/destinations/thumbs/batam-hero.webp",
+      "alt": "The Barelang Bridge in Batam, Indonesia",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर से बाटम ट्रिप",
+      "desc": "₹1,300 वाला वीज़ा, फ़ेरी और एक दिन का पूरा खर्च।",
+      "meta": "7 मिनट",
       "date": "Dec 2026"
     }
   },

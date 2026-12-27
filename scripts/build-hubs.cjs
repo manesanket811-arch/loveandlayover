@@ -215,7 +215,7 @@ const move = page({
     `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
     videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
-    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('singapore-job-hindi'), B('work-permit-s-pass-hindi'), B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-tax-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),
+    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('singapore-cost-of-living-hindi'), B('singapore-job-hindi'), B('work-permit-s-pass-hindi'), B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-tax-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),
   ].join('\n'),
   faqs: [
     ['What salary do I need for an Employment Pass in 2027?', 'From 1 January 2027 the minimum is S$6,000 a month for new applications (S$6,600 in financial services), rising with age. You also need 40 COMPASS points.'],
@@ -267,7 +267,7 @@ const travel = page({
       { id: 'book', label: 'Hotels, tickets & shopping', urls: [B('where-to-stay-in-singapore-for-indians'), B('singapore-attraction-tickets-worth-it'), B('night-safari-or-singapore-zoo'), B('universal-studios-sentosa-guide'), B('singapore-sim-card-and-money-for-indians'), B('what-to-buy-in-singapore'), B('gst-refund-singapore-tourists')] },
       { id: 'near', label: 'Trips from Singapore', urls: [B('batam-trip-from-singapore'), B('johor-bahru-day-trip-from-singapore'), B('cruise-from-singapore-for-indians'), B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },
       { id: 'asia', label: 'Asia & beyond', urls: [...asia, B('visa-free-countries-for-indians')] },
-      { id: 'hindi', label: 'हिंदी', urls: [B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
+      { id: 'hindi', label: 'हिंदी', urls: [B('places-to-visit-in-singapore-hindi'), B('batam-trip-hindi'), B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
     ], 'var(--travel)')),
     stampsSection(),
     keepTravel('journey'),
