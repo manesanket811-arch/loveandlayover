@@ -69,6 +69,23 @@ test('salary and Employment Pass calculator', async (t) => {
   assert.deepEqual(page.errors, []);
 });
 
+test('salary calculator: quick typing with animations on still ends on the right result (issue #129)', async () => {
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'no-preference' });
+  const page = await ctx.newPage();
+  await page.route((u) => !u.href.startsWith(base), (r) => r.abort());
+  await page.goto(base + '/singapore-salary-calculator.html');
+  await page.evaluate(() => {
+    window.odd = [];
+    const el = document.getElementById('takeHome');
+    new MutationObserver(() => { if (/-/.test(el.textContent)) window.odd.push(el.textContent); }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  for (const v of ['7', '70', '700', '7000', '10000']) { await page.fill('#salary', v); await page.waitForTimeout(90); }
+  await page.waitForTimeout(900);
+  assert.equal(await page.locator('#takeHome').innerText(), 'S$9,338');
+  assert.deepEqual(await page.evaluate(() => window.odd), [], 'no minus values while rolling');
+  await ctx.close();
+});
+
 test('COMPASS score calculator', async (t) => {
   const page = await openPage(b, base);
   const go = (q) => page.goto(base + '/compass-score-calculator.html?' + q);

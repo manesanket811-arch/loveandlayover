@@ -348,10 +348,11 @@
     var to = toText.match(NUM) || [], from = (fromText.match(NUM) || []).map(function (n) { return parseFloat(n.replace(/,/g, '')); });
     if (!to.length) { el.textContent = toText; return; }
     var ends = to.map(function (n) { return { v: parseFloat(n.replace(/,/g, '')), dec: (n.split('.')[1] || '').length, comma: n.indexOf(',') > -1 }; });
-    var t0 = performance.now(); el.classList.add('m-roll'); el._rolling = true;
+    var t0 = performance.now(), run = el._run = (el._run || 0) + 1; el.classList.add('m-roll'); el._rolling = true;
     (function step(t) {
-      var k = Math.min((t - t0) / ms, 1), e = 1 - Math.pow(1 - k, 3), i = 0;
-      el.textContent = k < 1 ? toText.replace(NUM, function () {
+      if (el._run !== run) return;   // a newer result has taken over
+      var k = Math.max(0, Math.min((t - t0) / ms, 1)), e = 1 - Math.pow(1 - k, 3), i = 0;
+      el.textContent = el._shown = k < 1 ? toText.replace(NUM, function () {
         var end = ends[i], start = from[i] != null ? from[i] : 0; i++;
         var v = start + (end.v - start) * e, s = end.dec ? v.toFixed(end.dec) : String(Math.round(v));
         return end.comma ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
@@ -373,8 +374,11 @@
   [].forEach.call(document.querySelectorAll('.r b.big, [data-roll]'), function (el) {
     var last = el.textContent;
     new MutationObserver(function () {
-      if (el._rolling) return;
       var now = el.textContent;
+      if (el._rolling) {
+        if (now === el._shown) return;   // our own animation frame
+        last = el._shown; el._run++; el._rolling = false;   // the calculator wrote a new result: start again from here
+      }
       if (now !== last && /\d/.test(now) && /\d/.test(last)) { var prev = last; last = now; tween(el, prev, now, 450); }
       else last = now;
     }).observe(el, { childList: true, characterData: true, subtree: true });
