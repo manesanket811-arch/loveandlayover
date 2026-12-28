@@ -289,10 +289,22 @@
     if (f && !f.src) {
       // Datadog critical operation "book_call": from the first click until the booking calendar has loaded.
       // Later clicks reuse the loaded calendar, so they aren't timed.
-      var ko = 'book-' + Date.now();
-      var op = function (k) { try { var D = window.DD_RUM; if (!D || !D.startFeatureOperation) return; if (k === 'start') D.startFeatureOperation('book_call', { operationKey: ko }); else D.succeedFeatureOperation('book_call', { operationKey: ko }); } catch (err) {} };
+      var ko = 'book-' + Date.now(), done = false, wait = null;
+      var op = function (k, why) {
+        try {
+          var D = window.DD_RUM; if (!D || !D.startFeatureOperation) return;
+          var o = { operationKey: ko };
+          if (k === 'start') D.startFeatureOperation('book_call', o);
+          else if (k === 'succeed') D.succeedFeatureOperation('book_call', o);
+          else { o.failureReason = why; D.failFeatureOperation('book_call', o); }
+        } catch (err) {}
+      };
+      // Ends the operation once: loaded, failed, or still not loaded after 15 seconds
+      var end = function (k, why) { if (done) return; done = true; clearTimeout(wait); op(k, why); };
       op('start');
-      f.addEventListener('load', function () { op('succeed'); }, { once: true });
+      wait = setTimeout(function () { end('fail', 'timeout'); }, 15000);
+      f.addEventListener('load', function () { end('succeed'); }, { once: true });
+      f.addEventListener('error', function () { end('fail', 'error'); }, { once: true });
       f.src = f.getAttribute('data-src');
     }
     cal.hidden = false; b.setAttribute('aria-expanded', 'true');
