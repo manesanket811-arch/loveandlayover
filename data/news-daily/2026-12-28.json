@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-28",
+  "items": [
+    {
+      "topic": "Singapore",
+      "headline": "Maybank2u SG web banking suspended after cyberattack; mobile and ATMs still open",
+      "summary": "About 1,160 Maybank2u SG users were hit by unauthorised activity, with 138 unauthorised transfers totalling $227,000. Web banking is suspended and transfer limits have been cut, but mobile banking, cards, ATMs and branches remain open, with some branches on longer hours. Maybank says it will reimburse affected customers.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/maybank-singapore-cyberattack-what-customers-need-to-know"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Singapore hiring and wage growth expected to slow in 2027 as employers get picky",
+      "summary": "Economists expect hiring and wage growth to moderate in 2027, with unemployment likely to stay low but job access uneven across sectors. Retrenchments rose for a fifth straight quarter to 4,890 in Q3, and professional vacancies fell for a second quarter. DBS expects unemployment to edge up to 2.1 per cent in 2027.",
+      "source": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/economy-policy/hiring-and-wage-growth-moderate-2027-employers-turn-more-selective"
+    },
+    {
+      "topic": "Rules",
+      "headline": "Primary 1 registration: more Phase 2C places and two-track system for 12 schools",
+      "summary": "From 2027, Phase 2C places rise from 40 to 60 at most primary schools, and children do not need prior school ties to apply in this phase. Twelve schools in estates with more private housing will reserve half of their Phase 2C places for children living more than 2km away. The changes aim to widen access and social mixing.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/parenting-education/primary-1-registration-changes-who-stands-to-benefit-from-wider-access-to-popular-schools"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Taking annual leave in a busy period: what experts say about fair planning",
+      "summary": "Experts say taking annual leave during a busy period is not unreasonable, as long as employees give notice, hand over work properly and stay flexible. Managers are advised to judge an employee's overall contribution rather than one absence. If cover is hard, both sides can seek compromises such as shifting dates or splitting leave.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/jobs/askst-jobs-is-it-unreasonable-to-take-annual-leave-during-a-busy-period-at-work"
+    }
+  ]
+}
