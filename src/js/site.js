@@ -372,6 +372,9 @@
 
   // Calculator results roll to their new value as you type
   [].forEach.call(document.querySelectorAll('.r b.big, [data-roll]'), function (el) {
+    // Rolling writes plain text into the element, which would delete any child elements (such as the
+    // salary-by-job page's <span id="mid">), so only elements that hold plain text roll.
+    if (el.children.length) return;
     var last = el.textContent;
     new MutationObserver(function () {
       var now = el.textContent;

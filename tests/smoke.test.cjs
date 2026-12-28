@@ -19,6 +19,19 @@ if (!QUICK) {
   test.after(async () => { await b.close(); srv.server.close(); });
 }
 
+// Issue: the salary-by-job page threw "Cannot set properties of null" when the rolling numbers
+// replaced the element that the page's own script updates.
+slowTest('salary by job: searching and changing the age keep working with no errors', async () => {
+  const page = await openPage(b, base, 1280);
+  await page.goto(base + '/singapore-salary-by-job.html?job=data-scientist&a=30', { waitUntil: 'load' });
+  await page.fill('#q', 'engineer'); await page.waitForTimeout(200);
+  await page.fill('#q', 'data scientist'); await page.waitForTimeout(800);
+  await page.fill('#age', '45'); await page.waitForTimeout(800);
+  await page.fill('#age', '30'); await page.waitForTimeout(800);
+  assert.equal(await page.locator('#mid').count(), 1, 'the typical pay figure is still on the page');
+  assert.deepEqual(page.errors, [], 'no JavaScript errors');
+});
+
 for (const width of [390, 1280]) {
   slowTest(`key pages at ${width}px`, async (t) => {
     const page = await openPage(b, base, width);
