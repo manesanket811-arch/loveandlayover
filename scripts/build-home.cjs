@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
-const { header, footer, HEAD_LINKS, SCRIPT, newsletterBox } = require('./site-chrome.cjs');
+const { header, footer, HEAD_LINKS, SCRIPT, newsletterBox, NEWSLETTER } = require('./site-chrome.cjs');
 const H = require('./build-hubs.cjs');
 
 const INDEX = path.join(ROOT, 'index.html');
@@ -105,7 +105,7 @@ ${alertBar}
       <p class="lead">Moving here, living here or just visiting: honest guides, free tools and vlogs from an Indian couple who made the move.</p>
       <form class="search" action="/blog.html" role="search" data-home-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Try: EP salary, rent, send money, trip cost…" aria-label="Search the site" autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>
       <div class="hero-pop"><span>Popular:</span><a href="/blog/singapore-mrt-map-and-guide.html">MRT map</a><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
-      <a class="hero-nl" href="#newsletter" data-nl-jump><span aria-hidden="true">✉</span> Get our free weekly Singapore email <b>→</b></a>
+      ${NEWSLETTER ? '<a class="hero-nl" href="#newsletter" data-nl-jump><span aria-hidden="true">✉</span> Get our free weekly Singapore email <b>→</b></a>' : ''}
     </div>
     <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" loading="lazy"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
     ${proof}
@@ -145,7 +145,7 @@ ${alertBar}
   </div>
 </section>
 
-<section class="sec" id="newsletter" data-sec="newsletter" style="padding-bottom:0"><div class="wrap">${newsletterBox()}</div></section>
+${NEWSLETTER ? `<section class="sec" id="newsletter" data-sec="newsletter" style="padding-bottom:0"><div class="wrap">${newsletterBox()}</div></section>` : ''}
 
 <section class="sec sec-ink" data-sec="video">
   <div class="wrap vid">

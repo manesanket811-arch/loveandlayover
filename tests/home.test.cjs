@@ -19,9 +19,9 @@ test('proof strip sits between the hero text and the departure board, with real 
   assert.match(home, /<b data-count>45K\+<\/b> community/);
   assert.match(home, /<b data-count>20\+<\/b> brand partners/);
 });
-test('hero links to the newsletter box on the page', () => {
-  assert.match(home, /class="hero-nl" href="#newsletter"/);
-  assert.match(home, /<section[^>]*id="newsletter"[^>]*>[\s\S]*?data-beehiiv-form=/);
+test('no weekly email sign-up on the homepage while it is switched off', () => {
+  assert.doesNotMatch(home, /class="hero-nl"/);
+  assert.doesNotMatch(home, /id="newsletter"/);
 });
 test('every section has a tracking name and the tracking script is there', () => {
   const unnamed = sections.filter((s) => !/data-sec=|month-picks/.test(s));

@@ -41,14 +41,11 @@ test('every Klook link carries our affiliate id', () => {
   assert.deepEqual(all.filter(([, h]) => !/[?&]aid=135467\b/.test(h)).map(([u, h]) => u + ' → ' + h), []);
 });
 
-test('newsletter sign-up uses our Beehiiv page and form, and appears where expected', async (t) => {
-  const links = pages.flatMap((p) => [...p.html.matchAll(/<a\b[^>]*data-newsletter[^>]*>/g)].map((m) => [p.url, href(m[0])]));
-  assert.deepEqual(links.filter(([, h]) => h !== PARTNERS.newsletter).map(([u, h]) => u + ' → ' + h), [], 'every sign-up link goes to our Beehiiv page');
-  const forms = pages.flatMap((p) => [...p.html.matchAll(/class="nl-slot" data-beehiiv-form="([^"]+)"/g)].map((m) => [p.url, m[1]]));
-  assert.deepEqual(forms.filter(([, id]) => id !== PARTNERS.newsletterForm).map(([u, id]) => u + ' → ' + id), [], 'every sign-up form uses our Beehiiv form id');
-  for (const u of ['/index.html', '/singapore-news.html', '/destinations/japan.html', '/blog/send-money-from-singapore-to-india.html'])
-    await t.test(u, () => assert.ok(forms.some(([p]) => p === u), 'has the sign-up form'));
-  await t.test('/links.html', () => assert.ok(links.some(([p]) => p === '/links.html'), 'has the sign-up link'));
+test('weekly email is switched off: no sign-up box or link anywhere on the site', () => {
+  // Turned off until the owner can finish the Beehiiv set-up (issue #49). To switch it back on, set
+  // "newsletter" and "newsletterForm" in data/partners.json.
+  assert.equal(PARTNERS.newsletter, '');
+  assert.deepEqual(pages.flatMap((p) => [...p.html.matchAll(/data-newsletter|class="nl-box"|class="nl-slot"/g)].map(() => p.url)), [], 'no sign-up box or link');
 });
 
 test('brand partners: the same list on every page that shows them (issue #95)', () => {
