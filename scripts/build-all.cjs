@@ -8,6 +8,7 @@ const path = require('path');
 const STEPS = [
   'build-visa-free-post',  // data/posts/visa-free-countries-for-indians.json from the guides
   'build-posts',           // blog/*.html from data/posts
+  'build-mrt-map',         // MRT map (images/mrt) and the route planner's network (mrt-network.json)
   'build-home',            // index.html (v2 homepage; marker sections are filled by the steps below)
   'build-shop',            // ask-us pages from data/shop.json (feature/shop only)
   'apply-affiliates',      // Klook boxes, partner links, WhatsApp Channel buttons

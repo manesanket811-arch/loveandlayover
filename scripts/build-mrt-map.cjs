@@ -70,6 +70,18 @@ ${legend}
 <text x="${px(-60)}" y="${py(37)}" font-size="25" fill="#5d6573">Drawn by loveandlayover.in, not to scale. Not an official LTA map.</text>
 </svg>
 `;
+// Stations joined in running order on each line, for the route planner (site/mrt-network.json).
+// The Circle Line closes its loop at Promenade, which isn't next to Bayfront in the list.
+const LOOP_EXTRA = [['Bayfront', 'Promenade', 'CC']];
+function network() {
+  const lineIndex = Object.fromEntries(LINES.map((l, i) => [l.id, i]));
+  const edges = [];
+  for (const l of LINES) for (const list of [l.stations, ...(l.branch ? [l.branch.stations] : [])]) {
+    for (let i = 1; i < list.length; i++) edges.push([list[i - 1][1], list[i][1], lineIndex[l.id]]);
+  }
+  for (const [a, b, id] of LOOP_EXTRA) edges.push([a, b, lineIndex[id]]);
+  return { lines: LINES.map((l) => ({ id: l.id, name: l.name, color: l.color })), edges };
+}
 const out = path.join(__dirname, '..', 'site', 'images', 'mrt', 'singapore-mrt-map.svg');
 if (require.main === module) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -82,6 +94,7 @@ if (require.main === module) {
     await p.screenshot({ path: out.replace('.svg', '.png') });
     await b.close();
   })();
+  fs.writeFileSync(path.join(__dirname, '..', 'site', 'mrt-network.json'), JSON.stringify(network()));
   console.log(`MRT map: ${all.length} stations${clashes.length ? `, ${clashes.length} label clashes:\n  ` + clashes.join('\n  ') : ', no label clashes'}`);
 }
-module.exports = { svg, clashes, stations: all };
+module.exports = { svg, clashes, stations: all, network };

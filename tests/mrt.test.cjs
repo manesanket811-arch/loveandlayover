@@ -38,3 +38,26 @@ test('MRT guide: lists every line and station, and shows the map', () => {
   assert.ok(guide.includes('/images/mrt/singapore-mrt-map.svg'));
   assert.ok(guide.includes('149 stations'));
 });
+
+// The route planner (issue #139): quickest route, with the trains and changes to take
+const planner = require('../src/js/mrt-planner.js');
+const net = require(path.join(ROOT, 'mrt-network.json'));
+test('route planner: finds the quickest route and the changes on it', () => {
+  const r = planner.route(net, 'Dhoby Ghaut', 'Bayfront');
+  assert.equal(r.stops, 4, 'Dhoby Ghaut to Bayfront is 4 stops on the Circle Line');
+  assert.ok(r.steps.every((s) => s.type === 'ride'), 'no change needed');
+  const b = planner.route(net, 'Bishan', 'Bugis');
+  assert.ok(b.steps.some((s) => s.type === 'change' && s.station === 'Newton'), 'Bishan to Bugis changes at Newton');
+  const w = planner.route(net, 'Woodlands', 'Punggol');
+  assert.ok(w.steps.filter((s) => s.type === 'change').length >= 2, 'Woodlands to Punggol needs two changes');
+  assert.equal(w.minutes, w.stops * planner.STOP_MIN + w.steps.filter((s) => s.type === 'change').length * planner.CHANGE_MIN, 'minutes add up');
+});
+test('route planner: a clear message for bad input', () => {
+  assert.match(planner.route(net, 'Orchard', 'Orchard').error, /already/);
+  assert.match(planner.route(net, 'Jurong East', 'Nowhere Road').error, /could not find/);
+  assert.match(planner.route(net, '', 'Orchard').error, /Pick/);
+});
+test('route planner: the guide has the form and loads the script', () => {
+  assert.match(guide, /data-mrt-plan/);
+  assert.match(guide, /\/js\/mrt-planner\.js/);
+});
