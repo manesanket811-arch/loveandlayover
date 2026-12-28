@@ -3,6 +3,18 @@
    Loaded by site.js the first time someone opens it. The matching part also runs in Node
    for tests/chat.test.cjs. */
 (function () {
+  // Critical operation "chat_answer": from sending a question to the answer on screen (Datadog RUM).
+  // Does nothing if RUM isn't loaded yet or the feature flag is off.
+  var op = function (kind, key, ctx, why) {
+    try {
+      var D = window.DD_RUM;
+      if (!D || !D.startFeatureOperation) return;
+      var o = { operationKey: key, context: ctx || {} };
+      if (kind === 'start') D.startFeatureOperation('chat_answer', o);
+      else if (kind === 'succeed') D.succeedFeatureOperation('chat_answer', o);
+      else { o.failureReason = why || 'error'; D.failFeatureOperation('chat_answer', o); }
+    } catch (e) {}
+  };
   // ---------- Matching ----------
   // Phrases that mean one thing, turned into one word on both sides
   var PHRASES = [
@@ -138,6 +150,8 @@
     if (/^(hi+|hello|hey|namaste|namaskar|hii+|good (morning|evening|afternoon)|नमस्ते|नमस्कार)[\s!.]*$/.test(n)) return say('<p>' + S.hello + '</p>' + chips(S.chips), 'bot');
     if (/^(thanks?|thank you|thx|ok(ay)?|great|dhanyavaad|shukriya|धन्यवाद|शुक्रिया)[\s!.]*$/.test(n)) return say('<p>' + S.thanks + '</p>', 'bot');
     var m = say('<p>' + S.wait + '</p>', 'bot');
+    var key = 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), page = { page_path: location.pathname };
+    op('start', key, page);
     return load().then(function (x) {
       var r = match(x, q), h = '';
       if (/\b(emergency|ambulance|suicide|kill myself|heart attack|accident)\b/.test(n)) h += '<p class="lc-sos"><b>In danger now?</b> In Singapore, call <a href="tel:999">999</a> for the police or <a href="tel:995">995</a> for an ambulance.</p>';
@@ -147,7 +161,8 @@
       if (!r.answer && !r.pages.length) h += '<p>' + S.none + '</p><a class="lc-more" href="/ask-us.html">' + S.ask + ' →</a>' + chips(S.chips);
       m.innerHTML = h; log.scrollTop = Math.max(0, m.offsetTop - 64);
       if (!quiet) count(q, r.answer ? 'answer' : r.pages.length ? 'pages' : 'none');
-    }).catch(function () { m.innerHTML = '<p>' + S.fail + '</p>'; });
+      op('succeed', key, { page_path: page.page_path, result: r.answer ? 'answer' : r.pages.length ? 'pages' : 'none' });
+    }).catch(function () { m.innerHTML = '<p>' + S.fail + '</p>'; op('fail', key, page, 'load_failed'); });
   };
   var build = function () {
     box = document.createElement('section');

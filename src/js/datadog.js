@@ -113,6 +113,8 @@
         version: VERSION,
         sessionSampleRate: 100,
         sessionReplaySampleRate: 20,
+        // Needed for DD_RUM.startFeatureOperation (critical operations, used by the site chat helper)
+        enableExperimentalFeatures: ['feature_operation_vital'],
         // Browser profiling (JS call stacks during long tasks) on 20% of sessions. Browsers only
         // allow it when the HTML is served with the header "Document-Policy: js-profiling";
         // GitHub Pages can't add headers, so this collects nothing until the site sits behind

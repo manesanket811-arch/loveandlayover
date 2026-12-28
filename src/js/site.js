@@ -141,7 +141,7 @@
   chatBtn.addEventListener('click', function () {
     if (!chatFiles) chatFiles = Promise.all([
       new Promise(function (ok, no) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/chat.css?v=2'; l.onload = ok; l.onerror = no; document.head.appendChild(l); }),
-      new Promise(function (ok, no) { var c = document.createElement('script'); c.src = '/js/chat.js?v=2'; c.onload = ok; c.onerror = no; document.head.appendChild(c); })
+      new Promise(function (ok, no) { var c = document.createElement('script'); c.src = '/js/chat.js?v=3'; c.onload = ok; c.onerror = no; document.head.appendChild(c); })
     ]);
     chatFiles.then(function () { window.LLChat.open(chatBtn); }).catch(function () { chatFiles = null; location.href = '/ask-us.html'; });
   });
