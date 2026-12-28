@@ -157,7 +157,14 @@ const trackJs = `<script>(function () {
     if (!cal) return;                       // no embed: the link opens the booking page
     e.preventDefault();
     var f = cal.querySelector('iframe[data-src]');
-    if (f && !f.src) f.src = f.getAttribute('data-src');
+    if (f) {
+      // Datadog critical operation "book_call": from the click until the booking calendar has loaded
+      var ko = 'book-' + Date.now();
+      var op = function (k) { try { var D = window.DD_RUM; if (!D || !D.startFeatureOperation) return; if (k === 'start') D.startFeatureOperation('book_call', { operationKey: ko }); else D.succeedFeatureOperation('book_call', { operationKey: ko }); } catch (err) {} };
+      op('start');
+      if (!f.src) { f.addEventListener('load', function () { op('succeed'); }, { once: true }); f.src = f.getAttribute('data-src'); }
+      else op('succeed');
+    }
     cal.hidden = false; b.setAttribute('aria-expanded', 'true');
     cal.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
