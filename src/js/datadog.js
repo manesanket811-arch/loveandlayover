@@ -29,12 +29,21 @@
     return !!url && (url.indexOf('google-analytics.com') !== -1 || url.indexOf('googletagmanager.com') !== -1);
   }
 
+  // Check JSON-LD scripts for NewsArticle without serializing the entire <head>
+  function isNewsArticle() {
+    var scripts = document.head.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < scripts.length; i++) {
+      if (/"NewsArticle"/.test(scripts[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
   // Which part of the site a page belongs to, for grouping in dashboards
   function section() {
     var p = location.pathname;
     if (IS_404) return '404';
     if (p === '/' || p === '/index.html') return 'home';
-    if (p.indexOf('/blog/') === 0) return /"NewsArticle"/.test(document.head.innerHTML) ? 'news' : 'blog';
+    if (p.indexOf('/blog/') === 0) return isNewsArticle() ? 'news' : 'blog';
     if (p.indexOf('/destinations/') === 0) return 'destinations';
     if (p.indexOf('/videos') === 0) return 'videos';
     if (p.indexOf('/ask-us') === 0) return 'ask-us';

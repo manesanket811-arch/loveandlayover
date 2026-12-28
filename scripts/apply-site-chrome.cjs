@@ -43,7 +43,7 @@ function apply(file) {
   else s = s.replace(/<\/main>/, `</main>\n\n${footer()}`);
 
   const links = HEAD_LINKS;
-  s = s.replace(/(?:<script data-theme-init>[\s\S]*?<\/script>\s*)?<link rel="stylesheet" href="\/css\/chrome\.css(\?v=\d+)?">/, HEAD_LINKS);
+  s = s.replace(/(?:<script data-theme-init>[\s\S]*?<\/script>\s*)?<link rel="stylesheet" href="\/css\/chrome\.css(\?v=[\w-]+)?">/, HEAD_LINKS);
   if (!s.includes('/css/chrome.css')) s = s.replace(/<\/head>/, `${links}\n</head>`);
   // Self-hosted fonts instead of Google Fonts
   s = s.replace(GOOGLE_FONTS, FONTS);
@@ -51,8 +51,8 @@ function apply(file) {
   if (!s.includes(GA_ID)) s = s.replace(/<\/head>/, `${GA}\n</head>`);
 
   s = s.replace(/<script src="\/js\/nav-toggle\.js"[^>]*><\/script>\n?/g, '');
-  s = s.replace(/<script src="\/js\/datadog\.js" defer><\/script>\n?/g, '');
-  s = s.replace(/<script src="\/js\/site\.js(\?v=\d+)?"><\/script>/, SCRIPT);
+  s = s.replace(/<script src="\/js\/datadog\.js(\?v=[\w-]+)?" defer><\/script>\n?/g, '');
+  s = s.replace(/<script src="\/js\/site\.js(\?v=[\w-]+)?"(?:\s+defer)?><\/script>/, SCRIPT);
   if (!s.includes('/js/site.js')) s = s.replace(/<\/body>/, `${SCRIPT}\n</body>`);
 
   if (s !== before) {

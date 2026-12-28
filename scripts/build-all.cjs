@@ -45,6 +45,7 @@ const STEPS = [
   'build-sitemap',         // sitemap.xml
   'build-search-index',    // search-index.json
   'build-chat-index',      // chat-index.json: questions and pages for the chat helper
+  'stamp-assets',          // content-hash ?v= cache-busting on /css/* and /js/*
 ];
 
 for (const step of STEPS) {

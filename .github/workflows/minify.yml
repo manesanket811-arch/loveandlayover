@@ -25,9 +25,12 @@ jobs:
       - name: Minify
         run: node scripts/minify.cjs
 
+      - name: Stamp asset cache-busting hashes
+        run: node scripts/stamp-assets.cjs
+
       - name: Commit minified files
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add site/css site/js
+          git add site/css site/js site
           git diff --staged --quiet || (git commit -m "chore: minify CSS and JS" && git pull --rebase && git push)

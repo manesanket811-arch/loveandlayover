@@ -33,7 +33,7 @@ src/         Readable CSS and JavaScript (minified into site/css and site/js)
 | Preview locally | `cd site && python3 -m http.server 8765`, then open http://localhost:8765 |
 | Minify CSS and JS after editing `src/` | `node scripts/minify.cjs` (needs `npm i esbuild`) |
 
-To add or edit a blog post, change its file in `data/posts/` (not the HTML in `site/blog/`), then run `build-all`. Some older posts in `site/blog/` are hand-written HTML and are edited directly.
+To add or edit a blog post, change its file in `data/posts/` (not the HTML in `site/blog/`), then run `build-all`.
 
 ## Automations
 
