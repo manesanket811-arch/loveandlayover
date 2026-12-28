@@ -29,6 +29,7 @@ const DECO = {
   cny: () => garland('bulb', ['#ffd166', '#ff4d4d']) + lantern(34, 26, 1, 0) + lantern(46, 54, .8, .6) + lantern(57, 18, .9, 1.2),
   raya: () => garland('bulb', ['#ffd166', '#3ddc84', '#ffd166', '#2a9d8f']) + crescent,
   national: () => garland('flag', ['#ef3340', '#ffffff']),
+  newyear: () => garland('bulb', ['#f4d35e', '#ffffff', '#c77dff', '#4cc9f0']) + crescent.replace('#f4d35e', '#f4d35e'),
   deepavali: () => garland('bulb', ['#ffd166', '#ff9f1c', '#ff4d6d', '#c77dff']) + [6, 18, 30, 42, 54].map((x, i) => diya(x, (i * .3).toFixed(1))).join(''),
 };
 

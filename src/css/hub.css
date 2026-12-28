@@ -473,7 +473,7 @@
 .fest-ribbon:hover { transform: translateY(-2px); box-shadow: var(--sh-2); }
 .fest-ribbon > span:first-child { font-size: 1.1rem; }
 .fest-ribbon b { flex: none; padding: 6px 12px; border-radius: 999px; font-size: .78rem; color: #fff; background: var(--fr, var(--accent)); white-space: nowrap; }
-.fr-xmas, .fr-cny, .fr-national { --fr: #b3141c; } .fr-raya { --fr: #17734a; } .fr-thaipusam { --fr: #a8470a; } .fr-deepavali { --fr: #a8470a; }
+.fr-xmas, .fr-cny, .fr-national { --fr: #b3141c; } .fr-newyear { --fr: #3b2a6b; } .fr-raya { --fr: #17734a; } .fr-thaipusam { --fr: #a8470a; } .fr-deepavali { --fr: #a8470a; }
 @media (max-width: 760px) {
   .fest-ribbon { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; font-size: .8rem; border-radius: 18px; padding: 10px 12px; }
   .fest-ribbon b { grid-column: 1 / -1; justify-self: start; }
