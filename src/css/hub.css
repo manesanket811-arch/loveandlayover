@@ -537,19 +537,14 @@ html[data-fav="move"] [data-sec="tools"] .tool:has(.t-move), html[data-fav="live
 
 /* Meet Sanket & Nikita editorial section on the homepage */
 .couple-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(28px, 4.5vw, 60px); align-items: center; }
-.couple-pics { position: relative; padding: 0 28px 26px 0; max-width: 440px; justify-self: center; width: 100%; }
-.couple-pics .cp-main { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: var(--sh-2); display: block; }
-.couple-pics .cp-side { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 5px solid var(--paper); box-shadow: var(--sh-2); }
-.couple-pics .cp-note { position: absolute; left: 14px; top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; box-shadow: var(--sh-1); display: flex; flex-direction: column; line-height: 1.25; }
-.couple-pics .cp-note b { font-size: .82rem; color: var(--ink); }
-.couple-pics .cp-note small { font-size: .68rem; font-weight: 800; letter-spacing: .08em; color: var(--accent-text); }
+.couple-pics { position: relative; padding: 22px 0 0 22px; max-width: 440px; justify-self: center; width: 100%; }
+.couple-pics .cp-main { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; border-radius: 22px; box-shadow: var(--sh-2); display: block; }
+.couple-pics .cp-side { position: absolute; left: 0; top: 0; width: 36%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; border-radius: 16px; border: 5px solid var(--paper); box-shadow: var(--sh-2); }
 .couple-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; line-height: 1.12; margin: 6px 0 12px; }
 .couple-copy > p { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; max-width: 54ch; }
-.couple-spaces { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.couple-spaces a { display: flex; flex-direction: column; padding: 8px 13px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); transition: border-color .15s, transform .15s; }
-.couple-spaces a:hover { border-color: var(--accent); transform: translateY(-2px); }
-.couple-spaces b { font-size: .86rem; color: var(--ink); }
-.couple-spaces span { font-size: .74rem; color: var(--muted); }
+.couple-copy .couple-handles { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 14px; font-size: .86rem; color: var(--muted); }
+.couple-handles a { display: inline-block; padding: 5px 4px 5px 0; font-weight: 700; color: var(--ink); }
+.couple-handles a:hover { color: var(--accent-text); }
 .couple-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
 .couple-picks a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--sand); border: 1px solid var(--line); transition: border-color .15s, background .15s; }
 .couple-picks a:hover { border-color: var(--accent); background: var(--card); }
@@ -557,4 +552,4 @@ html[data-fav="move"] [data-sec="tools"] .tool:has(.t-move), html[data-fav="live
 .couple-picks b { font-size: .88rem; color: var(--ink); line-height: 1.3; }
 .couple-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @media (max-width: 860px) { .couple-grid { grid-template-columns: minmax(0, 1fr); } .couple-pics { max-width: 340px; } }
-@media (max-width: 480px) { .couple-picks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .couple-picks { gap: 8px; } .couple-picks a { padding: 11px 12px; } .couple-picks span { letter-spacing: .04em; } }
