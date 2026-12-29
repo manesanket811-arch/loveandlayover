@@ -49,7 +49,23 @@ function body(ym, data, { canonicalUrl, isCurrent }) {
   const desc = data ? `What's on in Singapore in ${name}: ${events.slice(0, 3).map(e => e.name).join(', ')} and more, with dates, costs, weather and tips.`.slice(0, 155)
     : `What to expect in Singapore in ${name}: weather, festivals, school holidays and tips. Full event dates coming soon.`;
   const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
-  const eventLd = events.slice(0, 20).map(e => ({ '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Singapore', addressCountry: 'SG' } }, description: e.desc, image: [`${SITE}/images/og/singapore.jpg`], ...(e.cost === 'Free' ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'SGD', availability: 'https://schema.org/InStock', ...(e.url ? { url: e.url } : {}) } } : {}), ...(e.url ? { url: e.url } : {}) }));
+  // Optional event fields for Google: organizer, price (lowest, S$), onSale (ISO date tickets
+  // went on sale), limited (some dates sold out), schema: false (not a real event, page only).
+  // Only fill in what a source confirms. A missing one is just a warning in Search Console.
+  const eventLd = events.filter(e => e.schema !== false).slice(0, 20).map(e => {
+    const price = e.price ?? (e.cost === 'Free' ? 0 : null);
+    const url = e.url ? new URL(e.url, SITE).href : null;
+    return {
+      '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+      location: { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Singapore', addressCountry: 'SG' } },
+      description: e.desc, image: [`${SITE}/images/og/singapore.jpg`],
+      ...(e.organizer ? { organizer: { '@type': 'Organization', name: e.organizer } } : {}),
+      ...(price === 0 ? { isAccessibleForFree: true } : {}),
+      ...(price !== null ? { offers: { '@type': 'Offer', price: String(price), priceCurrency: 'SGD', availability: `https://schema.org/${e.limited ? 'LimitedAvailability' : 'InStock'}`, ...(e.onSale ? { validFrom: e.onSale } : {}), ...(url ? { url } : {}) } } : {}),
+      ...(url ? { url } : {})
+    };
+  });
   const archive = files.filter(f => f !== ym).slice(-12).reverse();
 
   return `<!DOCTYPE html>
