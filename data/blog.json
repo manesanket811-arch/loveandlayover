@@ -40,6 +40,7 @@
         "/blog/batam-trip-hindi.html",
         "/blog/singapore-job-hindi.html",
         "/blog/work-permit-s-pass-hindi.html",
+        "/blog/singapore-pr-hindi.html",
         "/blog/moving-to-singapore-hindi.html",
         "/blog/singapore-trip-cost-hindi.html",
         "/blog/singapore-visa-hindi.html",
@@ -1258,6 +1259,17 @@
       "title": "सिंगापुर से बाटम ट्रिप",
       "desc": "₹1,300 वाला वीज़ा, फ़ेरी और एक दिन का पूरा खर्च।",
       "meta": "7 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-pr-hindi.html": {
+      "img": "/images/destinations/thumbs/gardens-by-the-bay-hero.webp",
+      "alt": "Supertree Grove at Gardens by the Bay, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर PR: पूरी जानकारी",
+      "desc": "कौन आवेदन कर सकता है, कुल खर्च, CPF और बेटों की National Service।",
+      "meta": "8 मिनट",
       "date": "Dec 2026"
     }
   },
