@@ -57,8 +57,8 @@
   gtag('config', 'G-5D7GNE6JQL');
 </script>
 
-<link rel="stylesheet" href="/css/core.css?v=fe042cfb">
-<link rel="stylesheet" href="/css/content.css?v=d79cc1db">
+<link rel="stylesheet" href="/css/core.css?v=955a3b02">
+<link rel="stylesheet" href="/css/content.css?v=ac6e8890">
 <style>
   .kit-hero { position: relative; padding: 60px 0 64px; overflow: hidden; background: var(--deep, #0b1526); color: #fff; }
   .kit-hero::before { content: ''; position: absolute; width: 760px; height: 760px; right: -260px; top: -320px; background: radial-gradient(closest-side, rgba(212,105,29,.38), transparent); pointer-events: none; }
@@ -121,13 +121,42 @@
   .kit-cta h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; }
   .kit-cta p { color: rgba(255,255,255,.78); margin-top: 6px; }
   .kit-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kit-cta .btn-outline-light { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+
+  .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pkg { background: var(--card, #fff); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .pkg.featured { border: 2px solid var(--accent); box-shadow: var(--sh-2, 0 12px 30px rgba(10,22,40,.08)); }
+  .pkg-badge { position: absolute; top: -11px; right: 18px; background: var(--accent); color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .pkg small { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .pkg h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 900; line-height: 1.15; }
+  .pkg > p { font-size: .92rem; color: var(--ink-soft); }
+  .pkg ul { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 8px; font-size: .9rem; color: var(--ink); flex: 1; }
+  .pkg li { padding-left: 20px; position: relative; }
+  .pkg li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+  .pkg .btn { width: 100%; justify-content: center; margin-top: auto; }
+  @media (max-width: 960px) { .pkg-grid { grid-template-columns: 1fr; } }
+
+  .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .spot { background: var(--card, #fff); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .spot small { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .spot h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; }
+  .spot p { font-size: .9rem; color: var(--ink-soft); }
+  .spot a { font-size: .88rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
+  @media (max-width: 900px) { .spot-grid { grid-template-columns: 1fr; } }
+
+  .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { background: var(--card, #fff); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; }
+  .step-num { font-family: var(--serif); font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .step h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 10px 0 6px; }
+  .step p { font-size: .92rem; color: var(--ink-soft); }
+  @media (max-width: 900px) { .process-grid { grid-template-columns: 1fr; } }
 
   @media print {
-    .hdr, .ftr, .skip-link, .hero-cta, .kit-cta .actions, .wa-banner, .no-print { display: none !important; }
+    .hdr, .ftr, .skip-link, .hero-cta, .kit-cta .actions, .wa-banner, .no-print, .pkg .btn { display: none !important; }
     body { background: var(--card, #fff); }
     .kit-hero { padding: 24px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .section { padding: 18px 0 !important; }
-    .kit-stat, .aud, .fit, .format { break-inside: avoid; }
+    .kit-stat, .aud, .fit, .format, .pkg, .spot, .step { break-inside: avoid; }
     .kit-cta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .print-contact { display: block !important; }
     .reveal, .m-rv, .m-fade { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -135,7 +164,7 @@
   .print-contact { display: none; margin-top: 12px; color: #fff; font-weight: 600; }
 </style>
 <script data-theme-init>(function(){var t;try{t=localStorage.getItem("ll-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
-<link rel="stylesheet" href="/css/chrome.css?v=0d2ec979">
+<link rel="stylesheet" href="/css/chrome.css?v=a8f1710f">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -187,6 +216,7 @@
     <div class="hero-cta">
       <a href="/work-with-us.html#enquire" class="btn btn-primary">Start a collaboration <span aria-hidden="true">→</span></a>
       <button type="button" class="btn btn-outline-light" id="kitPdf">Save as PDF</button>
+      <button type="button" class="btn btn-outline-light" data-copy-brief>Copy email brief</button>
     </div>
     <p class="print-contact">theloveandlayover@gmail.com · WhatsApp +65 8896 4156 · www.loveandlayover.in/media-kit.html</p>
   </div>
@@ -226,6 +256,7 @@
       <div class="kit-stat"><b>45K+</b><span>Community reach across our spaces</span></div>
       <div class="kit-stat"><b>20+</b><span>Brand partners so far</span></div>
       <div class="kit-stat"><b>4</b><span>Channels</span><small>YouTube + 3 Instagram accounts</small></div>
+      <div class="kit-stat"><b>3</b><span>Languages</span><small>English, Hindi & Marathi</small></div>
       </div>
     </div>
     <div class="kit-group">
@@ -303,11 +334,84 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
+        <span class="kicker">Packages</span>
+        <h2>Campaign options built to convert</h2>
+        <p>Every package is custom-quoted to your scope, usage rights and timing. Sponsored content is always clearly labelled.</p>
+      </div>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg">
+        <small>Short-form</small>
+        <h3>Social Spotlight</h3>
+        <p>Fast, story-led awareness for launches, cafés, restaurants and festive moments.</p>
+        <ul>
+          <li>1–2 Instagram Reels across the best-fit account</li>
+          <li>Story frame set with direct link sticker</li>
+          <li>Optional YouTube Short repurpose</li>
+          <li>Post-live reach &amp; engagement summary</li>
+        </ul>
+        <a href="mailto:theloveandlayover@gmail.com?subject=Social%20Spotlight%20enquiry" class="btn btn-ghost">Ask for rates →</a>
+      </div>
+      <div class="pkg featured">
+        <span class="pkg-badge">Most booked</span>
+        <small>Hero + Evergreen</small>
+        <h3>Full Campaign</h3>
+        <p>Video storytelling that lives on YouTube, Instagram and Google for months.</p>
+        <ul>
+          <li>Dedicated YouTube vlog or natural integration</li>
+          <li>1–2 Instagram Reels + Story coverage</li>
+          <li>Permanent feature in a matching loveandlayover.in guide</li>
+          <li>English, Hindi or Marathi voiceover options</li>
+          <li>Views, clicks &amp; audience report after launch</li>
+        </ul>
+        <a href="/work-with-us.html#enquire" class="btn btn-primary">Book this package →</a>
+      </div>
+      <div class="pkg">
+        <small>For your channels</small>
+        <h3>UGC Content Pack</h3>
+        <p>Ready-to-run vertical video and stills filmed on location in Singapore.</p>
+        <ul>
+          <li>Concept, shoot &amp; edit by Sanket &amp; Nikita</li>
+          <li>Vertical clips sized for Reels, TikTok &amp; ads</li>
+          <li>High-res stills for web, menus &amp; socials</li>
+          <li>Usage rights agreed clearly upfront</li>
+        </ul>
+        <a href="mailto:theloveandlayover@gmail.com?subject=UGC%20Content%20Pack%20enquiry" class="btn btn-ghost">Ask for rates →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">How it works</span>
+        <h2>From first message to live campaign</h2>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="step"><div class="step-num">01</div><h3>Share your brief</h3><p>Send your goal, target dates and deliverables. We reply within 48 hours with honest ideas and a custom quote.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>We experience &amp; film</h3><p>We visit or test the product first, shoot story-led content in Singapore or on trip, and share a draft before posting.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Publish &amp; report</h3><p>Your story goes live across the agreed channels and website guides, followed by a clear performance report.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
         <span class="kicker">Trusted by</span>
         <h2>Brands we've partnered with</h2>
         <p>Wellness, food, hospitality, attractions and lifestyle, in Singapore and India.</p>
       </div>
       <a href="/about.html#brands" class="link-arrow no-print">See all partnerships <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="spot-grid" style="margin-bottom:26px">
+      <div class="spot"><small>Travel &amp; experiences</small><h3>Attractions, tours &amp; visas</h3><p>Partners include Klook, Funvee City Tour, Scentopia, Imagica, Wet'n Joy and evisas.com across videos and evergreen guides.</p></div>
+      <div class="spot"><small>Food &amp; hospitality</small><h3>Dining, resorts &amp; wellness</h3><p>Campaigns with KOMO Wellness, Serrano Resort, Tomacado, Kailash Parbat, Bikanerwala, Biryani by Kilo, Copper Chimney and local cafés.</p></div>
+      <div class="spot"><small>Living in Singapore</small><h3>Remittance &amp; everyday brands</h3><p>Partnerships with Panda Remit, The Parent Company, Sunnystep and Pratha Jewellery reaching Indians settled in or moving to Singapore.</p></div>
     </div>
     <div class="partner-strip">
       <div class="logo-tile"><img width="400" height="400" src="/assets/brands/komowellness.webp" alt="KOMO Wellness" loading="lazy"></div>
@@ -343,6 +447,8 @@
       </div>
       <div class="actions">
         <a href="/work-with-us.html#enquire" class="btn btn-primary">Send an enquiry <span aria-hidden="true">→</span></a>
+        <a href="mailto:theloveandlayover@gmail.com?subject=Brand%20collaboration%20enquiry&body=Brand%3A%20%0AGoal%3A%20%0ADeliverables%20(Reels%20%2F%20YouTube%20%2F%20UGC%20%2F%20Guide)%3A%20%0ATarget%20dates%3A%20%0ABudget%20range%3A%20" class="btn btn-outline-light">Email us</a>
+        <button type="button" class="btn btn-outline-light" data-copy-brief>Copy email brief</button>
         <a href="https://wa.me/6588964156" class="btn btn-outline-light" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
@@ -377,13 +483,27 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=5a203554" defer></script>
+<script src="/js/site.js?v=0fa40abc" defer></script>
 <script src="/js/datadog.js?v=21e839b5" defer></script>
 
 <script>
 document.getElementById('kitPdf').addEventListener('click', function () {
   if (window.gtag) window.gtag('event', 'media_kit_pdf');
   window.print();
+});
+var BRIEF = 'Hi Sanket & Nikita,\n\nBrand: \nGoal: \nDeliverables (Reels / YouTube / UGC / Guide): \nTarget dates: \nBudget range: \n\nThanks!';
+document.querySelectorAll('[data-copy-brief]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var orig = btn.textContent;
+    function done() {
+      btn.textContent = 'Copied brief!';
+      if (window.gtag) window.gtag('event', 'media_kit_brief_copy');
+      setTimeout(function () { btn.textContent = orig; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(BRIEF).then(done).catch(function () {});
+    }
+  });
 });
 </script>
 </body>

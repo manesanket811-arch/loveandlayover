@@ -107,7 +107,7 @@ ${alertBar}
       <div class="hero-pop"><span>Popular:</span><a href="/blog/singapore-mrt-map-and-guide.html">MRT map</a><a href="/compass-score-calculator.html">COMPASS</a><a href="/blog/singapore-changes-2027-for-indians.html">2027 changes</a><a href="/sgd-to-inr-transfer-calculator.html">SGD to INR</a><a href="/blog/thaipusam-singapore-2027.html">Thaipusam</a></div>
       ${NEWSLETTER ? '<a class="hero-nl" href="#newsletter" data-nl-jump><span aria-hidden="true">✉</span> Get our free weekly Singapore email <b>→</b></a>' : ''}
     </div>
-    <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" loading="lazy"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
+    <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" fetchpriority="high"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
     ${proof}
     ${board}
     <div class="journeys">
@@ -142,6 +142,33 @@ ${alertBar}
     <div class="cards big">${featured.map((u) => card(u)).join('')}</div>
     <div class="hindi-line"><span>New guides</span>${NEW_GUIDES.map(([n, s]) => `<a href="/blog/${s}.html">${n}</a>`).join('')}</div>
     <div class="hindi-line" style="margin-top:14px"><span lang="hi">हिंदी में पढ़ें</span>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
+  </div>
+</section>
+
+<section class="sec" data-sec="couple">
+  <div class="wrap couple-grid">
+    <div class="couple-pics">
+      <img class="cp-main" src="/assets/self/slides/couple-5.webp" alt="Sanket and Nikita by the sea in Singapore" width="760" height="1141" loading="lazy">
+      <img class="cp-side" src="/assets/self/slides/couple-4.webp" alt="Sanket and Nikita smiling together" width="760" height="1140" loading="lazy">
+      <span class="cp-note"><b>Sanket &amp; Nikita</b><small>EN · HI · MR</small></span>
+    </div>
+    <div class="couple-copy">
+      <span class="kicker">Who's behind this</span>
+      <h2>Two curious people sharing one honest Singapore life</h2>
+      <p>One day we're hunting for a great flat white or thali in Singapore, the next we're somewhere new in Asia with a camera. Everything on this site is what we'd actually tell our own friends back home — in English, Hindi or Marathi.</p>
+      <div class="couple-spaces" aria-label="Our spaces">
+        <a href="https://www.youtube.com/@LoveAndLayover" target="_blank" rel="noopener"><b>@LoveAndLayover</b><span>YouTube vlogs</span></a>
+        <a href="https://www.instagram.com/nikita.lagaskar" target="_blank" rel="noopener"><b>@nikita.lagaskar</b><span>Lifestyle &amp; dining</span></a>
+        <a href="https://www.instagram.com/mi.punekar_" target="_blank" rel="noopener"><b>@mi.punekar_</b><span>Home &amp; roots</span></a>
+      </div>
+      <div class="couple-picks">
+        <a href="/blog/indian-restaurants-singapore.html"><span>Where we eat</span><b>Indian food in Singapore →</b></a>
+        <a href="/blog/send-money-from-singapore-to-india.html"><span>How we send home</span><b>SGD to INR transfer guide →</b></a>
+        <a href="/blog/bintan-trip-from-singapore.html"><span>Easy weekend escape</span><b>Bintan trip from Singapore →</b></a>
+        <a href="/ask-us.html"><span>Talk to us</span><b>Book a free 30-min call →</b></a>
+      </div>
+      <div class="couple-cta"><a class="btn btn-primary" href="/about.html">Read our story →</a><a class="btn btn-ghost" href="/videos.html">Watch our films</a></div>
+    </div>
   </div>
 </section>
 
