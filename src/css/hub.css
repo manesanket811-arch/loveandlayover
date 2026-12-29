@@ -469,6 +469,10 @@
 @keyframes fdFlicker { 0% { transform: scale(1, 1) rotate(-2deg); } 50% { transform: scale(.92, 1.08) rotate(2deg); } 100% { transform: scale(1.04, .95) rotate(-1deg); } }
 .fd-moon { position: absolute; right: 3%; top: 54px; width: 68px; filter: drop-shadow(0 0 14px rgba(244,211,94,.55)); }
 .fd-moon svg { display: block; width: 100%; height: auto; }
+.fd-burst { position: absolute; animation: fdBurst 2.6s ease-out var(--d, 0s) infinite; }
+.fd-burst svg { display: block; width: 100%; height: auto; }
+@keyframes fdBurst { 0% { transform: scale(.55); opacity: .3; } 45%, 75% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.05); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .fd-burst { animation: none; } }
 .fest-ribbon { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-bottom: 16px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sh-1); font-size: .86rem; font-weight: 600; line-height: 1.35; color: var(--ink); transition: transform .2s, box-shadow .2s; }
 .fest-ribbon:hover { transform: translateY(-2px); box-shadow: var(--sh-2); }
 .fest-ribbon > span:first-child { font-size: 1.1rem; }
@@ -480,6 +484,7 @@
   .home-hero[data-fest] { padding-top: 56px; }
   .fd-lantern { display: none; }
   .fd-moon { width: 46px; top: 40px; }
+  .fd-burst { display: none; }
   .fd-diya { width: 34px; margin-left: -17px; }
 }
 @media (prefers-reduced-motion: reduce) { .fest-deco *, .fest-deco *::before { animation: none !important; } }

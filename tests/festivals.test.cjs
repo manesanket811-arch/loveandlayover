@@ -15,7 +15,7 @@ test('festival calendar', async (t) => {
       assert.match(f.from, /^\d{4}-\d{2}-\d{2}$/, f.id); assert.match(f.to, /^\d{4}-\d{2}-\d{2}$/, f.id);
       assert.ok(f.from <= f.to, `${f.id}: from after to`);
       assert.ok(DECO[f.deco], `${f.id}: unknown decoration ${f.deco}`);
-      assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', f.url)), `${f.id}: ${f.url} missing`);
+      assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', f.url.split('#')[0])), `${f.id}: ${f.url} missing`);
       assert.ok(f.text && f.cta && f.emoji, `${f.id}: text, cta and emoji`);
     }
   });

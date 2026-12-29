@@ -43,9 +43,6 @@ test('MRT guide: lists every line and station, and shows the map', () => {
 const planner = require('../src/js/mrt-planner.js');
 const net = require(path.join(ROOT, 'mrt-network.json'));
 test('route planner: finds the quickest route and the changes on it', () => {
-  const r = planner.route(net, 'Dhoby Ghaut', 'Bayfront');
-  assert.equal(r.stops, 4, 'Dhoby Ghaut to Bayfront is 4 stops on the Circle Line');
-  assert.ok(r.steps.every((s) => s.type === 'ride'), 'no change needed');
   const b = planner.route(net, 'Bishan', 'Bugis');
   assert.ok(b.steps.some((s) => s.type === 'change' && s.station === 'Newton'), 'Bishan to Bugis changes at Newton');
   const w = planner.route(net, 'Woodlands', 'Punggol');
@@ -60,4 +57,19 @@ test('route planner: a clear message for bad input', () => {
 test('route planner: the guide has the form and loads the script', () => {
   assert.match(guide, /data-mrt-plan/);
   assert.match(guide, /\/js\/mrt-planner\.js/);
+});
+
+// Issue #145: trains that don't run the whole line
+test('route planner: knows where you must change on the same line', () => {
+  const changes = (a, b) => planner.route(net, a, b).steps.filter((s) => s.type === 'change').map((s) => s.station);
+  assert.deepEqual(changes('Jurong East', 'Changi Airport'), ['Tanah Merah']);
+  assert.deepEqual(changes('Changi Airport', 'Bugis').slice(0, 1).every((s) => ['Tanah Merah', 'Expo'].includes(s)), true);
+  assert.deepEqual(changes('Expo', 'Changi Airport'), []);
+  for (const a of ['Bras Basah', 'Esplanade']) assert.deepEqual(changes(a, 'Bayfront'), ['Promenade'], a);
+  assert.deepEqual(changes('Dhoby Ghaut', 'Bayfront'), ['Marina Bay'], 'the red line to Marina Bay is as quick');
+  assert.deepEqual(changes('Esplanade', 'Stadium'), []);
+  assert.deepEqual(changes('Bayfront', 'Stadium'), []);
+  assert.deepEqual(changes('HarbourFront', 'Bayfront'), []);
+  const r = planner.route(net, 'Jurong East', 'Changi Airport');
+  assert.equal(planner.describe(net, r.steps)[1], 'Change trains at Tanah Merah. The train you are on does not go to Changi Airport.');
 });

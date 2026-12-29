@@ -23,13 +23,19 @@ const diya = (x, delay) => `<span class="fd-diya" style="left:${x}%;--d:${delay}
 
 const crescent = `<span class="fd-moon"><svg viewBox="0 0 80 80"><path d="M52 8a32 32 0 1 0 20 52A26 26 0 1 1 52 8z" fill="#f4d35e"/><path d="m66 20 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#f4d35e"/></svg></span>`;
 
+// A firework burst: two rings of rays
+const firework = (right, top, size, colour, delay) => {
+  const ray = (n, r1, r2, off) => Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * (i + off) / n, c = Math.cos(a), k = Math.sin(a); return `M${(40 + r1 * c).toFixed(1)} ${(40 + r1 * k).toFixed(1)}L${(40 + r2 * c).toFixed(1)} ${(40 + r2 * k).toFixed(1)}`; }).join('');
+  return `<span class="fd-burst" style="right:${right}%;top:${top}px;width:${size}px;--d:${delay}s"><svg viewBox="0 0 80 80" fill="none" stroke="${colour}" stroke-linecap="round"><path d="${ray(12, 20, 37, 0)}" stroke-width="3"/><path d="${ray(12, 9, 18, .5)}" stroke-width="2.4"/></svg></span>`;
+};
+
 const DECO = {
   xmas: () => garland('bulb', ['#ff4d4d', '#ffd166', '#3ddc84', '#4cc9f0', '#ff9f1c']),
   thaipusam: () => garland('flower', ['#ffb703', '#fb8500', '#ffd166']),
   cny: () => garland('bulb', ['#ffd166', '#ff4d4d']) + lantern(34, 26, 1, 0) + lantern(46, 54, .8, .6) + lantern(57, 18, .9, 1.2),
   raya: () => garland('bulb', ['#ffd166', '#3ddc84', '#ffd166', '#2a9d8f']) + crescent,
   national: () => garland('flag', ['#ef3340', '#ffffff']),
-  newyear: () => garland('bulb', ['#f4d35e', '#ffffff', '#c77dff', '#4cc9f0']) + crescent.replace('#f4d35e', '#f4d35e'),
+  newyear: () => garland('bulb', ['#f4d35e', '#ffffff', '#c77dff', '#4cc9f0']) + firework(3, 50, 74, '#e0a100', 0) + firework(11, 104, 44, '#a855f7', .7),
   deepavali: () => garland('bulb', ['#ffd166', '#ff9f1c', '#ff4d6d', '#c77dff']) + [6, 18, 30, 42, 54].map((x, i) => diya(x, (i * .3).toFixed(1))).join(''),
 };
 

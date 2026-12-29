@@ -8,7 +8,8 @@
 })(typeof window !== 'undefined' ? window : this, function () {
   var STOP_MIN = 2, CHANGE_MIN = 5;
 
-  // net: { lines: [{ id, name }], edges: [[stationA, stationB, lineIndex], ...] }
+  // net: { lines: [{ id, name }], edges: [[stationA, stationB, lineIndex], ...] }. A line can appear twice
+  // when its trains don't all go the whole way (Changi Airport, and the Circle Line from Dhoby Ghaut).
   function graph(net) {
     var adj = {}, linesAt = {}, names = [];
     var add = function (from, to) { (adj[from] = adj[from] || []).push(to); };
@@ -61,6 +62,16 @@
     return { minutes: dist[goal], stops: stops, steps: steps };
   }
 
+  // Plain words for each step. A change on the same line says why.
+  function describe(net, steps) {
+    return steps.map(function (s, i) {
+      var name = net.lines[s.line].name;
+      if (s.type === 'ride') return 'Take the ' + name + ' from ' + s.from + ' to ' + s.to + ' (' + s.stops + (s.stops === 1 ? ' stop' : ' stops') + ').';
+      var before = steps[i - 1], after = steps[i + 1], same = before && net.lines[before.line].name === name;
+      return same ? 'Change trains at ' + s.station + '. The train you are on does not go to ' + after.to + '.' : 'Change at ' + s.station + ' to the ' + name + '.';
+    });
+  }
+
   // ----- the form on the guide page (<div data-mrt-plan>) -----
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
@@ -77,12 +88,7 @@
       head.appendChild(document.createTextNode(' · ' + r.stops + (r.stops === 1 ? ' stop' : ' stops') + ' · estimate, not live'));
       out.appendChild(head);
       var ol = el('ol', 'mrt-steps');
-      r.steps.forEach(function (s) {
-        var li = el('li', s.type);
-        if (s.type === 'ride') li.textContent = 'Take the ' + net.lines[s.line].name + ' from ' + s.from + ' to ' + s.to + ' (' + s.stops + (s.stops === 1 ? ' stop' : ' stops') + ').';
-        else li.textContent = 'Change at ' + s.station + ' to the ' + net.lines[s.line].name + '.';
-        ol.appendChild(li);
-      });
+      describe(net, r.steps).forEach(function (t) { ol.appendChild(el('li', '', t)); });
       out.appendChild(ol);
       out.appendChild(el('p', 'mrt-note', 'Trains run every few minutes, so add waiting time. Times are estimates; check the SG MRT app or Google Maps on the day.'));
     };
@@ -105,5 +111,5 @@
     if (box) init(box);
   }
 
-  return { route: route, graph: graph, STOP_MIN: STOP_MIN, CHANGE_MIN: CHANGE_MIN };
+  return { route: route, describe: describe, graph: graph, STOP_MIN: STOP_MIN, CHANGE_MIN: CHANGE_MIN };
 });

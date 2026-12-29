@@ -70,17 +70,27 @@ ${legend}
 <text x="${px(-60)}" y="${py(37)}" font-size="25" fill="#5d6573">Drawn by loveandlayover.in, not to scale. Not an official LTA map.</text>
 </svg>
 `;
-// Stations joined in running order on each line, for the route planner (site/mrt-network.json).
-// The Circle Line closes its loop at Promenade, which isn't next to Bayfront in the list.
-const LOOP_EXTRA = [['Bayfront', 'Promenade', 'CC']];
-function network() {
-  const lineIndex = Object.fromEntries(LINES.map((l, i) => [l.id, i]));
-  const edges = [];
-  for (const l of LINES) for (const list of [l.stations, ...(l.branch ? [l.branch.stations] : [])]) {
-    for (let i = 1; i < list.length; i++) edges.push([list[i - 1][1], list[i][1], lineIndex[l.id]]);
+// How trains really run, for the route planner (site/mrt-network.json). A line whose trains don't all go
+// the whole way is split into services, so the planner knows where people have to change:
+// - Expo and Changi Airport have their own train from Tanah Merah.
+// - Circle Line trains from Dhoby Ghaut go round to Prince Edward Road and skip Marina Bay and Bayfront;
+//   the full-loop trains don't go to Dhoby Ghaut. Change between them at Promenade.
+function services() {
+  const out = [];
+  for (const l of LINES) {
+    const names = l.stations.map((s) => s[1]), add = (stops) => out.push({ id: l.id, name: l.name, color: l.color, stops });
+    if (l.id === 'CC') {
+      const loop = names.slice(names.indexOf('Promenade'));
+      add([...loop, 'Promenade']);
+      add(names.slice(0, names.indexOf('Prince Edward Road') + 1));
+    } else add(names);
+    if (l.branch) add(l.branch.stations.map((s) => s[1]));
   }
-  for (const [a, b, id] of LOOP_EXTRA) edges.push([a, b, lineIndex[id]]);
-  return { lines: LINES.map((l) => ({ id: l.id, name: l.name, color: l.color })), edges };
+  return out;
+}
+function network() {
+  const sv = services();
+  return { lines: sv.map(({ id, name, color }) => ({ id, name, color })), edges: sv.flatMap((x, n) => x.stops.slice(1).map((s, i) => [x.stops[i], s, n])) };
 }
 const out = path.join(__dirname, '..', 'site', 'images', 'mrt', 'singapore-mrt-map.svg');
 if (require.main === module) {
