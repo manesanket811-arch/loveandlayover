@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "topic": "Singapore",
+      "headline": "Singapore becomes super-aged in 2026 and healthcare schemes are set to change",
+      "summary": "Over 21% of citizens are now aged 65 and above, so Singapore has officially become a super-aged society. The Ministry of Health plans to change healthcare schemes in 2027, including updates to MediShield Life, higher MediSave limits and wider CDMP coverage.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/health/as-society-ages-and-mental-health-concerns-take-hold-managing-healthcare-cost-is-key"
+    },
+    {
+      "topic": "Transport",
+      "headline": "Accident near Woodlands Checkpoint caused delays for travellers leaving Singapore",
+      "summary": "A motorcyclist was unconscious after a crash with a car on the BKE towards Woodlands on Dec 28, and the accident blocked two of four lanes. ICA said all lanes were back in operation by 8.13pm, after travellers had been warned to expect delays.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/motorcyclist-unconscious-when-taken-to-hospital-after-accident-near-woodlands-checkpoint"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Warehouse gig work overtakes retail and F&B for earnings during the year-end rush",
+      "summary": "Warehouse jobs have overtaken retail and food and beverage as the top source of gig earnings for students during the year-end shopping rush. The report links this shift to parcel packing work.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/part-time-work-students-gig-economy-packing-parcels-fastco-6739556"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Maybank branches see longer waits and worried customers after cyberattack",
+      "summary": "Some Maybank branches have seen longer waiting times and worried customers following a cyberattack. The report focuses on how customers are coping with the disruption.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/maybank-cyber-breach-customers-long-waiting-times-bank-balance-6739741"
+    },
+    {
+      "topic": "Rules",
+      "headline": "Three taken to hospital after false ceiling falls at Golden Village Suntec City",
+      "summary": "Part of a false ceiling fell at Golden Village Suntec City, and three people were taken to hospital. The report gives no further details on the cause in the text provided.",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/golden-village-suntec-city-false-ceiling-collapsed-hospital-6740381"
+    }
+  ]
+}
