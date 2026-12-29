@@ -77,3 +77,23 @@ test('sitemap lists only real, indexable pages', () => {
   });
   assert.deepEqual(bad, [], 'sitemap entries that are missing or noindex');
 });
+
+// A stray <url> once made Google reject the whole video sitemap (#151)
+test('sitemap files are well-formed: every tag closed, and only allowed inside its parent', async (t) => {
+  const PARENT = { urlset: '', sitemapindex: '', url: 'urlset', sitemap: 'sitemapindex', 'video:video': 'url' };
+  const files = fs.readdirSync(SITE).filter((f) => /^sitemap.*\.xml$/.test(f));
+  assert.ok(files.includes('sitemap_videos.xml'));
+  for (const f of files) await t.test(f, () => {
+    const xml = fs.readFileSync(path.join(SITE, f), 'utf8').replace(/<\?xml[^>]*\?>/, '').replace(/<!--[\s\S]*?-->/g, '');
+    const stack = [];
+    for (const [, close, tag] of xml.matchAll(/<(\/?)([\w:]+)[^>]*>/g)) {
+      if (close) assert.equal(stack.pop(), tag, `closing </${tag}> matches its opening tag`);
+      else {
+        if (tag in PARENT) assert.equal(stack[stack.length - 1] || '', PARENT[tag], `<${tag}> is inside <${PARENT[tag]}>`);
+        stack.push(tag);
+      }
+    }
+    assert.deepEqual(stack, [], 'no unclosed tags');
+    assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|apos;|#)/, 'no bare &');
+  });
+});
