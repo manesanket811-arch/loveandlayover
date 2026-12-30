@@ -58,6 +58,10 @@ const CSS = `<style>
   .post-body ol.shop-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--deep, #0a1628); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
 </style>`;
 
+const og = (file, title, description) => {
+  const t = esc(title), d = esc(description), u = 'https://www.loveandlayover.in/', img = `${u}images/og/default.jpg`;
+  return `<meta property="og:type" content="website">\n<meta property="og:title" content="${t}">\n<meta property="og:description" content="${d}">\n<meta property="og:url" content="${u}${file}">\n<meta property="og:site_name" content="Love and Layovers">\n<meta property="og:image" content="${img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${t}">\n<meta name="twitter:description" content="${d}">\n<meta name="twitter:image" content="${img}">`;
+};
 function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts = '', showBanner = true, indexable = false, head = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -66,7 +70,7 @@ function page({ file, title, description, crumb, h1, h1Html, dek, body, scripts 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${indexable ? `<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://www.loveandlayover.in/${file}">\n${GA}` : '<meta name="robots" content="noindex, nofollow">'}
+${indexable ? `<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://www.loveandlayover.in/${file}">\n${og(file, title, description)}\n${GA}` : '<meta name="robots" content="noindex, nofollow">'}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -264,7 +268,7 @@ const thanksBody = `<p class="lead">Thank you, your payment went through. One la
 
 fs.writeFileSync(path.join(ROOT, 'ask-us.html'), page({
   file: 'ask-us.html',
-  title: FREE ? 'Book a Free Call: Moving to Singapore & Trip Help | Love and Layovers' : 'Ask Us Anything: 1:1 Video Call | Love and Layovers',
+  title: FREE ? 'Book a Free Call: Moving to Singapore or Trip Help' : 'Ask Us Anything: 1:1 Video Call | Love and Layovers',
   description: `Book a ${FREE ? 'free ' : ''}${S.minutes}-minute video call with Sanket and Nikita about moving to Singapore from India or planning your Singapore trip.`,
   crumb: FREE ? 'Book a call' : 'Ask us', h1: FREE ? 'Book a Free Call With Us' : 'Ask Us Anything: 1:1 Video Call',
   h1Html: FREE ? 'Book a <em style="font-style:italic;color:#f0a559">Free Call</em> With Us' : 'Ask Us <em style="font-style:italic;color:#f0a559">Anything</em>: 1:1 Video Call',

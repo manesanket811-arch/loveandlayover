@@ -16,7 +16,7 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
 
 const title = 'Singapore Move Planner for Indians: Your Personal Checklist';
-const desc = 'Enter your move date, salary and family, and get a personal plan from job offer to your first three months in Singapore: pass checks, dated steps, costs in S$ and rupees, and a calendar file.';
+const desc = 'Enter your move date, salary and family to get a personal plan: pass checks, dated steps, costs in S$ and rupees, and a calendar for your first months.';
 const faq = [
   ['What does the move planner do?', 'It turns your move date, salary and family into a dated checklist: what to do before you fly, in your first week, first month and first three months, with a link to our detailed guide for each step. It also checks the Employment Pass and Dependant\'s Pass salary rules and estimates your costs.'],
   ['Is my information saved anywhere?', 'Only in your own browser, so your ticks are still there when you come back on the same device. Nothing is sent to us. Use "Copy my plan link" to open the same plan on another device.'],

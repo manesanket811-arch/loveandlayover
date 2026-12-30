@@ -36,7 +36,7 @@ jobs:
 
       - name: Commit and push
         run: |
-          git add data/news-daily site
+          git add data/news-daily data/page-dates.json site
           if git diff --staged --quiet; then
             echo "No changes"
             exit 0
@@ -54,7 +54,7 @@ jobs:
             git reset -q --hard origin/main
             rm -rf data/news-daily && cp -r "$RUNNER_TEMP/news-daily" data/news-daily
             node scripts/build-all.cjs
-            git add data/news-daily site
+            git add data/news-daily data/page-dates.json site
             if git diff --staged --quiet; then echo "Nothing left to push"; exit 0; fi
             git commit -q -m "$msg"
             sleep 5

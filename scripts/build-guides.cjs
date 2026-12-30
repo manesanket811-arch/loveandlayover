@@ -44,22 +44,33 @@ function autoFaq(g) {
   if (it && it.plans && it.plans.length > 1) {
     // Day titles read as places in the answer: "Fly to Nice" -> "Nice", "Ephesus & departure" -> "Ephesus".
     // Pure return days ("Back to Yerevan & departure") are left out, and repeats are dropped.
-    const span = (a, b) => {
-      const seen = new Set();
-      const t = it.days.slice(a, b).map(d => d.title)
-        .filter(x => !/^back to /i.test(x))
-        .map(x => x.replace(/^(?:(?:fast |night )?train|fly|ferry|drive|bus|boat) to /i, '').replace(/^to /i, '')
-          .replace(/(?:,| &| and)? (?:then )?departure$/i, ''))
-        .filter(x => { const k = x.toLowerCase(); if (seen.has(k) || [...seen].some(s => s.startsWith(k + ' '))) return false; seen.add(k); return true; });
-      if (!t.length) return 'a slower pace';
-      return t.length > 1 ? `${t.slice(0, -1).join(', ')} and ${t[t.length - 1]}` : t[0];
-    };
+    const span = (a, b) => planPlaces(it, a, b);
     const [p1, p2, p3, p4] = it.plans;
     out.push([`How many days do you need in ${g.country}?`, `${p1} days covers the highlights: ${span(0, p1)}. With ${p2} days you can add ${span(p1, p2)}${p3 ? `, and a full week adds ${span(p2, p3)}` : ''}${p4 ? `. ${p4} days leave time for ${span(p3, p4)}` : ''}. Our ${it.plans.join(', ').replace(/, (\d+)$/, ' and $1')}-day itineraries build on each other, so you can stop at any point.`]);
   }
   const bt = g.sections.find(s => s.id === 'best-time');
   if (g.badges.best) out.push([`When is the best time to visit ${g.country}?`, `${g.badges.best}.${bt ? ' ' + plain((bt.html.match(/<p>[\s\S]*?<\/p>/) || [''])[0]) : ''}`.trim()]);
   return out;
+}
+
+// Day titles as places: "Fly to Nice" -> "Nice", "Ephesus & departure" -> "Ephesus"
+function planPlaces(it, a, b) {
+  const seen = new Set();
+  const t = it.days.slice(a, b).map(d => d.title)
+    .filter(x => !/^back to /i.test(x))
+    .map(x => x.replace(/^(?:(?:fast |night )?train|fly|ferry|drive|bus|boat) to /i, '').replace(/^to /i, '')
+      .replace(/(?:,| &| and)? (?:then )?departure$/i, ''))
+    .filter(x => { const k = x.toLowerCase().replace(/^full day in /, ''); if (seen.has(k) || [...seen].some(s => s.startsWith(k + ' '))) return false; seen.add(k); return true; });
+  if (!t.length) return 'a slower pace';
+  if (t.some(x => x.includes(','))) return t.join('; ');
+  return t.length > 1 ? `${t.slice(0, -1).join(', ')} and ${t[t.length - 1]}` : t[0];
+}
+// Which places each trip length covers, in one table (issue #153)
+function planTable(g, it) {
+  if (!it.plans || it.plans.length < 2) return '';
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const rows = it.plans.map((n, i) => `<tr><td style="white-space:nowrap"><strong>${n} days</strong></td><td>${i ? `The ${it.plans[i - 1]}-day plan, plus ` : ''}${esc(i ? planPlaces(it, it.plans[i - 1], n) : cap(planPlaces(it, 0, n)))}</td></tr>`);
+  return `<div class="table-wrap" style="margin-bottom:20px"><table style="min-width:0">\n<tr><th>${esc(g.country)} in</th><th>Where you go</th></tr>\n${rows.join('\n')}\n</table></div>\n`;
 }
 
 // ---------- Redesign helpers (issue #61) ----------
@@ -278,7 +289,7 @@ function build(g) {
       const tabs = s.plans && s.plans.length > 1
         ? `<div class="plan-tabs" role="tablist" aria-label="Trip length">${s.plans.map((n, i) => `<button type="button" role="tab" id="itinerary-${n}" data-plan="${n}" aria-selected="${i === 0}">${n} days</button>`).join('')}</div>`
         : '';
-      body.push(`<h2 id="${s.id}">${esc(s.title)}</h2>\n${fixAmp(s.html)}\n${tabs}<div class="days"${s.plans ? ` data-plans="${s.plans.join(',')}"` : ''}>\n${s.days.map((d, i) => dayCard(d, i, s.plans)).join('\n')}\n</div>${s.after ? '\n' + fixAmp(s.after) : ''}`);
+      body.push(`<h2 id="${s.id}">${esc(s.title)}</h2>\n${fixAmp(s.html)}\n${planTable(g, s)}${tabs}<div class="days"${s.plans ? ` data-plans="${s.plans.join(',')}"` : ''}>\n${s.days.map((d, i) => dayCard(d, i, s.plans)).join('\n')}\n</div>${s.after ? '\n' + fixAmp(s.after) : ''}`);
       // Klook tickets & tours, right after the plan (only for guides listed in data/klook.json)
       const book = klookBox(KLOOK.guides[g.slug], { heading: `${g.country} tickets & tours we\u2019d book` });
       if (book) { toc.push(['book', 'Tickets & tours']); body.push(book); }
@@ -296,7 +307,7 @@ function build(g) {
       toc.push(['best-time', 'Best time to visit']);
       body.push(`<h2 id="best-time">Best Time to Visit ${esc(g.country)}</h2>\n${monthStrip(g)}\n<p><strong>Best months:</strong> ${esc(g.badges.best || 'year-round')}.</p>`);
     }
-    toc.push([s.id, s.title.replace(/\?$/, '').replace(/^Why Visit .*/, 'Why visit')]);
+    toc.push([s.id, s.id === 'essentials' ? 'Travel tips' : s.title.replace(/\?$/, '').replace(/^Why Visit .*/, 'Why visit')]);
     let html = fixAmp(s.html);
     if (['essentials', 'getting-around', 'best-time'].includes(s.id)) html = factCards(html);
     if (s.id === 'best-time') html = monthStrip(g) + '\n' + html;
@@ -305,7 +316,9 @@ function build(g) {
     if (s.id === 'food' && g.foodImage) {
       html = `<figure class="guide-figure"><img src="${g.foodImage.src}" alt="${esc(g.foodImage.alt)}" width="1000" height="625" loading="lazy">${g.foodImage.caption ? `<figcaption>${esc(g.foodImage.caption)}</figcaption>` : ''}</figure>\n` + html;
     }
-    body.push(`<h2 id="${s.id}">${esc(s.title)}</h2>\n${html}`);
+    // "Travel tips" is what people search for ("canada travel tips"), so say it in the heading
+    const heading = s.id === 'essentials' ? `${g.country} Travel Tips: Visa, Money and Safety` : s.title;
+    body.push(`<h2 id="${s.id}">${esc(heading)}</h2>\n${html}`);
   }
 
   if (faq.length) {

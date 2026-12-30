@@ -94,7 +94,7 @@ ${s.posts.map((h, i) => card(h, i)).join('\n')}
     </div>
   </section>`).join('\n');
 
-const title = 'Blog: Moving to Singapore & Travel Guides | Love and Layovers';
+const title = 'Singapore Moving & Travel Guides Blog | Love and Layovers';
 const desc = 'Moving to Singapore from India: jobs, salary, renting and life here. Plus Singapore travel guides, Asia itineraries and visa news, with costs in rupees.';
 const all = [...new Set(data.sections.flatMap(s => s.posts))];
 const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;

@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0   # build-sitemap reads each page's last commit date
+          fetch-depth: 0   # full history, so the bot can rebase safely
 
       - name: Set up Node.js
         uses: actions/setup-node@v6

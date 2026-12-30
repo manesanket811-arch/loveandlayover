@@ -86,6 +86,17 @@
 <link rel="stylesheet" href="/css/chrome.css?v=6418c4da">
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tf-browse { max-width: 900px; padding-top: 12px; padding-bottom: 64px; }
+  .tf-browse h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; margin-bottom: 10px; }
+  .tf-browse h3 { font-size: 1.25rem; margin: 34px 0 6px; }
+  .tf-browse p { color: var(--ink-soft); }
+  .tf-table { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card, #fff); }
+  .tf-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .tf-table th, .tf-table td { text-align: left; padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  .tf-table tr:first-child th { border-top: 0; background: var(--sand); }
+  .tf-table a { font-weight: 700; color: var(--accent); }
+  .tf-table small { display: block; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  @media (max-width: 600px) { .tf-table table { font-size: .86rem; } .tf-table th, .tf-table td { padding: 9px 10px; } .tf-table small { display: none; } .tf-table td:last-child { white-space: nowrap; } }
   .tf-hero { background: var(--deep, #0b1526) url('/images/destinations/thumbs/bali-hero.webp') center / cover; position: relative; color: #fff; }
   .tf-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95) 0%, rgba(10,22,40,.8) 55%, rgba(10,22,40,.45) 100%); }
   .tf-hero .wrap { position: relative; padding-top: 52px; padding-bottom: 44px; }
@@ -217,6 +228,81 @@
   <div class="tf-card" id="tf" aria-live="polite">
     <noscript><p>The quiz needs JavaScript. Browse all <a href="/destinations/">our destination guides</a> instead.</p></noscript>
   </div>
+</section>
+
+<section class="wrap tf-browse">
+  <h2>Or browse all 52 places by visa and cost</h2>
+  <p>Not ready for the quiz? These tables show all our destinations abroad, cheapest first. The cost is a rough guide for one person sharing a room: five days of hotel, food, transport and sights, plus return flights from a big Indian city booked early. Visa fees and shopping are extra. Staying in the country? Our <a href="/destinations/india.html">India guide</a> has plans for Delhi, Agra and Rajasthan.</p>
+  <h3>No visa, or a visa on arrival</h3>
+<p>The simplest trips to book late. Some still ask for a free online form or a permit.</p>
+<div class="tf-table"><table>
+<tr><th>Destination</th><th>Best months</th><th>5 days, with flights</th></tr>
+<tr><td><a href="/destinations/nepal.html">Nepal</a><small>Himalayan views, Pokhara's lakes and Kathmandu's temples, no visa needed</small></td><td>Oct–Nov, Mar–Apr</td><td>₹23k–₹43k</td></tr>
+<tr><td><a href="/destinations/sri-lanka.html">Sri Lanka</a><small>Sigiriya, tea hills, safaris and golden beaches, close to home</small></td><td>Dec–Mar (west &amp; south)</td><td>₹27k–₹50k</td></tr>
+<tr><td><a href="/destinations/thailand.html">Thailand</a><small>Islands, temples, night markets and the best value in Asia</small></td><td>Nov–Feb</td><td>₹33k–₹55k</td></tr>
+<tr><td><a href="/destinations/indonesia.html">Indonesia</a><small>Borobudur at sunrise, Yogyakarta's palaces and volcano views</small></td><td>Apr-Oct</td><td>₹40k–₹68k</td></tr>
+<tr><td><a href="/destinations/laos.html">Laos</a><small>Slow Mekong days, golden temples, turquoise waterfalls and a fast new railway</small></td><td>Nov–Feb</td><td>₹42k–₹71k</td></tr>
+<tr><td><a href="/destinations/bali.html">Bali</a><small>Rice terraces, temples, cliff beaches and beautiful villas</small></td><td>Apr-Oct</td><td>₹43k–₹73k</td></tr>
+<tr><td><a href="/destinations/philippines.html">Philippines</a><small>El Nido's lagoons, Bohol's hills and island hopping</small></td><td>Dec–May</td><td>₹48k–₹78k</td></tr>
+<tr><td><a href="/destinations/kazakhstan.html">Kazakhstan</a><small>Almaty's mountains, alpine lakes, Charyn Canyon and Shymbulak's snow, visa-free</small></td><td>May–Sep (snow Dec–Mar)</td><td>₹50k–₹88k</td></tr>
+<tr><td><a href="/destinations/cambodia.html">Cambodia</a><small>Angkor Wat at sunrise, jungle temples and Phnom Penh, great value</small></td><td>Nov–Feb</td><td>₹51k–₹85k</td></tr>
+<tr><td><a href="/destinations/bhutan.html">Bhutan</a><small>Peaceful valleys, cliff monasteries and Tiger's Nest</small></td><td>Mar–May, Sep–Nov</td><td>₹55k–₹90k</td></tr>
+<tr><td><a href="/destinations/qatar.html">Qatar</a><small>Doha's museums and souqs, the Corniche and dunes that meet the sea</small></td><td>Nov–Mar</td><td>₹63k–₹1.1 lakh</td></tr>
+<tr><td><a href="/destinations/hong-kong.html">Hong Kong</a><small>Skyline views, dim sum, Disneyland and the Big Buddha</small></td><td>Oct–Dec</td><td>₹65k–₹1 lakh</td></tr>
+<tr><td><a href="/destinations/jordan.html">Jordan</a><small>Petra's rose-red city, Wadi Rum desert camps and a float in the Dead Sea</small></td><td>Mar–May, Sep–Nov</td><td>₹73k–₹1.23 lakh</td></tr>
+<tr><td><a href="/destinations/maldives.html">Maldives</a><small>Overwater villas, turquoise lagoons and reefs: the classic honeymoon</small></td><td>Nov–Apr</td><td>₹75k–₹1.55 lakh</td></tr>
+<tr><td><a href="/destinations/macau.html">Macau</a><small>Portuguese old town, egg tarts and Cotai's glitz, an easy add-on to Hong Kong</small></td><td>Oct–Dec</td><td>₹75k–₹1.23 lakh</td></tr>
+<tr><td><a href="/destinations/mauritius.html">Mauritius</a><small>Turquoise lagoons, Indian roots and visa-free beaches</small></td><td>May–Dec</td><td>₹90k–₹1.48 lakh</td></tr>
+<tr><td><a href="/destinations/seychelles.html">Seychelles</a><small>Anse Source d'Argent, Praslin and giant tortoises</small></td><td>Apr–May, Oct–Nov</td><td>₹1.15 lakh–₹1.95 lakh</td></tr>
+<tr><td><a href="/destinations/fiji.html">Fiji</a><small>South Pacific islands, reefs and Indo-Fijian curries</small></td><td>May–Oct</td><td>₹1.45 lakh–₹2.4 lakh</td></tr>
+</table></div>
+<h3>An online visa</h3>
+<p>You apply on a government website before you fly. Most take a few days.</p>
+<div class="tf-table"><table>
+<tr><th>Destination</th><th>Best months</th><th>5 days, with flights</th></tr>
+<tr><td><a href="/destinations/vietnam.html">Vietnam</a><small>Ha Long Bay, Hoi An's lanterns, street food and great prices</small></td><td>Oct–Apr</td><td>₹31k–₹53k</td></tr>
+<tr><td><a href="/destinations/malaysia.html">Malaysia</a><small>Kuala Lumpur, Genting's cable car, Penang food and Langkawi beaches</small></td><td>Dec–Apr</td><td>₹33k–₹58k</td></tr>
+<tr><td><a href="/destinations/uzbekistan.html">Uzbekistan</a><small>Silk Road cities of turquoise domes: Samarkand, Bukhara and Khiva</small></td><td>Apr–May, Sep–Oct</td><td>₹40k–₹70k</td></tr>
+<tr><td><a href="/destinations/kyrgyzstan.html">Kyrgyzstan</a><small>Snow peaks, Issyk-Kul's alpine lake, yurt camps and horse treks on a budget</small></td><td>Jun–Sep</td><td>₹45k–₹80k</td></tr>
+<tr><td><a href="/destinations/georgia.html">Georgia</a><small>Snowy Caucasus peaks, hilltop churches, Tbilisi's old town and wine country</small></td><td>May–Jun, Sep–Oct</td><td>₹53k–₹90k</td></tr>
+<tr><td><a href="/destinations/dubai.html">Dubai</a><small>The Burj Khalifa, desert safaris, huge malls and water parks</small></td><td>Nov–Mar</td><td>₹55k–₹95k</td></tr>
+<tr><td><a href="/destinations/azerbaijan.html">Azerbaijan</a><small>Baku's Flame Towers and Old City, mud volcanoes and mountain cable cars, Europe-like but closer</small></td><td>Apr–Jun, Sep–Oct</td><td>₹55k–₹95k</td></tr>
+<tr><td><a href="/destinations/oman.html">Oman</a><small>Swimmable wadis, golden dunes, forts and turtle beaches, close to India</small></td><td>Oct–Mar</td><td>₹58k–₹1.03 lakh</td></tr>
+<tr><td><a href="/destinations/armenia.html">Armenia</a><small>Ancient monasteries, Mount Ararat views, Lake Sevan and a lively, safe capital</small></td><td>May–Jun, Sep–Oct</td><td>₹58k–₹95k</td></tr>
+<tr><td><a href="/destinations/egypt.html">Egypt</a><small>The pyramids, Luxor's temples and a Nile cruise</small></td><td>Oct-Apr</td><td>₹60k–₹95k</td></tr>
+<tr><td><a href="/destinations/turkey.html">Turkey</a><small>Istanbul's bazaars and Cappadocia's hot air balloons</small></td><td>Apr-May, Sep-Oct</td><td>₹70k–₹1.1 lakh</td></tr>
+<tr><td><a href="/destinations/japan.html">Japan</a><small>Cherry blossoms, bullet trains, temples and Universal Studios</small></td><td>Mar–May, Sep–Nov</td><td>₹80k–₹1.3 lakh</td></tr>
+<tr><td><a href="/destinations/south-africa.html">South Africa</a><small>Table Mountain, penguins, wine country and Big Five safaris in one trip</small></td><td>Oct–Apr</td><td>₹98k–₹1.6 lakh</td></tr>
+<tr><td><a href="/destinations/kenya.html">Kenya</a><small>Lions, elephants and the Great Migration on a classic Masai Mara safari</small></td><td>Jul–Oct, Jan–Feb</td><td>₹1.05 lakh–₹1.9 lakh</td></tr>
+</table></div>
+<h3>A visa from an embassy or visa centre</h3>
+<p>Start one to three months ahead, especially for Europe, Canada and Australia.</p>
+<div class="tf-table"><table>
+<tr><th>Destination</th><th>Best months</th><th>5 days, with flights</th></tr>
+<tr><td><a href="/destinations/singapore.html">Singapore</a><small>Spotless, safe and easy, with theme parks, light shows and great Indian food</small></td><td>Feb–Apr</td><td>₹53k–₹83k</td></tr>
+<tr><td><a href="/destinations/brunei.html">Brunei</a><small>Golden-domed mosques, a village on stilts and quiet Borneo rainforest</small></td><td>Feb–Apr</td><td>₹63k–₹1.02 lakh</td></tr>
+<tr><td><a href="/destinations/south-korea.html">South Korea</a><small>Seoul's palaces, K-culture, skincare shopping and theme parks</small></td><td>Apr–May, Sep–Oct</td><td>₹70k–₹1.15 lakh</td></tr>
+<tr><td><a href="/destinations/taiwan.html">Taiwan</a><small>Night markets, Taipei 101, hot springs and lakes; very vegetarian-friendly</small></td><td>Oct–Dec, Mar–Apr</td><td>₹75k–₹1.23 lakh</td></tr>
+<tr><td><a href="/destinations/greece.html">Greece</a><small>Santorini sunsets, island hopping and ancient Athens</small></td><td>May-Jun, Sep-Oct</td><td>₹88k–₹1.4 lakh</td></tr>
+<tr><td><a href="/destinations/portugal.html">Portugal</a><small>Lisbon's trams, Porto's riverside and the Algarve coast</small></td><td>Apr-May, Sep-Oct</td><td>₹90k–₹1.4 lakh</td></tr>
+<tr><td><a href="/destinations/spain.html">Spain</a><small>Barcelona, Madrid, tapas and sunny beaches</small></td><td>Apr-May, Sep-Oct</td><td>₹93k–₹1.45 lakh</td></tr>
+<tr><td><a href="/destinations/italy.html">Italy</a><small>Rome, Venice, Tuscany and the best pizza and gelato of your life</small></td><td>Apr-Oct</td><td>₹95k–₹1.5 lakh</td></tr>
+<tr><td><a href="/destinations/germany.html">Germany</a><small>Berlin, Munich, fairy-tale castles and Christmas markets</small></td><td>May-Jun, Sep-Oct</td><td>₹95k–₹1.5 lakh</td></tr>
+<tr><td><a href="/destinations/austria.html">Austria</a><small>Vienna's palaces, Hallstatt, Salzburg and the Tyrol Alps</small></td><td>May–Sep, Dec for markets</td><td>₹95k–₹1.5 lakh</td></tr>
+<tr><td><a href="/destinations/france.html">France</a><small>Paris, cafés, the Louvre and the Eiffel Tower lit up at night</small></td><td>Apr-Oct</td><td>₹1 lakh–₹1.6 lakh</td></tr>
+<tr><td><a href="/destinations/australia.html">Australia</a><small>Sydney's harbour, the Great Barrier Reef and wildlife</small></td><td>Oct-Apr</td><td>₹1 lakh–₹1.55 lakh</td></tr>
+<tr><td><a href="/destinations/netherlands.html">Netherlands</a><small>Amsterdam's canals, windmills and spring tulip fields</small></td><td>Apr–May for tulips, Jun–Sep</td><td>₹1.02 lakh–₹1.6 lakh</td></tr>
+<tr><td><a href="/destinations/united-kingdom.html">United Kingdom</a><small>London's museums and palaces, Bath, the Cotswolds and Edinburgh</small></td><td>May–Sep</td><td>₹1.18 lakh–₹1.85 lakh</td></tr>
+<tr><td><a href="/destinations/mexico.html">Mexico</a><small>Mexico City, ancient ruins, tacos and Caribbean beaches</small></td><td>Nov-Apr</td><td>₹1.2 lakh–₹1.8 lakh</td></tr>
+<tr><td><a href="/destinations/peru.html">Peru</a><small>Machu Picchu, Cusco and the Andes</small></td><td>May-Oct</td><td>₹1.35 lakh–₹2.02 lakh</td></tr>
+<tr><td><a href="/destinations/canada.html">Canada</a><small>Turquoise Rocky Mountain lakes, Vancouver and some of the best Indian food abroad</small></td><td>Jun–Sep</td><td>₹1.4 lakh–₹2.38 lakh</td></tr>
+<tr><td><a href="/destinations/new-zealand.html">New Zealand</a><small>Milford Sound, Hobbiton, Rotorua and Queenstown</small></td><td>Dec–Apr, Jun–Aug for snow</td><td>₹1.45 lakh–₹2.35 lakh</td></tr>
+<tr><td><a href="/destinations/iceland.html">Iceland</a><small>Waterfalls, glaciers and the Northern Lights</small></td><td>Jun–Aug, Sep–Mar for auroras</td><td>₹1.5 lakh–₹2.25 lakh</td></tr>
+<tr><td><a href="/destinations/switzerland.html">Switzerland</a><small>Snow peaks, glacier lakes, Jungfraujoch and scenic trains</small></td><td>Jun–Sep, Dec–Mar for snow</td><td>₹1.5 lakh–₹2.35 lakh</td></tr>
+</table></div>
+  <h3>How the quiz picks for you</h3>
+  <p>You tell us your budget, how many days you have, the month, who is coming, what you enjoy and how much visa paperwork you can face. We compare that with each destination's usual costs, best months and visa rules, and show the closest matches with a day-by-day plan. Prices change, so check flights for your dates before you decide.</p>
+  <p>Only thinking about Singapore? Start with <a href="/blog/singapore-trip-cost-from-india.html">what a Singapore trip costs from India</a>. For entry rules, see <a href="/blog/visa-free-countries-for-indians.html">visa-free countries for Indians</a>.</p>
 </section>
 </main>
 

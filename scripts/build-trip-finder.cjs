@@ -34,6 +34,19 @@ for (const [slug, t] of Object.entries(TRAITS)) {
   });
 }
 
+// Every destination in plain tables too, so it helps before (or without) the quiz (issue #153)
+const k1 = (n) => (n >= 99500 ? `₹${+(n / 1e5).toFixed(2)} lakh` : `₹${Math.round(n / 1000)}k`);
+const cost5 = (t) => [t.flights[0] + 5 * t.daily[0], t.flights[1] + 5 * t.daily[1]];
+const GROUPS = [
+  ['easy', 'No visa, or a visa on arrival', 'The simplest trips to book late. Some still ask for a free online form or a permit.'],
+  ['evisa', 'An online visa', 'You apply on a government website before you fly. Most take a few days.'],
+  ['full', 'A visa from an embassy or visa centre', 'Start one to three months ahead, especially for Europe, Canada and Australia.'],
+];
+const browse = GROUPS.map(([v, h, p]) => {
+  const list = dests.filter((d) => d.visa === v).sort((a, b) => cost5(a)[0] - cost5(b)[0]);
+  return `<h3>${h}</h3>\n<p>${p}</p>\n<div class="tf-table"><table>\n<tr><th>Destination</th><th>Best months</th><th>5 days, with flights</th></tr>\n${list.map((d) => `<tr><td><a href="/destinations/${d.s}.html">${esc(d.n)}</a><small>${esc(d.line)}</small></td><td>${esc(d.bt)}</td><td>${cost5(d).map(k1).join('–')}</td></tr>`).join('\n')}\n</table></div>`;
+}).join('\n');
+
 const title = 'Where Should I Travel? Trip Finder Quiz for Indians';
 const desc = 'Answer 6 quick questions on budget, days, month and travel style, and get your best-matched destinations with a rough cost in rupees and a ready itinerary.';
 const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
@@ -71,6 +84,17 @@ ${GA}
 ${HEAD_LINKS}
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tf-browse { max-width: 900px; padding-top: 12px; padding-bottom: 64px; }
+  .tf-browse h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; margin-bottom: 10px; }
+  .tf-browse h3 { font-size: 1.25rem; margin: 34px 0 6px; }
+  .tf-browse p { color: var(--ink-soft); }
+  .tf-table { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card, #fff); }
+  .tf-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .tf-table th, .tf-table td { text-align: left; padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  .tf-table tr:first-child th { border-top: 0; background: var(--sand); }
+  .tf-table a { font-weight: 700; color: var(--accent); }
+  .tf-table small { display: block; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  @media (max-width: 600px) { .tf-table table { font-size: .86rem; } .tf-table th, .tf-table td { padding: 9px 10px; } .tf-table small { display: none; } .tf-table td:last-child { white-space: nowrap; } }
   .tf-hero { background: var(--deep, #0b1526) url('/images/destinations/thumbs/bali-hero.webp') center / cover; position: relative; color: #fff; }
   .tf-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,22,40,.95) 0%, rgba(10,22,40,.8) 55%, rgba(10,22,40,.45) 100%); }
   .tf-hero .wrap { position: relative; padding-top: 52px; padding-bottom: 44px; }
@@ -165,6 +189,15 @@ ${header('destinations')}
   <div class="tf-card" id="tf" aria-live="polite">
     <noscript><p>The quiz needs JavaScript. Browse all <a href="/destinations/">our destination guides</a> instead.</p></noscript>
   </div>
+</section>
+
+<section class="wrap tf-browse">
+  <h2>Or browse all ${dests.length} places by visa and cost</h2>
+  <p>Not ready for the quiz? These tables show all our destinations abroad, cheapest first. The cost is a rough guide for one person sharing a room: five days of hotel, food, transport and sights, plus return flights from a big Indian city booked early. Visa fees and shopping are extra. Staying in the country? Our <a href="/destinations/india.html">India guide</a> has plans for Delhi, Agra and Rajasthan.</p>
+  ${browse}
+  <h3>How the quiz picks for you</h3>
+  <p>You tell us your budget, how many days you have, the month, who is coming, what you enjoy and how much visa paperwork you can face. We compare that with each destination's usual costs, best months and visa rules, and show the closest matches with a day-by-day plan. Prices change, so check flights for your dates before you decide.</p>
+  <p>Only thinking about Singapore? Start with <a href="/blog/singapore-trip-cost-from-india.html">what a Singapore trip costs from India</a>. For entry rules, see <a href="/blog/visa-free-countries-for-indians.html">visa-free countries for Indians</a>.</p>
 </section>
 </main>
 

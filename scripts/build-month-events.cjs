@@ -45,7 +45,7 @@ function body(ym, data, { canonicalUrl, isCurrent }) {
   const events = (data && data.events || []).slice().sort((a, b) => a.start.localeCompare(b.start));
   const top = events.filter(e => e.top);
   const next = addMonth(ym, 1), nextData = load(next);
-  const title = `Things to Do in Singapore in ${name}: Events & Festivals`;
+  const title = `Things to Do in Singapore, ${name}: Events & Dates`;
   const desc = data ? `What's on in Singapore in ${name}: ${events.slice(0, 3).map(e => e.name).join(', ')} and more, with dates, costs, weather and tips.`.slice(0, 155)
     : `What to expect in Singapore in ${name}: weather, festivals, school holidays and tips. Full event dates coming soon.`;
   const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`;
@@ -210,6 +210,6 @@ ${SCRIPT}
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const ym of files) fs.writeFileSync(path.join(OUT, `${ym}.html`), body(ym, load(ym), { canonicalUrl: `${SITE}/singapore-events/${ym}.html`, isCurrent: ym === CURRENT }));
-// The "this month" page is canonical to itself; its content changes each month
-fs.writeFileSync(path.join(ROOT, 'singapore-this-month.html'), body(CURRENT, load(CURRENT), { canonicalUrl: `${SITE}/singapore-this-month.html`, isCurrent: true }));
+// "This month" is the same page as the dated one, so Google is told to index the dated one (#153)
+fs.writeFileSync(path.join(ROOT, 'singapore-this-month.html'), body(CURRENT, load(CURRENT), { canonicalUrl: `${SITE}/singapore-events/${CURRENT}.html`, isCurrent: true }));
 console.log(`singapore-this-month.html: ${label(CURRENT)} (${load(CURRENT) ? 'with events' : 'baseline only'}); archive pages: ${files.join(', ') || 'none'}`);

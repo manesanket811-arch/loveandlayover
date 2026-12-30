@@ -97,3 +97,40 @@ test('sitemap files are well-formed: every tag closed, and only allowed inside i
     assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|apos;|#)/, 'no bare &');
   });
 });
+
+// Google stops trusting lastmod when every page "changes" every day (#153)
+test('sitemap dates come from the page-dates list, and copies stay out', () => {
+  const xml = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
+  const dates = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/page-dates.json'), 'utf8'));
+  for (const [, loc, mod] of xml.matchAll(/<loc>https:\/\/www\.loveandlayover\.in\/([^<]*)<\/loc>\s*<lastmod>([^<]+)/g)) {
+    const file = loc === '' ? 'index.html' : loc.endsWith('/') ? loc + 'index.html' : loc;
+    assert.equal((dates[file] || '').slice(13), mod, `${file}: date matches data/page-dates.json`);
+  }
+  assert.ok(!xml.includes('singapore-this-month.html'), 'the "this month" copy is not listed');
+});
+
+test('language versions point to each other', () => {
+  const alts = (f) => [...fs.readFileSync(path.join(SITE, f), 'utf8').matchAll(/hreflang="(?:en|hi)" href="https:\/\/www\.loveandlayover\.in\/([^"]+)"/g)].map((m) => m[1]);
+  for (const n of fs.readdirSync(path.join(SITE, 'blog')).filter((x) => x.endsWith('.html'))) {
+    const f = 'blog/' + n;
+    for (const other of alts(f)) assert.ok(alts(other).includes(f), `${other} points back to ${f}`);
+  }
+});
+
+test('trip finder lists every destination guide, and no guide table is broken', () => {
+  const finder = fs.readFileSync(path.join(SITE, 'trip-finder.html'), 'utf8');
+  for (const n of fs.readdirSync(path.join(SITE, 'destinations')).filter((x) => x.endsWith('.html') && x !== 'index.html')) {
+    assert.ok(finder.includes(`href="/destinations/${n}"`), `trip finder links to ${n}`);
+    const table = (fs.readFileSync(path.join(SITE, 'destinations', n), 'utf8').match(/<th>[^<]* in<\/th><th>Where you go<\/th>[\s\S]*?<\/table>/) || [''])[0];
+    assert.doesNotMatch(table, /undefined|NaN|<td><\/td>|plus <\/td>/, `${n}: plan table is complete`);
+  }
+});
+
+test('every job that rebuilds the sitemap also saves the page dates', () => {
+  const dir = path.join(__dirname, '..', '.github/workflows');
+  for (const f of fs.readdirSync(dir)) {
+    const y = fs.readFileSync(path.join(dir, f), 'utf8');
+    if (!/build-sitemap|build-all/.test(y) || !/git commit/.test(y)) continue;
+    assert.ok(/git add (-A|.*data\/page-dates\.json)/.test(y), `${f} commits data/page-dates.json`);
+  }
+});

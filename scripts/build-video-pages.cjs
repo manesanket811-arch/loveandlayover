@@ -248,7 +248,8 @@ for (const v of videos) {
   const lines = descriptionLines(v);
   // Up to ~155 characters, cut at a word boundary
   const fullDesc = lines.join(' ') || `Watch "${title}" by Love and Layovers.`;
-  const metaDesc = fullDesc.length <= 155 ? fullDesc : fullDesc.slice(0, 154).replace(/\s+\S*$/, '').replace(/[\s,;:—-]+$/, '') + '…';
+  const cutDesc = fullDesc.length <= 155 ? fullDesc : fullDesc.slice(0, 154).replace(/\s+\S*$/, '').replace(/[\s,;:—-]+$/, '') + '…';
+  const metaDesc = cutDesc.length < 70 ? `${cutDesc.replace(/[\s.!?…]*$/, '')}. A video by Sanket and Nikita, an Indian couple in Singapore, with matching guides.`.slice(0, 155) : cutDesc;
   const related = relatedGuides(v);
   const topic = topicGuides(v), reads = topic.length ? topic : related;
   const more = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v)).slice(0, isShort(v) ? 6 : 8);

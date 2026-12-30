@@ -1,13 +1,12 @@
-// Generate sitemap.xml for the hand-written pages, with <lastmod> taken from
-// each file's last git commit (so Google sees real update dates). A page that has changed but isn't
-// committed yet gets today's date, so the commit already has the right sitemap and "Rebuild site"
-// has nothing left to change.
+// Generate sitemap.xml, with <lastmod> = the day the page's own words last changed. A new menu,
+// footer or style file touches every page but isn't news, and Google stops trusting dates that
+// change every day (issue #153). data/page-dates.json remembers each page's text (as a short
+// hash) and its date; a page whose text is different gets today's date.
 // Video pages live in sitemap_videos.xml (scripts/build-video-pages.cjs).
 // Pages with <meta name="robots" content="noindex…"> are left out.
-// Run by .github/workflows/update-videos.yml (checkout needs full history).
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const crypto = require('crypto');
 
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');  // ROOT = the published site folder
 const SITE = 'https://www.loveandlayover.in';
@@ -20,24 +19,23 @@ function pages() {
     for (const f of fs.readdirSync(path.join(ROOT, dir))) if (f.endsWith('.html')) list.push(`${dir}/${f}`);
   }
   for (const s of require('./video-series.cjs').series) list.push(s.url.slice(1));   // videos/<series>.html
-  return list.filter(f => !SKIP.has(f) && !/<meta name="robots" content="noindex/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  return list.filter((f) => {
+    if (SKIP.has(f)) return false;
+    const h = fs.readFileSync(path.join(ROOT, f), 'utf8'), canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+    // A copy that points to another page ("this month" -> the dated page) stays out
+    return !/<meta name="robots" content="noindex/i.test(h) && (!canon || canon === url(f));
+  });
 }
 
-const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
-const today = new Date().toISOString().slice(0, 10);  // UTC, like the commits made here and on GitHub
-let changed = new Set();
-try {
-  changed = new Set([...git('diff', '--name-only', '--relative', 'HEAD').split('\n'), ...git('ls-files', '--others', '--exclude-standard').split('\n')].filter(Boolean));
-} catch (e) { /* not a git checkout */ }
-
-// No --follow: git would take a new page for a copy of a similar one and return the older page's date
+const { ownText } = require('./indexnow.cjs');
+const LEDGER = path.join(REPO, 'data', 'page-dates.json');
+const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Singapore date
+const dates = fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, 'utf8')) : {};
+const seen = {};
 function lastmod(file) {
-  if (changed.has(file)) return today;
-  try {
-    const d = git('log', '-1', '--diff-filter=AM', '--format=%cs', '--', file).trim();
-    if (d) return d;
-  } catch (e) { /* not a git checkout */ }
-  return fs.statSync(path.join(ROOT, file)).mtime.toISOString().slice(0, 10);
+  const h = crypto.createHash('sha1').update(ownText(fs.readFileSync(path.join(ROOT, file), 'utf8'))).digest('hex').slice(0, 12);
+  const old = dates[file];
+  return (seen[file] = old && old.startsWith(h) ? old : `${h} ${today}`).slice(13);
 }
 
 function url(file) {
@@ -60,4 +58,5 @@ const entries = pages()
 
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`);
+fs.writeFileSync(LEDGER, JSON.stringify(Object.fromEntries(Object.entries(seen).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + '\n');
 console.log(`sitemap.xml: ${entries.length} pages`);
