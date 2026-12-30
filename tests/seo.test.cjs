@@ -29,8 +29,19 @@ test('every page has a title, description and language', async (t) => {
   });
 });
 
+// A page with one YouTube Short and little text: open to visitors, not listed in Google (#153)
+const isShortPage = (p) => p.url.startsWith('/videos/') && p.html.includes(`youtube.com/shorts/${path.basename(p.url, '.html')}"`);
+
+test('Shorts pages are hidden from Google, longer videos and series are not', () => {
+  const videoPages = pages.filter((p) => p.url.startsWith('/videos/')), shorts = videoPages.filter(isShortPage);
+  assert.ok(shorts.length > 20 && videoPages.length - shorts.length > 20, 'both kinds of page exist');
+  for (const p of videoPages) assert.equal(noindex(p.html), isShortPage(p), p.url);
+  const xml = fs.readFileSync(path.join(SITE, 'sitemap_videos.xml'), 'utf8');
+  for (const p of shorts) assert.ok(!xml.includes(p.url), `${p.url} is not in the video sitemap`);
+});
+
 test('noindex only on the pages meant to be hidden', () => {
-  const hidden = pages.filter((p) => noindex(p.html)).map((p) => p.url);
+  const hidden = pages.filter((p) => noindex(p.html) && !isShortPage(p)).map((p) => p.url);
   assert.deepEqual(hidden.filter((u) => !NOINDEX_OK.has(u)), [], 'unexpected noindex pages');
 });
 

@@ -150,7 +150,8 @@ ${picks.length ? '    <p class="vp-plan-note"><a class="partner-tag" href="/abou
 }
 
 // ---------- shared layout (v2 design system: css/hub.css + css/chrome.css) ----------
-function layout({ title, description, canonical, image, head = '', body }) {
+// hidden = keep the page for visitors but ask Google not to list it
+function layout({ title, description, canonical, image, head = '', body, hidden = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,7 +167,7 @@ function layout({ title, description, canonical, image, head = '', body }) {
 <meta property="og:url" content="${SITE}${canonical}">
 <meta property="og:site_name" content="Love and Layovers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="${hidden ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -329,6 +330,7 @@ ${isJobVideo(v) ? '' : planBox(related, v)}
     description: metaDesc,
     canonical: pageUrl(v),
     image: thumb(v),
+    hidden: isShort(v),  // one Short and little text: 2 of 320 clicks came from these pages (issue #153)
     head: `<link rel="preload" as="image" href="${thumb(v)}" fetchpriority="high">\n` + ldScript(videoLd(v, `${SITE}${pageUrl(v)}`)) + ldScript(crumbsLd([...(at ? [[at.series.name, at.series.url]] : []), [title, pageUrl(v)]])),
     body,
   });
@@ -390,11 +392,11 @@ ${s.note ? `    <div class="callout" style="margin-bottom:24px"><div><b>Good to 
 // Old 30-day series URL: forward to the videos page
 fs.writeFileSync(path.join(OUT_DIR, 'life-in-singapore.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/videos.html"><link rel="canonical" href="https://www.loveandlayover.in/videos.html"><title>Videos | Love and Layovers</title></head><body><a href="/videos.html">Watch our videos</a></body></html>');
 
-// ---------- video sitemap ----------
+// ---------- video sitemap (longer videos only, Shorts pages are noindex) ----------
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${videos.map(v => `  <url>
+${videos.filter(v => !isShort(v)).map(v => `  <url>
     <loc>${SITE}${pageUrl(v)}</loc>
     <video:video>
       <video:thumbnail_loc>${thumb(v)}</video:thumbnail_loc>
