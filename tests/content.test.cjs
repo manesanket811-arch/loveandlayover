@@ -134,3 +134,13 @@ test('top guides: each opens with its video, once, before the first section', ()
     assert.equal(html.split(`data-video="${id}"`).length - 1, 1, `${slug}: ${id} is shown once`);
   }
 });
+
+test('SGD to INR page: tables follow the saved rate, with no tokens left over', () => {
+  const fx = require('../scripts/fx.cjs'), { sgdInr } = require('../data/fx.json');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site/blog/sgd-to-inr-singapore-dollar-to-rupee.html'), 'utf8');
+  assert.ok(!html.includes('{{fx'), 'every rate token is filled');
+  assert.ok(html.includes(`data-rate="${sgdInr.toFixed(2)}"`), 'the converter uses the saved rate');
+  assert.ok(html.includes(`<td>S$1,000</td><td>${fx.inr(1000)}</td>`), 'S$1,000 row matches the rate');
+  assert.ok(Math.abs(Number(fx.inr(15000).replace(/[^\d]/g, '')) / (15000 * sgdInr) - 1) < 0.001, 'rounding stays close');
+  assert.throws(() => fx.fill('{{fx:nope:1}}'), /unknown/);
+});
