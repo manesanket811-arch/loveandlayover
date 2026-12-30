@@ -102,3 +102,35 @@ test('video series: every long video is in exactly one, and each video page poin
     for (const [, u] of s.guides) assert.ok(fs.existsSync(path.join(ROOT, 'site', u)), `${u} exists`);
   }
 });
+
+// The most visited guides open with a matching video of ours, after the written answer (#33)
+const OPENERS = {
+  'christmas-new-year-singapore-2026': 'g3-jSlIxVFU',
+  'good-salary-in-singapore': 'DXe-inHBlNk',
+  'singapore-salary-hindi': 'DXe-inHBlNk',
+  'singapore-changes-2027-for-indians': '3ty3Mv5qGQs',
+  'singapore-malaysia-7-day-itinerary': '3tBmUOTjOSc',
+  'singapore-to-malaysia-by-bus-or-train': '3tBmUOTjOSc',
+  'moving-to-singapore-hindi': '2DB5GgR9MHA',
+  'indian-restaurants-singapore': '7VXheUWFG3U',
+  'work-permit-s-pass-hindi': '3ty3Mv5qGQs',
+  'moving-to-singapore-from-india': '2DB5GgR9MHA',
+  'living-in-singapore-as-an-indian': 'g8bN_mP0w34',
+  'singapore-in-december': 'g3-jSlIxVFU',
+  'what-to-buy-in-singapore': 'rMDfbVHHZyc',
+  'how-to-get-a-job-in-singapore': '2DB5GgR9MHA',
+  'bintan-trip-from-singapore': '6irl1Bz9CHQ',
+  'singapore-job-hindi': '2DB5GgR9MHA',
+  'it-jobs-in-singapore-for-indians': 'ltKE9hrigj0',
+  'places-to-visit-in-singapore': 'gGgsgnf12TQ',
+  'renting-a-flat-in-singapore': 'ZeGnnENHk5g',
+  'singapore-cost-of-living-hindi': 'y-SjCYGPm3w',
+};
+test('top guides: each opens with its video, once, before the first section', () => {
+  for (const [slug, id] of Object.entries(OPENERS)) {
+    const html = fs.readFileSync(path.join(__dirname, '..', `site/blog/${slug}.html`), 'utf8');
+    const lead = html.indexOf('<p class="lead">'), at = html.indexOf(`data-video="${id}"`), h2 = html.indexOf('<h2 id=', lead);
+    assert.ok(lead > 0 && at > lead && at < h2, `${slug}: ${id} comes after the lead and before the first heading`);
+    assert.equal(html.split(`data-video="${id}"`).length - 1, 1, `${slug}: ${id} is shown once`);
+  }
+});
