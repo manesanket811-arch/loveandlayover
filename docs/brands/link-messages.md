@@ -84,6 +84,10 @@ We live in Singapore, and "is this salary enough?" is one of the questions India
 
 **So what is a good salary?** Our rule of thumb is about S$5,000 a month for one person sharing a flat, S$8,000 for a couple in a whole HDB flat, and S$12,000 for a family of four paying school fees. School is the big jump. Indian international schools can cost from about S$8,700 to over S$40,000 a year for each child.
 
+Here's how that works for a couple on S$8,000. After setting aside tax, about S$7,570 a month is left. Say they rent an HDB flat for S$3,200 and spend S$1,500 on everything else. They keep close to S$2,900, or about ₹2 lakh. Now put the same couple in a S$5,000 condo. They keep about S$1,100. The salary didn't change. The flat did.
+
+Where you live matters too. The same size of HDB flat costs over S$1,000 a month more near the city than in Woodlands or Yishun. If your office is on a direct train line, living further out is the easiest saving you'll ever make.
+
 **Before you sign, ask the company four things:**
 
 - Is there a housing or relocation allowance, even for the first month?
