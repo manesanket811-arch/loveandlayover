@@ -155,3 +155,21 @@ test('destination guides: every guide says how to fly there, and the Singapore-r
   }
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'site/blog/visa-free-countries-for-indians.html'), 'utf8'), /Extra options if you live in Singapore/);
 });
+
+// The groceries guide: a finder and a table built from data/grocery-shops.json (issue #153)
+test('grocery finder: every shop is complete, in Singapore and on the page', () => {
+  const { data } = require('../scripts/grocery.cjs');
+  const page = fs.readFileSync(path.join(__dirname, '../site/blog/indian-groceries-in-singapore.html'), 'utf8');
+  assert.match(page, new RegExp(`<title>[^<]*\\b${data.shops.length} Shops`), 'the title has the right number of shops');
+  assert.doesNotMatch(page, /\{\{grocery/);
+  for (const s of data.shops) {
+    assert.match(s.postcode, /^\d{6}$/, s.name);
+    assert.ok(s.lat > 1.2 && s.lat < 1.48 && s.lng > 103.6 && s.lng < 104.05, `${s.name}, ${s.addr}: position is in Singapore`);
+    assert.ok(page.includes(s.addr), `${s.addr} is on the page`);
+  }
+  // Every MRT station in the list has a shop within 5 km
+  for (const [n, [y, x]] of Object.entries(data.areas)) {
+    const km = Math.min(...data.shops.map((s) => Math.hypot((y - s.lat) * 110.6, (x - s.lng) * 111.3)));
+    assert.ok(km < 5, `${n}: nearest shop is ${km.toFixed(1)} km away`);
+  }
+});

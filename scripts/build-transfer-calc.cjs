@@ -13,7 +13,7 @@ if (!re.test(html)) throw new Error('transfer calculator: data-fx attributes not
 let next = html.replace(re, `data-fx-rate="${fx.sgdInr}" data-fx-date="${fx.date}"`)
   .replace(/(<p class="rate-line" id="rateLine">Mid-market rate: <b>1 SGD = ₹)[\d.]+/, `$1${Number(fx.sgdInr).toFixed(2)}`);
 // Table of common amounts: people search for these ("15000 sgd to inr")
-const AMOUNTS = [100, 500, 1000, 1500, 2000, 3000, 5000, 6500, 8000, 10000, 15000, 20000, 25000, 50000, 100000];
+const AMOUNTS = [100, 300, 500, 1000, 1600, 1900, 2100, 3000, 5000, 6500, 8000, 9000, 10000, 12500, 15000, 20000, 24000, 28000, 35000, 50000, 70000, 80000, 90000, 100000, 200000, 500000];
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const words = (n) => (n >= 1e7 ? `${(n / 1e7).toFixed(2)} crore` : n >= 1e5 ? `${(n / 1e5).toFixed(2)} lakh` : '');
 const when = new Date(`${fx.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

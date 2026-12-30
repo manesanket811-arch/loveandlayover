@@ -15,6 +15,7 @@ const rents = require('./rents.cjs');
 const prices = require('./prices.cjs');
 const tariffs = require('./tariffs.cjs');
 const fx = require('./fx.cjs');
+const grocery = require('./grocery.cjs');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS, waChannelBtn, newsletterBox } = require('./site-chrome.cjs');
 const { altFor } = require('./image-alts.cjs');
 
@@ -91,7 +92,7 @@ function build(p) {
   // ids on headings and the contents list
   const toc = [];
   const seen = new Set();
-  let body = fx.fill(tariffs.fill(prices.fill(rents.fill(timed(p.body))))).trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
+  let body = grocery.fill(fx.fill(tariffs.fill(prices.fill(rents.fill(timed(p.body)))))).trim().replace(/<h2(?: id="([\w-]+)")?>([\s\S]*?)<\/h2>/g, (m, given, t) => {
     let id = given || slugify(t) || 'section'; while (seen.has(id)) id += '-2'; seen.add(id);
     toc.push([id, strip(t)]);
     return `<h2 id="${id}">${t}</h2>`;
