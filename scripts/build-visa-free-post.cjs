@@ -39,13 +39,23 @@ ${sec('arrival')}
 <p>Apply online before you travel. Many are quick and simple, like <a href="/blog/vietnam-travel-guide.html">Vietnam</a>, Sri Lanka and Azerbaijan. Others are stricter: Japan asks for the same documents as a regular visa, and Turkey's e-visa is only for Indians who hold certain other visas. Always use the official government website, as many look-alike sites charge extra.</p>
 ${sec('evisa')}
 
+<h2>Extra options if you live in Singapore</h2>
+<p>An Indian passport with a valid Singapore pass gets you a few more doors. Carry your pass card or a printout of it.</p>
+<div class="table-wrap"><table style="min-width:0">
+<tr><th>Country</th><th>What you get</th></tr>
+<tr><td><a href="/destinations/dubai.html">UAE (Dubai)</a></td><td>Visa on arrival with a Singapore residence permit. For Dubai you can apply online first: 14 days or 60 days</td></tr>
+<tr><td><a href="/destinations/philippines.html">Philippines</a></td><td>30 days visa-free instead of 14</td></tr>
+<tr><td><a href="/destinations/japan.html">Japan</a></td><td>Apply for the single-entry tourist eVISA fully online, without a visa centre</td></tr>
+</table></div>
+<p>Officers decide what counts as a residence permit, so if you hold a Work Permit or a new pass, ask the embassy before you book. <strong>Malaysia gives no such benefit:</strong> you need a visa from 1 January 2027 even for a day in Johor Bahru.</p>
+
 <h2>Tips for smooth entry</h2>
 <ul>
 <li>Your passport should be valid for at least 6 months from your arrival date, with blank pages.</li>
 <li>Carry printed copies of your return ticket, hotel bookings and any e-visa or arrival card.</li>
 <li>"Visa-free" still means immigration can ask how long you're staying and where. Have your plans ready.</li>
 <li>Some countries need a free online arrival card before you land (Thailand's TDAC, for example). Do it a day or two before.</li>
-<li>Travel insurance is wise everywhere, and required for some visas.</li>
+<li>Travel insurance is wise everywhere, and required for some visas and for Georgia.</li>
 </ul>
 
 <h2>Which one should you pick?</h2>
@@ -60,7 +70,8 @@ related:['singapore-visa-for-indians','bali-vs-thailand','dubai-with-family'],pu
 faq:[['Which countries can Indians visit without a visa?',`From the countries we cover, Indians can currently visit ${list(free)} without arranging a visa in advance. Some ask for a free online registration or a permit, so check each country's details.`],
 ['Which countries give Indians a visa on arrival?',`${list(arr)} offer a visa on arrival for Indian tourists, usually for a fee paid when you land.`],
 ['Which countries offer Indians an online e-visa?',`${list(ev)} offer an online e-visa or travel authorisation. Requirements vary: some are quick, while Japan needs full documents and Turkey's e-visa depends on holding another visa. Always apply on the official government website.`],
-['Is Dubai visa-free for Indians?','No. Most Indians need a UAE tourist e-visa, applied for online. Indians with a valid US visa or green card, or a UK or EU residence permit or visa, may be eligible for a visa on arrival.']]};
+['Do Indians living in Singapore get easier visas?','In a few places. A valid Singapore residence permit gives Indians a visa on arrival in the UAE and 30 days instead of 14 in the Philippines, and Singapore residents can apply for a Japan tourist eVISA online.'],
+['Is Dubai visa-free for Indians?','No. Most Indians need a UAE tourist e-visa, applied for online. Indians with a valid US or EU visa or residence permit can usually get a visa on arrival, and so can Indians with a residence permit from Singapore, Australia, New Zealand, Canada, Japan or South Korea.']]};
 const OUT=path.join(__dirname,'..','data','posts','visa-free-countries-for-indians.json');
 const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
 const today=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);

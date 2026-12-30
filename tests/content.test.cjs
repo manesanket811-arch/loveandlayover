@@ -145,3 +145,13 @@ test('SGD to INR page: tables follow the saved rate, with no tokens left over', 
   assert.ok(Math.abs(Number(fx.inr(15000).replace(/[^\d]/g, '')) / (15000 * sgdInr) - 1) < 0.001, 'rounding stays close');
   assert.throws(() => fx.fill('{{fx:nope:1}}'), /unknown/);
 });
+
+test('destination guides: every guide says how to fly there, and the Singapore-resident visa table stays', () => {
+  const { guides } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/guide-extras.json'), 'utf8'));
+  for (const f of fs.readdirSync(path.join(__dirname, '..', 'data/guides')).filter((x) => x.endsWith('.json'))) {
+    const fly = (guides[f.replace('.json', '')] || {}).fly || {};
+    assert.ok(fly.sg || fly.in, `${f}: has a "getting there" line`);
+    assert.ok(!/undefined|null/.test(`${fly.sg || ''}${fly.in || ''}`), `${f}: line is clean`);
+  }
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'site/blog/visa-free-countries-for-indians.html'), 'utf8'), /Extra options if you live in Singapore/);
+});

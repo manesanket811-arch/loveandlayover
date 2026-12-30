@@ -1,5 +1,5 @@
 {
-  "_readme": "Extra sections for the destination guides (issue #62), rendered by scripts/build-guides.cjs. fly.sg / fly.in: how you get there from Singapore and from India (approximate flight times; routes change, so wording says 'usually' where flights vary). stay: [area, why, who it suits]. veg: vegetarian and Indian food for Indian travellers. split: rough share of a mid-range day's budget (stay, food, transport, sights); the page turns it into percentages of the guide's daily budget. Written December 2026; check routes and prices before booking. india: \"From India\" section: intro, rows [item, rupees for one person sharing a room], total, tips and mistakes (lists), plus faq [question, answer] pairs added to the page FAQs. All figures are estimates; sources in issue #120.",
+  "_readme": "Extra sections for the destination guides (issue #62), rendered by scripts/build-guides.cjs. fly.sg / fly.in: how you get there from Singapore and from India (approximate flight times; routes change, so wording says 'usually' where flights vary). stay: [area, why, who it suits]. veg: vegetarian and Indian food for Indian travellers. split: rough share of a mid-range day's budget (stay, food, transport, sights); the page turns it into percentages of the guide's daily budget. Written December 2026; check routes and prices before booking. india: \"From India\" section: intro, rows [item, rupees for one person sharing a room], total, tips and mistakes (lists), plus faq [question, answer] pairs added to the page FAQs. All figures are estimates; sources in issue #120. \"fly\" lines were last checked on 30 December 2026: routes against the airport pages on Wikipedia, times against airline schedules on Trip.com.",
   "guides": {
     "armenia": {
       "fly": {
@@ -33,8 +33,8 @@
     },
     "australia": {
       "fly": {
-        "sg": "About 8 hours non-stop to Sydney or Melbourne, and about 5 hours to Perth, with several flights a day.",
-        "in": "Air India flies non-stop from Delhi to Sydney and Melbourne (about 12–13 hours). From other cities you usually connect via Singapore or Kuala Lumpur."
+        "sg": "About 7¾ hours non-stop to Sydney, 7¼ hours to Melbourne and 5 hours to Perth, with several flights a day.",
+        "in": "Air India flies non-stop from Delhi to Sydney and Melbourne (12–13 hours). Qantas also flies Bengaluru–Sydney in some seasons (about 11½ hours). From other cities, connect via Singapore or Kuala Lumpur."
       },
       "stay": [
         [
@@ -63,8 +63,8 @@
     },
     "austria": {
       "fly": {
-        "sg": "Usually one stop via the Gulf, Istanbul or a European hub; about 15–17 hours in total.",
-        "in": "Austrian Airlines has flown Delhi–Vienna non-stop (about 8 hours); otherwise one stop via the Gulf or Europe."
+        "sg": "Scoot flies direct to Vienna in about 12¾ hours.",
+        "in": "Air India flies direct from Delhi to Vienna (about 9½–11 hours); otherwise one stop via the Gulf or Europe."
       },
       "stay": [
         [
@@ -94,7 +94,7 @@
     "azerbaijan": {
       "fly": {
         "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 12–14 hours in total.",
-        "in": "Non-stop flights from Delhi take about 5 hours. From other cities, connect via Delhi or the Gulf."
+        "in": "Non-stop flights from Delhi and Mumbai take about 5–5½ hours. From other cities, connect via Delhi, Mumbai or the Gulf."
       },
       "stay": [
         [
@@ -123,8 +123,8 @@
     },
     "bali": {
       "fly": {
-        "sg": "About 2½ hours non-stop to Denpasar, with many flights a day.",
-        "in": "There are some non-stop flights from India (about 7–8 hours); otherwise connect via Singapore or Kuala Lumpur."
+        "sg": "About 2½–3 hours non-stop to Denpasar, with many flights a day.",
+        "in": "Non-stop from Bengaluru (about 6¾ hours) and Delhi (about 8 hours). IndiGo's Mumbai flight is due back on 1 March 2027. Otherwise, connect via Singapore or Kuala Lumpur."
       },
       "stay": [
         [
@@ -204,8 +204,8 @@
     },
     "bhutan": {
       "fly": {
-        "sg": "Drukair has flown Singapore–Paro on some days of the week; otherwise connect via Delhi, Kolkata or Bangkok.",
-        "in": "Drukair and Bhutan Airlines fly to Paro from Delhi, Kolkata and other cities (about 1–2½ hours). You can also go overland from Jaigaon in West Bengal to Phuentsholing."
+        "sg": "Drukair flies Singapore–Paro on some days (about 5½ hours); otherwise connect via Delhi, Kolkata or Bangkok.",
+        "in": "Drukair and Bhutan Airlines fly to Paro from Kolkata (about 1 hour), Delhi (about 2¼ hours) and other cities. You can also go overland from Jaigaon in West Bengal to Phuentsholing."
       },
       "stay": [
         [
@@ -234,8 +234,8 @@
     },
     "brunei": {
       "fly": {
-        "sg": "About 2 hours non-stop from Changi.",
-        "in": "Usually one stop via Singapore or Kuala Lumpur, about 7–9 hours in total."
+        "sg": "About 2¼ hours non-stop from Changi.",
+        "in": "Royal Brunei flies non-stop from Chennai (about 5½ hours). From other cities, usually one stop via Singapore or Kuala Lumpur."
       },
       "stay": [
         [
@@ -265,7 +265,7 @@
     "cambodia": {
       "fly": {
         "sg": "About 2 hours non-stop to Siem Reap or Phnom Penh.",
-        "in": "Usually one stop via Bangkok, Singapore or Kuala Lumpur."
+        "in": "Air Cambodia flies direct from Delhi to Phnom Penh (about 5 hours) and IndiGo from Kolkata to Siem Reap (about 3 hours), on some days only. Otherwise one stop via Bangkok, Singapore or Kuala Lumpur."
       },
       "stay": [
         [
@@ -294,8 +294,8 @@
     },
     "canada": {
       "fly": {
-        "sg": "Usually one stop via Hong Kong, Tokyo, Seoul or Taipei to Vancouver, about 17–20 hours in total; check for seasonal non-stop flights.",
-        "in": "Non-stop from Delhi to Toronto or Vancouver (about 14–16 hours); from other cities, one stop."
+        "sg": "Usually one stop via Hong Kong, Tokyo, Seoul or Taipei to Vancouver, about 17–20 hours in total. Air Canada's non-stop Vancouver flight is listed until 26 January 2027.",
+        "in": "Direct from Delhi to Toronto (about 16–18 hours) or Vancouver (about 15 hours); from other cities, one stop."
       },
       "stay": [
         [
@@ -324,8 +324,8 @@
     },
     "dubai": {
       "fly": {
-        "sg": "About 7½ hours non-stop, with several flights a day.",
-        "in": "3–4 hours non-stop from most big Indian cities, with dozens of flights a day."
+        "sg": "About 7½–8 hours non-stop, with several flights a day.",
+        "in": "3–4½ hours non-stop from most big Indian cities, with dozens of flights a day."
       },
       "stay": [
         [
@@ -355,7 +355,7 @@
     "egypt": {
       "fly": {
         "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 13–15 hours in total.",
-        "in": "Non-stop flights from Mumbai and Delhi to Cairo take about 6–7 hours."
+        "in": "Non-stop flights from Mumbai and Delhi to Cairo take about 6½ hours."
       },
       "stay": [
         [
@@ -442,7 +442,7 @@
     },
     "fiji": {
       "fly": {
-        "sg": "Fiji Airways has flown Singapore–Nadi non-stop on some days (about 9½ hours); otherwise connect via Australia or New Zealand.",
+        "sg": "Fiji Airways flies Singapore–Nadi non-stop on some days (about 11 hours); otherwise connect via Australia or New Zealand.",
         "in": "Usually one stop via Singapore, Hong Kong or Australia; about 15–20 hours in total."
       },
       "stay": [
@@ -472,8 +472,8 @@
     },
     "france": {
       "fly": {
-        "sg": "About 13½ hours non-stop to Paris.",
-        "in": "About 9–10 hours non-stop to Paris from Delhi, Mumbai and Bengaluru."
+        "sg": "About 14 hours non-stop to Paris.",
+        "in": "Direct to Paris from Delhi (about 9½–11 hours), Mumbai (about 10 hours) and Bengaluru (about 11 hours)."
       },
       "stay": [
         [
@@ -503,7 +503,7 @@
     "georgia": {
       "fly": {
         "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 12–14 hours in total.",
-        "in": "Non-stop flights from Delhi to Tbilisi take about 4½ hours; from other cities connect via Delhi or the Gulf."
+        "in": "IndiGo's direct Mumbai–Tbilisi flight is due back on 1 February 2027 (about 6¾ hours). We found no direct flight from Delhi in December 2026, so connect via the Gulf, Istanbul or Baku."
       },
       "stay": [
         [
@@ -532,8 +532,8 @@
     },
     "germany": {
       "fly": {
-        "sg": "About 13 hours non-stop to Frankfurt or Munich.",
-        "in": "About 8–9 hours non-stop to Frankfurt and Munich from Delhi, Mumbai and Bengaluru."
+        "sg": "About 13–13½ hours non-stop to Frankfurt or Munich.",
+        "in": "About 9–11 hours direct to Frankfurt or Munich from Delhi, Mumbai and Bengaluru. Lufthansa also flies to Frankfurt from Chennai and Hyderabad."
       },
       "stay": [
         [
@@ -562,8 +562,8 @@
     },
     "greece": {
       "fly": {
-        "sg": "No non-stop flights. Connect via Dubai, Doha or Istanbul; about 14–16 hours in total.",
-        "in": "Usually one stop via the Gulf or Istanbul; about 10–12 hours in total."
+        "sg": "Scoot flies direct to Athens in about 12 hours.",
+        "in": "IndiGo flies direct to Athens from Mumbai (about 7½ hours) and Delhi (about 8 hours). From other cities, one stop via the Gulf or Istanbul."
       },
       "stay": [
         [
@@ -643,7 +643,7 @@
     "hong-kong": {
       "fly": {
         "sg": "About 4 hours non-stop, with many flights a day.",
-        "in": "About 5–6 hours non-stop from Delhi and Mumbai."
+        "in": "About 5–5½ hours non-stop from Delhi and Mumbai. There are also direct flights from Bengaluru, Chennai and Hyderabad."
       },
       "stay": [
         [
@@ -733,8 +733,8 @@
     },
     "indonesia": {
       "fly": {
-        "sg": "Fly to Jakarta (about 1¾ hours) and connect, or look for direct flights to Yogyakarta, which run on some days.",
-        "in": "Usually one stop via Singapore or Kuala Lumpur."
+        "sg": "Fly to Jakarta (about 1½–2 hours) or direct to Yogyakarta (about 2¼ hours).",
+        "in": "IndiGo flies direct from Mumbai to Jakarta (about 6¾ hours). From other cities, usually one stop via Singapore or Kuala Lumpur."
       },
       "stay": [
         [
@@ -763,8 +763,8 @@
     },
     "italy": {
       "fly": {
-        "sg": "Non-stop to Milan (about 13 hours); Rome and Venice are usually one stop.",
-        "in": "Non-stop flights from Delhi to Rome and Milan run on some days (about 9 hours); otherwise one stop via the Gulf or Europe."
+        "sg": "Direct to Rome (about 13¼ hours) and Milan (about 13¾ hours); Venice is usually one stop.",
+        "in": "Direct from Delhi to Rome (about 9–10½ hours) and Milan (about 10–10½ hours); otherwise one stop via the Gulf or Europe."
       },
       "stay": [
         [
@@ -793,8 +793,8 @@
     },
     "japan": {
       "fly": {
-        "sg": "About 7 hours non-stop to Tokyo and about 6½ hours to Osaka.",
-        "in": "About 8 hours non-stop from Delhi to Tokyo, and about 9 hours from Mumbai."
+        "sg": "About 6½ hours non-stop to Tokyo and about 6 hours to Osaka.",
+        "in": "About 7 hours non-stop to Tokyo from Delhi, and about 8 hours from Mumbai and Bengaluru. Air India's Delhi–Osaka flight is due to start on 2 February 2027."
       },
       "stay": [
         [
@@ -824,7 +824,7 @@
     "jordan": {
       "fly": {
         "sg": "No direct flights; usually one stop via Dubai, Doha or Abu Dhabi, about 12–14 hours in total.",
-        "in": "Usually one stop via Dubai, Doha, Abu Dhabi or Bahrain, about 6–9 hours in total."
+        "in": "Royal Jordanian flies direct to Amman from Mumbai (about 6¼ hours) and is also listed from Delhi. Otherwise one stop via Dubai, Doha, Abu Dhabi or Bahrain."
       },
       "stay": [
         [
@@ -854,7 +854,7 @@
     "kazakhstan": {
       "fly": {
         "sg": "No non-stop flights. Connect via Delhi, Dubai or Bangkok; about 10–12 hours in total.",
-        "in": "About 4 hours non-stop from Delhi to Almaty."
+        "in": "Non-stop to Almaty from Delhi (about 3½ hours) and Mumbai (about 4¾ hours)."
       },
       "stay": [
         [
@@ -884,7 +884,7 @@
     "kenya": {
       "fly": {
         "sg": "No direct flights; usually one stop via Mumbai, Dubai, Doha or Addis Ababa, about 13–16 hours in total.",
-        "in": "About 6 hours non-stop from Mumbai; from other cities, one stop via Mumbai, Dubai, Doha or Addis Ababa."
+        "in": "About 6¼ hours non-stop from Mumbai; from other cities, one stop via Mumbai, Dubai, Doha or Addis Ababa."
       },
       "stay": [
         [
@@ -914,7 +914,7 @@
     "kyrgyzstan": {
       "fly": {
         "sg": "No direct flights; usually one stop via Almaty, Tashkent, Dubai or Istanbul, about 10–14 hours in total.",
-        "in": "Usually one stop via Almaty or Tashkent from Delhi, about 6–9 hours in total; look out for seasonal direct flights."
+        "in": "Aero Nomad flies direct from Delhi to Bishkek (about 3¼ hours). Otherwise one stop via Almaty or Tashkent."
       },
       "stay": [
         [
@@ -943,7 +943,7 @@
     },
     "laos": {
       "fly": {
-        "sg": "Usually one stop via Bangkok, Kuala Lumpur or Hanoi to Luang Prabang or Vientiane, about 4–7 hours in total.",
+        "sg": "Scoot flies direct to Vientiane in about 3 hours, and the train goes on to Luang Prabang. Or take one stop via Bangkok or Hanoi.",
         "in": "Usually one stop via Bangkok, Hanoi or Kuala Lumpur, about 6–9 hours in total."
       },
       "stay": [
@@ -1004,7 +1004,7 @@
     "malaysia": {
       "fly": {
         "sg": "About 1 hour by air to Kuala Lumpur, 5–6 hours by bus, or cross to Johor Bahru for trains north.",
-        "in": "About 5–6 hours non-stop to Kuala Lumpur from most big Indian cities."
+        "in": "Non-stop to Kuala Lumpur in about 4 hours from Chennai, 5 hours from Mumbai and 5½ hours from Delhi, with flights from most big Indian cities."
       },
       "stay": [
         [
@@ -1034,7 +1034,7 @@
     "maldives": {
       "fly": {
         "sg": "About 4½ hours non-stop to Malé.",
-        "in": "About 2–4 hours non-stop from Delhi, Mumbai, Bengaluru, Kochi and other cities."
+        "in": "Non-stop from Kochi (about 1½ hours), Mumbai (about 2¾ hours), Bengaluru and Delhi (about 4¼ hours)."
       },
       "stay": [
         [
@@ -1064,7 +1064,7 @@
     "mauritius": {
       "fly": {
         "sg": "Usually one stop via Mumbai, Dubai or Kuala Lumpur; about 11–14 hours in total.",
-        "in": "About 6 hours non-stop from Mumbai, with direct flights from Delhi and some other cities."
+        "in": "Direct from Chennai (about 6 hours), Mumbai (about 6¼ hours), Delhi (about 7¾ hours) and Bengaluru."
       },
       "stay": [
         [
@@ -1123,8 +1123,8 @@
     },
     "nepal": {
       "fly": {
-        "sg": "Usually one stop via Kolkata, Delhi, Bangkok or Kuala Lumpur.",
-        "in": "About 1½–2 hours non-stop from Delhi, and shorter from Varanasi or Kolkata. You can also cross overland at Sunauli or Raxaul."
+        "sg": "Singapore Airlines flies direct to Kathmandu in about 5 hours.",
+        "in": "About 1½–2 hours non-stop from Delhi, and about 3 hours from Bengaluru. There are also direct flights from Mumbai and Kolkata. You can cross overland at Sunauli or Raxaul."
       },
       "stay": [
         [
@@ -1153,8 +1153,8 @@
     },
     "netherlands": {
       "fly": {
-        "sg": "About 13½ hours non-stop to Amsterdam.",
-        "in": "About 9½ hours non-stop to Amsterdam from Delhi, Mumbai and Bengaluru."
+        "sg": "About 13½–14 hours non-stop to Amsterdam.",
+        "in": "Direct to Amsterdam from Delhi (about 9½–11 hours), Mumbai (about 10¼ hours), Bengaluru and Hyderabad."
       },
       "stay": [
         [
@@ -1183,7 +1183,7 @@
     },
     "new-zealand": {
       "fly": {
-        "sg": "About 10 hours non-stop to Auckland, and about 10½ hours to Christchurch.",
+        "sg": "About 10 hours non-stop to Auckland or Christchurch.",
         "in": "No non-stop flights; usually one stop via Singapore, Kuala Lumpur or Australia, about 16–20 hours in total."
       },
       "stay": [
@@ -1213,8 +1213,8 @@
     },
     "oman": {
       "fly": {
-        "sg": "Usually one stop via Dubai, Doha or Abu Dhabi; about 10–11 hours in total.",
-        "in": "About 3–4 hours non-stop from many Indian cities to Muscat."
+        "sg": "Oman Air flies direct to Muscat in about 7¼ hours.",
+        "in": "About 2¾ hours non-stop from Mumbai and 3½ hours from Delhi, with flights from many other cities."
       },
       "stay": [
         [
@@ -1273,8 +1273,8 @@
     },
     "philippines": {
       "fly": {
-        "sg": "About 3½ hours non-stop to Manila or Cebu.",
-        "in": "Usually one stop via Singapore, Bangkok or Kuala Lumpur."
+        "sg": "About 3½–4 hours non-stop to Manila or Cebu.",
+        "in": "Direct to Manila from Delhi (about 6¼ hours, Air India and Philippine Airlines) and Mumbai (about 7 hours, Philippine Airlines). From other cities, one stop via Singapore, Bangkok or Kuala Lumpur."
       },
       "stay": [
         [
@@ -1392,7 +1392,7 @@
     "qatar": {
       "fly": {
         "sg": "About 8 hours non-stop to Doha.",
-        "in": "About 3½–4½ hours non-stop from many Indian cities."
+        "in": "About 3¾–4¾ hours non-stop from many Indian cities."
       },
       "stay": [
         [
@@ -1422,7 +1422,7 @@
     "seychelles": {
       "fly": {
         "sg": "Usually one stop via Dubai, Doha or Colombo; about 10–12 hours in total.",
-        "in": "Air Seychelles has flown Mumbai–Mahé non-stop (about 4½ hours); otherwise connect via Dubai or Doha."
+        "in": "IndiGo flies direct from Mumbai to Mahé (about 4¾ hours); otherwise connect via Dubai or Doha."
       },
       "stay": [
         [
@@ -1452,7 +1452,7 @@
     "singapore": {
       "fly": {
         "sg": null,
-        "in": "About 4–6 hours non-stop from all big Indian cities, with many flights a day."
+        "in": "About 4–6 hours non-stop from 14 Indian cities."
       },
       "stay": [
         [
@@ -1481,7 +1481,7 @@
     },
     "south-africa": {
       "fly": {
-        "sg": "Non-stop to Johannesburg on Singapore Airlines (about 11 hours); for Cape Town, connect in Johannesburg or another hub.",
+        "sg": "Direct to Johannesburg on Singapore Airlines (about 10¾ hours), and on to Cape Town.",
         "in": "Usually one stop via Dubai, Doha, Addis Ababa or Nairobi, about 13–17 hours in total."
       },
       "stay": [
@@ -1511,8 +1511,8 @@
     },
     "south-korea": {
       "fly": {
-        "sg": "About 6½ hours non-stop to Seoul (Incheon).",
-        "in": "About 8 hours non-stop from Delhi to Seoul."
+        "sg": "About 6¼ hours non-stop to Seoul (Incheon).",
+        "in": "About 6¾ hours non-stop from Delhi to Seoul."
       },
       "stay": [
         [
@@ -1541,7 +1541,7 @@
     },
     "spain": {
       "fly": {
-        "sg": "Usually one stop via the Gulf, Istanbul or a European hub; about 16–18 hours in total.",
+        "sg": "Singapore Airlines flies direct to Barcelona (about 14¼ hours) and Madrid (about 15½–16½ hours).",
         "in": "Usually one stop via the Gulf or Europe; about 12–14 hours in total."
       },
       "stay": [
@@ -1571,8 +1571,8 @@
     },
     "sri-lanka": {
       "fly": {
-        "sg": "About 3½ hours non-stop to Colombo.",
-        "in": "About 1–3½ hours non-stop from Chennai, Bengaluru, Kochi, Mumbai, Delhi and other cities."
+        "sg": "About 3¾ hours non-stop to Colombo.",
+        "in": "About 1¼ hours non-stop from Chennai and 3½ hours from Delhi, with direct flights from Bengaluru, Kochi, Mumbai, Hyderabad and other cities."
       },
       "stay": [
         [
@@ -1601,8 +1601,8 @@
     },
     "switzerland": {
       "fly": {
-        "sg": "About 13 hours non-stop to Zurich.",
-        "in": "About 9 hours non-stop from Delhi and Mumbai to Zurich."
+        "sg": "About 13–13½ hours non-stop to Zurich.",
+        "in": "Direct to Zurich from Delhi (about 9–10½ hours), Mumbai, and Bengaluru (about 10½ hours)."
       },
       "stay": [
         [
@@ -1631,8 +1631,8 @@
     },
     "taiwan": {
       "fly": {
-        "sg": "About 4½ hours non-stop to Taipei.",
-        "in": "Usually one stop via Singapore, Hong Kong or Bangkok."
+        "sg": "About 4½–4¾ hours non-stop to Taipei.",
+        "in": "EVA Air flies direct from Delhi to Taipei (about 6 hours). From other cities, one stop via Singapore, Hong Kong or Bangkok."
       },
       "stay": [
         [
@@ -1661,8 +1661,8 @@
     },
     "thailand": {
       "fly": {
-        "sg": "About 2½ hours non-stop to Bangkok and about 1½ hours to Phuket, with many flights a day.",
-        "in": "About 2½–4½ hours non-stop from Delhi, Mumbai, Kolkata, Bengaluru, Chennai and other cities."
+        "sg": "About 2¼–2½ hours non-stop to Bangkok and about 1¾–2 hours to Phuket, with many flights a day.",
+        "in": "Non-stop to Bangkok in about 2½ hours from Kolkata, 3½ hours from Chennai, 4 hours from Delhi and 4¼ hours from Mumbai. Many cities also have direct flights to Phuket."
       },
       "stay": [
         [
@@ -1691,8 +1691,8 @@
     },
     "turkey": {
       "fly": {
-        "sg": "About 12 hours non-stop to Istanbul.",
-        "in": "About 7 hours non-stop from Delhi and Mumbai to Istanbul."
+        "sg": "About 11¼–12 hours non-stop to Istanbul.",
+        "in": "About 7–8½ hours direct to Istanbul from Delhi and Mumbai."
       },
       "stay": [
         [
@@ -1721,8 +1721,8 @@
     },
     "united-kingdom": {
       "fly": {
-        "sg": "About 13½–14 hours non-stop to London Heathrow.",
-        "in": "About 9–10 hours non-stop to London from Delhi, Mumbai, Bengaluru and other big cities."
+        "sg": "About 14½ hours non-stop to London Heathrow.",
+        "in": "About 10–11½ hours direct to London from Delhi, Mumbai, Bengaluru, Chennai and Hyderabad. There are also direct flights from Delhi to Manchester and Birmingham."
       },
       "stay": [
         [
@@ -1752,7 +1752,7 @@
     "uzbekistan": {
       "fly": {
         "sg": "No non-stop flights. Connect via Delhi, Dubai or Istanbul; about 10–12 hours in total.",
-        "in": "About 3 hours non-stop from Delhi to Tashkent."
+        "in": "Non-stop to Tashkent from Delhi (about 2¾ hours). There are also direct flights from Mumbai and Hyderabad."
       },
       "stay": [
         [
@@ -1781,8 +1781,8 @@
     },
     "vietnam": {
       "fly": {
-        "sg": "About 3½ hours non-stop to Hanoi and 2 hours to Ho Chi Minh City.",
-        "in": "About 4–5½ hours non-stop from Delhi and Mumbai to Hanoi and Ho Chi Minh City."
+        "sg": "About 3¼ hours non-stop to Hanoi and 2¼ hours to Ho Chi Minh City.",
+        "in": "About 4 hours non-stop from Delhi to Hanoi and about 4¾–5½ hours from Delhi and Mumbai to Ho Chi Minh City. Direct flights also run from Bengaluru, Hyderabad, Kochi, Kolkata and Ahmedabad."
       },
       "stay": [
         [
