@@ -41,6 +41,10 @@
         "/blog/singapore-job-hindi.html",
         "/blog/work-permit-s-pass-hindi.html",
         "/blog/singapore-pr-hindi.html",
+        "/blog/driving-in-singapore-hindi.html",
+        "/blog/bank-account-singapore-hindi.html",
+        "/blog/send-money-to-india-hindi.html",
+        "/blog/renting-in-singapore-hindi.html",
         "/blog/moving-to-singapore-hindi.html",
         "/blog/singapore-trip-cost-hindi.html",
         "/blog/singapore-visa-hindi.html",
@@ -1270,6 +1274,50 @@
       "title": "सिंगापुर PR: पूरी जानकारी",
       "desc": "कौन आवेदन कर सकता है, कुल खर्च, CPF और बेटों की National Service।",
       "meta": "8 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/renting-in-singapore-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hdb-hero.webp",
+      "alt": "HDB flats in Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर में किराए का घर",
+      "desc": "किराया, HDB या कॉन्डो, नियम और शुरू का खर्च।",
+      "meta": "8 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/send-money-to-india-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "Singapore skyline",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर से भारत पैसे कैसे भेजें",
+      "desc": "सस्ता तरीक़ा, असली खर्च, NRE या NRO और टैक्स।",
+      "meta": "7 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/bank-account-singapore-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "Singapore skyline",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर में बैंक खाता",
+      "desc": "कौन सा बैंक, कौन से काग़ज़ और किन फ़ीस से बचें।",
+      "meta": "6 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/driving-in-singapore-hindi.html": {
+      "img": "/images/destinations/thumbs/johor-causeway-hero.webp",
+      "alt": "The Johor–Singapore Causeway",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर में ड्राइविंग",
+      "desc": "भारतीय लाइसेंस कब तक चलेगा और कैसे बदलें।",
+      "meta": "7 मिनट",
       "date": "Dec 2026"
     }
   },

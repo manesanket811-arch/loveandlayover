@@ -107,15 +107,21 @@ function topicCards(groups, color) {
 // Decorative boarding pass in each hub header (issue #53): [from, from city, to, to city, class, gate, stub]
 const boardingPass = (bp) => bp ? `<div class="bp" aria-hidden="true"><div class="bp-top"><span>Boarding pass</span><span>Love &amp; Layovers</span></div><div class="bp-route"><b>${bp[0]}</b><i><span>✈</span></i><b>${bp[2]}</b></div><div class="bp-cities"><span>${bp[1]}</span><span>${bp[3]}</span></div><div class="bp-meta"><span><small>Passenger</small>You</span><span><small>Class</small>${bp[4]}</span><span><small>Gate</small>${bp[5]}</span></div><div class="bp-stub">${bp[6]}</div></div>` : '';
 
-function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color, chips, body, faqs, pass }) {
+// Words around the content, per language (hindi.html is in Hindi)
+const TX = {
+  en: { faqH: 'Questions we get asked', still: 'Still have questions?', call: 'Book a free 30-minute video call with us, in English, Hindi or Marathi.', book: 'Book a free call' },
+  hi: { faqH: 'लोग हमसे ये पूछते हैं', still: 'और कोई सवाल है?', call: 'हमारे साथ 30 मिनट की मुफ़्त वीडियो कॉल बुक करें, हिंदी, मराठी या अंग्रेज़ी में।', book: 'मुफ़्त कॉल बुक करें' },
+};
+function page({ slug, journey, title, desc, h1, crumb, kicker, lead, img, color, chips, body, faqs, pass, lang = 'en' }) {
+  const tx = TX[lang];
   const url = `${SITE}/${slug}.html`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, about: { '@id': `${SITE}/#organization` }, inLanguage: 'en' },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, about: { '@id': `${SITE}/#organization` }, inLanguage: lang },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: crumb, item: url }] },
   ];
   if (faqs) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -160,15 +166,15 @@ ${header(journey)}
     <div class="chips">${chips.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>
   </div>${boardingPass(pass)}</div>
 </section>
-<section class="sec" style="padding-top:28px;padding-bottom:0">
+${lang === 'en' ? `<section class="sec" style="padding-top:28px;padding-bottom:0">
   <div class="wrap">${sgNow()}</div>
 </section>
-${body}
+` : ''}${body}
 ${faqs ? `<section class="sec">
   <div class="wrap">
-    <div class="sec-h"><div><span class="kicker">FAQs</span><h2>Questions we get asked</h2></div></div>
+    <div class="sec-h"><div><span class="kicker">FAQs</span><h2>${tx.faqH}</h2></div></div>
     <div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-    <div class="callout" style="margin-top:28px;background:var(--teal-soft);border-color:rgba(18,117,107,.25)"><div><b>Still have questions?</b><p>Book a free 30-minute video call with us, in English, Hindi or Marathi.</p></div><a class="btn btn-primary" href="/ask-us.html">Book a free call →</a></div>
+    <div class="callout" style="margin-top:28px;background:var(--teal-soft);border-color:rgba(18,117,107,.25)"><div><b>${tx.still}</b><p>${tx.call}</p></div><a class="btn btn-primary" href="/ask-us.html">${tx.book} →</a></div>
   </div>
 </section>` : ''}
 </main>
@@ -215,7 +221,7 @@ const move = page({
     `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
     videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
-    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('singapore-cost-of-living-hindi'), B('singapore-job-hindi'), B('work-permit-s-pass-hindi'), B('singapore-pr-hindi'), B('moving-to-singapore-hindi'), B('singapore-salary-hindi'), B('singapore-tax-hindi'), B('singapore-visa-hindi')].map(row).join('')}</div>`),
+    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('moving-to-singapore-hindi'), B('singapore-job-hindi'), B('work-permit-s-pass-hindi'), B('singapore-salary-hindi'), B('singapore-cost-of-living-hindi'), B('renting-in-singapore-hindi'), B('bank-account-singapore-hindi'), B('singapore-pr-hindi')].map(row).join('')}</div>`, ['हिंदी की सभी गाइड', '/hindi.html']),
   ].join('\n'),
   faqs: [
     ['What salary do I need for an Employment Pass in 2027?', 'From 1 January 2027 the minimum is S$6,000 a month for new applications (S$6,600 in financial services), rising with age. You also need 40 COMPASS points.'],
@@ -282,8 +288,44 @@ const travel = page({
   ],
 });
 
+// ---------- हिंदी (issue #32): the Hindi homepage. Guides come from the 'hindi' section of
+// data/blog.json; one that isn't in a group below still shows, in the last group. ----------
+const HI_GROUPS = [
+  { id: 'job', label: 'नौकरी और पास', urls: ['singapore-job-hindi', 'work-permit-s-pass-hindi', 'singapore-salary-hindi', 'moving-to-singapore-hindi', 'singapore-pr-hindi'].map(B) },
+  { id: 'life', label: 'घर और पैसा', urls: ['singapore-cost-of-living-hindi', 'renting-in-singapore-hindi', 'bank-account-singapore-hindi', 'send-money-to-india-hindi', 'singapore-tax-hindi', 'driving-in-singapore-hindi'].map(B) },
+  { id: 'trip', label: 'घूमना और वीज़ा', urls: ['singapore-visa-hindi', 'singapore-trip-cost-hindi', 'places-to-visit-in-singapore-hindi', 'malaysia-visa-hindi', 'batam-trip-hindi', 'singapore-jankari-hindi'].map(B) },
+];
+const hiAll = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).posts;
+HI_GROUPS[2].urls.push(...hiAll.filter((u) => !HI_GROUPS.some((g) => g.urls.includes(u))));
+const hiTool = (key, name, d, cta) => { const t = TOOLS[key]; return `<a class="tool" href="${t.url}"><span class="ic ic-${t.j}">${icon(t.ic)}</span><h3>${name}</h3><p>${d}</p><span class="cta">${cta} →</span></a>`; };
+const hindi = page({
+  lang: 'hi', slug: 'hindi', journey: 'hindi', color: 'var(--move)', img: 'gardens-by-the-bay-hero', pass: ['IND', 'भारत', 'SIN', 'सिंगापुर', 'हिंदी', 'H1', 'नमस्ते'],
+  title: 'सिंगापुर हिंदी में: नौकरी, वीज़ा, सैलरी और घूमना', desc: 'सिंगापुर की पूरी जानकारी हिंदी में: नौकरी, वर्क पास, सैलरी, किराया, टैक्स, PR, टूरिस्ट वीज़ा और घूमने का खर्च। सिंगापुर में रहने वाले भारतीय कपल से।',
+  h1: 'सिंगापुर, <em>आसान हिंदी में</em>', crumb: 'हिंदी', kicker: 'हिंदी गाइड',
+  lead: 'नौकरी, वीज़ा, सैलरी, घर और घूमना। ज़रूरी नियम सरकारी वेबसाइटों से, और खर्च का हिसाब रुपये में। हम संकेत और निकिता हैं, सिंगापुर में रहने वाला एक भारतीय कपल।',
+  chips: [['नौकरी कैसे पाएँ', B('singapore-job-hindi')], ['टूरिस्ट वीज़ा', B('singapore-visa-hindi')], ['ट्रिप का खर्च', B('singapore-trip-cost-hindi')], ['रहने का खर्च', B('singapore-cost-of-living-hindi')], ['PR', B('singapore-pr-hindi')]],
+  body: [
+    sec('', 'सभी गाइड', 'आप क्या जानना चाहते हैं?', topicCards(HI_GROUPS, 'var(--move)').replace('>All</button>', '>सभी</button>').replace('aria-label="Filter guides"', 'aria-label="गाइड चुनें"')),
+    sec('sec-sand', 'मुफ़्त टूल', 'अपना हिसाब ख़ुद देखें', `<div class="tools" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[
+      hiTool('salary', 'सैलरी कैलकुलेटर', 'टैक्स और किराए के बाद हाथ में कितना बचेगा, रुपये में भी।', 'ऑफ़र जाँचें'),
+      hiTool('jobs', 'किस काम की कितनी सैलरी', 'सिंगापुर में 523 नौकरियों की सैलरी, S$ और रुपये में।', 'अपनी नौकरी देखें'),
+      hiTool('transfer', 'SGD से INR कैलकुलेटर', 'आज का रेट, और पैसे भेजने पर असल में कितना कटता है।', 'रेट देखें'),
+      hiTool('trip', 'सिंगापुर ट्रिप का खर्च', 'भारत से आपकी ट्रिप का पूरा बजट रुपये में।', 'बजट बनाएँ'),
+      hiTool('malaysia', 'मलेशिया ट्रिप चेकर', 'तारीख़ डालें और जानें कि वीज़ा चाहिए या नहीं।', 'ट्रिप जाँचें'),
+      hiTool('visa', 'वीज़ा चेकर', 'किसी भी देश के लिए भारतीयों को वीज़ा चाहिए या नहीं।', 'देश चुनें'),
+    ].join('')}</div>`, ['सभी टूल', '/tools.html'], 'ये टूल अंग्रेज़ी में हैं, पर इनमें बस नंबर भरने होते हैं।'),
+    videoBand(latestVideo(/job|salary|move|expense|cost|condo/i), 'वीडियो देखें', 'सिंगापुर की असली ज़िंदगी और असली खर्च। हमारे वीडियो मराठी में हैं।'),
+  ].join('\n'),
+  faqs: [
+    ['भारत से सिंगापुर में नौकरी कैसे मिलती है?', 'पहले कंपनी से जॉब ऑफ़र चाहिए। वर्क पास का आवेदन कंपनी करती है, आप ख़ुद नहीं कर सकते। ज़्यादातर प्रोफ़ेशनल्स को Employment Pass चाहिए, जिसकी न्यूनतम सैलरी 1 जनवरी 2027 से S$6,000 महीना है।'],
+    ['क्या भारतीयों को सिंगापुर का वीज़ा चाहिए?', 'हाँ। भारतीय पासपोर्ट पर घूमने के लिए पहले से वीज़ा लेना होता है, और उसका आवेदन मान्यता प्राप्त एजेंट के ज़रिए होता है।'],
+    ['सिंगापुर का एक डॉलर कितने रुपये का है?', 'हमारी गाइडों में S$1 = ₹70 माना गया है ताकि हिसाब आसान रहे। असली रेट रोज़ बदलता है। आज का रेट हमारे SGD से INR कैलकुलेटर में देखें।'],
+    ['सिंगापुर में हिंदी चलती है?', 'सरकारी भाषाएँ अंग्रेज़ी, मंदारिन, मलय और तमिल हैं। अंग्रेज़ी हर जगह चलती है। Little India में बहुत से दुकानदार हिंदी समझते हैं।'],
+  ],
+});
+
 if (require.main === module) {
-  for (const [slug, html] of [['move', move], ['live', live], ['travel', travel]]) fs.writeFileSync(path.join(ROOT, `${slug}.html`), html);
-  console.log('hubs: move.html, live.html, travel.html');
+  for (const [slug, html] of [['move', move], ['live', live], ['travel', travel], ['hindi', hindi]]) fs.writeFileSync(path.join(ROOT, `${slug}.html`), html);
+  console.log('hubs: move.html, live.html, travel.html, hindi.html');
 }
 module.exports = { esc, post, B, TOOLS, toolCard, card, row, sgNow, sec, tools, latestVideo, videoBand, news, videos, blog };

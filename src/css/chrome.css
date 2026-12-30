@@ -132,6 +132,8 @@ button.search-btn { display: inline-flex; align-items: center; gap: 8px; height:
 button.search-btn:hover { border-color: var(--c-accent); color: var(--c-ink); }
 button.search-btn svg { display: block; flex: none; }
 @media (max-width: 1200px) { .search-btn-label { display: none; } button.search-btn { width: 40px; padding: 0; justify-content: center; } }
+/* A small laptop has no room for every menu item beside the logo: Videos and About stay in the footer and the phone menu */
+@media (min-width: 1021px) and (max-width: 1180px) { nav.site-nav a.nv-a.nv-more { display: none; } }
 
 .ll-search { position: fixed; inset: 0; z-index: 2000; display: none; padding: 9vh 16px 16px; background: rgba(10, 22, 40, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .ll-search.open { display: block; }

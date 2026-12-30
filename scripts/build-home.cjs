@@ -141,7 +141,7 @@ ${alertBar}
     <div class="sec-h"><div><span class="kicker">Start here</span><h2>Our most useful guides</h2></div><a class="more" href="/blog.html">All guides →</a></div>
     <div class="cards big">${featured.map((u) => card(u)).join('')}</div>
     <div class="hindi-line"><span>New guides</span>${NEW_GUIDES.map(([n, s]) => `<a href="/blog/${s}.html">${n}</a>`).join('')}</div>
-    <div class="hindi-line" style="margin-top:14px"><span lang="hi">हिंदी में पढ़ें</span>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
+    <div class="hindi-line" style="margin-top:14px"><a href="/hindi.html" lang="hi"><b>हिंदी में पढ़ें →</b></a>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
   </div>
 </section>
 
