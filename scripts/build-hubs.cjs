@@ -274,7 +274,7 @@ const travel = page({
       { id: 'book', label: 'Hotels, tickets & shopping', urls: [B('where-to-stay-in-singapore-for-indians'), B('singapore-attraction-tickets-worth-it'), B('night-safari-or-singapore-zoo'), B('universal-studios-sentosa-guide'), B('singapore-sim-card-and-money-for-indians'), B('what-to-buy-in-singapore'), B('gst-refund-singapore-tourists')] },
       { id: 'near', label: 'Trips from Singapore', urls: [B('batam-trip-from-singapore'), B('johor-bahru-day-trip-from-singapore'), B('cruise-from-singapore-for-indians'), B('bintan-trip-from-singapore'), B('singapore-malaysia-7-day-itinerary'), B('singapore-to-malaysia-by-bus-or-train'), B('malaysia-visa-for-indians-2027'), B('rts-link-johor-bahru-singapore')] },
       { id: 'asia', label: 'Asia & beyond', urls: [...asia, B('visa-free-countries-for-indians')] },
-      { id: 'hindi', label: 'हिंदी', urls: [B('places-to-visit-in-singapore-hindi'), B('batam-trip-hindi'), B('singapore-trip-cost-hindi'), B('singapore-visa-hindi'), B('malaysia-visa-hindi')] },
+      { id: 'hindi', label: 'हिंदी', urls: ['singapore-visa-hindi', 'singapore-trip-cost-hindi', 'singapore-5-day-itinerary-hindi', 'places-to-visit-in-singapore-hindi', 'singapore-flights-hindi', 'singapore-to-malaysia-hindi', 'malaysia-visa-hindi', 'batam-trip-hindi', 'singapore-shopping-hindi', 'what-not-to-bring-singapore-hindi'].map(B) },
     ], 'var(--travel)')),
     stampsSection(),
     keepTravel('journey'),
@@ -294,7 +294,8 @@ const travel = page({
 const HI_GROUPS = [
   { id: 'job', label: 'नौकरी और पास', urls: ['singapore-job-hindi', 'work-permit-s-pass-hindi', 'singapore-salary-hindi', 'moving-to-singapore-hindi', 'singapore-pr-hindi'].map(B) },
   { id: 'life', label: 'घर और पैसा', urls: ['singapore-cost-of-living-hindi', 'renting-in-singapore-hindi', 'bank-account-singapore-hindi', 'send-money-to-india-hindi', 'singapore-tax-hindi', 'driving-in-singapore-hindi'].map(B) },
-  { id: 'trip', label: 'घूमना और वीज़ा', urls: ['singapore-visa-hindi', 'singapore-trip-cost-hindi', 'places-to-visit-in-singapore-hindi', 'malaysia-visa-hindi', 'batam-trip-hindi', 'singapore-jankari-hindi'].map(B) },
+  { id: 'trip', label: 'घूमना और वीज़ा', urls: ['singapore-visa-hindi', 'singapore-trip-cost-hindi', 'singapore-5-day-itinerary-hindi', 'places-to-visit-in-singapore-hindi', 'singapore-flights-hindi', 'singapore-jankari-hindi'].map(B) },
+  { id: 'bag', label: 'सामान और पास के देश', urls: ['what-not-to-bring-singapore-hindi', 'singapore-shopping-hindi', 'gold-limit-hindi', 'singapore-to-malaysia-hindi', 'malaysia-visa-hindi', 'batam-trip-hindi'].map(B) },
 ];
 const hiAll = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).posts;
 HI_GROUPS[2].urls.push(...hiAll.filter((u) => !HI_GROUPS.some((g) => g.urls.includes(u))));

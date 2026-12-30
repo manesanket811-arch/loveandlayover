@@ -35,6 +35,12 @@
       "title": "Guides in Hindi",
       "intro": "हमारी सबसे ज़रूरी गाइड, अब हिंदी में।",
       "posts": [
+        "/blog/singapore-5-day-itinerary-hindi.html",
+        "/blog/gold-limit-hindi.html",
+        "/blog/singapore-flights-hindi.html",
+        "/blog/singapore-to-malaysia-hindi.html",
+        "/blog/singapore-shopping-hindi.html",
+        "/blog/what-not-to-bring-singapore-hindi.html",
         "/blog/singapore-jankari-hindi.html",
         "/blog/singapore-cost-of-living-hindi.html",
         "/blog/places-to-visit-in-singapore-hindi.html",
@@ -1330,6 +1336,72 @@
       "title": "Cost of Living in Singapore",
       "desc": "Monthly budgets for a single person, a couple and a family, in S$ and rupees.",
       "meta": "8 min read",
+      "date": "Dec 2026"
+    },
+    "/blog/gold-limit-hindi.html": {
+      "img": "/images/destinations/thumbs/little-india-hero.webp",
+      "alt": "Temple sculptures in Little India, Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर से सोना कितना ला सकते हैं?",
+      "desc": "40 ग्राम, 20 ग्राम, बिस्किट पर ड्यूटी और Red Channel।",
+      "meta": "5 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-flights-hindi.html": {
+      "img": "/images/destinations/thumbs/jewel-changi-hero.webp",
+      "alt": "The Rain Vortex at Jewel Changi Airport",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "भारत से सिंगापुर फ़्लाइट",
+      "desc": "14 शहर, कितने घंटे, कितना किराया और सस्ती टिकट।",
+      "meta": "6 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-to-malaysia-hindi.html": {
+      "img": "/images/destinations/thumbs/johor-causeway-hero.webp",
+      "alt": "The Johor–Singapore Causeway",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर से मलेशिया कैसे जाएँ",
+      "desc": "बस, ट्रेन, RTS Link और फ़्लाइट, किराए के साथ।",
+      "meta": "5 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-5-day-itinerary-hindi.html": {
+      "img": "/images/destinations/thumbs/clarke-quay-hero.webp",
+      "alt": "Clarke Quay riverside in Singapore",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर 5 दिन का टूर प्लान",
+      "desc": "रोज़ क्या देखें, टिकट के दाम और कुल खर्च रुपये में।",
+      "meta": "5 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/what-not-to-bring-singapore-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-hero.webp",
+      "alt": "Singapore skyline at Marina Bay",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर क्या नहीं ले जा सकते",
+      "desc": "खसखस, गुटखा, वेप, दवाई और खाने की सीमा।",
+      "meta": "5 मिनट",
+      "date": "Dec 2026"
+    },
+    "/blog/singapore-shopping-hindi.html": {
+      "img": "/images/destinations/thumbs/singapore-cbd-hero.webp",
+      "alt": "Singapore's business district and Marina Bay at dusk",
+      "chips": [
+        "हिंदी"
+      ],
+      "title": "सिंगापुर से क्या ख़रीदें",
+      "desc": "गिफ़्ट के दाम, सस्ती दुकानें और 9% GST वापस।",
+      "meta": "5 मिनट",
       "date": "Dec 2026"
     }
   },
