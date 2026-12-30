@@ -105,3 +105,20 @@
   .vl-grid.shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
   .vl-more { width: 100%; }
 }
+
+/* Series pages (videos/<series>.html) and the "watch next" card on video pages */
+.vt-stub h3 a { color: #fff; }
+.vt-stub h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.vser .crumbs { margin-bottom: 18px; }
+.vser .vs-list ol { max-height: 470px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; }
+.veps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.veps a { display: grid; grid-template-columns: 34px 168px minmax(0, 1fr); gap: 14px; align-items: center; height: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease; }
+.veps a:hover { border-color: var(--accent); box-shadow: var(--sh-1); }
+.ve-n { font-family: var(--serif); font-size: 1.5rem; font-weight: 900; text-align: center; color: var(--accent-text); }
+.ve-img { display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--deep-2); }
+.ve-img img { width: 100%; height: 100%; object-fit: cover; }
+.ve-t b { display: block; font-size: 1rem; line-height: 1.35; }
+.ve-t em { display: block; margin-top: 4px; font-style: normal; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+.ve-t small { display: block; margin-top: 6px; font-size: .78rem; color: var(--muted); }
+@media (max-width: 1000px) { .veps { grid-template-columns: minmax(0, 1fr); } .vser .vs-list ol { max-height: none; overflow-y: visible; } }
+@media (max-width: 560px) { .veps a { grid-template-columns: 116px minmax(0, 1fr); align-items: start; position: relative; } .ve-n { position: absolute; left: 18px; top: 18px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; background: var(--card); font: 800 .84rem/26px var(--sans); } }

@@ -80,3 +80,25 @@ test('videos page: every long video is in one topic, and the hand-picked ids exi
   const html = fs.readFileSync(path.join(__dirname, '..', 'site/videos.html'), 'utf8');
   for (const v of videos) assert.equal(html.split(`href="/videos/${v.id}.html" data-topic=`).length - 1, 1, `${v.title} is in the library once`);
 });
+
+test('video series: every long video is in exactly one, and each video page points onward', () => {
+  const ROOT = path.join(__dirname, '..');
+  const { series } = require('../scripts/video-series.cjs');
+  const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/videos-data.json'), 'utf8'));
+  const longs = videos.filter((v) => v.duration !== '< 1 min').map((v) => v.id);
+  const inSeries = series.flatMap((s) => s.items.map((x) => x.v.id));
+  assert.deepEqual([...inSeries].sort(), [...longs].sort());
+  for (const s of series) {
+    assert.notEqual(s.slug.length, 11, `${s.slug}: 11 characters looks like a video page`);
+    const page = fs.readFileSync(path.join(ROOT, 'site', s.url), 'utf8');
+    s.items.forEach(({ v }, i) => {
+      assert.ok(page.includes(`href="/videos/${v.id}.html"`), `${s.slug} lists ${v.id}`);
+      const html = fs.readFileSync(path.join(ROOT, 'site/videos', `${v.id}.html`), 'utf8');
+      const next = s.items[i + 1];
+      const link = (html.match(/<a class="vnext" href="([^"]+)"/) || [])[1];
+      if (next) assert.equal(link, `/videos/${next.v.id}.html`, `${v.id} leads to the next video`);
+      else assert.ok(series.some((o) => o !== s && o.url === link), `${v.id} leads to another series`);
+    });
+    for (const [, u] of s.guides) assert.ok(fs.existsSync(path.join(ROOT, 'site', u)), `${u} exists`);
+  }
+});

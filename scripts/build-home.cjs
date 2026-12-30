@@ -72,6 +72,7 @@ const alertBar = alert ? `<style>
 const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 const SLIDES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/assets/self/slides/couple-${i}.webp`);
+const { series: videoSeries } = require('./video-series.cjs');
 const shorts = videos.filter((v) => v.duration === '< 1 min').sort((a, b) => b.published.localeCompare(a.published)).slice(0, 6);
 const latest = videos.filter((v) => v.duration !== '< 1 min').sort((a, b) => b.published.localeCompare(a.published))[0];
 const LOGOS = [
@@ -176,6 +177,7 @@ ${NEWSLETTER ? `<section class="sec" id="newsletter" data-sec="newsletter" style
       <span class="kicker">Latest video</span>
       <h3>${esc(latest.title.replace(/\s*[|#].*$/, ''))}</h3>
       <p><b data-count>${floorK(stats.youtube.views)}</b> views on our channel. New vlogs on life in Singapore and travel every week.</p>
+      <p class="vsr-links"><span>Or watch a series</span>${videoSeries.map((s) => `<a href="${s.url}">${esc(s.name)}</a>`).join('')}</p>
     </div>
   </div>
   <div class="wrap">

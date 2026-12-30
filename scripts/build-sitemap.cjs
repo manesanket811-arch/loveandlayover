@@ -19,6 +19,7 @@ function pages() {
     if (!fs.existsSync(path.join(ROOT, dir))) continue;
     for (const f of fs.readdirSync(path.join(ROOT, dir))) if (f.endsWith('.html')) list.push(`${dir}/${f}`);
   }
+  for (const s of require('./video-series.cjs').series) list.push(s.url.slice(1));   // videos/<series>.html
   return list.filter(f => !SKIP.has(f) && !/<meta name="robots" content="noindex/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
 }
 

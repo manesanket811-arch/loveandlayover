@@ -1,6 +1,7 @@
 // Generate the static video pages from videos-data.json:
 //   videos/<id>.html              one indexable page per video
-//   videos/life-in-singapore.html the 30-day "Life in Singapore" vlog series
+//   videos/<series>.html          one page per series, from data/video-series.json (issue #33)
+//   videos/life-in-singapore.html forwards to videos.html (the 30-day series was retired)
 //   sitemap_videos.xml            Google video sitemap pointing at those pages
 // Run by .github/workflows/update-videos.yml after fetch-videos.cjs; safe to re-run.
 const fs = require('fs');
@@ -14,7 +15,7 @@ const SITE = 'https://www.loveandlayover.in';
 const CHANNEL = 'https://www.youtube.com/@LoveAndLayover';
 const SUBSCRIBE = `${CHANNEL}?sub_confirmation=1`;
 const OUT_DIR = path.join(ROOT, 'videos');
-const SERIES_SLUG = 'life-in-singapore';
+const { series: SERIES, placeOf, name: shortTitle } = require('./video-series.cjs');
 
 const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos-data.json'), 'utf8'));
 
@@ -61,10 +62,6 @@ function descriptionLines(v) {
   return text.split(/\n+/).map(l => l.trim()).filter(l => l && (l.match(/,/g) || []).length < 6)
     .filter(l => !hasChapters || (!STAMP.test(l) && !/^timestamps?:?$/i.test(l)));
 }
-
-// Day number in the 30-day series ("day 19/30", "Vlog 14/30", "9/30", "day24/30")
-// The 30-day "Life in Singapore" series was retired (Dec 2026): episodes are ordinary videos.
-function seriesDay() { return null; }
 
 // ---------- guide catalog (for "related guides" links) ----------
 const STOP = new Set(['guide', 'itinerary', 'food', 'budget', 'travel', 'day', 'tips', 'first', 'timer', 'layover', 'index']);
@@ -116,8 +113,7 @@ function relatedGuides(v, limit = 4) {
     const first = JOB_GUIDES.map(u => guides.find(g => g.url === u)).filter(Boolean);
     return first.length ? first.slice(0, limit) : [];
   }
-  // Series episodes are filmed in Singapore even when the title doesn't say so
-  const text = `${v.title} ${v.fullDescription || v.description || ''} ${seriesDay(v) !== null ? 'singapore' : ''}`.toLowerCase();
+  const text = `${v.title} ${v.fullDescription || v.description || ''}`.toLowerCase();
   return guides
     // Whole words only, so "Indian couple" doesn't count as a mention of India
     .map(g => ({ g, score: g.terms.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)).length + (g.isDestination ? 0.5 : 0) }))
@@ -232,11 +228,11 @@ function videoLd(v, url) {
   };
 }
 
+const crumbsLd = (list) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Videos', '/videos.html'], ...list].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${u}` })) });
+
 const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
 // ---------- per-video pages ----------
-const series = videos.filter(v => seriesDay(v) !== null).sort((a, b) => seriesDay(a) - seriesDay(b));
-
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // Drop pages for videos that left the data (deleted or made private on YouTube)
@@ -256,30 +252,31 @@ for (const v of videos) {
   const related = relatedGuides(v);
   const topic = topicGuides(v), reads = topic.length ? topic : related;
   const more = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v)).slice(0, isShort(v) ? 6 : 8);
-  const day = seriesDay(v);
 
-  // Up next: the next episodes in the series, else videos about the same place, then the latest
+  // Up next: the rest of its series (then back to the start); a Short gets others about the same place
+  const at = placeOf(v), eps = at ? at.series.items : [];
   let upNext;
-  if (day !== null) {
-    const i = series.findIndex(o => o.id === v.id);
-    upNext = [...series.slice(i + 1), ...series.slice(0, i)].slice(0, 6);
+  if (at) {
+    upNext = [...eps.slice(at.i + 1), ...eps.slice(0, at.i)].slice(0, 6).map(x => x.v);
   } else {
     const terms = related.flatMap(g => g.terms);
     const same = videos.filter(o => o.id !== v.id && isShort(o) === isShort(v));
     const near = same.filter(o => terms.some(t => o.title.toLowerCase().includes(t)));
     upNext = [...new Set([...near, ...same])].slice(0, 6);
   }
-  const prev = day !== null ? series.find(o => seriesDay(o) === day - 1) : null;
-  const next = day !== null ? series.find(o => seriesDay(o) === day + 1) : null;
+  const prev = at && at.i > 0 ? eps[at.i - 1].v : null;
+  const next = at && at.i < eps.length - 1 ? eps[at.i + 1] : null;
+  // After the last video of a series: the first one of the next series
+  const after = at && !next ? SERIES[(SERIES.indexOf(at.series) + 1) % SERIES.length] : null;
   const chs = chapters(v);
-  const kicker = day !== null ? `Life in Singapore · Day ${day} of 30` : isShort(v) ? 'YouTube Short' : esc(v.type);
+  const kicker = at ? `${esc(at.series.name)} · ${at.i + 1} of ${eps.length}` : 'YouTube Short';
 
   const body = `
 <section class="vh${isShort(v) ? ' is-short' : ''}" style="--bg:url('${thumb(v)}')">
   <div class="wrap vh-grid">
     <div class="vh-player">${lite(v)}</div>
     <div class="vh-info">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a>${day !== null ? ` › <a href="/videos/${SERIES_SLUG}.html">Life in Singapore</a>` : ''}</nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a>${at ? ` › <a href="${at.series.url}">${esc(at.series.name)}</a>` : ''}</nav>
       <span class="kicker">${kicker}</span>
       <h1>${esc(title)}</h1>
       <div class="vh-chips"><span>${esc(fmtDate(v.published))}</span>${chs.length ? `<span>${chs.length} chapters</span>` : ''}${isShort(v) ? '<span>Under a minute</span>' : ''}</div>
@@ -288,9 +285,9 @@ for (const v of videos) {
         <a class="btn btn-glass" href="${SUBSCRIBE}" target="_blank" rel="noopener">Subscribe</a>
       </div>
       <div class="vh-share"><span>Share</span><a href="${WA_SHARE(v)}" target="_blank" rel="noopener" data-share="whatsapp">WhatsApp</a><button type="button" data-copy="${SITE}${pageUrl(v)}">Copy link</button></div>
-${day !== null ? `      <div class="vh-series">
-        <div class="vh-series-bar"><i style="width:${Math.round(day / 30 * 100)}%"></i></div>
-        <div class="vh-series-nav">${prev ? `<a href="${pageUrl(prev)}">← Day ${day - 1}</a>` : '<span></span>'}<a href="/videos/${SERIES_SLUG}.html">All episodes</a>${next ? `<a href="${pageUrl(next)}">Day ${day + 1} →</a>` : '<span></span>'}</div>
+${at ? `      <div class="vh-series">
+        <div class="vh-series-bar"><i style="width:${Math.round((at.i + 1) / eps.length * 100)}%"></i></div>
+        <div class="vh-series-nav">${prev ? `<a href="${pageUrl(prev)}" rel="prev">← Previous</a>` : '<span></span>'}<a href="${at.series.url}">All ${eps.length} videos</a>${next ? `<a href="${pageUrl(next.v)}" rel="next">Next →</a>` : `<a href="${after.url}">Next series →</a>`}</div>
       </div>` : ''}
     </div>
   </div>
@@ -299,6 +296,7 @@ ${day !== null ? `      <div class="vh-series">
 <section class="sec vbody">
   <div class="wrap vgrid">
     <div class="vmain">
+${next ? `      <a class="vnext" href="${pageUrl(next.v)}" data-next><img src="${thumb(next.v)}" alt="" loading="lazy" width="480" height="360"><span><small>Watch next in ${esc(at.series.name)}</small><b>${esc(shortTitle(next.v))}</b>${next.line ? `<em>${esc(next.line)}</em>` : ''}</span><i aria-hidden="true">→</i></a>` : after ? `      <a class="vnext" href="${after.url}" data-next><img src="${thumb(after.items[0].v)}" alt="" loading="lazy" width="480" height="360"><span><small>That was the last one. Next series</small><b>${esc(after.name)}</b><em>${esc(after.text)}</em></span><i aria-hidden="true">→</i></a>` : ''}
 ${chs.length ? `      <h2 class="vh2">Chapters</h2>
       <ol class="vp-chapters" data-chapters>${chs.map(c => `<li><a href="https://www.youtube.com/watch?v=${v.id}&amp;t=${c.start}s" data-t="${c.start}" target="_blank" rel="noopener"><span class="vp-stamp">${esc(c.stamp)}</span><span>${esc(c.label)}</span></a></li>`).join('')}</ol>` : ''}
 ${lines.length ? `      <h2 class="vh2">About this video</h2>
@@ -309,8 +307,8 @@ ${isJobVideo(v) ? '' : planBox(related, v)}
     </div>
     <aside class="vside">
       <div class="vside-in">
-        <h2 class="vh2">${day !== null ? 'Next episodes' : 'Up next'}</h2>
-        <div class="vrows">${upNext.map(o => rowCard(o, seriesDay(o) !== null && day !== null ? `Day ${seriesDay(o)}` : null)).join('')}</div>
+        <h2 class="vh2">${at ? 'More in this series' : 'Up next'}</h2>
+        <div class="vrows">${upNext.map(o => rowCard(o, at ? `Video ${eps.findIndex(x => x.v.id === o.id) + 1} of ${eps.length}` : null)).join('')}</div>
         <a class="vside-sub" href="${SUBSCRIBE}" target="_blank" rel="noopener"><b>New videos every week</b><span>Subscribe to Love and Layovers on YouTube →</span></a>
       </div>
     </aside>
@@ -330,54 +328,66 @@ ${isJobVideo(v) ? '' : planBox(related, v)}
     description: metaDesc,
     canonical: pageUrl(v),
     image: thumb(v),
-    head: `<link rel="preload" as="image" href="${thumb(v)}" fetchpriority="high">\n` + ldScript(videoLd(v, `${SITE}${pageUrl(v)}`)),
+    head: `<link rel="preload" as="image" href="${thumb(v)}" fetchpriority="high">\n` + ldScript(videoLd(v, `${SITE}${pageUrl(v)}`)) + ldScript(crumbsLd([...(at ? [[at.series.name, at.series.url]] : []), [title, pageUrl(v)]])),
     body,
   });
   fs.writeFileSync(path.join(OUT_DIR, `${v.id}.html`), html);
 }
 
-// ---------- series page ----------
-{
-  const latest = series[series.length - 1];
-  const first = series[0];
+// ---------- series pages ----------
+for (const f of fs.readdirSync(OUT_DIR)) {   // a series that was renamed or removed
+  if (!/^[A-Za-z0-9_-]{11}\.html$/.test(f) && f.endsWith('.html') && f !== 'life-in-singapore.html' && !SERIES.some(s => s.url.endsWith(`/${f}`))) fs.unlinkSync(path.join(OUT_DIR, f));
+}
+for (const s of SERIES) {
+  const first = s.items[0].v, n = s.items.length;
   const body = `
-<section class="vh${latest && isShort(latest) ? ' is-short' : ''}" style="--bg:url('${latest ? thumb(latest) : ''}')">
-  <div class="wrap vh-grid">
-    <div class="vh-player">${latest ? lite(latest) : ''}</div>
-    <div class="vh-info">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › Life in Singapore</nav>
-      <span class="kicker">${series.some(v => seriesDay(v) === 30) ? `Series complete · ${series.length} episodes` : `${series.length} episodes so far`}</span>
-      <h1>Life in Singapore: our 30-day vlog series</h1>
-      <p class="vh-lead">Our everyday life as an Indian couple living in Singapore: morning routines, small dates, rainy chai evenings, festivals and weekend plans.</p>
-      <div class="vh-actions">
-        ${first ? `<a class="btn btn-primary" href="${pageUrl(first)}">Start from day 1 →</a>` : ''}
-        <a class="btn btn-glass" href="${SUBSCRIBE}" target="_blank" rel="noopener">Subscribe</a>
-      </div>
+<section class="vh vs vser" style="--bg:url('${thumb(first)}');--c:${s.color}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a> › ${esc(s.name)}</nav>
+    <div class="vs-top">
+      <div><span class="kicker">Video series · ${n} videos</span><h1>${s.h1}</h1><p class="vh-lead">${esc(s.lead)}</p></div>
+      <div class="vs-side"><a class="btn btn-yt" href="${SUBSCRIBE}" target="_blank" rel="noopener">▶ Subscribe</a></div>
+    </div>
+    <div class="vs-grid">
+      <div class="vh-player">${lite(first)}
+        <p class="vs-now" aria-live="polite"><b data-now>${esc(shortTitle(first))}</b><a href="${pageUrl(first)}" data-now-link>About this video →</a></p></div>
+      <div class="vs-list"><h2>Watch in order</h2><ol>${s.items.map(({ v }, i) => `<li><a class="vq" href="${pageUrl(v)}" data-play="${v.id}"${i ? '' : ' aria-current="true"'}><img src="${thumb(v)}" alt="" width="480" height="360"${i > 4 ? ' loading="lazy"' : ''}><span><small>${i + 1}</small><b>${esc(shortTitle(v))}</b></span></a></li>`).join('')}</ol></div>
     </div>
   </div>
 </section>
+
 <section class="sec">
   <div class="wrap">
-    <div class="sec-h"><div><span class="kicker">All episodes</span><h2>Watch in order</h2></div></div>
-    <div class="vgrid2 shorts-mix">${series.map(v => card(v, `Day ${seriesDay(v)}`)).join('')}</div>
+    <div class="sec-h"><div><h2>What each video is about</h2><p>Our videos are mostly in Marathi.</p></div></div>
+${s.note ? `    <div class="callout" style="margin-bottom:24px"><div><b>Good to know</b><p>${esc(s.note)}</p></div><a class="btn btn-primary" href="${s.guides[0][1]}">${esc(s.guides[0][0])} →</a></div>` : ''}
+    <ol class="veps">${s.items.map(({ v, line }, i) => `<li><a href="${pageUrl(v)}"><span class="ve-n">${i + 1}</span><span class="ve-img"><img src="${thumb(v)}" alt="" loading="lazy" width="480" height="360"></span><span class="ve-t"><b>${esc(shortTitle(v))}</b>${line ? `<em>${esc(line)}</em>` : ''}<small>${esc(fmtDate(v.published))}</small></span></a></li>`).join('')}</ol>
   </div>
 </section>
+
 <section class="sec sec-sand">
   <div class="wrap">
-    <div class="sec-h"><div><span class="kicker">Visiting Singapore?</span><h2>Our Singapore guides</h2></div></div>
-    <div class="vp-guides">${guides.filter(g => g.place === 'singapore').map(g => `<a href="${g.url}"><small>${g.isDestination ? 'Destination guide' : 'Guide'}</small><b>${esc(g.title)}</b><i aria-hidden="true">→</i></a>`).join('')}</div>
+    <div class="sec-h"><div><h2>Read the details</h2></div></div>
+    <div class="vp-guides">${s.guides.map(([t, u]) => `<a href="${u}"><small>${u.startsWith('/blog/') ? 'Guide' : u === '/about.html' ? 'About us' : 'Free tool'}</small><b>${esc(t)}</b><i aria-hidden="true">→</i></a>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>Our other series</h2></div><a class="more" href="/videos.html">All videos →</a></div>
+    <div class="vgrid2">${SERIES.filter(o => o !== s).map(o => `<a class="vcard2" href="${o.url}"><span class="vc-thumb"><img src="${thumb(o.items[0].v)}" alt="" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><span class="vc-body"><b>${esc(o.name)}</b><small>${o.items.length} videos</small></span></a>`).join('')}</div>
   </div>
 </section>
 `;
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Life in Singapore — 30-Day Vlog Series',
-    itemListElement: series.map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${pageUrl(v)}` })),
-  };
-  // Old series URL: forward to the videos page
-  fs.writeFileSync(path.join(OUT_DIR, `${SERIES_SLUG}.html`), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/videos.html"><link rel="canonical" href="https://www.loveandlayover.in/videos.html"><title>Videos | Love and Layovers</title></head><body><a href="/videos.html">Watch our videos</a></body></html>');
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.title, description: s.description, url: `${SITE}${s.url}`,
+    mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: s.items.map(({ v }, i) => ({ '@type': 'ListItem', position: i + 1, name: shortTitle(v), url: `${SITE}${pageUrl(v)}` })) } };
+  fs.writeFileSync(path.join(ROOT, s.url), layout({
+    title: s.title, description: s.description, canonical: s.url, image: thumb(first),
+    head: `<link rel="preload" as="image" href="${thumb(first)}" fetchpriority="high">\n<link rel="stylesheet" href="/css/videos.css?v=1">\n` + ldScript(ld) + ldScript(crumbsLd([[s.name, s.url]])),
+    body,
+  }).replace('</body>', '<script src="/js/videos.js?v=1" defer></script>\n</body>'));
 }
+// Old 30-day series URL: forward to the videos page
+fs.writeFileSync(path.join(OUT_DIR, 'life-in-singapore.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/videos.html"><link rel="canonical" href="https://www.loveandlayover.in/videos.html"><title>Videos | Love and Layovers</title></head><body><a href="/videos.html">Watch our videos</a></body></html>');
 
 // ---------- video sitemap ----------
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -397,4 +407,4 @@ ${videos.map(v => `  <url>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap_videos.xml'), sitemap);
 
-console.log(`Built ${videos.length} video pages, series page (${series.length} episodes), and sitemap_videos.xml`);
+console.log(`Built ${videos.length} video pages, ${SERIES.length} series pages (${SERIES.map(s => s.items.length).join(' + ')} videos), and sitemap_videos.xml`);

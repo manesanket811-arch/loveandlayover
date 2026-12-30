@@ -193,10 +193,11 @@ const sec = (cls, kicker, h2, inner, more, sub) => `<section class="sec${cls ? '
 </section>`;
 const tools = (keys, cols) => `<div class="tools"${cols ? ` style="grid-template-columns:repeat(${cols},minmax(0,1fr))"` : ''}>${keys.map((k) => toolCard(TOOLS[k])).join('')}</div>`;
 const latestVideo = (filter) => videos.filter((v) => v.duration !== '< 1 min' && (!filter || filter.test(v.title))).sort((a, b) => b.published.localeCompare(a.published))[0];
-const videoBand = (v, kicker, text) => v ? `<section class="sec sec-ink">
+const { series: VIDEO_SERIES } = require('./video-series.cjs');
+const videoBand = (v, kicker, text, slug) => v ? `<section class="sec sec-ink">
   <div class="wrap vid">
     <a class="player" href="/videos/${v.id}.html" aria-label="Watch ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"></a>
-    <div><span class="kicker">${kicker}</span><h3>${esc(v.title.replace(/\s*[|#].*$/, ''))}</h3><p>${text}</p>
+    <div><span class="kicker">${kicker}</span><h3>${esc(v.title.replace(/\s*[|#].*$/, ''))}</h3><p>${text}</p>${VIDEO_SERIES.filter((s) => s.slug === slug).map((s) => `<p class="vsr-links"><a href="${s.url}">${esc(s.name)}: all ${s.items.length} videos in order →</a></p>`).join('')}
       </div>
   </div>
 </section>` : '';
@@ -220,7 +221,7 @@ const move = page({
     sec('sec-sand', 'Free tools', 'Check your numbers', tools(['planner', 'jobs', 'salary', 'compass', 'area', 'transfer'], 3), ['All tools', '/tools.html']),
     `<section class="sec"><div class="wrap"><div class="callout"><div><b>Moving in 2027?</b><p>Higher EP salaries, the Malaysia visa rule and new driving rules start in 2027.</p></div><a class="btn btn-primary" href="${B('singapore-changes-2027-for-indians')}">What changes in 2027 →</a></div></div></section>`,
     sec('', 'Guides', 'Everything about moving', `<div class="cards">${(blog.sections.find((s) => s.id === 'moving') || { posts: [] }).posts.filter((u) => u.startsWith('/blog/')).map((u) => card(u)).join('')}</div>`),
-    videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.'),
+    videoBand(latestVideo(/singapore|job|salary|move|expense|cost/i), 'Watch', 'Real numbers and real life from our move to Singapore.', 'moving-to-singapore'),
     sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('moving-to-singapore-hindi'), B('singapore-job-hindi'), B('work-permit-s-pass-hindi'), B('singapore-salary-hindi'), B('singapore-cost-of-living-hindi'), B('renting-in-singapore-hindi'), B('bank-account-singapore-hindi'), B('singapore-pr-hindi')].map(row).join('')}</div>`, ['हिंदी की सभी गाइड', '/hindi.html']),
   ].join('\n'),
   faqs: [
@@ -279,7 +280,7 @@ const travel = page({
     keepTravel('journey'),
     keepTravel('klook'),
     `<section class="sec"><div class="wrap"><div class="callout" style="background:#e6ecfb;border-color:rgba(53,87,196,.25)"><div><b>${destCount} destination guides</b><p>Visas, budgets and itineraries for Indian travellers, from Bali to Japan.</p></div><a class="btn btn-primary" style="background:var(--travel);box-shadow:none" href="/destinations/">Browse destinations →</a></div></div></section>`,
-    videoBand(latestVideo(/trip|travel|bali|japan|malaysia|thailand|vietnam|dubai|bintan|day \d/i), 'Watch our trips', 'Real trips, real costs: what we spent and what we would do again.'),
+    videoBand(latestVideo(/trip|travel|bali|japan|malaysia|thailand|vietnam|dubai|bintan|day \d/i), 'Watch our trips', 'Real trips, real costs: what we spent and what we would do again.', 'trips-from-singapore'),
   ].join('\n'),
   faqs: [
     ['How much does a Singapore trip cost from India?', 'It depends on flights, hotel and how many days you stay. Our free trip cost calculator builds a budget in rupees, and our guide breaks down 4, 5 and 7-day trips.'],

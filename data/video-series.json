@@ -1,0 +1,105 @@
+{
+  "_readme": "Video series (issue #33): one page each at /videos/<slug>.html, the rows on videos.html, and the 'watch next' links on every video page. Built by scripts/build-video-pages.cjs through scripts/video-series.cjs. 'episodes' is the order to watch in, as [YouTube id, one line about it]. A new long video joins the first series whose 'match' words are in its title, else the series of its topic in data/video-topics.json, and goes to the end; add it to 'episodes' to give it a line or move it. Say when a video is a brand collaboration. Slugs must not be exactly 11 characters (that is how video pages are recognised).",
+  "series": [
+    {
+      "slug": "moving-to-singapore", "topic": "move", "color": "#a84d14",
+      "name": "Moving to Singapore",
+      "h1": "Moving to Singapore: <em>jobs, visas and money</em>",
+      "title": "Moving to Singapore from India: Video Series",
+      "description": "Our video series on moving to Singapore from India: finding a job, the 2027 work visa rules, salary, monthly costs and a S$3,000 condo tour.",
+      "lead": "How we got here and what it costs. Start with the decision to move, then the job, the visa, the salary and the flat.",
+      "text": "The job, the visa, the salary, the monthly costs and the flat.",
+      "guides": [["Moving to Singapore: the full guide", "/blog/moving-to-singapore-from-india.html"], ["How to get a job", "/blog/how-to-get-a-job-in-singapore.html"], ["Salary and Employment Pass calculator", "/singapore-salary-calculator.html"], ["Renting a flat", "/blog/renting-a-flat-in-singapore.html"]],
+      "episodes": [
+        ["vQKp9ExMqdc", "Why Singapore, and what a new country changes."],
+        ["2DB5GgR9MHA", "The job search, the rejections, the interviews and the Employment Pass."],
+        ["ltKE9hrigj0", "Part 2: from a call centre to a cloud job, step by step."],
+        ["3ty3Mv5qGQs", "The S$6,000 minimum from January 2027, and who it affects."],
+        ["DXe-inHBlNk", "Not what you earn, but what's left. Three example salaries compared."],
+        ["y-SjCYGPm3w", "Rent, groceries, bills, transport and eating out for two."],
+        ["ZeGnnENHk5g", "Inside a 1-bedroom and study with a pool and gym."],
+        ["g8bN_mP0w34", "Nine lessons from a first year of marriage in a new country."]
+      ]
+    },
+    {
+      "slug": "festivals-away-from-home", "topic": "", "color": "#7a3b9a",
+      "match": "diwali|deepavali|ganesh|ganpati|bappa|christmas|holi\\b|navratri|independence day|republic day|savitri|gudi padwa|makar|sankranti|raksha|rakhi|new year",
+      "name": "Festivals far from home",
+      "h1": "Festivals <em>far from home</em>",
+      "title": "Indian Festivals in Singapore: Our Vlog Series",
+      "description": "Diwali, Ganeshotsav, Independence Day and Christmas in Singapore: how an Indian couple celebrates far from family. Watch the series in order.",
+      "lead": "Our first year of festivals after the wedding, without the family around. Rangoli, dhol-tasha, a flag at the High Commission, and a few tears.",
+      "text": "Our first year of festivals after the wedding, without the family around.",
+      "guides": [["Indian temples and places in Singapore", "/singapore-indian-places.html"], ["Pongal 2027 in Singapore", "/blog/pongal-singapore-2027.html"], ["Thaipusam 2027 in Singapore", "/blog/thaipusam-singapore-2027.html"], ["Public holidays 2027", "/blog/singapore-public-holidays-2027.html"]],
+      "episodes": [
+        ["4LFDoZuc8zw", "A tradition from Maharashtra, kept in Singapore."],
+        ["w7bmYgIgKMM", "15 August with the Indian community at the High Commission."],
+        ["m_DoyFUxNiA", "Dhol-tasha and Ganpati with Maharashtra Mandal Singapore."],
+        ["Cj678RsOeWg", "Rangoli, Laxmi Pooja, and the video call home."],
+        ["g3-jSlIxVFU", "Lights, a carousel ride and missing the family."]
+      ]
+    },
+    {
+      "slug": "trips-from-singapore", "topic": "trips", "color": "#3557c4",
+      "name": "Trips from Singapore",
+      "h1": "Trips from Singapore, <em>day by day</em>",
+      "title": "Trips from Singapore: Malaysia and Bintan Vlogs",
+      "description": "Our trips from Singapore on film: Kuala Lumpur, Batu Caves and Genting day by day, then a Bintan weekend with the ferry, visa and real budget.",
+      "lead": "Kuala Lumpur and Genting, one day at a time, then a weekend on a beach in Bintan. Watch the Malaysia trip in order.",
+      "text": "Kuala Lumpur and Genting, one day at a time, then a weekend in Bintan.",
+      "guides": [["Malaysia visa from 2027", "/blog/malaysia-visa-for-indians-2027.html"], ["Bintan trip guide", "/blog/bintan-trip-from-singapore.html"], ["Singapore to Malaysia by bus or train", "/blog/singapore-to-malaysia-by-bus-or-train.html"], ["Malaysia trip checker", "/malaysia-trip-checker.html"]],
+      "note": "We filmed Malaysia when Indians could enter without a visa. From 1 January 2027, you need one before you go.",
+      "episodes": [
+        ["3tBmUOTjOSc", "Getting to KL, and a marathon on day one."],
+        ["bQThThv_GjQ", "272 steps, a temple in a cave and some naughty monkeys."],
+        ["CO_eA-L-McA", "Up to Genting, for the indoor theme park."],
+        ["fr4FHPe3_KQ", "Over the rainforest by cable car, with a stop at Chin Swee temple."],
+        ["6irl1Bz9CHQ", "The ferry, the visa and two days in Lagoi, for about ₹50,000 for two."]
+      ]
+    },
+    {
+      "slug": "exploring-singapore", "topic": "singapore", "color": "#12756b",
+      "name": "Exploring Singapore",
+      "h1": "Exploring Singapore, <em>one place at a time</em>",
+      "title": "Exploring Singapore: Places, Food and Events on Film",
+      "description": "Singapore on film with an Indian couple: Chinatown, Bugis Street, Clarke Quay, Coney Island, Indian food and events. Pick your next outing.",
+      "lead": "Weekends in our own city: old streets, cheap shopping, islands by bicycle and food that tastes like home.",
+      "text": "Weekends in our own city: streets, shopping, islands and food.",
+      "guides": [["Places to visit in Singapore", "/blog/places-to-visit-in-singapore.html"], ["Plan your day", "/singapore-today.html"], ["Which tickets are worth it", "/blog/singapore-attraction-tickets-worth-it.html"], ["Best Indian restaurants", "/blog/indian-restaurants-singapore.html"]],
+      "episodes": [
+        ["gGgsgnf12TQ", "The city from an open-top bus. A brand we've worked with."],
+        ["SognX0ReEVo", "Temples, cafés, murals and the street market."],
+        ["rMDfbVHHZyc", "Real prices, and whether Bugis Street is worth the hype."],
+        ["RFB4bFz76ls", "The river at night, and a ride on the slingshot."],
+        ["ptQYHndTdic", "18 km by shared bicycle, and a monitor lizard."],
+        ["7VXheUWFG3U", "Thali and chaat at Changi, before a look at Jewel. Brand collaboration."],
+        ["E5gpzyhN8lE", "A vegetarian meal, and how the invitation came. Brand collaboration."],
+        ["H82FkJ-0Dp8", "Mixing our own scent at Scentopia. Brand collaboration."],
+        ["dmKJWk_Czkw", "Haunted houses and night rides at Universal Studios."],
+        ["7Etis73p15U", "The round, floating store at Marina Bay Sands."]
+      ]
+    },
+    {
+      "slug": "the-two-of-us", "topic": "us", "color": "#8a2f5b",
+      "name": "Just the two of us",
+      "h1": "Just <em>the two of us</em>",
+      "title": "Couple Vlogs: Challenges, Roasts and Surprises",
+      "description": "Couple vlogs from Singapore: a quiz, a Nagpur vs Pune cooking fight, a night without sleep, a first half marathon and a few surprises.",
+      "lead": "Nagpur against Pune, a night without sleep, a first half marathon and a few surprises. This is us at home.",
+      "text": "Nagpur against Pune, a night without sleep, and a few surprises.",
+      "guides": [["Our story", "/about.html"], ["Singapore for couples", "/blog/singapore-honeymoon-itinerary.html"], ["Living in Singapore as an Indian", "/blog/living-in-singapore-as-an-indian.html"]],
+      "episodes": [
+        ["bdW5V1HNOBw", "First impressions, favourite food, and who is more dramatic."],
+        ["PT6v9pt-vMM", "One pan of pav bhaji, two cities, no agreement."],
+        ["muWPdR0IXa0", "White sauce pasta, with a lot of commentary."],
+        ["n1s2eLY7A7A", "7pm to 7am around Singapore, on S$45."],
+        ["exc0zP9q_Ig", "From doubting every kilometre to a first half marathon."],
+        ["y_zQnVHNPgQ", "A handmade painting and a date at home."],
+        ["Nr4B-JpjLWQ", "A surprise at the Apple Store."],
+        ["d2-wNdUNFJI", "Fairy lights at midnight, then a birthday day out."],
+        ["ZBvxPdJmPtg", "His birthday, her present."],
+        ["9Qx3jV_aMKY", "A quiet one, about being seen."]
+      ]
+    }
+  ]
+}

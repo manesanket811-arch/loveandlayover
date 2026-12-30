@@ -1,12 +1,13 @@
-// Videos page (videos.html): a player with a "start here" list, a row for each topic, Shorts, and a
+// Videos page (videos.html): a player with a "start here" list, a row for each series, Shorts, and a
 // searchable library. Built from videos-data.json so every video is in the HTML (fast, and readable
-// by search engines). Topics and their order: data/video-topics.json. Styles: src/css/videos.css.
+// by search engines). Series: data/video-series.json. Topics (library filters) and the start list: data/video-topics.json. Styles: src/css/videos.css.
 // Player list, row arrows, filters and search: src/js/videos.js. SEO head: data/videos-head.html.
 // Usage: node scripts/build-videos-index.cjs
 const fs = require('fs');
 const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const chrome = require('./site-chrome.cjs');
+const { series, clean, name } = require('./video-series.cjs');
 
 const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos-data.json'), 'utf8')).slice().sort((a, b) => b.published.localeCompare(a.published));
 const stats = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'channel-stats.json'), 'utf8'));
@@ -14,20 +15,10 @@ const topicData = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'video-topi
 const head = fs.readFileSync(path.join(REPO, 'data', 'videos-head.html'), 'utf8');
 
 const SUBSCRIBE = 'https://www.youtube.com/@LoveAndLayover?sub_confirmation=1';
-const ROW = 8;      // videos in a topic row before "See all"
+const ROW = 8;      // videos in a series row before "See all"
 const PAGE = 12;    // library cards shown before "Show more" (also in src/js/videos.js)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isShort = (v) => v.duration === '< 1 min';
-const clean = (t) => t.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\s*\|\s*$/, '').replace(/\s{2,}/g, ' ').trim() || t;
-// Card titles: no hashtags, and nothing after the first "|" (YouTube titles carry extra search words).
-// Emoji go too; one in the middle of a title separates two parts, so it becomes a colon.
-const EMOJI_RUN = /\s*(?:[\p{Extended_Pictographic}\p{Regional_Indicator}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f]\s*)+/gu;
-const name = (v) => {
-  const full = clean(v.title), s = full.split(/\s+\|\s+/)[0]
-    .replace(EMOJI_RUN, (m, at, str) => (!at || at + m.length === str.length ? '' : /[?!:,.…]$/.test(str.slice(0, at)) ? ' ' : ': '))
-    .replace(/^[\s.,:|-]+/, '').replace(/\s{2,}/g, ' ').trim();
-  return s.length > 3 ? s : full;
-};
 const thumb = (v) => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
@@ -46,17 +37,13 @@ const topicVideos = (id) => {
   return longs.filter((v) => topicOf(v) === id).sort((a, b) => pos(a) - pos(b));   // the rest stay newest first
 };
 
-const row = (id) => {
-  const t = TOPICS[id], list = topicVideos(id);
-  if (!list.length) return '';
-  return `<div class="vt" style="--c:${t.color}">
-      <div class="vt-stub"><h3>${esc(t.label)}</h3><p>${esc(t.text)}</p>
-        <ul>${t.links.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul>
-        <div class="vt-nav" hidden><button type="button" data-dir="-1" aria-label="${esc(t.label)}: earlier videos" disabled>‹</button><button type="button" data-dir="1" aria-label="${esc(t.label)}: more videos">›</button></div>
+const row = (sr) => `<div class="vt" style="--c:${sr.color}">
+      <div class="vt-stub"><h3><a href="${sr.url}">${esc(sr.name)}</a></h3><p>${esc(sr.text)}</p>
+        <ul><li><a href="${sr.url}">See all ${sr.items.length} in order</a></li><li><a href="${sr.guides[0][1]}">${esc(sr.guides[0][0])}</a></li></ul>
+        <div class="vt-nav" hidden><button type="button" data-dir="-1" aria-label="${esc(sr.name)}: earlier videos" disabled>‹</button><button type="button" data-dir="1" aria-label="${esc(sr.name)}: more videos">›</button></div>
       </div>
-      <div class="vt-row">${list.slice(0, ROW).map((v) => `<a class="vt-card" href="/videos/${v.id}.html"><span class="vt-img"><img src="${thumb(v)}" alt="" loading="lazy" width="480" height="360"></span><b>${esc(name(v))}</b><small>${esc(fmtDate(v.published))}</small></a>`).join('')}${list.length > ROW ? `<a class="vt-card vt-all" href="#all" data-show="${id}"><b>See all ${list.length}</b></a>` : ''}</div>
+      <div class="vt-row">${sr.items.slice(0, ROW).map(({ v }, i) => `<a class="vt-card" href="/videos/${v.id}.html"><span class="vt-img"><img src="${thumb(v)}" alt="" loading="lazy" width="480" height="360"></span><b>${esc(name(v))}</b><small>Video ${i + 1} · ${esc(fmtDate(v.published))}</small></a>`).join('')}${sr.items.length > ROW ? `<a class="vt-card vt-all" href="${sr.url}"><b>See all ${sr.items.length}</b></a>` : ''}</div>
     </div>`;
-};
 
 const start = topicData.start.map((id) => byId[id]).filter((v) => v && v.id !== latest.id);
 const qItem = (v, label) => `<li><a class="vq" href="/videos/${v.id}.html" data-play="${v.id}"${label ? ' aria-current="true"' : ''}><img src="${thumb(v)}" alt="" width="480" height="360"${label ? '' : ' loading="lazy"'}><span>${label ? `<small>${label}</small>` : ''}<b>${esc(name(v))}</b></span></a></li>`;
@@ -81,8 +68,8 @@ const body = `
 
 <section class="sec" id="topics">
   <div class="wrap">
-    <div class="sec-h"><div><h2>What would you like to watch?</h2></div></div>
-    ${topicData.order.map(row).join('\n    ')}
+    <div class="sec-h"><div><h2>Pick a series</h2><p>Each one is in the order to watch it.</p></div></div>
+    ${series.map(row).join('\n    ')}
   </div>
 </section>
 
