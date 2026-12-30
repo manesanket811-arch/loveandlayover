@@ -206,7 +206,7 @@ const videoBand = (v, kicker, text, slug) => v ? `<section class="sec sec-ink">
 const STEPS = [
   ['Get a job offer', 'How Indians find jobs in Singapore, interviews and work culture.', [['Getting a job', B('how-to-get-a-job-in-singapore')], ['IT jobs', B('it-jobs-in-singapore-for-indians')], ['Nurse jobs', B('nurse-jobs-in-singapore-for-indians')], ['Finance jobs', B('accountant-finance-jobs-in-singapore-for-indians')], ['Engineer jobs', B('engineer-jobs-in-singapore-for-indians')], ['Work Permit and S Pass', B('work-permit-and-s-pass-singapore')], ['Interview tips', B('singapore-work-culture-and-interview-tips')]]],
   ['Check your pass', 'Salary minimums and COMPASS points for the Employment Pass in 2027.', [['COMPASS calculator', '/compass-score-calculator.html'], ['2027 changes', B('singapore-changes-2027-for-indians')]]],
-  ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')]]],
+  ['Is the salary enough?', 'Take-home pay, rent and savings in rupees.', [['Salary calculator', '/singapore-salary-calculator.html'], ['What is a good salary', B('good-salary-in-singapore')], ['Cost of living', B('cost-of-living-in-singapore')]]],
   ['Find a home', 'Renting a flat or room as an Indian professional.', [['Area finder', '/singapore-area-finder.html'], ['Where to live', B('where-to-live-in-singapore-for-indians')], ['Renting guide', B('renting-a-flat-in-singapore')]]],
   ['Your first 30 days', 'SIM, bank, MRT card, money home and family passes.', [['First 30 days', B('first-30-days-in-singapore')], ['Bank account', B('bank-account-singapore-for-indians')], ['Send money home', '/sgd-to-inr-transfer-calculator.html']]],
 ];
@@ -241,7 +241,7 @@ const live = page({
   body: [
     sec('', 'Free tools', 'Handy every week', tools(['area', 'leave', 'transfer', 'malaysia', 'month', 'news'], 3)),
     sec('sec-sand', 'Guides', 'Find what you need', topicCards([
-      { id: 'money', label: 'Money', urls: [B('send-money-from-singapore-to-india'), B('singapore-income-tax-for-indians'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
+      { id: 'money', label: 'Money', urls: [B('cost-of-living-in-singapore'), B('send-money-from-singapore-to-india'), B('singapore-income-tax-for-indians'), B('sgd-to-inr-singapore-dollar-to-rupee'), B('nri-guide-for-indians-in-singapore'), B('good-salary-in-singapore')] },
       { id: 'family', label: 'Family & home', urls: [B('living-in-singapore-as-an-indian'), B('schools-for-indian-kids-in-singapore'), B('healthcare-in-singapore-for-expats'), B('health-insurance-singapore-for-foreigners'), B('bringing-parents-to-singapore'), B('dependants-pass-singapore'), B('having-a-baby-in-singapore-for-indians'), B('preschool-fees-in-singapore'), B('hiring-a-helper-in-singapore'), B('singapore-school-holidays-2027')] },
       { id: 'food', label: 'Food & groceries', urls: [B('indian-groceries-in-singapore'), B('indian-restaurants-singapore'), B('singapore-food-guide')] },
       { id: 'festivals', label: 'Festivals & holidays', urls: [B('singapore-public-holidays-2027'), B('pongal-singapore-2027'), B('thaipusam-singapore-2027'), B('chinese-new-year-singapore-2027'), B('hari-raya-puasa-singapore-2027'), B('may-2027-long-weekend-singapore'), B('christmas-new-year-singapore-2026')] },

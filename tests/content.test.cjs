@@ -106,6 +106,7 @@ test('video series: every long video is in exactly one, and each video page poin
 // The most visited guides open with a matching video of ours, after the written answer (#33)
 const OPENERS = {
   'christmas-new-year-singapore-2026': 'g3-jSlIxVFU',
+  'cost-of-living-in-singapore': 'y-SjCYGPm3w',
   'good-salary-in-singapore': 'DXe-inHBlNk',
   'singapore-salary-hindi': 'DXe-inHBlNk',
   'singapore-changes-2027-for-indians': '3ty3Mv5qGQs',
