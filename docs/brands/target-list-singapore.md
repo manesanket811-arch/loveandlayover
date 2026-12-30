@@ -19,8 +19,8 @@ Use with the outreach kit (`docs/brands/outreach-kit.md`). Pitch 15 to 20 brands
 | 6 | OCBC | Banking | Same as DBS | Consumer marketing, LinkedIn |
 | 7 | UOB | Banking | Same as DBS | Consumer marketing, LinkedIn |
 | 8 | Mustafa Centre | Indian groceries and shopping | Our grocery guide sends readers to Little India | Marketing, LinkedIn |
-| 9 | Komala Vilas | Indian vegetarian restaurant | Our food guides list Indian restaurants by area | Owner or marketing, Instagram DM |
-| 10 | Muthu's Curry | Indian restaurant | Same as Komala Vilas | Owner or marketing, Instagram DM |
+| 9 | Ananda Bhavan | Indian vegetarian restaurant | Our food guides list Indian restaurants by area. (Replaces Komala Vilas, shut since January 2026) | Owner or marketing, Instagram DM |
+| 10 | Muthu's Curry | Indian restaurant | Same as Ananda Bhavan | Owner or marketing, Instagram DM |
 | 11 | Singtel | Mobile and internet | New arrivals need a SIM and broadband | Consumer marketing, LinkedIn |
 | 12 | StarHub | Mobile and internet | Same as Singtel | Consumer marketing, LinkedIn |
 | 13 | PropertyGuru | Property search | Our renting and area guides send readers to rental listings | Partnerships, LinkedIn |
