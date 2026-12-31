@@ -165,7 +165,7 @@ The easiest way is to ask Claude. If you want to look yourself:
 | [Singapore Visa for Indians हिंदी में: फ़ीस, नियम 2027](https://www.loveandlayover.in/blog/singapore-visa-hindi.html) | 2026-12-31 |  | [singapore-visa-hindi.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-visa-hindi.json) |
 | [Singapore Me Salary Kitni Hai? सैलरी, खर्च और बचत ₹ में](https://www.loveandlayover.in/blog/singapore-salary-hindi.html) | 2026-12-30 |  | [singapore-salary-hindi.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-salary-hindi.json) |
 | [सिंगापुर में टैक्स कितना लगता है? कैलकुलेटर और नियम](https://www.loveandlayover.in/blog/singapore-tax-hindi.html) | 2026-12-23 |  | [singapore-tax-hindi.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-tax-hindi.json) |
-| [Malaysia Visa 2027 हिंदी में: 1 जनवरी से भारतीयों के नए नियम](https://www.loveandlayover.in/blog/malaysia-visa-hindi.html) | 2026-12-27 |  | [malaysia-visa-hindi.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/malaysia-visa-hindi.json) |
+| [Malaysia Visa 2027 हिंदी में: फ़ीस, डॉक्यूमेंट और आवेदन](https://www.loveandlayover.in/blog/malaysia-visa-hindi.html) | 2027-01-01 |  | [malaysia-visa-hindi.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/malaysia-visa-hindi.json) |
 
 ### Life in Singapore as an Indian (22)
 
@@ -247,8 +247,8 @@ The easiest way is to ask Claude. If you want to look yourself:
 
 | Guide | Last updated | Hindi version | File |
 |---|---|---|---|
-| [Malaysia Visa for Indians 2027: Fee, Documents, How to Apply](https://www.loveandlayover.in/blog/malaysia-visa-for-indians-2027.html) | 2026-12-27 | [Yes](https://www.loveandlayover.in/blog/malaysia-visa-hindi.html) | [malaysia-visa-for-indians-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/malaysia-visa-for-indians-2027.json) |
-| [Visa-Free Countries for Indians: Easy Trips in 2027](https://www.loveandlayover.in/blog/visa-free-countries-for-indians.html) | 2026-12-30 |  | [visa-free-countries-for-indians.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/visa-free-countries-for-indians.json) |
+| [Malaysia Visa for Indians 2027: Fee, Documents, How to Apply](https://www.loveandlayover.in/blog/malaysia-visa-for-indians-2027.html) | 2027-01-01 | [Yes](https://www.loveandlayover.in/blog/malaysia-visa-hindi.html) | [malaysia-visa-for-indians-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/malaysia-visa-for-indians-2027.json) |
+| [Visa-Free Countries for Indians: Easy Trips in 2027](https://www.loveandlayover.in/blog/visa-free-countries-for-indians.html) | 2027-01-01 |  | [visa-free-countries-for-indians.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/visa-free-countries-for-indians.json) |
 | [Singapore Visa for Indians 2027: Fees, Documents, Process](https://www.loveandlayover.in/blog/singapore-visa-for-indians.html) | 2026-12-31 | [Yes](https://www.loveandlayover.in/blog/singapore-visa-hindi.html) | [singapore-visa-for-indians.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-visa-for-indians.json) |
 | [What You Cannot Bring to Singapore From India (2027)](https://www.loveandlayover.in/blog/what-you-cannot-bring-to-singapore.html) | 2026-12-23 | [Yes](https://www.loveandlayover.in/blog/what-not-to-bring-singapore-hindi.html) | [what-you-cannot-bring-to-singapore.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/what-you-cannot-bring-to-singapore.json) |
 | [India to Singapore Flights: 14 Direct Cities, Times & Fares](https://www.loveandlayover.in/blog/singapore-flights-from-india.html) | 2026-12-30 | [Yes](https://www.loveandlayover.in/blog/singapore-flights-hindi.html) | [singapore-flights-from-india.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-flights-from-india.json) |
@@ -304,8 +304,8 @@ These get old. Update them for the new year or season, or decide to stop.
 | [IT Jobs in Singapore for Indians: Salary and EP 2027](https://www.loveandlayover.in/blog/it-jobs-in-singapore-for-indians.html) | 2026-12-24 |
 | [10-Day Japan Itinerary: Tokyo, Kyoto, Fuji & Osaka (2027)](https://www.loveandlayover.in/blog/japan-10-day-itinerary.html) | 2026-12-22 |
 | [Johor Bahru Day Trip From Singapore for Indians (2027)](https://www.loveandlayover.in/blog/johor-bahru-day-trip-from-singapore.html) | 2026-12-27 |
-| [Malaysia Visa for Indians 2027: Fee, Documents, How to Apply](https://www.loveandlayover.in/blog/malaysia-visa-for-indians-2027.html) | 2026-12-27 |
-| [Malaysia Visa 2027 हिंदी में: 1 जनवरी से भारतीयों के नए नियम](https://www.loveandlayover.in/blog/malaysia-visa-hindi.html) | 2026-12-27 |
+| [Malaysia Visa for Indians 2027: Fee, Documents, How to Apply](https://www.loveandlayover.in/blog/malaysia-visa-for-indians-2027.html) | 2027-01-01 |
+| [Malaysia Visa 2027 हिंदी में: फ़ीस, डॉक्यूमेंट और आवेदन](https://www.loveandlayover.in/blog/malaysia-visa-hindi.html) | 2027-01-01 |
 | [May 2027 Long Weekends in Singapore: 9 Days Off, 3 Leave](https://www.loveandlayover.in/blog/may-2027-long-weekend-singapore.html) | 2026-12-24 |
 | [Moving to Singapore from India 2027: Steps, Costs, Worth It?](https://www.loveandlayover.in/blog/moving-to-singapore-from-india.html) | 2026-12-30 |
 | [भारत से सिंगापुर कैसे शिफ़्ट हों? पूरी गाइड 2027 (हिंदी)](https://www.loveandlayover.in/blog/moving-to-singapore-hindi.html) | 2026-12-30 |
@@ -329,7 +329,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | [Thailand Food Guide 2027: Street Food & Must-Try Dishes](https://www.loveandlayover.in/blog/thailand-food-guide.html) | 2026-12-22 |
 | [Thaipusam 2027: Date, Singapore Route Map & Road Closures](https://www.loveandlayover.in/blog/thaipusam-singapore-2027.html) | 2026-12-30 |
 | [Vietnam Trip Cost From India: 7-Day Plan in Rupees (2027)](https://www.loveandlayover.in/blog/vietnam-travel-guide.html) | 2026-12-24 |
-| [Visa-Free Countries for Indians: Easy Trips in 2027](https://www.loveandlayover.in/blog/visa-free-countries-for-indians.html) | 2026-12-30 |
+| [Visa-Free Countries for Indians: Easy Trips in 2027](https://www.loveandlayover.in/blog/visa-free-countries-for-indians.html) | 2027-01-01 |
 | [भारत से सिंगापुर क्या नहीं ले जा सकते? पूरी लिस्ट 2027](https://www.loveandlayover.in/blog/what-not-to-bring-singapore-hindi.html) | 2026-12-30 |
 | [What You Cannot Bring to Singapore From India (2027)](https://www.loveandlayover.in/blog/what-you-cannot-bring-to-singapore.html) | 2026-12-23 |
 | [Singapore Work Permit & S Pass for Indians (2027 Guide)](https://www.loveandlayover.in/blog/work-permit-and-s-pass-singapore.html) | 2026-12-24 |

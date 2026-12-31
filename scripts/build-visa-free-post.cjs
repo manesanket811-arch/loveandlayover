@@ -25,7 +25,7 @@ const body=`<p class="lead">An Indian passport opens more doors than many people
 </table>
 </div>
 <p>Want to check a specific country, including the ones that need a visa in advance? Use our <a href="/visa-checker.html">visa checker</a>.</p>
-<div class="tip"><b>Malaysia change</b>Malaysia's visa-free entry for Indians ends on 31 December 2026. From 1 January 2027 you need a visa before arrival, applied for on the MyVISA portal from 1 December 2026. Details in our <a href="/blog/malaysia-visa-for-indians-2027.html">Malaysia visa guide for 2027</a>.</div>
+<div class="tip"><b>Malaysia change</b>Malaysia is no longer visa-free for Indians. Since 1 January 2027 you need a visa before arrival, applied for on the official MyVISA portal. Details in our <a href="/blog/malaysia-visa-for-indians-2027.html">Malaysia visa guide for 2027</a>.</div>
 
 <h2>Visa-free countries for Indians</h2>
 <p>No visa to arrange before you fly, though some ask for a free online form or a permit on arrival.</p>
