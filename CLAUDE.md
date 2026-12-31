@@ -7,6 +7,7 @@ Any change to the site (pages, content, design, scripts, workflows, partner link
   - Related but a separate piece of work big enough to track alone: create a new issue with a line "Related: #N" above the footer.
   - Nothing related: create a new issue.
 - Start the work by opening or updating that issue (or right after, for a quick fix), with a checklist of what changes.
+- Give every issue labels when it's created, and check them when it's reopened: one for the kind of work (`content`, `tool`, `seo`, `redesign`, `automation`, `bug`, `speed`, `social`, `brands`, `video`, `documentation`) and one or two for the topic when one fits (`visa`, `jobs`, `living`, `travel`, `hindi`, `seasonal`). Add `owner-task` or `needs-input` when the owners have to do something. Use existing labels; don't make a new one unless nothing fits.
 - Tick each item as it lands and note the commit.
 - Close it when everything is done and live; leave it open only while something is still pending.
 - Several small unrelated changes on one day share one "Record: ..." issue.
