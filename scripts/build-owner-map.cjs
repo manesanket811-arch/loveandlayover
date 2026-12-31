@@ -33,7 +33,7 @@ const sections = blog.sections.map((s) => {
   return { title: s.title, list };
 });
 const rest = Object.keys(posts).filter((x) => !seen.has(x)).sort();
-if (rest.length) sections.push({ title: 'On the News page, not in the Blog list', list: rest });
+if (rest.length) sections.push({ title: 'News stories', list: rest });
 
 const countries = fs.readdirSync(path.join(ROOT, 'destinations')).filter((f) => f.endsWith('.html') && f !== 'index.html');
 const vids = fs.readdirSync(path.join(ROOT, 'videos')).filter((f) => f.endsWith('.html')).map((f) => ({ f, h: html(`videos/${f}`) })).filter((v) => !isForward(v.h));

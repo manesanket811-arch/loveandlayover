@@ -250,7 +250,7 @@ The easiest way is to ask Claude. If you want to look yourself:
 | [What You Cannot Bring to Singapore From India (2027)](https://www.loveandlayover.in/blog/what-you-cannot-bring-to-singapore.html) | 2026-12-23 | [Yes](https://www.loveandlayover.in/blog/what-not-to-bring-singapore-hindi.html) | [what-you-cannot-bring-to-singapore.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/what-you-cannot-bring-to-singapore.json) |
 | [India to Singapore Flights: 14 Direct Cities, Times & Fares](https://www.loveandlayover.in/blog/singapore-flights-from-india.html) | 2026-12-30 | [Yes](https://www.loveandlayover.in/blog/singapore-flights-hindi.html) | [singapore-flights-from-india.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-flights-from-india.json) |
 
-### On the News page, not in the Blog list (3)
+### News stories (3)
 
 | Guide | Last updated | Hindi version | File |
 |---|---|---|---|
