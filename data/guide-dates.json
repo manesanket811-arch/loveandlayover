@@ -1,0 +1,5 @@
+{
+  "_readme": "The dates shown on every destination guide. 'facts' is the day visa rules, flight routes, tickets, city fares and exchange rates were last checked against sources; 'budgets' is the month the daily budgets come from. Change 'default' only after checking every country. After checking one country, add it under 'guides', for example \"japan\": { \"facts\": \"2027-02-10\" }.",
+  "default": { "facts": "2026-12-30", "budgets": "2026-10" },
+  "guides": {}
+}

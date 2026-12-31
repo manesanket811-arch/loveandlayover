@@ -38,7 +38,7 @@ function autoFaq(g) {
   const b = g.badges.budget;
   if (b) {
     const inr = rupees(b);
-    out.push([`How much does a ${g.country} trip cost per day?`, `Plan for roughly ${b.replace(/\/day$/, '')} per person per day${inr ? ` (${inr.replace('≈ ', 'about ')})` : ''} for a mid-range trip, covering accommodation, food, local transport and sightseeing. Prices are approximate as of October 2026.`]);
+    out.push([`How much does a ${g.country} trip cost per day?`, `Plan for roughly ${b.replace(/\/day$/, '')} per person per day${inr ? ` (${inr.replace('≈ ', 'about ')})` : ''} for a mid-range trip, covering accommodation, food, local transport and sightseeing. Prices are approximate as of ${datesOf(g.slug).budgets}.`]);
   }
   const it = g.sections.find(s => s.id === 'itineraries');
   if (it && it.plans && it.plans.length > 1) {
@@ -78,6 +78,10 @@ const { icon } = require('./icons.cjs');
 const CLIMATE = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'climate.json'), 'utf8')).cities;
 const TRAITS = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'trip-finder.json'), 'utf8')).destinations;
 const { monthsOf } = require('./guide-data.cjs');
+// When each guide was last checked (data/guide-dates.json)
+const DATES = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'guide-dates.json'), 'utf8'));
+const monthYear = (iso) => new Date(`${iso.slice(0, 7)}-15T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const datesOf = (slug) => { const d = { ...DATES.default, ...DATES.guides[slug] }; return { facts: monthYear(d.facts), budgets: monthYear(d.budgets) }; };
 const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const NOW = new Date();
 const BUILD_MONTH = +NOW.toLocaleString('en-US', { timeZone: 'Asia/Singapore', month: 'numeric' });
@@ -344,7 +348,7 @@ function build(g) {
     <a class="btn btn-ig" href="https://www.instagram.com/loveandlayover" target="_blank" rel="noopener">Follow on Instagram</a>
 ${waChannelBtn() ? `    ${waChannelBtn()}\n` : ''}  </div>
 </div>
-<p class="updated">Prices, visa rules and opening details change often. Figures here are approximate as of October 2026, so please check official websites before you book.</p>`);
+<p class="updated">We checked visa rules, flight routes, main ticket prices and exchange rates in ${datesOf(g.slug).facts}. Daily budgets are approximate, from ${datesOf(g.slug).budgets}. Things change often, so please check official websites before you book.</p>`);
 
   const readNext = (g.readNext || []).map(href => {
     const file = path.join(ROOT, href);
@@ -424,7 +428,7 @@ ${header('destinations')}
     <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/destinations/">Destinations</a> › ${esc(g.country)}</nav>
     <h1>${esc(g.h1)}</h1>
     <p class="dek">${esc(dek)}</p>
-    <div class="post-meta-row"><span>Budget: ${esc(g.badges.budget || '')}</span><span>Best: ${esc(g.badges.best || '')}</span><span>Visa: ${esc(g.badges.visa || '')}</span></div>
+    <div class="post-meta-row"><span>Checked ${datesOf(g.slug).facts}</span><span>Budget: ${esc(g.badges.budget || '')}</span><span>Best: ${esc(g.badges.best || '')}</span><span>Visa: ${esc(g.badges.visa || '')}</span></div>
     <div class="guide-cta">
       ${g.filmed ? `<a class="btn btn-yt" href="#watch"><span aria-hidden="true">▶</span> Watch our ${esc(g.country)} videos</a>` : `<a class="btn btn-yt" href="${SUBSCRIBE}" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Subscribe for new trips</a>`}
       <a class="btn btn-outline-light" href="#itineraries">${days && days.plans ? `See the ${days.plans.join(', ').replace(/, (\d+)$/, ' &amp; $1')}-day plans` : `See the ${days ? days.days.length : 3}-day plan`} ↓</a>

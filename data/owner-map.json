@@ -7,6 +7,8 @@
     ["The homepage", "`data/home-head.html` and `scripts/build-home.cjs`"],
     ["The notice strip at the top of the homepage", "`data/alerts.json`"],
     ["The festival look and ribbon on the homepage", "`data/festivals.json`"],
+    ["The \"Checked\" date on country guides", "`data/guide-dates.json`"],
+    ["The Hindi links on English pages and tools", "`data/hindi-links.json`"],
     ["The budget globe on the homepage", "Prices: `data/trip-finder.json`. Drawing: `src/js/globe.js`"],
     ["The menu and footer on every page", "`scripts/site-chrome.cjs`"],
     ["Move, Live, Travel and Hindi pages", "`scripts/build-hubs.cjs`"],

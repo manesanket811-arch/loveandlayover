@@ -249,6 +249,7 @@ const live = page({
       { id: 'rules', label: 'Rules & changes', urls: [B('singapore-changes-2027-for-indians'), B('singapore-rules-and-fines'), B('singapore-emergency-numbers'), B('what-you-cannot-bring-to-singapore'), B('driving-in-singapore'), B('rts-link-johor-bahru-singapore')] },
     ], 'var(--live)')),
     sec('', 'Updated every morning', 'Today in Singapore', `<div class="brief">${news.items.slice(0, 3).map((i) => `<a href="/singapore-news.html#briefing"><small>${esc(i.topic)}</small><b>${esc(i.headline)}</b><span>${esc(i.source)}</span></a>`).join('')}</div>`, ['All news', '/singapore-news.html']),
+    sec('sec-sand', 'हिंदी में', 'Read in Hindi', `<div class="rows">${[B('singapore-cost-of-living-hindi'), B('send-money-to-india-hindi'), B('bank-account-singapore-hindi'), B('singapore-tax-hindi'), B('renting-in-singapore-hindi'), B('driving-in-singapore-hindi'), B('singapore-pr-hindi'), B('gold-limit-hindi')].map(row).join('')}</div>`, ['हिंदी की सभी गाइड', '/hindi.html']),
     videoBand(latestVideo(), 'Latest video', 'Our everyday life in Singapore, the good and the expensive.'),
   ].join('\n'),
   faqs: [

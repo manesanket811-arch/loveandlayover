@@ -1,0 +1,25 @@
+{
+  "_readme": "English pages that get a 'हिंदी में' line under their heading, with the Hindi guides on the same topic. Pages that have a full translation don't need this: they get the EN | हिंदी switch. Used by scripts/apply-hindi-links.cjs.",
+  "pages": {
+    "destinations/singapore.html": ["singapore-jankari-hindi", "places-to-visit-in-singapore-hindi"],
+    "destinations/malaysia.html": ["malaysia-visa-hindi", "singapore-to-malaysia-hindi"],
+    "destinations/indonesia.html": ["batam-trip-hindi"],
+    "singapore-salary-calculator.html": ["singapore-salary-hindi", "singapore-tax-hindi"],
+    "sgd-to-inr-transfer-calculator.html": ["send-money-to-india-hindi"],
+    "singapore-trip-cost-calculator.html": ["singapore-trip-cost-hindi", "singapore-5-day-itinerary-hindi"],
+    "singapore-move-planner.html": ["moving-to-singapore-hindi"],
+    "singapore-area-finder.html": ["renting-in-singapore-hindi"],
+    "compass-score-calculator.html": ["singapore-job-hindi"],
+    "blog/singapore-first-timer-guide.html": ["singapore-jankari-hindi", "places-to-visit-in-singapore-hindi"],
+    "blog/it-jobs-in-singapore-for-indians.html": ["singapore-job-hindi"],
+    "blog/nurse-jobs-in-singapore-for-indians.html": ["singapore-job-hindi"],
+    "blog/accountant-finance-jobs-in-singapore-for-indians.html": ["singapore-job-hindi"],
+    "blog/engineer-jobs-in-singapore-for-indians.html": ["singapore-job-hindi"],
+    "blog/sgd-to-inr-singapore-dollar-to-rupee.html": ["send-money-to-india-hindi"],
+    "blog/where-to-live-in-singapore-for-indians.html": ["renting-in-singapore-hindi"],
+    "blog/living-in-singapore-as-an-indian.html": ["singapore-cost-of-living-hindi"],
+    "blog/first-30-days-in-singapore.html": ["bank-account-singapore-hindi", "moving-to-singapore-hindi"],
+    "blog/johor-bahru-day-trip-from-singapore.html": ["malaysia-visa-hindi", "singapore-to-malaysia-hindi"],
+    "blog/bintan-trip-from-singapore.html": ["batam-trip-hindi"]
+  }
+}

@@ -41,6 +41,7 @@ const STEPS = [
   'build-media-kit',       // numbers block on media-kit.html (data/channel-stats.json + site counts)
   'apply-author-box',      // 'About the authors' box above the follow box on every post
   'apply-lang-switch',     // EN | हिंदी switch on guides that have a translation
+  'apply-hindi-links',     // 'हिंदी में' line on English pages with a Hindi guide on the topic (data/hindi-links.json)
   'apply-mobile-heroes',   // phone-sized header photos (images/destinations/m, from make-mobile-heroes)
   'apply-journey',         // journey tag on every header (colours + menu highlight), after all builders
   'build-sitemap',         // sitemap.xml

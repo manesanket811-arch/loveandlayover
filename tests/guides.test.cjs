@@ -84,3 +84,24 @@ test('Georgia, Uzbekistan and Macau have a longer fourth plan, with its tab and 
     assert.equal(html.split(`<span class="day-plan">${n}-day plan</span>`).length - 1, n - 7, `${s}: extra days`);
   }
 });
+test('every country guide shows when it was checked, at the top and at the end', () => {
+  const dir = path.join(__dirname, '..', 'site', 'destinations');
+  for (const f of fs.readdirSync(dir).filter((x) => x !== 'index.html')) {
+    const h = fs.readFileSync(path.join(dir, f), 'utf8');
+    assert.match(h, /class="post-meta-row"><span>Checked [A-Z][a-z]+ 20\d\d<\/span>/, f);
+    assert.match(h, /exchange rates in [A-Z][a-z]+ 20\d\d\. Daily budgets are approximate, from [A-Z][a-z]+ 20\d\d\./, f);
+  }
+});
+test('Hindi links: listed pages have the line, and Hindi guides end with Hindi guides', () => {
+  const site = path.join(__dirname, '..', 'site'), { pages } = require('../data/hindi-links.json');
+  for (const [page, slugs] of Object.entries(pages)) {
+    const h = fs.readFileSync(path.join(site, page), 'utf8');
+    assert.equal(h.split('class="hi-line"').length, 2, page);
+    for (const s of slugs) assert.ok(h.includes(`href="/blog/${s}.html" hreflang="hi"`) && fs.existsSync(path.join(site, 'blog', `${s}.html`)), `${page}: ${s}`);
+  }
+  const dir = path.join(__dirname, '..', 'data', 'posts');
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('-hindi.json'))) {
+    const hi = require(path.join(dir, f)).related.filter((r) => r.endsWith('-hindi'));
+    assert.ok(new Set(hi).size >= 2, `${f}: ${hi.length} Hindi guides at the end`);
+  }
+});
