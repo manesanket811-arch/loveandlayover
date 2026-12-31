@@ -418,12 +418,16 @@ html[data-theme="dark"] .post-body a:not(.btn):not([class*="klook"]):not(.partne
 .ll-lightbox p { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: rgba(255,255,255,.8); font-size: .88rem; padding: 0 20px; }
 @keyframes llZoom { from { transform: scale(.94); opacity: 0; } }
 
-/* Phones: floating "Jump to section" */
+/* Phones: floating "Jump to a section" */
 .ll-jump { display: none; }
 @media (max-width: 1020px) {
-  .ll-jump { position: fixed; left: 50%; bottom: 14px; z-index: 940; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 136px); padding: 10px 16px; border: 0; border-radius: 999px; background: var(--deep, #0a1628); color: #fff; font: 600 .86rem/1.2 var(--c-sans, 'Inter', sans-serif); box-shadow: 0 12px 30px rgba(10,22,40,.3); transform: translate(-50%, 90px); transition: transform .3s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+  .ll-jump { position: fixed; left: 50%; bottom: 14px; z-index: 940; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 136px); padding: 8px 16px; border: 0; border-radius: 999px; background: var(--deep, #0a1628); color: #fff; font: 600 .86rem/1.2 var(--c-sans, 'Inter', sans-serif); box-shadow: 0 12px 30px rgba(10,22,40,.3); transform: translate(-50%, 90px); transition: transform .3s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
   .ll-jump.show { transform: translate(-50%, 0); }
-  .ll-jump span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ll-jump .lj-t { min-width: 0; text-align: left; }
+  .ll-jump small { display: block; margin-bottom: 3px; font-size: .72rem; font-weight: 600; opacity: .78; }
+  .ll-jump span span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ll-jump::after { content: '▴'; font-size: .9rem; opacity: .8; }
+  .ll-jump:focus-visible { outline: 3px solid var(--gold, #f0a559); outline-offset: 2px; }
   .ll-jump::before { content: '☰'; color: var(--jc); filter: brightness(1.6); }
   .ll-jsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; max-height: 70vh; overflow-y: auto; padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); background: var(--paper, #fffcf7); border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(10,22,40,.3); animation: llUp .3s cubic-bezier(.2,.8,.2,1) both; }
   .ll-jsheet h3 { font: 800 .74rem/1 var(--c-sans, 'Inter', sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--jc); margin: 6px 0 10px; }
@@ -578,3 +582,8 @@ html[data-theme="dark"] .tag-new { background: #1a8f81 !important; }
   button.theme-btn, button.search-btn { width: 38px !important; height: 38px; }
 }
 @media (max-width: 360px) { header.hdr a.site-brand { font-size: .96rem; } }
+
+/* 'हिंदी में' line under the heading of English pages with a Hindi guide on the topic */
+.hi-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 14px 0 0 !important; font-size: .95rem !important; line-height: 1.5; color: inherit; }
+.hi-line span { padding: 1px 10px; border: 1px solid currentColor; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.hi-line a { padding: 4px 0; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

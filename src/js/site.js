@@ -569,11 +569,11 @@
   var tocLinks = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
   var heads = tocLinks.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
   var current = -1;
-  var jumpBtn = null, jumpLabel = null, hindi = document.documentElement.lang === 'hi', jumpText = hindi ? 'किसी भाग पर जाएँ' : 'Jump to section';
+  var jumpBtn = null, jumpLabel = null, hindi = document.documentElement.lang === 'hi', jumpText = hindi ? 'किसी भाग पर जाएँ' : 'Jump to a section';
   var setActive = function (i) {
     if (i === current) return; current = i;
     tocLinks.forEach(function (a, k) { a.classList.toggle('active', k === i); });
-    if (jumpLabel) jumpLabel.textContent = i >= 0 ? tocLinks[i].textContent.replace(/^\d+\s*/, '') : jumpText;
+    if (jumpLabel) jumpLabel.textContent = i >= 0 ? tocLinks[i].textContent.replace(/^\d+\s*/, '') : (hindi ? 'सभी भाग' : 'All sections');
   };
   if (tocLinks.length >= 3) {
     var tick = false;
@@ -588,17 +588,21 @@
         jumpBtn.classList.toggle('show', !!past && !end);
       }
     };
-    // Phones: floating "Jump to section" with a sheet of the contents
+    // Phones: floating "Jump to a section" button (with the section you're in) that opens the contents
     jumpBtn = document.createElement('button'); jumpBtn.type = 'button'; jumpBtn.className = 'll-jump';
-    jumpLabel = document.createElement('span'); jumpLabel.textContent = jumpText; jumpBtn.appendChild(jumpLabel);
+    jumpBtn.setAttribute('aria-haspopup', 'dialog');
+    jumpBtn.innerHTML = '<span class="lj-t"><small>' + jumpText + '</small><span></span></span>'; jumpLabel = jumpBtn.querySelector('span span'); jumpLabel.textContent = hindi ? 'सभी भाग' : 'All sections';
     document.body.appendChild(jumpBtn);
     jumpBtn.addEventListener('click', function () {
       var scrim = document.createElement('div'); scrim.className = 'll-jscrim';
       var sheet = document.createElement('div'); sheet.className = 'll-jsheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', hindi ? 'विषय सूची' : 'Contents');
       sheet.innerHTML = '<h3>' + (hindi ? 'विषय सूची' : 'Contents') + '</h3>' + tocLinks.map(function (a, k) { return '<a href="' + a.getAttribute('href') + '"' + (k === current ? ' class="active"' : '') + '>' + a.textContent.replace(/^\d+\s*/, '') + '</a>'; }).join('');
-      var close = function () { scrim.remove(); sheet.remove(); };
+      var close = function () { scrim.remove(); sheet.remove(); document.removeEventListener('keydown', esc); };
+      var esc = function (e) { if (e.key === 'Escape') { close(); jumpBtn.focus(); } };
+      document.addEventListener('keydown', esc);
       scrim.addEventListener('click', close); sheet.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
       document.body.appendChild(scrim); document.body.appendChild(sheet);
+      var here = sheet.querySelector('a.active') || sheet.querySelector('a'); here.focus({ preventScroll: true }); sheet.scrollTop = here.offsetTop - 120;
       track('jump_to_section');
     });
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
