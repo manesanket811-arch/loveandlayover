@@ -173,3 +173,15 @@ test('grocery finder: every shop is complete, in Singapore and on the page', () 
     assert.ok(km < 5, `${n}: nearest shop is ${km.toFixed(1)} km away`);
   }
 });
+
+// Public holidays guide: the phone calendar file matches the table (issue #153)
+test('holiday calendar file has every 2027 holiday in the guide', () => {
+  const ics = fs.readFileSync(path.join(__dirname, '../site/files/singapore-public-holidays-2027.ics'), 'utf8');
+  const { body } = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/posts/singapore-public-holidays-2027.json'), 'utf8'));
+  const M = { Jan: '01', Feb: '02', Mar: '03', May: '05', Aug: '08', Oct: '10', Dec: '12' };
+  const list = body.slice(body.indexOf('id="list"'), body.indexOf('id="is-it-a-holiday"'));
+  const dates = [...list.matchAll(/<td>\w{3} (\d+) (\w{3})\*?<\/td>/g)].map(([, d, m]) => `2027${M[m]}${d.padStart(2, '0')}`);
+  assert.equal(dates.length, 11);
+  for (const d of [...dates, '20270208']) assert.ok(ics.includes(`DTSTART;VALUE=DATE:${d}`), d);
+  assert.equal(ics.match(/BEGIN:VEVENT/g).length, 12);
+});

@@ -1,0 +1,115 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Love and Layovers//Singapore Public Holidays 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Singapore public holidays 2027
+BEGIN:VEVENT
+UID:sg-ph-20270101@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:New Year's Day (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270206@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Chinese New Year (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270207@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Chinese New Year (day 2) (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270208@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Public holiday for Chinese New Year (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270310@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Hari Raya Puasa (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270326@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Good Friday (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270501@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Labour Day (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270517@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Hari Raya Haji (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270520@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Vesak Day (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20270809@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:National Day (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20271028@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:Deepavali (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-ph-20271225@loveandlayover.in
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Christmas Day (Singapore)
+DESCRIPTION:https://www.loveandlayover.in/blog/singapore-public-holidays-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
