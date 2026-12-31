@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "topic": "Rules",
+      "headline": "Police e-services breach exposes data of 200+ people; watch out for scam calls",
+      "summary": "Two police e-services, EDDIES and SONAR, were accessed without authorisation after a system vendor misconfigured them, affecting the personal details of more than 200 people. Police say the flaw is fixed and that affected people are being contacted by email and SMS. If you are unsure whether a message or call is genuine, check it through ScamShield or call the 1799 helpline before acting on it.",
+      "source": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/personal-data-more-200-people-compromised-police-e-services-breach"
+    },
+    {
+      "topic": "Jobs & money",
+      "headline": "Petrol prices hit record highs as inflation rose earlier this year",
+      "summary": "Premium petrol breached S$4 a litre and hit record highs in Singapore after the Iran war disrupted energy supplies. Headline inflation rose to 1.8 per cent in March from 1.2 per cent in February, with core inflation at 1.7 per cent. Oil prices were easing to around US$85 by December on hopes of a ceasefire.",
+      "source": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/iran-war-nvidia-scandal-mega-ipos-look-back-eventful-2026"
+    },
+    {
+      "topic": "Rules",
+      "headline": "MAS fines CIMB, CGSI and Raffles Family Office over money laundering checks",
+      "summary": "The Monetary Authority of Singapore fined CIMB Bank, CGS International Securities and Raffles Family Office a total of S$5.5 million for anti-money laundering breaches. The regulator also reprimanded the CEO of Raffles Family Office. The breaches covered weak customer due diligence and failures to report suspicious transactions.",
+      "source": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/mas-fines-cimb-cgsi-raffles-family-office-regulatory-breaches-penalties-total-s5-5-million"
+    }
+  ]
+}
