@@ -1,12 +1,12 @@
 // Builds three things from the guide data (scripts/guide-data.cjs):
 //   destinations/index.html   photo cards with rupee budgets and filters
 //   visa-checker.html         visa rules for Indian passport holders, by country
-//   index.html                the "Where to go this month" section (between markers)
+//   index.html                the "Where to go this month" section and the budget globe (between markers)
 // Usage: node scripts/build-destinations.cjs   (re-run after adding or editing guides)
 const fs = require('fs');
 const path = require('path');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS } = require('./site-chrome.cjs');
-const { ROOT, loadGuides, fmt, VISA, REGION } = require('./guide-data.cjs');
+const { ROOT, CITY, loadGuides, fmt, VISA, REGION } = require('./guide-data.cjs');
 const { altFor } = require('./image-alts.cjs');
 
 const SITE = 'https://www.loveandlayover.in';
@@ -406,10 +406,44 @@ function monthSection() {
 </section>`;
 }
 
+// ------------------------------------------------------------------ homepage globe: "How far does your budget go?"
+// Prices: lowest usual return fare from India + five days at the lower daily cost, one person sharing a room
+// (data/trip-finder.json). The drawing is src/js/globe.js, loaded only when the section comes near the screen.
+function globeSection() {
+  const costs = require('../data/trip-finder.json').destinations;
+  const data = guides.filter(d => costs[d.slug] && CITY[d.slug]).map(d => {
+    const t = costs[d.slug], c = CITY[d.slug];
+    return { s: d.slug, n: d.name, f: d.flag, i: d.thumb, la: +c[1].toFixed(1), lo: +c[2].toFixed(1), c: t.flights[0] + 5 * t.daily[0], v0: d.visaType, vl: VISA[d.visaType].label };
+  });
+  const START = 70000, first = data.find(d => d.s === 'thailand'), fits = data.filter(d => d.c <= START).length;
+  const top = Math.ceil(Math.max(...data.map(d => d.c)) / 5000) * 5000;   // the slider ends where every place fits
+  return `<section class="sec sec-ink globe" id="globe" data-sec="globe" aria-labelledby="globeTitle">
+  <style>.globe{overflow:hidden;margin-top:clamp(40px,6vw,72px);margin-bottom:clamp(48px,7vw,88px)}.gb-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}.globe h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:#fff}.gb-text>p{margin-top:12px;color:rgba(255,255,255,.78);max-width:44ch}.gb-lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:24px;font-weight:600}.gb-lab output{font-family:var(--serif);font-weight:900;font-size:1.9rem;line-height:1;color:var(--gold)}#gbBudget{width:100%;height:44px;margin:0;accent-color:#f0a559;cursor:pointer}#gbBudget:focus-visible{outline-color:var(--gold);outline-offset:-6px}.gb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.95rem}#gbPlace{flex:1 1 180px;min-width:0;min-height:44px;font:600 1rem var(--sans);color:#fff;background:#1b2940;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 12px}.gb-card{display:grid;grid-template-columns:132px minmax(0,1fr);margin-top:18px;background:var(--card,#fff);color:var(--ink);border-radius:18px;overflow:hidden;transition:transform .2s ease}.gb-card:hover{transform:translateY(-3px)}.gb-card>img{width:100%;height:100%;min-height:136px;object-fit:cover}.gb-in{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 16px;font-size:.92rem}.gb-in b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.25rem;font-weight:900;line-height:1.1}.gb-in b img{width:24px;height:18px;border-radius:3px}.gb-in .vt{padding:3px 8px;border-radius:999px;font-size:.72rem;font-weight:700}.gb-in em{font-style:normal;font-weight:700;color:var(--accent-text)}.gb-note{font-size:.82rem;color:rgba(255,255,255,.68)!important;max-width:none!important}.gb-note a{color:var(--gold);font-weight:700}.gb-ball{position:relative;aspect-ratio:1;max-height:640px;width:100%;border-radius:50%}#gbCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}.globe.on #gbCanvas{opacity:1}@media (max-width:860px){.gb-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.gb-text{display:contents}.gb-text .kicker{order:-2}.gb-text h2,.gb-text>p,.gb-lab,#gbBudget{order:-1}.gb-ball{width:min(100%,520px);margin:6px auto 14px}.gb-text .gb-row,.gb-text .gb-card,.gb-text .gb-note{order:2}#gbCount{flex:1 1 100%}}@media (max-width:420px){.gb-card{grid-template-columns:108px minmax(0,1fr)}}@media (prefers-reduced-motion:reduce){#gbCanvas,.gb-card{transition:none}}</style>
+  <div class="wrap gb-grid">
+    <div class="gb-text">
+      <span class="kicker">Trips by budget</span>
+      <h2 id="globeTitle">How far does your budget go?</h2>
+      <p>Set what you can spend on five days. The globe shows every place it reaches from India, flights included.</p>
+      <label class="gb-lab" for="gbBudget">Budget for one person <output id="gbOut" for="gbBudget">${fmt(START)}</output></label>
+      <input type="range" id="gbBudget" min="35000" max="${top}" step="5000" value="${START}">
+      <div class="gb-row"><span id="gbCount" aria-live="polite"><b>${fits} of our ${data.length} places</b> fit</span><select id="gbPlace" aria-label="Pick a place"><option value="${first.s}">${esc(first.n)}, ${fmt(first.c)}</option></select></div>
+      <a class="gb-card" id="gbCard" href="/destinations/${first.s}.html" data-dest="${first.s}"><img src="${first.i}" alt="" loading="lazy" width="640" height="400"><span class="gb-in"><b><img src="${first.f}" alt="" loading="lazy" width="24" height="18">${esc(first.n)}</b><span>from ${fmt(first.c)} for 5 days</span><span class="vt ${first.v0}">${esc(first.vl)}</span><em>Read the guide →</em></span></a>
+      <p class="gb-note">Rough starting prices, sharing a room, with flights booked early. <a href="/trip-finder.html">Find a trip that suits you →</a></p>
+    </div>
+    <div class="gb-ball"><canvas id="gbCanvas" role="img" aria-label="Globe with flight routes from India to the places your budget reaches. The same places are in the list."></canvas></div>
+  </div>
+  <script type="application/json" id="gb-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+  <script id="gbLoad" data-src="/js/globe.js">(function(){var s=document.getElementById('globe'),u=document.getElementById('gbLoad').getAttribute('data-src'),go=function(){var j=document.createElement('script');j.src=u;document.body.appendChild(j);};if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'600px 0px'});o.observe(s);})();</script>
+</section>`;
+}
+
 fs.writeFileSync(path.join(ROOT, 'destinations', 'index.html'), destinationsPage());
 fs.writeFileSync(path.join(ROOT, 'visa-checker.html'), visaPage());
 const INDEX = path.join(ROOT, 'index.html');
 const home = fs.readFileSync(INDEX, 'utf8');
 if (!/<!-- month:start -->[\s\S]*?<!-- month:end -->/.test(home)) throw new Error('index.html: add <!-- month:start --><!-- month:end --> where the "Where to go this month" section should go');
-fs.writeFileSync(INDEX, home.replace(/<!-- month:start -->[\s\S]*?<!-- month:end -->/, () => `<!-- month:start -->\n${monthSection()}\n<!-- month:end -->`));
-console.log(`destinations/index.html (${guides.length} guides), visa-checker.html, homepage month section`);
+if (!/<!-- globe:start -->[\s\S]*?<!-- globe:end -->/.test(home)) throw new Error('index.html: add <!-- globe:start --><!-- globe:end --> where the budget globe should go');
+fs.writeFileSync(INDEX, home
+  .replace(/<!-- month:start -->[\s\S]*?<!-- month:end -->/, () => `<!-- month:start -->\n${monthSection()}\n<!-- month:end -->`)
+  .replace(/<!-- globe:start -->[\s\S]*?<!-- globe:end -->/, () => `<!-- globe:start -->\n${globeSection()}\n<!-- globe:end -->`));
+console.log(`destinations/index.html (${guides.length} guides), visa-checker.html, homepage month section and globe`);

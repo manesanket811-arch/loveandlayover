@@ -46,3 +46,19 @@ test('guides section: all six cards are there, and the new guides row works (iss
   assert.ok(links.length >= 6 && new Set(links).size === links.length);
   for (const s of links) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'blog', `${s}.html`)), s);
 });
+test('budget globe: every place has a guide, a price and a position, and the slider reaches them all', () => {
+  const g = home.slice(home.indexOf('<!-- globe:start -->'), home.indexOf('<!-- globe:end -->'));
+  const places = JSON.parse(g.match(/id="gb-data">([\s\S]*?)<\/script>/)[1]);
+  const costs = require('../data/trip-finder.json').destinations;
+  assert.equal(places.length, Object.keys(costs).length);
+  for (const p of places) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'destinations', `${p.s}.html`)), p.s);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', p.i)), p.i);
+    assert.equal(p.c, costs[p.s].flights[0] + 5 * costs[p.s].daily[0], p.s);
+    assert.ok(Math.abs(p.la) <= 90 && Math.abs(p.lo) <= 180, p.s);
+  }
+  assert.equal(+g.match(/id="gbBudget"[^>]*max="(\d+)"/)[1] >= Math.max(...places.map((p) => p.c)), true);
+  assert.match(g, new RegExp(`<b>${places.filter((p) => p.c <= 70000).length} of our ${places.length} places</b>`));
+  assert.match(g, /data-src="\/js\/globe\.js(\?v=[\w-]+)?"/);   // loaded late, never with the page
+  assert.doesNotMatch(home, /<script[^>]* src="\/js\/globe\.js/);
+});

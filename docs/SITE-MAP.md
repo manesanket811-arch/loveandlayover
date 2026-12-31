@@ -44,6 +44,7 @@ The easiest way is to ask Claude. If you want to look yourself:
 | The homepage | `data/home-head.html` and `scripts/build-home.cjs` |
 | The notice strip at the top of the homepage | `data/alerts.json` |
 | The festival look and ribbon on the homepage | `data/festivals.json` |
+| The budget globe on the homepage | Prices: `data/trip-finder.json`. Drawing: `src/js/globe.js` |
 | The menu and footer on every page | `scripts/site-chrome.cjs` |
 | Move, Live, Travel and Hindi pages | `scripts/build-hubs.cjs` |
 | Events of a month | `data/singapore-months/<year-month>.json` |

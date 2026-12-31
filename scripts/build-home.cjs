@@ -189,7 +189,7 @@ ${NEWSLETTER ? `<section class="sec" id="newsletter" data-sec="newsletter" style
 
 ${keep('month')}
 
-
+${keep('globe')}
 
 <section class="sec" data-sec="brands" style="padding-bottom:0">
   <div class="wrap">
