@@ -47,6 +47,7 @@ const STEPS = [
   'build-search-index',    // search-index.json
   'build-chat-index',      // chat-index.json: questions and pages for the chat helper
   'stamp-assets',          // content-hash ?v= cache-busting on /css/* and /js/*
+  'build-owner-map',       // docs/SITE-MAP.md, the owner's map of the site (not published)
 ];
 
 for (const step of STEPS) {

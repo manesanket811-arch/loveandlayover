@@ -4,6 +4,8 @@ Source of **[www.loveandlayover.in](https://www.loveandlayover.in)**, the travel
 
 It's a static site hosted on GitHub Pages. Most pages are generated from data files by small Node.js scripts, and GitHub Actions keep it up to date automatically.
 
+**Looking for something?** The [map of our site](docs/SITE-MAP.md) lists every page, guide, tool and automatic job. It updates itself.
+
 ## Repository layout
 
 ```
