@@ -200,8 +200,8 @@ The easiest way is to ask Claude. If you want to look yourself:
 | Guide | Last updated | Hindi version | File |
 |---|---|---|---|
 | [Best Time to Visit Singapore from India: Month by Month](https://www.loveandlayover.in/blog/best-time-to-visit-singapore-from-india.html) | 2026-12-22 |  | [best-time-to-visit-singapore-from-india.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/best-time-to-visit-singapore-from-india.json) |
-| [Pongal 2027 in Singapore: Date, Little India & Open House](https://www.loveandlayover.in/blog/pongal-singapore-2027.html) | 2026-12-23 |  | [pongal-singapore-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/pongal-singapore-2027.json) |
-| [Thaipusam 2027: Date, Singapore Route Map & Road Closures](https://www.loveandlayover.in/blog/thaipusam-singapore-2027.html) | 2026-12-30 |  | [thaipusam-singapore-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/thaipusam-singapore-2027.json) |
+| [Pongal 2027 in Singapore: Date, Little India & Open House](https://www.loveandlayover.in/blog/pongal-singapore-2027.html) | 2027-01-01 |  | [pongal-singapore-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/pongal-singapore-2027.json) |
+| [Thaipusam 2027: Date, Singapore Route Map & Road Closures](https://www.loveandlayover.in/blog/thaipusam-singapore-2027.html) | 2027-01-01 |  | [thaipusam-singapore-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/thaipusam-singapore-2027.json) |
 | [Chinese New Year 2027 Singapore: Dates, Events, What's Open](https://www.loveandlayover.in/blog/chinese-new-year-singapore-2027.html) | 2027-01-01 |  | [chinese-new-year-singapore-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/chinese-new-year-singapore-2027.json) |
 | [Hari Raya Puasa 2027 Singapore: Date, Puasa Start, Bazaars](https://www.loveandlayover.in/blog/hari-raya-puasa-singapore-2027.html) | 2026-12-31 |  | [hari-raya-puasa-singapore-2027.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/hari-raya-puasa-singapore-2027.json) |
 | [May 2027 Long Weekends in Singapore: 9 Days Off, 3 Leave](https://www.loveandlayover.in/blog/may-2027-long-weekend-singapore.html) | 2026-12-24 |  | [may-2027-long-weekend-singapore.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/may-2027-long-weekend-singapore.json) |
@@ -311,7 +311,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | [Moving to Singapore from India 2027: Steps, Costs, Worth It?](https://www.loveandlayover.in/blog/moving-to-singapore-from-india.html) | 2026-12-30 |
 | [भारत से सिंगापुर कैसे शिफ़्ट हों? पूरी गाइड 2027 (हिंदी)](https://www.loveandlayover.in/blog/moving-to-singapore-hindi.html) | 2026-12-30 |
 | [Best Places to Visit in Singapore: 20 Top Sights (2027)](https://www.loveandlayover.in/blog/places-to-visit-in-singapore.html) | 2026-12-30 |
-| [Pongal 2027 in Singapore: Date, Little India & Open House](https://www.loveandlayover.in/blog/pongal-singapore-2027.html) | 2026-12-23 |
+| [Pongal 2027 in Singapore: Date, Little India & Open House](https://www.loveandlayover.in/blog/pongal-singapore-2027.html) | 2027-01-01 |
 | [Transfer Money from Singapore to India 2027: Cheapest Ways](https://www.loveandlayover.in/blog/send-money-from-singapore-to-india.html) | 2026-12-24 |
 | [Singapore 2027: Key Changes for Indians Living & Visiting](https://www.loveandlayover.in/blog/singapore-changes-2027-for-indians.html) | 2026-12-30 |
 | [Singapore First-Timer Guide 2027: What to See, Do & Eat](https://www.loveandlayover.in/blog/singapore-first-timer-guide.html) | 2026-12-23 |
@@ -328,7 +328,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | [Singapore with Parents or Kids: Family Trip Guide 2027](https://www.loveandlayover.in/blog/singapore-with-parents-and-kids.html) | 2026-12-23 |
 | [Study in Singapore From India: Fees, Marks, Work (2027)](https://www.loveandlayover.in/blog/study-in-singapore-from-india.html) | 2026-12-23 |
 | [Thailand Food Guide 2027: Street Food & Must-Try Dishes](https://www.loveandlayover.in/blog/thailand-food-guide.html) | 2026-12-22 |
-| [Thaipusam 2027: Date, Singapore Route Map & Road Closures](https://www.loveandlayover.in/blog/thaipusam-singapore-2027.html) | 2026-12-30 |
+| [Thaipusam 2027: Date, Singapore Route Map & Road Closures](https://www.loveandlayover.in/blog/thaipusam-singapore-2027.html) | 2027-01-01 |
 | [Vietnam Trip Cost From India: 7-Day Plan in Rupees (2027)](https://www.loveandlayover.in/blog/vietnam-travel-guide.html) | 2026-12-24 |
 | [Visa-Free Countries for Indians: Easy Trips in 2027](https://www.loveandlayover.in/blog/visa-free-countries-for-indians.html) | 2027-01-01 |
 | [भारत से सिंगापुर क्या नहीं ले जा सकते? पूरी लिस्ट 2027](https://www.loveandlayover.in/blog/what-not-to-bring-singapore-hindi.html) | 2026-12-30 |
