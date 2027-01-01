@@ -1,8 +1,8 @@
 // Homepage (issue #30): index.html on the v2 design system, built from the site's data.
 // Keeps the SEO head from data/home-head.html (title, description, structured data) and the
-// sections other scripts fill in between markers: news is built here; the journey map
-// (build-home-map), "where to go this month" (build-destinations), the Klook picks
-// (apply-affiliates) and the WhatsApp Channel button (apply-affiliates) keep their markers.
+// sections other scripts fill in between markers: the budget globe (build-destinations) and the
+// WhatsApp Channel button (apply-affiliates). Kept short on purpose (issue #59): the departure
+// board, month picks, journey map and Klook picks live on travel.html.
 // Usage: node scripts/build-home.cjs
 const fs = require('fs');
 const path = require('path');
@@ -13,43 +13,13 @@ const H = require('./build-hubs.cjs');
 const INDEX = path.join(ROOT, 'index.html');
 const head = fs.readFileSync(path.join(REPO, 'data', 'home-head.html'), 'utf8');
 const stats = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'channel-stats.json'), 'utf8'));
-const { esc, card, row, sgNow, tools, news, videos, blog } = H;
+const { esc, card, sgNow, tools, videos, blog } = H;
 
 // Keep whatever the marker-based scripts last put on the page, so a homepage-only rebuild
 // doesn't blank those sections (build-all re-fills them right after).
 const old = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
 const keep = (name) => { const m = old.match(new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)); return m ? m[0] : `<!-- ${name}:start --><!-- ${name}:end -->`; };
 
-// Departure board (issue #54): every destination guide as a flight, in-season ones first.
-// Facts come from the guides (best time, ₹ per day, visa for Indians); JS flips the rows.
-const { loadGuides, fmt } = require('./guide-data.cjs');
-const VSHORT = { free: ['Visa-free', 'v-free'], arrival: ['On arrival', 'v-arr'], evisa: ['E-visa', 'v-e'], visa: ['Visa needed', 'v-need'] };
-const month = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore', month: 'numeric' });
-const FLIGHTS = loadGuides().filter((d) => d.slug !== 'india').map((d) => ({
-  s: d.slug, n: d.name, f: d.flag,
-  b: String(d.best || '').replace(/\s*\(.*?\)/g, '').replace(/-/g, '–').trim(),
-  c: d.inr ? `${fmt(d.inr.lo)}–${fmt(d.inr.hi).slice(1)}` : '',
-  v: d.visaType, now: (d.months || []).includes(month),
-})).sort((a, b) => (b.now - a.now) || a.n.localeCompare(b.n));
-const TILES = 11;
-const tiles = (name) => name.toUpperCase().padEnd(TILES).slice(0, TILES).split('').map((c) => `<i>${c === ' ' ? '&nbsp;' : esc(c)}</i>`).join('');
-const boardRow = (d) => `<li><a class="db-row" href="/destinations/${d.s}.html"><span class="db-dest"><img src="${d.f}" alt="" width="24" height="18"><span class="db-tiles" aria-hidden="true">${tiles(d.n)}</span><span class="db-sr">${esc(d.n)}</span></span><span class="db-best">${esc(d.b)}</span><span class="db-cost">${esc(d.c)}</span><span class="db-visa ${VSHORT[d.v][1]}">${VSHORT[d.v][0]}</span></a></li>`;
-const inSeason = FLIGHTS.filter((d) => d.now).length;
-const board = `<div class="dboard" data-board='${JSON.stringify(FLIGHTS).replace(/'/g, '&#39;')}'>
-      <div class="db-head"><b><span aria-hidden="true">✈</span> Departures</b><span class="db-sub">${inSeason} destinations in season this month</span><span class="db-clock" data-clock>Singapore</span></div>
-      <div class="db-cols" aria-hidden="true"><span>Destination</span><span>Best time</span><span>₹ per person / day</span><span>Visa for Indians</span></div>
-      <ol class="db-rows">${FLIGHTS.slice(0, 6).map(boardRow).join('')}</ol>
-      <a class="db-all" href="/destinations/">All ${FLIGHTS.length + 1} destination guides →</a>
-    </div>`;
-const boardJs = `<script>(function(){var b=document.querySelector('[data-board]');if(!b)return;var F=JSON.parse(b.getAttribute('data-board')),rows=b.querySelectorAll('.db-row'),N=${TILES};
-var V={free:['Visa-free','v-free'],arrival:['On arrival','v-arr'],evisa:['E-visa','v-e'],visa:['Visa needed','v-need']};
-var clk=b.querySelector('[data-clock]');function tick(){try{clk.textContent='SGT '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'});}catch(e){}}tick();setInterval(tick,20000);
-var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,shown=[].map.call(rows,function(r){return r.getAttribute('href');}),next=rows.length,r=0,vis=true;
-document.addEventListener('visibilitychange',function(){vis=!document.hidden;});
-function swap(row,d){var t=row.querySelectorAll('.db-tiles i'),w=d.n.toUpperCase();while(w.length<N)w+=' ';
-[].forEach.call(t,function(el,i){var c=w.charAt(i)===' '?'\\u00a0':w.charAt(i);if(el.textContent===c)return;setTimeout(function(){if(still){el.textContent=c;return;}el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');setTimeout(function(){el.textContent=c;},140);},i*45);});
-setTimeout(function(){row.href='/destinations/'+d.s+'.html';row.querySelector('img').src=d.f;row.querySelector('.db-sr').textContent=d.n;row.querySelector('.db-best').textContent=d.b;row.querySelector('.db-cost').textContent=d.c;var v=row.querySelector('.db-visa');v.className='db-visa '+V[d.v][1];v.textContent=V[d.v][0];},still?0:260);}
-setInterval(function(){if(!vis)return;var tries=0;while(shown.indexOf('/destinations/'+F[next%F.length].s+'.html')>-1&&tries++<F.length)next++;var d=F[next++%F.length],row=rows[r];shown[r]='/destinations/'+d.s+'.html';swap(row,d);r=(r+1)%rows.length;},still?6000:2600);})();</script>`;
 // Festival themes (issue #58): the festival showing today (Singapore date), from data/festivals.json
 const FD = require('./festival-deco.cjs');
 const FESTIVALS = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'festivals.json'), 'utf8')).festivals;
@@ -75,7 +45,6 @@ const toolCount = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(
 const floorK = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}K+` : String(n));
 const SLIDES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `/assets/self/slides/couple-${i}.webp`);
 const { series: videoSeries } = require('./video-series.cjs');
-const shorts = videos.filter((v) => v.duration === '< 1 min').sort((a, b) => b.published.localeCompare(a.published)).slice(0, 6);
 const latest = videos.filter((v) => v.duration !== '< 1 min').sort((a, b) => b.published.localeCompare(a.published))[0];
 const LOGOS = [
   ['komowellness.webp', 'KOMO Wellness'], ['sunnystep.webp', 'Sunnystep'], ['funvee.webp', 'Funvee City Tour'], ['scentopia-logo.webp', 'Scentopia'],
@@ -84,10 +53,6 @@ const LOGOS = [
   ['wetnjoy.webp', "Wet'n Joy"], ['pratha%20Jewellery.webp', 'Pratha Jewellery'],
   ['balajibhawan.webp', 'Balaji Bhawan'], ['copperchimney.webp', 'Copper Chimney'], ['pandaremit.webp', 'Panda Remit'], ['klook.webp', 'Klook'], ['evisas.webp', 'evisas.com'], ['theparentcompany.webp', 'The Parent Company'],
 ];
-// Six cards; only guides with a card in data/blog.json, or the grid is left with a hole
-const featured = [...new Set([...blog.featured, '/blog/where-to-live-in-singapore-for-indians.html', '/blog/send-money-from-singapore-to-india.html', '/blog/singapore-trip-cost-from-india.html'])].filter((u) => blog.posts[u]).slice(0, 6);
-// 'New guides' row under the cards (issue #94): short names, newest first
-const NEW_GUIDES = [['Batam trip', 'batam-trip-from-singapore'], ['IT jobs', 'it-jobs-in-singapore-for-indians'], ['Nurse jobs', 'nurse-jobs-in-singapore-for-indians'], ['Finance jobs', 'accountant-finance-jobs-in-singapore-for-indians'], ['Engineer jobs', 'engineer-jobs-in-singapore-for-indians'], ['JB day trip', 'johor-bahru-day-trip-from-singapore'], ['Where to stay', 'where-to-stay-in-singapore-for-indians'], ['Attraction tickets', 'singapore-attraction-tickets-worth-it'], ['Night Safari or Zoo', 'night-safari-or-singapore-zoo'], ['SIM, UPI and money', 'singapore-sim-card-and-money-for-indians']];
 const hindi = (blog.sections.find((s) => s.id === 'hindi') || { posts: [] }).posts;
 
 // Proof strip under the hero (issue #59): numbers already on the site and our partners' logos
@@ -96,7 +61,29 @@ const proof = `<div class="proof" data-sec="proof">
       <div class="pf-stats"><span><b data-count>${floorK(stats.youtube.views)}</b> YouTube views</span><span><b data-count>45K+</b> community</span><span><b data-count>20+</b> brand partners</span></div>
       <div class="pf-logos" aria-label="Brands we've worked with"><div class="pf-track">${proofLogos}<span class="pf-dup" aria-hidden="true">${proofLogos.replace(/alt="[^"]*"/g, 'alt=""')}</span></div></div>
     </div>`;
-const body = `
+// 'What brings you here?' (issue #59): three cards, each with one page to start with. The card a returning
+// reader uses most comes first (data-fav, set from their reading history).
+const START = [
+  { j: 'move', h: "I'm moving to Singapore", img: 'singapore-hdb', c: '#7a3a12', first: ['Moving from India: the complete guide', '/blog/moving-to-singapore-from-india.html'], links: [['How to get a job', '/blog/how-to-get-a-job-in-singapore.html'], ['Is my salary enough?', '/singapore-salary-calculator.html'], ['Make my move plan', '/singapore-move-planner.html']], all: ['Everything about moving', '/move.html'] },
+  { j: 'live', h: 'I live here', img: 'little-india', c: '#0c524b', first: ['What living here really costs', '/blog/cost-of-living-in-singapore.html'], links: [['Send money to India', '/blog/send-money-from-singapore-to-india.html'], ['Indian groceries', '/blog/indian-groceries-in-singapore.html'], ["Today's Singapore news", '/singapore-news.html']], all: ['Everything about living here', '/live.html'] },
+  { j: 'travel', h: "I'm planning a trip", img: 'gardens-by-the-bay', c: '#22397f', first: ['Singapore for first-timers', '/blog/singapore-first-timer-guide.html'], links: [['Singapore visa for Indians', '/blog/singapore-visa-for-indians.html'], ['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['53 country guides', '/destinations/']], all: ['Everything about travel', '/travel.html'] },
+];
+const ST_CSS = `<style>
+.st { margin-top: clamp(32px, 5vw, 56px); } .st > h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 900; margin-bottom: 20px; }
+.st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.st-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-lg); color: #fff; box-shadow: var(--sh-2); }
+.st-card::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--img) center / cover; }
+.st-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 72%, transparent), color-mix(in srgb, var(--c) 94%, #000 6%) 45%); }
+.st-card h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 900; line-height: 1.15; color: #fff; }
+.st-first { display: block; margin: 16px 0 8px; padding: 13px 16px; border-radius: 14px; background: #fff; color: #0b1526; transition: transform .2s; } .st-first:hover { transform: translateY(-2px); }
+.st-first small { display: block; font-size: .8rem; font-weight: 600; color: #9a4512; } .st-first b { font-size: 1rem; line-height: 1.3; }
+.st-card ul { list-style: none; margin: 0; padding: 0; } .st-card li a { display: block; padding: 10px 0; color: #fff; font-weight: 600; font-size: .96rem; border-bottom: 1px solid rgba(255,255,255,.2); } .st-card li:last-child a { border: 0; padding-bottom: 0; } .st-card li a:hover { text-decoration: underline; text-underline-offset: 4px; } .st-card .st-all { opacity: .88; }
+html[data-fav="move"] [data-j="move"], html[data-fav="live"] [data-j="live"], html[data-fav="travel"] [data-j="travel"] { order: -1; }
+@media (max-width: 860px) { .st-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .st-card { padding: 20px; } }
+</style>`;
+// Three guides under the tools; each needs a card in data/blog.json
+const PICKS = ['/blog/malaysia-visa-for-indians-2027.html', '/blog/where-to-live-in-singapore-for-indians.html', '/blog/singapore-income-tax-for-indians.html'];
+const body = `${ST_CSS}
 ${alertBar}
 ${nyBanner}
 <section class="hero home-hero" data-sec="hero"${fest ? ` data-fest="${fest.deco}"` : ''}>
@@ -112,13 +99,11 @@ ${nyBanner}
       ${NEWSLETTER ? '<a class="hero-nl" href="#newsletter" data-nl-jump><span aria-hidden="true">✉</span> Get our free weekly Singapore email <b>→</b></a>' : ''}
     </div>
     <figure class="hero-pic" data-slides='${JSON.stringify(SLIDES)}'><img src="${SLIDES[7]}" alt="Sanket and Nikita in Singapore" width="900" height="1125" fetchpriority="high"><figcaption>Sanket &amp; Nikita · Living in Singapore</figcaption><span class="polaroid p1" aria-hidden="true"><img src="/images/destinations/thumbs/gardens-by-the-bay-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Gardens by the Bay</small></span><span class="polaroid p2" aria-hidden="true"><img src="/images/destinations/thumbs/malaysia-hero.webp" alt="" width="160" height="120" loading="lazy"><small>Malaysia, filmed</small></span><span class="pstamp" aria-hidden="true">SIN<small>Home</small></span></figure></div>
-    ${proof}
-    ${board}
-    <div class="journeys">
-      <a class="jc" href="/move.html" style="--img:url('/images/destinations/thumbs/singapore-hdb-hero.webp');--c:#7a3a12"><span class="go">→</span><span class="tag">I'm moving</span><h2>Move</h2><p>Jobs, Employment Pass, salary, renting and your first month.</p><ul><li>COMPASS calculator</li><li>Is my salary enough?</li><li>First 30 days checklist</li></ul></a>
-      <a class="jc" href="/live.html" style="--img:url('/images/destinations/thumbs/little-india-hero.webp');--c:#0c524b"><span class="go">→</span><span class="tag">I live here</span><h2>Live</h2><p>Money, family, festivals and everything that changes in 2027.</p><ul><li>Send money to India</li><li>Indian groceries &amp; schools</li><li>Daily Singapore news</li></ul></a>
-      <a class="jc" href="/travel.html" style="--img:url('/images/destinations/thumbs/gardens-by-the-bay-hero.webp');--c:#22397f"><span class="go">→</span><span class="tag">I'm visiting</span><h2>Travel</h2><p>Singapore trips from India, layovers and getaways across Asia.</p><ul><li>Trip cost in rupees</li><li>5-day itinerary</li><li>Visa checker</li></ul></a>
+    <div class="st" id="start" role="group" aria-labelledby="stH">
+      <h2 id="stH">What brings you here?</h2>
+      <div class="st-grid">${START.map((c) => `<div class="st-card" data-j="${c.j}" style="--img:url('/images/destinations/thumbs/${c.img}-hero.webp');--c:${c.c}"><h3>${c.h}</h3><a class="st-first" href="${c.first[1]}"><small>Start here</small><b>${c.first[0]} <span aria-hidden="true">→</span></b></a><ul>${c.links.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}<li><a class="st-all" href="${c.all[1]}">${c.all[0]} →</a></li></ul></div>`).join('')}</div>
     </div>
+    ${proof}
   </div>
 </section>
 
@@ -133,21 +118,15 @@ ${nyBanner}
   </div>
 </section>
 
-<section class="sec" data-sec="news">
+<section class="sec" data-sec="guides">
   <div class="wrap">
-    <div class="sec-h"><div><span class="live-dot">Updated every morning</span><h2 style="margin-top:8px">Today in Singapore</h2></div><a class="more" href="/singapore-news.html">All news →</a></div>
-    <div class="brief">${news.items.slice(0, 3).map((i) => `<a href="/singapore-news.html#briefing"><small>${esc(i.topic)}</small><b>${esc(i.headline)}</b><span>${esc(i.source)}</span></a>`).join('')}</div>
+    <div class="sec-h"><div><span class="kicker">Guides</span><h2>Our most useful guides</h2></div><a class="more" href="/blog.html">All guides →</a></div>
+    <div class="cards">${PICKS.map((u) => card(u)).join('')}</div>
+    <div class="hindi-line"><a href="/hindi.html" lang="hi"><b>हिंदी में पढ़ें →</b></a>${hindi.slice(0, 3).map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
   </div>
 </section>
 
-<section class="sec sec-sand" data-sec="guides">
-  <div class="wrap">
-    <div class="sec-h"><div><span class="kicker">Start here</span><h2>Our most useful guides</h2></div><a class="more" href="/blog.html">All guides →</a></div>
-    <div class="cards big">${featured.map((u) => card(u)).join('')}</div>
-    <div class="hindi-line"><span>New guides</span>${NEW_GUIDES.map(([n, s]) => `<a href="/blog/${s}.html">${n}</a>`).join('')}</div>
-    <div class="hindi-line" style="margin-top:14px"><a href="/hindi.html" lang="hi"><b>हिंदी में पढ़ें →</b></a>${hindi.map((u) => { const p = blog.posts[u]; return p ? `<a href="${u}" lang="hi">${esc(p.title)}</a>` : ''; }).join('')}</div>
-  </div>
-</section>
+${keep('globe')}
 
 <section class="sec" data-sec="couple">
   <div class="wrap couple-grid">
@@ -180,19 +159,11 @@ ${NEWSLETTER ? `<section class="sec" id="newsletter" data-sec="newsletter" style
       <span class="kicker">Latest video</span>
       <h3>${esc(latest.title.replace(/\s*[|#].*$/, ''))}</h3>
       <p><b data-count>${floorK(stats.youtube.views)}</b> views on our channel. New vlogs on life in Singapore and travel every week.</p>
-      <p class="vsr-links"><span>Or watch a series</span>${videoSeries.map((s) => `<a href="${s.url}">${esc(s.name)}</a>`).join('')}</p>
+      <p class="vsr-links"><span>Or watch a series</span>${videoSeries.map((s) => `<a href="${s.url}">${esc(s.name)}</a>`).join('')}<a href="/videos.html">All videos</a></p>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="sec-h" style="margin:40px 0 16px"><div><span class="kicker">Shorts</span><h2 style="font-size:1.5rem">Quick ones</h2></div><a class="more" href="/videos.html">All videos →</a></div>
-    <div class="shorts-row">${shorts.map((v) => `<a class="short-card" href="/videos/${v.id}.html"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span>${esc(v.title.replace(/\s*[|#].*$/, '').slice(0, 70))}</span></a>`).join('')}</div>
   </div>
 </section>
 
-
-${keep('month')}
-
-${keep('globe')}
 
 <section class="sec" data-sec="brands" style="padding-bottom:0">
   <div class="wrap">
@@ -226,7 +197,6 @@ ${body}
 </main>
 ${footer()}
 ${SCRIPT.replace(/(site\.js\?v=\d+")>/, "$1 defer>")}
-${boardJs}
 ${festJs}
 <script>/* Welcome back (issue #60): reading history is kept in this browser by site.js; nothing is sent anywhere */
 (function(){var H;try{H=JSON.parse(localStorage.getItem('ll-history')||'[]');}catch(e){return;}if(!Array.isArray(H)||!H.length)return;
@@ -243,7 +213,7 @@ var shown=false,sync=function(){if(shown&&el.isConnected)el.classList.toggle('on
 setTimeout(function(){document.body.appendChild(el);shown=true;requestAnimationFrame(function(){requestAnimationFrame(sync);});},1200);})();</script>
 <script>/* Section tracking (issue #59): which homepage sections people reach and click, for Google Analytics */
 (function(){var main=document.querySelector('main');if(!main)return;var secs=[].slice.call(main.querySelectorAll(':scope > section, .proof'));
-var name=function(s){return s.getAttribute('data-sec')||(s.classList.contains('month-picks')?'month-picks':0)||(((s.querySelector('h2')||{}).textContent||'section').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40));};
+var name=function(s){return s.getAttribute('data-sec')||(((s.querySelector('h2')||{}).textContent||'section').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40));};
 var send=function(e,p){if(window.gtag)window.gtag('event',e,p);};
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){send('home_section_view',{section:name(e.target)});io.unobserve(e.target);}});},{rootMargin:'-45% 0px -45% 0px'});secs.forEach(function(s){io.observe(s);});}
 main.addEventListener('click',function(ev){var a=ev.target.closest('a,button');if(!a)return;var s=a.closest('.proof')||a.closest('main > section');if(!s)return;send('home_click',{section:name(s),link:(a.getAttribute('href')||a.textContent||'').trim().slice(0,80)});});})();</script>

@@ -1,4 +1,4 @@
-// Homepage departure board (issue #54): rows come from the destination guides, link to real
+// Departure board on the Travel page (issue #54): rows come from the destination guides, link to real
 // pages, show each guide's visa status, and flip to new destinations without errors.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -14,7 +14,7 @@ slowTest('departure board', async (t) => {
   const b = await browser();
   try {
     const page = await openPage(b, srv.base);
-    await page.goto(srv.base + '/');
+    await page.goto(srv.base + '/travel.html');
     const read = () => page.$$eval('.db-row', (rs) => rs.map((r) => ({ href: r.getAttribute('href'), name: r.querySelector('.db-sr').textContent, visa: r.querySelector('.db-visa').textContent })));
     const guides = Object.fromEntries(loadGuides().map((g) => [g.slug, g]));
     await t.test('rows match the guides', async () => {

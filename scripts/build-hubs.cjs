@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { REPO, SITE_DIR: ROOT } = require('./paths.cjs');
 const { header, footer, HEAD_LINKS, SCRIPT, GA, FONTS } = require('./site-chrome.cjs');
+const { board, boardJs } = require('./departure-board.cjs');
 const { icon } = require('./icons.cjs');
 
 const SITE = 'https://www.loveandlayover.in';
@@ -270,6 +271,8 @@ const travel = page({
   chips: [['What to do today', '/singapore-today.html'], ['Trip cost in rupees', '/singapore-trip-cost-calculator.html'], ['Singapore visa', B('singapore-visa-for-indians')], ['5-day itinerary', B('singapore-5-day-itinerary')], [`${destCount} destinations`, '/destinations/']],
   body: [
     sec('', 'Free tools', 'Plan your trip', tools(['today', 'trip', 'malaysia', 'layover', 'visa', 'finder'], 3)),
+    `<section class="sec" style="padding-top:0"><div class="wrap">${board}</div></section>${boardJs}`,
+    keepTravel('month'),
     sec('sec-sand', 'Guides', 'Where are you going?', topicCards([
       { id: 'sg', label: 'Visiting Singapore', urls: [B('singapore-first-timer-guide'), B('singapore-trip-cost-from-india'), B('singapore-visa-for-indians'), B('what-you-cannot-bring-to-singapore'), B('singapore-5-day-itinerary'), B('places-to-visit-in-singapore'), B('best-time-to-visit-singapore-from-india'), B('singapore-honeymoon-itinerary'), B('singapore-with-parents-and-kids'), B('singapore-budget-travel'), B('singapore-layover-guide')] },
       { id: 'book', label: 'Hotels, tickets & shopping', urls: [B('where-to-stay-in-singapore-for-indians'), B('singapore-attraction-tickets-worth-it'), B('night-safari-or-singapore-zoo'), B('universal-studios-sentosa-guide'), B('singapore-sim-card-and-money-for-indians'), B('what-to-buy-in-singapore'), B('gst-refund-singapore-tourists')] },

@@ -42,6 +42,7 @@ The easiest way is to ask Claude. If you want to look yourself:
 | A country guide | `data/guides/<country>.json`. Flights and rupee rates: `data/guide-extras.json` and `scripts/guide-data.cjs` |
 | The order of guides on the Blog page, card text and photos | `data/blog.json` |
 | The homepage | `data/home-head.html` and `scripts/build-home.cjs` |
+| The departure board on the Travel page | `scripts/departure-board.cjs` |
 | The notice strip at the top of the homepage | `data/alerts.json` |
 | The festival look and ribbon on the homepage | `data/festivals.json` |
 | The "Checked" date on country guides | `data/guide-dates.json` |

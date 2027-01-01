@@ -10,12 +10,19 @@ const home = read('index.html');
 const main = home.slice(home.indexOf('<main'), home.indexOf('</main>'));
 const sections = main.match(/<section\b[^>]*>/g) || [];
 
-test('homepage stays short: at most 11 top-level sections', () => {
-  assert.ok(sections.length <= 11, `${sections.length} sections`);
+test('homepage stays short: at most 9 top-level sections and 75 links', () => {
+  assert.ok(sections.length <= 9, `${sections.length} sections`);
+  const links = (main.match(/<a\b[^>]*href=/g) || []).length;
+  assert.ok(links <= 75, `${links} links`);
 });
-test('proof strip sits between the hero text and the departure board, with real numbers only', () => {
-  const p = home.indexOf('class="proof"'), b = home.indexOf('class="dboard"');
-  assert.ok(p > 0 && p < b, 'proof before the board');
+test('"What brings you here?" comes first: three cards, each with one page to start with', () => {
+  const st = home.slice(home.indexOf('id="start"'), home.indexOf('class="proof"'));
+  assert.ok(st.length > 0, 'the cards come before the proof strip');
+  assert.equal((st.match(/class="st-card"/g) || []).length, 3);
+  assert.equal((st.match(/class="st-first"/g) || []).length, 3);
+  for (const [, u] of st.matchAll(/href="(\/[^"#]*)"/g)) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', u.endsWith('/') ? `${u}index.html` : u)), u);
+});
+test('proof strip shows real numbers only', () => {
   assert.match(home, /<b data-count>45K\+<\/b> community/);
   assert.match(home, /<b data-count>20\+<\/b> brand partners/);
 });
@@ -24,7 +31,7 @@ test('no weekly email sign-up on the homepage while it is switched off', () => {
   assert.doesNotMatch(home, /id="newsletter"/);
 });
 test('every section has a tracking name and the tracking script is there', () => {
-  const unnamed = sections.filter((s) => !/data-sec=|month-picks/.test(s));
+  const unnamed = sections.filter((s) => !/data-sec=/.test(s));
   assert.deepEqual(unnamed, []);
   assert.match(home, /home_section_view/);
   assert.match(home, /home_click/);
@@ -32,19 +39,18 @@ test('every section has a tracking name and the tracking script is there', () =>
 test('Hindi guides are linked from the homepage', () => {
   assert.ok((home.match(/class="hindi-line"[\s\S]*?<\/div>/)[0].match(/href="\/blog\/[^"]+"/g) || []).length >= 3);
 });
-test('journey map and Klook picks moved to the Travel hub', () => {
+test('departure board, month picks, journey map and Klook picks live on the Travel hub', () => {
   const travel = read('travel.html');
   assert.match(travel, /<!-- journey:start -->\s*<section[\s\S]*?<!-- journey:end -->/);
   assert.match(travel, /<!-- klook:start -->\s*<section class="section klook-home"[\s\S]*?<!-- klook:end -->/);
+  assert.match(travel, /<!-- month:start -->\s*<section class="section month-picks"[\s\S]*?<!-- month:end -->/);
+  assert.equal((travel.match(/class="dboard"/g) || []).length, 1);
+  for (const x of ['dboard', 'month-picks', 'shorts-row', 'class="jc"']) assert.ok(!home.includes(x), `${x} is not on the homepage any more`);
   assert.ok(!home.includes('klook-home') && !home.includes('journey:start'), 'not on the homepage any more');
 });
-test('guides section: all six cards are there, and the new guides row works (issue #94)', () => {
+test('guides section: three guides, each with its card', () => {
   const g = home.slice(home.indexOf('data-sec="guides"')), sec = g.slice(0, g.indexOf('</section>'));
-  assert.equal((sec.match(/<a class="card/g) || []).length, 6, 'a missing card leaves a hole in the grid');
-  const row = sec.slice(sec.indexOf('New guides'), sec.indexOf('lang="hi"'));
-  const links = [...row.matchAll(/href="\/blog\/([\w-]+)\.html"/g)].map((m) => m[1]);
-  assert.ok(links.length >= 6 && new Set(links).size === links.length);
-  for (const s of links) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'blog', `${s}.html`)), s);
+  assert.equal((sec.match(/<a class="card/g) || []).length, 3, 'a missing card leaves a hole in the grid');
 });
 test('budget globe: every place has a guide, a price and a position, and the slider reaches them all', () => {
   const g = home.slice(home.indexOf('<!-- globe:start -->'), home.indexOf('<!-- globe:end -->'));

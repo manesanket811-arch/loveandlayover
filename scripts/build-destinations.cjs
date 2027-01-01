@@ -1,7 +1,7 @@
 // Builds three things from the guide data (scripts/guide-data.cjs):
 //   destinations/index.html   photo cards with rupee budgets and filters
 //   visa-checker.html         visa rules for Indian passport holders, by country
-//   index.html                the "Where to go this month" section and the budget globe (between markers)
+//   index.html                the budget globe (between markers; "Where to go this month" goes on travel.html)
 // Usage: node scripts/build-destinations.cjs   (re-run after adding or editing guides)
 const fs = require('fs');
 const path = require('path');
@@ -358,7 +358,7 @@ ${SCRIPT}
 `;
 }
 
-// ------------------------------------------------------------------ homepage "Where to go this month"
+// ------------------------------------------------------------------ Travel page "Where to go this month"
 function monthSection() {
   const data = guides.filter(d => d.slug !== 'india').map(d => ({ s: d.slug, n: d.name, f: d.flag, i: d.thumb, l: d.line, m: d.months, v: d.visaType, vl: VISA[d.visaType].label, r: d.region, b: d.inr ? `${fmt(d.inr.lo)}–${fmt(d.inr.hi).slice(1)}/day` : d.budget }));
   return `<section class="section month-picks" id="this-month" aria-labelledby="monthTitle">
@@ -418,7 +418,7 @@ function globeSection() {
   const START = 70000, first = data.find(d => d.s === 'thailand'), fits = data.filter(d => d.c <= START).length;
   const top = Math.ceil(Math.max(...data.map(d => d.c)) / 5000) * 5000;   // the slider ends where every place fits
   return `<section class="sec sec-ink globe" id="globe" data-sec="globe" aria-labelledby="globeTitle">
-  <style>.globe{overflow:hidden;margin-top:clamp(40px,6vw,72px);margin-bottom:clamp(48px,7vw,88px)}.gb-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}.globe h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:#fff}.gb-text>p{margin-top:12px;color:rgba(255,255,255,.78);max-width:44ch}.gb-lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:24px;font-weight:600}.gb-lab output{font-family:var(--serif);font-weight:900;font-size:1.9rem;line-height:1;color:var(--gold)}#gbBudget{width:100%;height:44px;margin:0;accent-color:#f0a559;cursor:pointer}#gbBudget:focus-visible{outline-color:var(--gold);outline-offset:-6px}.gb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.95rem}#gbPlace{flex:1 1 180px;min-width:0;min-height:44px;font:600 1rem var(--sans);color:#fff;background:#1b2940;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 12px}.gb-card{display:grid;grid-template-columns:132px minmax(0,1fr);margin-top:18px;background:var(--card,#fff);color:var(--ink);border-radius:18px;overflow:hidden;transition:transform .2s ease}.gb-card:hover{transform:translateY(-3px)}.gb-card>img{width:100%;height:100%;min-height:136px;object-fit:cover}.gb-in{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 16px;font-size:.92rem}.gb-in b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.25rem;font-weight:900;line-height:1.1}.gb-in b img{width:24px;height:18px;border-radius:3px}.gb-in .vt{padding:3px 8px;border-radius:999px;font-size:.72rem;font-weight:700}.gb-in em{font-style:normal;font-weight:700;color:var(--accent-text)}.gb-note{font-size:.82rem;color:rgba(255,255,255,.68)!important;max-width:none!important}.gb-note a{color:var(--gold);font-weight:700}.gb-ball{position:relative;aspect-ratio:1;max-height:640px;width:100%;border-radius:50%}#gbCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}.globe.on #gbCanvas{opacity:1}@media (max-width:860px){.gb-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.gb-text{display:contents}.gb-text .kicker{order:-2}.gb-text h2,.gb-text>p,.gb-lab,#gbBudget{order:-1}.gb-ball{width:min(100%,520px);margin:6px auto 14px}.gb-text .gb-row,.gb-text .gb-card,.gb-text .gb-note{order:2}#gbCount{flex:1 1 100%}}@media (max-width:420px){.gb-card{grid-template-columns:108px minmax(0,1fr)}}@media (prefers-reduced-motion:reduce){#gbCanvas,.gb-card{transition:none}}</style>
+  <style>.vt{padding:3px 8px;border-radius:999px;font-size:.7rem}.vt.free{background:#dcf5e6;color:#0b5d2e}.vt.arrival{background:#e0f0fb;color:#0b4a75}.vt.evisa{background:#fdf0d5;color:#7a4a00}.vt.visa{background:#f3e8e2;color:#7a2e12}.globe{overflow:hidden;margin-top:clamp(40px,6vw,72px);margin-bottom:clamp(48px,7vw,88px)}.gb-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}.globe h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:#fff}.gb-text>p{margin-top:12px;color:rgba(255,255,255,.78);max-width:44ch}.gb-lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:24px;font-weight:600}.gb-lab output{font-family:var(--serif);font-weight:900;font-size:1.9rem;line-height:1;color:var(--gold)}#gbBudget{width:100%;height:44px;margin:0;accent-color:#f0a559;cursor:pointer}#gbBudget:focus-visible{outline-color:var(--gold);outline-offset:-6px}.gb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.95rem}#gbPlace{flex:1 1 180px;min-width:0;min-height:44px;font:600 1rem var(--sans);color:#fff;background:#1b2940;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 12px}.gb-card{display:grid;grid-template-columns:132px minmax(0,1fr);margin-top:18px;background:var(--card,#fff);color:var(--ink);border-radius:18px;overflow:hidden;transition:transform .2s ease}.gb-card:hover{transform:translateY(-3px)}.gb-card>img{width:100%;height:100%;min-height:136px;object-fit:cover}.gb-in{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 16px;font-size:.92rem}.gb-in b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.25rem;font-weight:900;line-height:1.1}.gb-in b img{width:24px;height:18px;border-radius:3px}.gb-in .vt{padding:3px 8px;border-radius:999px;font-size:.72rem;font-weight:700}.gb-in em{font-style:normal;font-weight:700;color:var(--accent-text)}.gb-note{font-size:.82rem;color:rgba(255,255,255,.68)!important;max-width:none!important}.gb-note a{color:var(--gold);font-weight:700}.gb-ball{position:relative;aspect-ratio:1;max-height:640px;width:100%;border-radius:50%}#gbCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}.globe.on #gbCanvas{opacity:1}@media (max-width:860px){.gb-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.gb-text{display:contents}.gb-text .kicker{order:-2}.gb-text h2,.gb-text>p,.gb-lab,#gbBudget{order:-1}.gb-ball{width:min(100%,520px);margin:6px auto 14px}.gb-text .gb-row,.gb-text .gb-card,.gb-text .gb-note{order:2}#gbCount{flex:1 1 100%}}@media (max-width:420px){.gb-card{grid-template-columns:108px minmax(0,1fr)}}@media (prefers-reduced-motion:reduce){#gbCanvas,.gb-card{transition:none}}</style>
   <div class="wrap gb-grid">
     <div class="gb-text">
       <span class="kicker">Trips by budget</span>
@@ -439,11 +439,12 @@ function globeSection() {
 
 fs.writeFileSync(path.join(ROOT, 'destinations', 'index.html'), destinationsPage());
 fs.writeFileSync(path.join(ROOT, 'visa-checker.html'), visaPage());
-const INDEX = path.join(ROOT, 'index.html');
-const home = fs.readFileSync(INDEX, 'utf8');
-if (!/<!-- month:start -->[\s\S]*?<!-- month:end -->/.test(home)) throw new Error('index.html: add <!-- month:start --><!-- month:end --> where the "Where to go this month" section should go');
-if (!/<!-- globe:start -->[\s\S]*?<!-- globe:end -->/.test(home)) throw new Error('index.html: add <!-- globe:start --><!-- globe:end --> where the budget globe should go');
-fs.writeFileSync(INDEX, home
-  .replace(/<!-- month:start -->[\s\S]*?<!-- month:end -->/, () => `<!-- month:start -->\n${monthSection()}\n<!-- month:end -->`)
-  .replace(/<!-- globe:start -->[\s\S]*?<!-- globe:end -->/, () => `<!-- globe:start -->\n${globeSection()}\n<!-- globe:end -->`));
-console.log(`destinations/index.html (${guides.length} guides), visa-checker.html, homepage month section and globe`);
+// Sections between markers: the budget globe on the homepage, "Where to go this month" on the Travel page
+function fill(file, name, html) {
+  const f = path.join(ROOT, file), s = fs.readFileSync(f, 'utf8'), re = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`);
+  if (!re.test(s)) throw new Error(`${file}: add <!-- ${name}:start --><!-- ${name}:end --> where the section should go`);
+  fs.writeFileSync(f, s.replace(re, () => `<!-- ${name}:start -->\n${html}\n<!-- ${name}:end -->`));
+}
+fill('index.html', 'globe', globeSection());
+fill('travel.html', 'month', monthSection());
+console.log(`destinations/index.html (${guides.length} guides), visa-checker.html, homepage globe, Travel page month picks`);

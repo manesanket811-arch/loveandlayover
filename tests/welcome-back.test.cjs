@@ -29,7 +29,7 @@ slowTest('welcome back', async (t) => {
       assert.match(await page.locator('.wb b').innerText(), /Japan/);
       assert.equal(await page.getAttribute('.wb a', 'href'), '/destinations/japan.html');
       assert.equal(await page.getAttribute('html', 'data-fav'), 'travel');
-      const first = await page.evaluate(() => [...document.querySelectorAll('.home-hero .jc')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)[0].getAttribute('href'));
+      const first = await page.evaluate(() => [...document.querySelectorAll('.st-card')].map((c) => [c.getBoundingClientRect(), c]).sort(([a], [b]) => a.top - b.top || a.left - b.left)[0][1].querySelector('.st-all').getAttribute('href'));
       assert.equal(first, '/travel.html');
     });
     await t.test('closing it keeps it closed for the visit', async () => {
