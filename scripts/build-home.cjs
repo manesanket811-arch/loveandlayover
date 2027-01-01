@@ -55,7 +55,9 @@ const FD = require('./festival-deco.cjs');
 const FESTIVALS = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'festivals.json'), 'utf8')).festivals;
 const todaySg = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
 const fest = FD.pick(FESTIVALS, process.env.FEST_DATE || todaySg);
-const festRibbon = fest ? `<a class="fest-ribbon fr-${fest.deco}" href="${fest.url}" data-fest-from="${fest.from}" data-fest-to="${fest.to}"><span aria-hidden="true">${fest.emoji}</span><span>${esc(fest.text)}</span><b>${esc(fest.cta)} →</b></a>` : '';
+// Short New Year banner above the hero; it replaces the festival ribbon while it shows
+const nyBanner = require('./new-year-banner.cjs').banner(process.env.FEST_DATE || todaySg);
+const festRibbon = fest && !nyBanner ? `<a class="fest-ribbon fr-${fest.deco}" href="${fest.url}" data-fest-from="${fest.from}" data-fest-to="${fest.to}"><span aria-hidden="true">${fest.emoji}</span><span>${esc(fest.text)}</span><b>${esc(fest.cta)} →</b></a>` : '';
 // If the site hasn't been rebuilt since a festival ended, hide its decorations in the browser
 const festJs = fest ? `<script>(function(){var r=document.querySelector('.fest-ribbon');if(!r)return;var d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Singapore'});if(d<r.getAttribute('data-fest-from')||d>r.getAttribute('data-fest-to')){r.remove();var x=document.querySelector('.fest-deco');if(x)x.remove();}})();</script>` : '';
 // Time-limited notice above the hero (issue #75), from data/alerts.json. The browser re-checks the date,
@@ -96,6 +98,7 @@ const proof = `<div class="proof" data-sec="proof">
     </div>`;
 const body = `
 ${alertBar}
+${nyBanner}
 <section class="hero home-hero" data-sec="hero"${fest ? ` data-fest="${fest.deco}"` : ''}>
   ${FD.decoration(fest)}
   <div class="wrap">
