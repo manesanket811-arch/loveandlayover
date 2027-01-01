@@ -460,7 +460,7 @@
     var add = function (s, title, sub, key) { P.tl.push({ s: s, title: title, sub: sub || '', key: !!key }); };
     var night = function (x) { var h = hod(x); return h >= 22.5 || h < 6; };
 
-    if (st.v === 'vftf') P.notes.push(['warn', 'Visa Free Transit has specific rules (which visas count, onward ticket, third country). Check the <a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility" target="_blank" rel="noopener">ICA Visa Free Transit page</a> before you rely on this plan.']);
+    if (st.v === 'vftf') P.notes.push(['warn', 'Visa Free Transit has specific rules (which visas count, onward ticket, third country). Check the <a href="https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements/visa-free-transit-facility" target="_blank" rel="noopener">ICA Visa Free Transit page</a> before you rely on this plan.']);
 
     // ----- 24 hours or more: a room in the city
     if (enter && L >= 24 && !restOnly) {
@@ -530,7 +530,7 @@
         P.lo = Math.round(P.lo); P.hi = Math.round(P.hi);
         P.costNote = 'per person for transport and food';
         P.videos = real.map(function (x) { return x.a.id; }).filter(function (id) { return VIDEOS[id]; });
-        if (L > 5.5) P.notes.push(['', '<b>Prefer a guide?</b> Changi\'s <a href="https://www.changiairport.com/en/airport-guide/facilities-and-services/free-singapore-tour.html" target="_blank" rel="noopener">Free Singapore Tour</a> is for transit passengers with a layover of more than 5.5 and under 24 hours. Register at a booth in the transit area and report 90 minutes before the tour starts.']);
+        if (L > 5.5) P.notes.push(['', '<b>Prefer a guide?</b> Changi\'s <a href="https://www.changiairport.com/en/experience/tours/free-singapore-tour.html" target="_blank" rel="noopener">Free Singapore Tour</a> is for transit passengers with a layover of more than 5.5 and under 24 hours. Register at a booth in the transit area and report 90 minutes before the tour starts.']);
         P.notes.push(['', 'Submit the free <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">SG Arrival Card</a> within three days before you land. Cards and Google Pay work almost everywhere; carry S$20–30 in notes for hawker stalls.']);
         if (st.i.indexOf('rest') !== -1) P.notes.push(['', 'Want a shower first? Lounges and the airside transit hotels sell showers by the hour.']);
         return P;
