@@ -28,7 +28,7 @@ Your guide to what is where on [www.loveandlayover.in](https://www.loveandlayove
 | Country guides | 53 |
 | Tools and calculators | 13, plus 6 inside guides |
 | Main pages and pages for brands | 16 |
-| Video pages | 38 videos, 69 Shorts, 5 series |
+| Video pages | 38 videos, 73 Shorts, 5 series |
 | Monthly event pages | 2 |
 | Automatic jobs | 15 |
 
@@ -277,7 +277,7 @@ All 53 are on the [Destinations page](https://www.loveandlayover.in/destinations
 | [Trips from Singapore: Malaysia and Bintan Vlogs](https://www.loveandlayover.in/videos/trips-from-singapore.html) | Video series page |
 | [Exploring Singapore: Places, Food and Events on Film](https://www.loveandlayover.in/videos/exploring-singapore.html) | Video series page |
 | [Couple Vlogs: Challenges, Roasts and Surprises](https://www.loveandlayover.in/videos/the-two-of-us.html) | Video series page |
-| [All videos](https://www.loveandlayover.in/videos.html) | 38 video pages and 69 Shorts pages. The Shorts pages are open to visitors but hidden from Google |
+| [All videos](https://www.loveandlayover.in/videos.html) | 38 video pages and 73 Shorts pages. The Shorts pages are open to visitors but hidden from Google |
 | [Events 2026-12](https://www.loveandlayover.in/singapore-events/2026-12.html) | [2026-12.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/singapore-months/2026-12.json) |
 | [Events 2027-01](https://www.loveandlayover.in/singapore-events/2027-01.html) | [2027-01.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/singapore-months/2027-01.json) |
 
