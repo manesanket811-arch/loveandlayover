@@ -2,7 +2,7 @@
 // night sky. Tap it for fireworks; each tap also shows the greeting in another language.
 // Built only from FROM to TO (Singapore dates). The browser checks the date too, so it goes away on time
 // even if the site hasn't been rebuilt. For next year, change YEAR, FROM and TO.
-const YEAR = 2027, FROM = '2027-01-01', TO = '2027-01-02';
+const YEAR = 2027, FROM = '2027-01-01', TO = '2027-01-10';
 const showing = (iso) => FROM <= iso && iso <= TO;
 
 const GREETINGS = [['en', 'Happy New Year!', 'English'], ['hi', 'नया साल मुबारक!', 'Hindi'], ['mr', 'नवीन वर्षाच्या शुभेच्छा!', 'Marathi'],
@@ -63,7 +63,7 @@ const css = `<style>
 // Runs in the browser. Fireworks play for a few seconds once, then only when tapped.
 function client(FROM, TO, G) {
   var box = document.querySelector('.ny'), d = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
-  if (d < FROM || d > TO) { box.remove(); document.addEventListener('DOMContentLoaded', function () { var x = document.querySelector('.fest-deco'); if (x) x.remove(); }); return; }
+  if (d < FROM || d > TO) { box.remove(); document.addEventListener('DOMContentLoaded', function () { var x = document.querySelector('[data-fest="newyear"] .fest-deco'); if (x) x.remove(); }); return; }
   var cv = box.querySelector('canvas'), cx = cv.getContext('2d'), msg = box.querySelector('.ny-msg'), P = [], R = [], on = false, W, H, n = 0, last;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, C = ['#ffd166', '#ff6b6b', '#c77dff', '#4cc9f0', '#ffffff', '#7ae582'];
   function size() { var r = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); } cx.setTransform(r, 0, 0, r, 0, 0); }
