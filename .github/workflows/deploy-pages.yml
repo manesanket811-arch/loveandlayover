@@ -3,6 +3,8 @@ name: Deploy site
 # Publishes the site to GitHub Pages. Replaces GitHub's built-in "pages build and
 # deployment" job (which still runs on the deprecated Node.js 20) and needs
 # Settings → Pages → Source set to "GitHub Actions".
+# One run per commit (issue #88): shrink the CSS and JS, rebuild every generated page, save what
+# changed, run the quick tests, then publish exactly what was tested.
 # Commits made by other workflows don't trigger "push", so it also runs after them. Those
 # follow-up runs stop early when the latest commit is already live (job "check").
 
@@ -11,7 +13,7 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', 'server/**', '*.md', 'tests/README.md']   # notes that aren't part of the site
   workflow_run:
-    workflows: ['Rebuild site', 'Update YouTube Videos', 'Minify CSS and JS', 'Monthly Singapore events page', 'Fetch Destination Images', 'Monthly HDB rents', 'Monthly grocery prices', 'Update media kit numbers and exchange rate', 'Daily Singapore briefing']
+    workflows: ['Update YouTube Videos', 'Monthly Singapore events page', 'Fetch Destination Images', 'Monthly HDB rents', 'Monthly grocery prices', 'Update media kit numbers and exchange rate', 'Daily Singapore briefing']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -34,6 +36,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       live: ${{ steps.compare.outputs.live }}
+      sha: ${{ steps.compare.outputs.sha }}
     steps:
       - id: compare
         env:
@@ -56,22 +59,69 @@ jobs:
             if [ "$(gh api "repos/$REPO/deployments/${d%%:*}/statuses?per_page=1" --jq '.[0].state')" = success ]; then live=${d#*:}; break; fi
           done
           echo "Latest commit: ${head:-unknown}, live: ${live:-unknown}"
+          echo "sha=$head" >> "$GITHUB_OUTPUT"
           if [ -n "$head" ] && [ "$head" = "$live" ]; then
             echo "live=true" >> "$GITHUB_OUTPUT"
             echo "Already live, nothing to deploy." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+  # After a commit, or started by hand: make sure every generated file matches its source.
+  # Commits are normally built already, so this usually changes nothing.
+  build:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6   # normally about 20 seconds
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.save.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0   # full history, so the bot can rebase safely
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Shrink the CSS and JS
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund esbuild@0.24
+          node scripts/minify.cjs
+
+      - name: Rebuild every page
+        run: node scripts/build-all.cjs
+
+      - name: Save what changed
+        id: save
+        run: |
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Everything already up to date"
+          else
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git commit -m "chore: rebuild generated pages"
+            for i in 1 2 3; do
+              if git pull --rebase && git push; then saved=1; break; fi
+              sleep 5
+            done
+            [ -n "$saved" ] || exit 1
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   # The quick tests (tests/): content, SEO, partner links and calculators. A failing test stops the
   # deploy. The slow browser tests run on Mondays and Thursdays in site-health.yml (issue #127).
   test:
-    needs: check
-    if: ${{ !cancelled() && needs.check.outputs.live != 'true' }}
+    needs: [check, build]
+    if: ${{ !cancelled() && needs.build.result != 'failure' && needs.check.outputs.live != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12   # normally about 1 minute
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ needs.build.outputs.sha || needs.check.outputs.sha || 'main' }}
 
       - uses: actions/setup-node@v6
         with:
@@ -87,7 +137,7 @@ jobs:
         run: node --test tests/*.test.cjs
 
   deploy:
-    needs: test
+    needs: [check, build, test]
     if: ${{ !cancelled() && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15   # normally under 1 minute
@@ -97,7 +147,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main   # always publish the latest main, including commits made by other workflows
+          ref: ${{ needs.build.outputs.sha || needs.check.outputs.sha || 'main' }}   # the commit that was just tested
 
       # Which commit is live now? Used after the deploy to work out which pages changed.
       - name: Note the commit that is live now

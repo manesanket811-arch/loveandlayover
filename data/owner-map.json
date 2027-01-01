@@ -78,9 +78,7 @@
     "update-rents": ["5th of the month", "HDB rents, electricity and gas prices"],
     "visa-watch": ["10th of the month", "Looks for changes on official visa pages"],
     "update-prices": ["27th of the month", "Grocery prices"],
-    "deploy-pages": ["After every change", "Puts the site online and tells Bing about new pages"],
-    "rebuild-site": ["After every content change", "Rebuilds all pages, and this map"],
-    "minify": ["After every design change", "Makes the design files smaller"],
+    "deploy-pages": ["After every change", "Shrinks the design files, rebuilds all pages and this map, runs the quick tests, puts the site online and tells Bing about new pages"],
     "deploy-worker": ["By hand, or when the payment code changes", "Payment service for paid calls"],
     "fetch-destination-images": ["By hand", "Downloads free photos from Wikimedia"]
   },

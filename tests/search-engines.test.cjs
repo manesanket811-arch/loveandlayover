@@ -35,6 +35,16 @@ test('a problem with IndexNow never stops the deploy', () => {
   }
 });
 
+test('one run per commit: it builds, tests and publishes the same commit', () => {
+  const dir = path.join(__dirname, '..', '.github', 'workflows'), yml = fs.readFileSync(path.join(dir, 'deploy-pages.yml'), 'utf8');
+  const at = (s) => { const i = yml.indexOf(s); assert.ok(i > 0, s); return i; };
+  assert.ok(at('scripts/minify.cjs') < at('run: node scripts/build-all.cjs') && at('run: node scripts/build-all.cjs') < at('run: node --test') && at('run: node --test') < at('actions/deploy-pages@'));
+  assert.equal(yml.split("ref: ${{ needs.build.outputs.sha || needs.check.outputs.sha || 'main' }}").length, 3, 'test and deploy use the built commit');
+  // every workflow the deploy waits for must exist under that exact name
+  const names = fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), 'utf8').match(/^name: (.+)$/m)[1].trim());
+  for (const [, n] of yml.match(/workflows: \[(.+)\]/)[1].matchAll(/'([^']+)'/g)) assert.ok(names.includes(n), n);
+});
+
 const p = (pathName, state, crawled = '', modified = '') => ({ path: pathName, state, crawled, modified });
 test('the weekly list puts guides first and leaves out what asking can\'t fix', () => {
   const r = pick([

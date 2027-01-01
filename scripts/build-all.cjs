@@ -1,6 +1,6 @@
 // Rebuild every generated part of the site, in dependency order. Safe to run any time:
-// running it twice in a row changes nothing. Used by .github/workflows/rebuild-site.yml
-// (on every push that touches data or scripts) and by the scheduled Claude tasks.
+// running it twice in a row changes nothing. Used by .github/workflows/deploy-pages.yml
+// (on every push, before the tests) and by the scheduled Claude tasks.
 // Usage: node scripts/build-all.cjs
 const { execFileSync } = require('child_process');
 const path = require('path');

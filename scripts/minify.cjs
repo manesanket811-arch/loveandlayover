@@ -1,7 +1,7 @@
 // Minify the site's stylesheets and scripts: src/css/*.css → css/*.css and
 // src/js/*.js → js/*.js. Edit the files in src/, then run:
 //   node scripts/minify.cjs        (needs esbuild: npm install --no-save esbuild)
-// Run automatically by .github/workflows/minify.yml when src/ changes.
+// Run automatically by .github/workflows/deploy-pages.yml on every push.
 const fs = require('fs');
 const path = require('path');
 const esbuild = require('esbuild');
