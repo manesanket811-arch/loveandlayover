@@ -67,4 +67,7 @@ test('budget globe: every place has a guide, a price and a position, and the sli
   assert.match(g, new RegExp(`<b>${places.filter((p) => p.c <= 70000).length} of our ${places.length} places</b>`));
   assert.match(g, /data-src="\/js\/globe\.js(\?v=[\w-]+)?"/);   // loaded late, never with the page
   assert.doesNotMatch(home, /<script[^>]* src="\/js\/globe\.js/);
+  for (const w of [1024, 2048]) for (const k of ['day', 'night']) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'assets', 'globe', `${k}-${w}.webp`)), `${k}-${w}`);
+  for (const p of places) assert.doesNotThrow(() => new Date().toLocaleTimeString('en-IN', { timeZone: p.tz }), `${p.s} needs a time zone`), assert.ok(p.tz, p.s);
+  assert.match(g, /id="gbTour"/);   // moving pictures need a pause button
 });

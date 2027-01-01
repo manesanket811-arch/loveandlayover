@@ -47,7 +47,7 @@ The easiest way is to ask Claude. If you want to look yourself:
 | The festival look and ribbon on the homepage | `data/festivals.json` |
 | The "Checked" date on country guides | `data/guide-dates.json` |
 | The Hindi links on English pages and tools | `data/hindi-links.json` |
-| The budget globe on the homepage | Prices: `data/trip-finder.json`. Drawing: `src/js/globe.js` |
+| The budget globe on the homepage | Prices: `data/trip-finder.json`. Drawing: `src/js/globe.js`. Earth pictures (NASA): `site/assets/globe/` |
 | The menu and footer on every page | `scripts/site-chrome.cjs` |
 | Move, Live, Travel and Hindi pages | `scripts/build-hubs.cjs` |
 | Events of a month | `data/singapore-months/<year-month>.json` |
