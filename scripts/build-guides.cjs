@@ -376,7 +376,7 @@ ${waChannelBtn() ? `    ${waChannelBtn()}\n` : ''}  </div>
     faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : '',
     g.video ? ld({ '@context': 'https://schema.org', '@type': 'VideoObject', name: g.video.name, description: g.video.description,
       thumbnailUrl: `https://i.ytimg.com/vi/${g.video.id}/hqdefault.jpg`, uploadDate: g.video.uploadDate,
-      contentUrl: `https://www.youtube.com/watch?v=${g.video.id}`, embedUrl: `https://www.youtube.com/embed/${g.video.id}` }) : '',
+      embedUrl: `https://www.youtube.com/embed/${g.video.id}` }) : '',
   ].filter(Boolean).join('\n');
 
   const page = `<!DOCTYPE html>

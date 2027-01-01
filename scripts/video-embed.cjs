@@ -32,7 +32,7 @@ function videoObject(v, pageUrl) {
   const t = cleanTitle(v.title);
   return { '@context': 'https://schema.org', '@type': 'VideoObject', name: t, description: (v.description || t).slice(0, 500),
     thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`], uploadDate: v.published,
-    contentUrl: `https://www.youtube.com/watch?v=${v.id}`, embedUrl: `https://www.youtube.com/embed/${v.id}`, url: pageUrl };
+    embedUrl: `https://www.youtube.com/embed/${v.id}`, url: pageUrl };
 }
 
 module.exports = { VIDEOS, getVideo, player, videoObject, STYLE };

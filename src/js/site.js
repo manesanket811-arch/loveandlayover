@@ -826,7 +826,10 @@
     btn.classList.add('on'); btn.textContent = ''; btn.appendChild(f);
     track('video_play', { video_id: id, placement: 'video_page' });
   };
-  [].forEach.call(document.querySelectorAll('.lite[data-yt]'), function (btn) {
+  // The player that is already in the page (long videos): count the first tap on it as a play
+  var ready = document.querySelector('.lite.on iframe'), counted = false;
+  if (ready) window.addEventListener('blur', function () { if (!counted && document.activeElement === ready) { counted = true; track('video_play', { video_id: ready.parentNode.getAttribute('data-yt'), placement: 'video_page' }); } });
+  [].forEach.call(document.querySelectorAll('.lite[data-yt]:not(.on)'), function (btn) {
     // Swap in a sharper poster when YouTube has one (the 120x90 grey placeholder means "none")
     var id = btn.getAttribute('data-yt'), sizes = btn.getAttribute('data-short') === '1' ? ['sddefault'] : (window.innerWidth <= 760 ? ['sddefault'] : ['maxresdefault', 'sddefault']);
     (function tryNext(i) {

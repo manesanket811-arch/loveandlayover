@@ -203,6 +203,11 @@ function rowCard(v, label) {
 function lite(v, { cls = '' } = {}) {
   return `<button type="button" class="lite${isShort(v) ? ' is-short' : ''}${cls ? ' ' + cls : ''}" data-yt="${esc(v.id)}" data-short="${isShort(v) ? 1 : 0}" style="background-image:url('${thumb(v)}')" aria-label="Play video: ${esc(cleanTitle(v.title))}"><span class="lite-play" aria-hidden="true"></span><span class="lite-label">${isShort(v) ? 'Play Short' : 'Play video'}</span></button>`;
 }
+// The real player, in the page from the start. Google only indexes a video it can see without a click
+// ("Cannot determine video position and size" in Search Console), so each long video's own page uses this.
+function realPlayer(v) {
+  return `<div class="lite on" data-yt="${esc(v.id)}" data-short="0" style="background-image:url('${thumb(v)}')"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0&amp;playsinline=1&amp;enablejsapi=1" title="${esc(cleanTitle(v.title))}" width="1280" height="720" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+}
 const WA_SHARE = (v) => `https://wa.me/?text=${encodeURIComponent(`${cleanTitle(v.title)} ${SITE}${pageUrl(v)}`)}`;
 
 function videoLd(v, url) {
@@ -213,7 +218,7 @@ function videoLd(v, url) {
     description: (descriptionLines(v).join(' ') || v.title).slice(0, 500),
     thumbnailUrl: [thumb(v)],
     uploadDate: v.published,
-    contentUrl: watchUrl(v),
+    // no contentUrl: that must be the video file itself, and YouTube doesn't give one
     embedUrl: `https://www.youtube.com/embed/${v.id}`,
     url,
     // Google needs an endOffset on every Clip. We don't know the video's exact length,
@@ -276,7 +281,7 @@ for (const v of videos) {
   const body = `
 <section class="vh${isShort(v) ? ' is-short' : ''}" style="--bg:url('${thumb(v)}')">
   <div class="wrap vh-grid">
-    <div class="vh-player">${lite(v)}</div>
+    <div class="vh-player">${isShort(v) ? lite(v) : realPlayer(v)}</div>
     <div class="vh-info">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/videos.html">Videos</a>${at ? ` › <a href="${at.series.url}">${esc(at.series.name)}</a>` : ''}</nav>
       <span class="kicker">${kicker}</span>

@@ -145,3 +145,16 @@ test('every job that rebuilds the sitemap also saves the page dates', () => {
     assert.ok(/git add (-A|.*data\/page-dates\.json)/.test(y), `${f} commits data/page-dates.json`);
   }
 });
+
+test('Google can see the video on every long video page without a click', () => {
+  const map = fs.readFileSync(path.join(SITE, 'sitemap_videos.xml'), 'utf8');
+  const urls = [...map.matchAll(/<loc>https:\/\/www\.loveandlayover\.in(\/videos\/([^<]+)\.html)<\/loc>/g)];
+  assert.ok(urls.length > 30);
+  for (const [, url, id] of urls) {
+    const h = fs.readFileSync(path.join(SITE, url), 'utf8');
+    assert.ok(!noindex(h), `${url} can be indexed`);
+    assert.ok(h.includes(`<iframe src="https://www.youtube-nocookie.com/embed/${id}?`), `${url} has its player in the page`);
+  }
+  // contentUrl must be a video file; a YouTube page there is an error for Google
+  for (const p of pages) assert.doesNotMatch(p.html, /"contentUrl":\s*"https:\/\/(www\.youtube|youtu\.be)/, p.url);
+});
