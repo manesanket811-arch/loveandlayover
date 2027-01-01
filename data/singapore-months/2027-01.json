@@ -1,6 +1,6 @@
 {
   "month": "2027-01",
-  "updated": "2026-12-24",
+  "updated": "2027-01-01",
   "intro": "January is a big month for Indian festivals in Singapore: Pongal in Little India and the Thaipusam procession, a week apart. It's also art season, with Light to Night and Singapore Art Week, and Chinese New Year flowers start blooming at Gardens by the Bay.",
   "events": [
     {
@@ -156,6 +156,22 @@
       ],
       "url": "https://artsg.com/",
       "organizer": "ART SG"
+    },
+    {
+      "name": "The Great Tang: By the Sea",
+      "start": "2027-01-22",
+      "end": "2027-02-14",
+      "where": "Palawan Green, Sentosa",
+      "cost": "Free entry",
+      "desc": "A new Chinese New Year fair with lanterns, food stalls and beach shows at 6.30pm and 8.30pm. Open from 4pm every evening.",
+      "tags": [
+        "Free",
+        "Festive",
+        "Family"
+      ],
+      "top": true,
+      "url": "/blog/chinese-new-year-singapore-2027.html",
+      "price": 0
     },
     {
       "name": "Es Devlin: A Memory Palace",
