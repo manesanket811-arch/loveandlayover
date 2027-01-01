@@ -216,7 +216,7 @@
 .ny-stub { padding: 16px 20px; border-left: 2px dashed #cdbfa4; display: flex; flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
 .ny-top { display: flex; justify-content: space-between; gap: 12px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8a3d0c; }
 .ny-row { display: flex; align-items: center; justify-content: space-between; gap: 2px 18px; margin: 10px 0 12px; }
-.ny-msg { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 1.6rem; line-height: 1.5; height: 1.5em; white-space: nowrap; }
+.ny-msg { margin: 0; min-width: 0; max-width: 100%; font-family: var(--serif); font-weight: 900; font-size: 1.6rem; line-height: 1.5; height: 2.4rem; display: flex; align-items: center; white-space: nowrap; }
 .ny-route { flex: none; display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 900; font-size: 1.15rem; color: #6b6780; }
 .ny-route svg { width: 20px; height: 20px; fill: #a8470a; }
 .ny-flap { display: inline-flex; gap: 3px; }
@@ -272,10 +272,12 @@
     if (R.length || P.length) requestAnimationFrame(tick); else { on = false; cx.clearRect(0, 0, W, H); }
   }
   function show(k, x, y) { if (still) return; size(); for (var i = 0; i < k; i++) (function (i) { setTimeout(function () { var m = W < 1000; rocket(i || x == null ? W * (m ? .08 + Math.random() * .84 : .66 + Math.random() * .3) : x, i || y == null ? H * (m ? .12 + Math.random() * .5 : .14 + Math.random() * .34) : y); }, i * 330); })(i); }
+  // Fonts for other scripts vary by phone, so shrink a greeting that doesn't fit
+  function fit() { msg.style.fontSize = ''; var z = parseFloat(getComputedStyle(msg).fontSize); while (z > 12 && msg.scrollWidth > msg.clientWidth) msg.style.fontSize = (z -= 1) + 'px'; }
   box.addEventListener('click', function (e) {
     if (e.target.closest('a')) return;
     var btn = e.target.closest('.ny-go'); if (!btn && e.target.closest('.ny-pass')) return;
-    n = (n + 1) % G.length; msg.textContent = G[n][1]; msg.lang = G[n][0]; box.querySelector('.ny-lang').textContent = G[n][2];
+    n = (n + 1) % G.length; msg.textContent = G[n][1]; msg.lang = G[n][0]; fit(); box.querySelector('.ny-lang').textContent = G[n][2];
     var r = box.getBoundingClientRect(); if (btn) show(4); else show(3, e.clientX - r.left, e.clientY - r.top);
     if (window.gtag) window.gtag('event', 'new_year_fireworks', { greeting: G[n][2] });
   });

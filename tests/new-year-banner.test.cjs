@@ -20,7 +20,9 @@ test('in the browser: greeting changes on tap without moving the page, and it go
     await page.goto(srv.base + '/404.html');
     const put = async (time) => { await page.clock.setFixedTime(new Date(time)); await page.setContent(`<body style="margin:0"><div id="x">${banner(FROM)}</div></body>`); };
     await put(`${TO}T15:59:00Z`);
-    for (const width of [320, 390, 820, 1280]) {
+    // 'wide' stands in for phones whose fonts are wider than ours
+    for (const [width, wide] of [[320, 0], [320, 3], [390, 0], [820, 0], [820, 3], [1280, 0]]) {
+      await page.locator('.ny-msg').evaluate((e, w) => { e.style.letterSpacing = w + 'px'; }, wide);
       await page.setViewportSize({ width, height: 800 });
       const h = await page.locator('.ny').evaluate((e) => e.offsetHeight);
       for (let i = 1; i <= GREETINGS.length; i++) {
