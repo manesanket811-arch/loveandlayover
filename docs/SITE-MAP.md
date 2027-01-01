@@ -30,7 +30,7 @@ Your guide to what is where on [www.loveandlayover.in](https://www.loveandlayove
 | Main pages and pages for brands | 16 |
 | Video pages | 38 videos, 73 Shorts, 5 series |
 | Monthly event pages | 2 |
-| Automatic jobs | 15 |
+| Automatic jobs | 13 |
 
 ## I want to change something
 
@@ -352,9 +352,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | 5th of the month | [update-rents.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/update-rents.yml) | HDB rents, electricity and gas prices |
 | 10th of the month | [visa-watch.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/visa-watch.yml) | Looks for changes on official visa pages |
 | 27th of the month | [update-prices.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/update-prices.yml) | Grocery prices |
-| After every change | [deploy-pages.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/deploy-pages.yml) | Puts the site online and tells Bing about new pages |
-| After every content change | [rebuild-site.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/rebuild-site.yml) | Rebuilds all pages, and this map |
-| After every design change | [minify.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/minify.yml) | Makes the design files smaller |
+| After every change | [deploy-pages.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/deploy-pages.yml) | Shrinks the design files, rebuilds all pages and this map, runs the quick tests, puts the site online and tells Bing about new pages |
 | By hand, or when the payment code changes | [deploy-worker.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/deploy-worker.yml) | Payment service for paid calls |
 | By hand | [fetch-destination-images.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/fetch-destination-images.yml) | Downloads free photos from Wikimedia |
 
