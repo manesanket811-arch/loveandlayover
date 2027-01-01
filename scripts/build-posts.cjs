@@ -24,7 +24,7 @@ const SITE = 'https://www.loveandlayover.in';
 const DATA = path.join(REPO, 'data', 'posts');
 const credits = JSON.parse(fs.readFileSync(path.join(ROOT, 'images', 'destinations', 'credits.json'), 'utf8'));
 // Videos: put {{video:ID}} in the body where a player should go (ID from videos-data.json).
-// Each renders a real lazy-loaded player plus VideoObject data (see video-embed.cjs).
+// Each renders a real lazy-loaded player (see video-embed.cjs).
 // The older form, "video": "ID" with {{video}} in the body, still works.
 const VE = require('./video-embed.cjs');
 
@@ -107,7 +107,6 @@ function build(p) {
   const hasVid = vids.length > 0;
   bodyV = bodyV.replace(/\{\{video:([\w-]{11})\}\}/g, (m, id) => VE.player(VE.getVideo(id, p.slug)));
   if (hasVid) bodyV = bodyV.replace('<figure class="post-video">', VE.STYLE + '\n<figure class="post-video">');
-  const videoLd = vids.map(v => ld(VE.videoObject(v, url)) + '\n').join('');
 
   const posting = {
     '@context': 'https://schema.org', '@type': p.news ? 'NewsArticle' : 'BlogPosting', headline: p.h1, description: p.description, image: og,
@@ -151,7 +150,7 @@ ${alt}<meta name="robots" content="index, follow, max-image-preview:large, max-s
 <link rel="preload" as="image" href="${img}" type="image/webp">
 ${FONTS}
 ${ld(posting)}
-${faqLd}${videoLd}${ld(crumbs)}
+${faqLd}${ld(crumbs)}
 ${GA}
 <link rel="stylesheet" href="/css/core.css?v=9">
 <link rel="stylesheet" href="/css/content.css?v=12">

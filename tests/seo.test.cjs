@@ -155,6 +155,8 @@ test('Google can see the video on every long video page without a click', () => 
     assert.ok(!noindex(h), `${url} can be indexed`);
     assert.ok(h.includes(`<iframe src="https://www.youtube-nocookie.com/embed/${id}?`), `${url} has its player in the page`);
   }
+  // video data only on a video's own page: elsewhere the player is a picture until tapped, and Google reports an error
+  for (const p of pages) if (!p.url.startsWith('/videos/')) assert.doesNotMatch(p.html, /"@type":\s*"VideoObject"/, p.url);
   // contentUrl must be a video file; a YouTube page there is an error for Google
   for (const p of pages) assert.doesNotMatch(p.html, /"contentUrl":\s*"https:\/\/(www\.youtube|youtu\.be)/, p.url);
 });

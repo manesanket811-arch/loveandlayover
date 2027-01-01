@@ -1,9 +1,8 @@
 // Embeds YouTube players in hand-written pages (site/blog/*.html that aren't built from
 // data/posts). Put an empty marker pair where a player should go:
 //   <!-- video:VIDEOID --><!-- /video:VIDEOID -->
-// Each run refills the markers with the player (video-embed.cjs), keeps one VideoObject block
-// per page in <head> between <!-- video-ld:start/end -->, and removes the JS "related video"
-// box on pages that now have a real player. Safe to run repeatedly.
+// Each run refills the markers with the player (video-embed.cjs), takes out old video data from
+// <head> (<!-- video-ld:start/end -->), and removes the JS "related video" box on pages with a player. Safe to run repeatedly.
 const fs = require('fs');
 const path = require('path');
 const { SITE_DIR: ROOT } = require('./paths.cjs');
@@ -27,10 +26,7 @@ for (const file of fs.readdirSync(DIR).filter(f => f.endsWith('.html'))) {
     first = false; return out;
   });
   h = h.replace(LD, '');
-  const uniq = [...new Set(ids)];
-  if (uniq.length) {
-    const ld = uniq.map(id => `<script type="application/ld+json">\n${JSON.stringify(VE.videoObject(VE.getVideo(id, file), url), null, 2)}\n</script>`).join('\n');
-    h = h.replace('</head>', `<!-- video-ld:start -->\n${ld}\n<!-- video-ld:end -->\n</head>`);
+  if (ids.length) {
     h = h.replace(/<aside class="ll-video"[^>]*><\/aside>\n?/, '');
   }
   fs.writeFileSync(p, h);

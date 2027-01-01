@@ -1,7 +1,8 @@
-// Shared YouTube embed for articles: a tap-to-play player plus VideoObject structured
-// data, so Google can show the page in video results. Used by build-posts.cjs (generated
+// Shared YouTube embed for articles: a tap-to-play player. Used by build-posts.cjs (generated
 // posts, via {{video:ID}} in the body) and build-page-videos.cjs (hand-written pages, via
 // <!-- video:ID --><!-- /video:ID --> markers). Videos must exist in site/videos-data.json.
+// No VideoObject data here on purpose: Google only indexes videos on their own page (site/videos/),
+// and on an article it reports "Cannot determine video position and size" instead.
 const fs = require('fs');
 const path = require('path');
 const { SITE_DIR: ROOT } = require('./paths.cjs');
@@ -28,11 +29,4 @@ function player(v) {
 </figure>`;
 }
 
-function videoObject(v, pageUrl) {
-  const t = cleanTitle(v.title);
-  return { '@context': 'https://schema.org', '@type': 'VideoObject', name: t, description: (v.description || t).slice(0, 500),
-    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`], uploadDate: v.published,
-    embedUrl: `https://www.youtube.com/embed/${v.id}`, url: pageUrl };
-}
-
-module.exports = { VIDEOS, getVideo, player, videoObject, STYLE };
+module.exports = { VIDEOS, getVideo, player, STYLE };

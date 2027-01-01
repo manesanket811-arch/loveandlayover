@@ -374,9 +374,6 @@ ${waChannelBtn() ? `    ${waChannelBtn()}\n` : ''}  </div>
       { '@type': 'ListItem', position: 2, name: 'Destinations', item: SITE + '/destinations/' },
       { '@type': 'ListItem', position: 3, name: g.country, item: url }] }),
     faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : '',
-    g.video ? ld({ '@context': 'https://schema.org', '@type': 'VideoObject', name: g.video.name, description: g.video.description,
-      thumbnailUrl: `https://i.ytimg.com/vi/${g.video.id}/hqdefault.jpg`, uploadDate: g.video.uploadDate,
-      embedUrl: `https://www.youtube.com/embed/${g.video.id}` }) : '',
   ].filter(Boolean).join('\n');
 
   const page = `<!DOCTYPE html>
