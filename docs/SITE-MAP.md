@@ -257,7 +257,7 @@ The easiest way is to ask Claude. If you want to look yourself:
 
 | Guide | Last updated | Hindi version | File |
 |---|---|---|---|
-| [Christmas & New Year in Singapore 2026: What's On](https://www.loveandlayover.in/blog/christmas-new-year-singapore-2026.html) | 2026-12-29 |  | [christmas-new-year-singapore-2026.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/christmas-new-year-singapore-2026.json) |
+| [Christmas & New Year in Singapore 2026: What's On](https://www.loveandlayover.in/blog/christmas-new-year-singapore-2026.html) | 2027-01-01 |  | [christmas-new-year-singapore-2026.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/christmas-new-year-singapore-2026.json) |
 | [JB–Singapore RTS Link: Opening Date, Fares & What to Know](https://www.loveandlayover.in/blog/rts-link-johor-bahru-singapore.html) | 2026-12-27 |  | [rts-link-johor-bahru-singapore.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/rts-link-johor-bahru-singapore.json) |
 | [Singapore 2027: Key Changes for Indians Living & Visiting](https://www.loveandlayover.in/blog/singapore-changes-2027-for-indians.html) | 2026-12-30 |  | [singapore-changes-2027-for-indians.json](https://github.com/manesanket811-arch/loveandlayover/blob/main/data/posts/singapore-changes-2027-for-indians.json) |
 
@@ -289,7 +289,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | [Bali vs Thailand for Indians: Which Is Better in 2027?](https://www.loveandlayover.in/blog/bali-vs-thailand.html) | 2026-12-24 |
 | [Open a Bank Account in Singapore: Indians' Guide (2027)](https://www.loveandlayover.in/blog/bank-account-singapore-for-indians.html) | 2026-12-30 |
 | [Chinese New Year 2027 Singapore: Dates, Events, What's Open](https://www.loveandlayover.in/blog/chinese-new-year-singapore-2027.html) | 2026-12-31 |
-| [Christmas & New Year in Singapore 2026: What's On](https://www.loveandlayover.in/blog/christmas-new-year-singapore-2026.html) | 2026-12-29 |
+| [Christmas & New Year in Singapore 2026: What's On](https://www.loveandlayover.in/blog/christmas-new-year-singapore-2026.html) | 2027-01-01 |
 | [Cost of Living in Singapore 2027: Monthly Budget in S$ & ₹](https://www.loveandlayover.in/blog/cost-of-living-in-singapore.html) | 2026-12-30 |
 | [Dependant's Pass Singapore: Salary, Fees, Work Rules 2027](https://www.loveandlayover.in/blog/dependants-pass-singapore.html) | 2026-12-29 |
 | [Can I Drive in Singapore with an Indian Licence? (2027)](https://www.loveandlayover.in/blog/driving-in-singapore.html) | 2026-12-30 |
