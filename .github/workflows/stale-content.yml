@@ -2,6 +2,7 @@ name: Monthly stale-content check
 
 # On the 1st of each month (9:00 AM Singapore time), list destination guides that need a review
 # and open one issue for them. No issue is opened when every guide is within the window.
+# Then open every link to other websites and report broken or taken-over ones in one issue (#153).
 on:
   schedule:
     - cron: '13 1 1 * *'   # 01:13 UTC = 9:13 AM Singapore time on the 1st (not on the hour: GitHub drops many top-of-hour schedules)
@@ -31,3 +32,10 @@ jobs:
           month=$(TZ=Asia/Singapore date '+%B %Y')
           node -e 'const fs=require("fs"); fs.writeFileSync(process.env.RUNNER_TEMP+"/issue.json", JSON.stringify({title:"Guides to review: "+process.argv[1], body:fs.readFileSync(process.env.REPORT_FILE,"utf8")}))' "$month"
           gh api -X POST repos/${{ github.repository }}/issues --input "$RUNNER_TEMP/issue.json" --jq '"Opened issue #\(.number)"'
+
+      - name: Check the links to other websites
+        if: ${{ !cancelled() }}
+        timeout-minutes: 6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-outside-links.cjs

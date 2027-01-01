@@ -348,7 +348,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | Fridays | [update-videos.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/update-videos.yml) | Adds your new YouTube videos. You can also run it by hand |
 | Mondays and Thursdays | [site-health.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/site-health.yml) | Looks for broken links, pages and partner links. Opens an issue if something is wrong |
 | Mondays | [lighthouse-weekly.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/lighthouse-weekly.yml) | Speed check on phones |
-| 1st of the month | [stale-content.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/stale-content.yml) | Lists country guides that need a review |
+| 1st of the month | [stale-content.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/stale-content.yml) | Lists country guides that need a review, and checks every link to other websites. Opens an issue if one is broken or hacked |
 | 5th of the month | [update-rents.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/update-rents.yml) | HDB rents, electricity and gas prices |
 | 10th of the month | [visa-watch.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/visa-watch.yml) | Looks for changes on official visa pages |
 | 27th of the month | [update-prices.yml](https://github.com/manesanket811-arch/loveandlayover/blob/main/.github/workflows/update-prices.yml) | Grocery prices |
