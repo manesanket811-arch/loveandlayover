@@ -171,25 +171,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 98,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 99.5,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 99.5,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 98,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 99.5,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 99.5,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -239,25 +238,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 4000000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 2500000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 2500000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 4000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 2500000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 2500000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -320,25 +318,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 99,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 99.9,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 99.9,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 99,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 99.9,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 99.9,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -401,25 +398,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 85,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 95,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 95,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 85,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 95,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 95,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -462,25 +458,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 100,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 200,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 200,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 100,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 300,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 300,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -526,25 +521,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 100,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 100,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 100,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 100,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -590,25 +584,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 1,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 1,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 1,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 1,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -651,25 +644,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 1,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 1,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 1,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 1,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -685,7 +677,7 @@
      {
       "definition": {
        "type": "note",
-       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Visits are good from 200 a week, Google visits from 100, and clicks from 1. Bots are left out.",
+       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Visits are good from 300 a week, Google visits from 100, and clicks from 1. Bots are left out.",
        "background_color": "yellow",
        "font_size": "14",
        "text_align": "left",
@@ -1031,25 +1023,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": -30,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": -10,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": -10,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": -30,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": -10,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": -10,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -1098,25 +1089,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": -30,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": -10,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": -10,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": -30,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": -10,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": -10,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -1165,25 +1155,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": -30,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": -10,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": -10,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": -30,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": -10,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": -10,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -1915,8 +1904,7 @@
             {
              "comparator": "<=",
              "value": 2500000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
+             "palette": "white_on_green"
             }
            ]
           }
@@ -2036,25 +2024,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 1,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 1,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 1,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 1,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -2097,25 +2084,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 1,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 1,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 1,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 1,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -2158,25 +2144,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 1,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 1,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 1,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 1,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -2707,25 +2692,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 98,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 99.5,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 99.5,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 98,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 99.5,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 99.5,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -2788,25 +2772,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 99,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 99.9,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 99.9,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 99,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 99.9,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 99.9,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -2869,25 +2852,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 60,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 75,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 75,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 60,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 75,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 75,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -2950,25 +2932,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<=",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 50,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<=",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 50,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -3031,25 +3012,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<=",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 50,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<=",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 50,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -3112,25 +3092,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<=",
-             "value": 0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 50,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<=",
+           "value": 0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 50,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -3657,8 +3636,7 @@
             {
              "comparator": "<=",
              "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
+             "palette": "white_on_green"
             }
            ]
           },
@@ -3763,25 +3741,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 85,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 95,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 95,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 85,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 95,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 95,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -3831,25 +3808,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 420000000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 180000000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 180000000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 420000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 180000000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 180000000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -3892,25 +3868,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 3,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 3,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -4154,8 +4129,7 @@
             {
              "comparator": "<=",
              "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
+             "palette": "white_on_green"
             }
            ]
           },
@@ -4313,25 +4287,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 2,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 0.5,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 0.5,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 2,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 0.5,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 0.5,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -4374,25 +4347,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 25,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 5,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 5,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 25,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 5,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 5,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -4435,25 +4407,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 200,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 50,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 50,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 200,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 50,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 50,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -4633,25 +4604,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 4000000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 2500000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 2500000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 4000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 2500000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 2500000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -4701,25 +4671,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 500000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 200000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 200000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 500000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 200000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 200000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -4763,25 +4732,24 @@
          ],
          "formulas": [
           {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 0.25,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 0.1,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 0.1,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "a"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 0.25,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 0.1,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 0.1,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -6890,8 +6858,7 @@
             {
              "comparator": "<=",
              "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
+             "palette": "white_on_green"
             }
            ]
           },
@@ -6972,25 +6939,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 3000000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 1800000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 1800000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 3000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 1800000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 1800000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -7040,25 +7006,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 1800000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 800000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 800000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 1800000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 800000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 800000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -7108,25 +7073,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 8000000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 4000000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 4000000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 8000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 4000000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 4000000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -7189,25 +7153,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 60,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 75,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 75,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 60,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 75,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 75,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -7270,25 +7233,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 60,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 75,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 75,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 60,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 75,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 75,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -7338,25 +7300,24 @@
              "type": "canonical_unit",
              "unit_name": "nanosecond"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 600000000000.0,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 300000000000.0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 300000000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 600000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 300000000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 300000000000.0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -7955,25 +7916,24 @@
          ],
          "formulas": [
           {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 90,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 90,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "a"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 90,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 90,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8011,25 +7971,24 @@
          ],
          "formulas": [
           {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 90,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 90,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "a"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 90,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 90,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8067,25 +8026,24 @@
          ],
          "formulas": [
           {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 90,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 90,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "a"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 90,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 90,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8123,25 +8081,24 @@
          ],
          "formulas": [
           {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 90,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 90,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "a"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 90,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 90,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8179,25 +8136,24 @@
          ],
          "formulas": [
           {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 50,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 90,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 90,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "a"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 50,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 90,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 90,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8247,25 +8203,24 @@
              "type": "canonical_unit",
              "unit_name": "percent"
             }
-           },
-           "conditional_formats": [
-            {
-             "comparator": "<",
-             "value": 98,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": "<",
-             "value": 99.5,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">=",
-             "value": 99.5,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           }
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 98,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 99.5,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 99.5,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8409,8 +8364,7 @@
             {
              "comparator": "<=",
              "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
+             "palette": "white_on_green"
             }
            ]
           },
@@ -8438,8 +8392,7 @@
             {
              "comparator": "<=",
              "value": 2500000000.0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
+             "palette": "white_on_green"
             }
            ]
           }
@@ -8571,25 +8524,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 1,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 1,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 0,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8632,25 +8584,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 10,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 2,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 2,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 10,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 2,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 2,
+           "palette": "white_on_green"
           }
          ]
         }
@@ -8693,25 +8644,24 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 5,
-             "palette": "white_on_red"
-            },
-            {
-             "comparator": ">",
-             "value": 0,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 0,
-             "palette": "custom_bg",
-             "custom_bg_color": "#3FB618"
-            }
-           ]
+           "formula": "default_zero(a)"
+          }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 5,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 0,
+           "palette": "white_on_green"
           }
          ]
         }
