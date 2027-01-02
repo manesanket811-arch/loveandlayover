@@ -13,6 +13,7 @@ concurrency:
 jobs:
   briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -23,7 +24,8 @@ jobs:
         with:
           node-version: '22'
 
-      # Writes data/news-daily/<today>.json only if every item passes the checks; otherwise fails with a reason
+      # Writes data/news-daily/<today>.json. If that doesn't work, it tries again later the same day and
+      # only fails (and emails the owner) when the last try fails or only the owner can fix it (issue #67)
       - name: Write today's briefing
         run: node scripts/daily-briefing.cjs
         env:
@@ -31,6 +33,7 @@ jobs:
 
       - name: Rebuild the site and run the checks
         run: |
+          if [ -z "$(git status --porcelain data/news-daily)" ]; then echo "No new briefing"; exit 0; fi
           node scripts/build-all.cjs
           node scripts/check-site.cjs
 

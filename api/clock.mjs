@@ -11,7 +11,7 @@ const REPO = 'manesanket811-arch/loveandlayover';
 export function dueJobs(now) {
   const h = now.getUTCHours(), day = now.getUTCDay(), date = now.getUTCDate();
   const jobs = [];
-  if (h === 0 || h === 2) jobs.push('daily-briefing.yml');          // 8:17 AM SGT, retry 10:17 (no-op if done)
+  if ([0, 2, 4, 6].includes(h)) jobs.push('daily-briefing.yml');    // 8:17 AM SGT; 10:17, 12:17 and 2:17 PM only if it isn't done
   if (h === 16) jobs.push('monthly-events.yml');                    // 00:17 SGT, switches the month page on the 1st
   if (h === 22) jobs.push('update-channel-stats.yml');              // 6:17 AM SGT, media kit numbers and FX rate
   if (day === 5 && h === 11) jobs.push('update-videos.yml');        // Fridays 7:17 PM SGT
@@ -23,8 +23,16 @@ export function dueJobs(now) {
   return jobs;
 }
 
+// Later tries of the briefing are only needed when today's file isn't in the repository yet. Can't tell: start it.
+export async function briefingDone(now, get = fetch) {
+  const day = new Date(now.getTime() + 8 * 36e5).toISOString().slice(0, 10);
+  try { return (await get(`https://raw.githubusercontent.com/${REPO}/main/data/news-daily/${day}.json`, { method: 'HEAD' })).status === 200; }
+  catch { return false; }
+}
+
 export async function runClock(now, env) {
-  const jobs = dueJobs(now);
+  let jobs = dueJobs(now);
+  if (now.getUTCHours() > 0 && jobs.includes('daily-briefing.yml') && await briefingDone(now)) jobs = jobs.filter((j) => j !== 'daily-briefing.yml');
   if (!jobs.length) return [];
   if (!env.GH_DISPATCH_TOKEN) { console.log('clock: GH_DISPATCH_TOKEN not set; skipping', jobs.join(', ')); return []; }
   const results = [];

@@ -5,7 +5,11 @@
 // 3. Asks the Anthropic API to write 3-5 items from that text, in our style. If too few pass the checks,
 //    asks once more and says what was wrong. On a quiet news day 2 good items are enough.
 // 4. Checks every item (real link from the articles read, allowed topic, no em dashes,
-//    short headline). Writes data/news-daily/<date>.json, or exits with an error and writes nothing.
+//    short headline). Writes data/news-daily/<date>.json, or writes nothing.
+// When something goes wrong (issue #67): a short outage is waited out and tried again here. If that isn't enough,
+// the next start of the day tries afresh (api/clock.mjs: 8:17, 10:17, 12:17 and 2:17 PM Singapore time), and until
+// the last one the job only leaves a warning. It fails, and GitHub emails the owner, when the last try fails too or
+// when only the owner can fix it (no credit, wrong key). The site keeps showing the latest briefing meanwhile.
 // Needs ANTHROPIC_API_KEY (repo secret). Optional: BRIEFING_MODEL.
 const fs = require('fs');
 const path = require('path');
@@ -27,6 +31,7 @@ const BAD = /\bcourt|jail|sentenc|charged|accused|murder|molest|remanded|trial|c
 // Politics, diplomacy and celebrity stories rarely change anything practical for our readers
 const OFFTOPIC = /\bG20\b|summit|bilateral|state visit|diplomat|foreign minister|prime minister .*(meets|visit|talks)|\bPM \w+ (meets|seeks|visits|says)|election|opposition|parliament(ary)? debate|celebrity|k-pop|kardashian|skims/i;
 
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const sgDate = () => new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
 const decode = (s = '') => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
   .replace(/&#8217;|&rsquo;|&#039;|&#39;/g, '’').replace(/&#8216;|&lsquo;/g, '‘').replace(/&#822[01];|&[lr]dquo;/g, '"')
@@ -40,7 +45,7 @@ const get = (url) => new Promise((ok, fail) => execFile('curl', ['-sSL', '--max-
 
 async function feed([name, url]) {
   try {
-    const xml = await get(url);
+    const xml = await get(url).catch(() => wait(5000).then(() => get(url)));
     return [...xml.matchAll(/<item\b[\s\S]*?<\/item>/g)].map(([it]) => ({
       source: name, title: tag(it, 'title'), link: tag(it, 'link'), date: new Date(tag(it, 'pubDate') || tag(it, 'dc:date')),
       about: tag(it, 'description').slice(0, 300),
@@ -66,27 +71,48 @@ Headline: our own words, short, at most 75 characters. It must not claim more th
 Reply with JSON only, no other text, in this shape:
 {"items":[{"topic":"...","headline":"...","summary":"...","source":"outlet name","url":"exact article url from the list","why":"..."}]}`;
 
+class BadReply extends Error {}     // the reply can't be used: ask again (up to 3 tries in all)
+class NeedsOwner extends Error {}   // trying again won't help: no credit, wrong key
+
+// Busy, down or unreachable: wait and try again, up to 4 tries over about 3 minutes.
+async function callApi(body, { send = fetch, pause = wait, waits = [15e3, 45e3, 120e3] } = {}) {
+  for (let i = 0; ; i++) {
+    let problem;
+    try {
+      const res = await send('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify(body), signal: AbortSignal.timeout(120e3),
+      });
+      if (res.ok) return await res.json();
+      const text = (await res.text()).slice(0, 200);
+      problem = `Anthropic API ${res.status}: ${text}`;
+      if (res.status === 401 || res.status === 403 || /credit balance|billing/i.test(text)) throw new NeedsOwner(problem);
+      if (res.status !== 408 && res.status !== 429 && res.status < 500) throw new Error(problem);
+    } catch (e) { if (problem) { if (e.message === problem) throw e; } else problem = `Anthropic API can't be reached: ${e.message}`; }
+    if (i >= waits.length) throw new Error(problem);
+    console.log(`${problem.slice(0, 120)}; trying again in ${waits[i] / 1000} seconds`);
+    await pause(waits[i]);
+  }
+}
+
+// Is a failure now worth an alert? Not while another try is still to come today.
+// GitHub's own late schedule always alerts: if the clock has stopped, it is the only try.
+const lastTry = (now, event) => event === 'schedule' || !process.env.GITHUB_ACTIONS || now.getUTCHours() >= 6;
+
 async function writeItems(articles, note = '') {
   const body = {
     model: MODEL, max_tokens: 2500, system: SYSTEM,
     messages: [{ role: 'user', content: 'Articles (JSON):\n' + JSON.stringify(articles.map(a => ({ url: a.url, source: a.source, title: a.title, text: a.text }))) + note }],
   };
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`Anthropic API ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
+  const data = await callApi(body);
   const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
-  if (!json) throw new Error(`model reply had no JSON (stop_reason ${data.stop_reason}): ${text.slice(0, 200)}`);
+  if (!json) throw new BadReply(`model reply had no JSON (stop_reason ${data.stop_reason}): ${text.slice(0, 200)}`);
   try { return JSON.parse(json).items || []; }
   catch (e) { throw new BadReply(`reply was not valid JSON (${e.message})`); }
 }
 
-// A reply that doesn't parse is retried (up to 3 tries in all); API errors are not.
-class BadReply extends Error {}
 async function writeItemsWithRetry(articles, note) {
   for (let attempt = 1; ; attempt++) {
     try { return await writeItems(articles, note); }
@@ -117,11 +143,11 @@ const pickLeads = (stories, haveUrls, cutoff) => stories
   .map(s => ({ ...s, score: 2 * score(s.title) + score(s.about || '') }))
   .sort((a, b) => b.score - a.score || b.date - a.date).slice(0, TRY);
 
-module.exports = { rejectReason, pickLeads, OFFTOPIC, BAD, TOPICS };
+module.exports = { rejectReason, pickLeads, callApi, NeedsOwner, lastTry, OFFTOPIC, BAD, TOPICS };
 if (require.main !== module) return;
 
 (async () => {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set (add it as a repository secret)');
+  if (!process.env.ANTHROPIC_API_KEY) throw new NeedsOwner('ANTHROPIC_API_KEY is not set (add it as a repository secret)');
   const today = sgDate();
   const file = path.join(DIR, today + '.json');
   const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { date: today, items: [] };
@@ -171,4 +197,8 @@ if (require.main !== module) return;
   const cutDay = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
   for (const f of fs.readdirSync(DIR)) if (/^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < cutDay) fs.unlinkSync(path.join(DIR, f));
   console.log(`wrote ${path.relative(REPO, file)} with ${items.length} items`);
-})().catch(e => { console.error('briefing failed: ' + e.message); process.exit(1); });
+})().catch(e => {
+  console.error('briefing failed: ' + e.message);
+  if (!(e instanceof NeedsOwner) && !lastTry(new Date(), process.env.GITHUB_EVENT_NAME)) { console.log('::warning::No briefing yet: ' + e.message.replace(/\s+/g, ' ') + '. The next try today starts by itself.'); return; }
+  process.exit(1);
+});

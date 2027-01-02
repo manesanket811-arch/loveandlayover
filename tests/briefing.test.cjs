@@ -1,7 +1,7 @@
 // The daily briefing job's rules, tested on sample stories. No API call, no cost.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { rejectReason, pickLeads, OFFTOPIC, BAD } = require('../scripts/daily-briefing.cjs');
+const { rejectReason, pickLeads, callApi, NeedsOwner, lastTry, OFFTOPIC, BAD } = require('../scripts/daily-briefing.cjs');
 
 test('off-topic filter drops politics, diplomacy and celebrity stories', () => {
   for (const h of ['PM Wong seeks closer ties with European leaders at G20 summit in Miami',
@@ -27,6 +27,30 @@ test('the most useful stories are read first, not just the newest', () => {
   const r = pickLeads([s('How much screen time is too much for seniors?', 22), s('Visitors to Johor submit Malaysia Digital Arrival Card online amid app glitches', 2),
     s('Man jailed for scam', 20), s('CPF changes from January', 5), s('Old visa story', 0), s('Done MRT story', 9, 'done')], new Set(['done']), at(1));
   assert.deepEqual(r.map((x) => x.title), ['Visitors to Johor submit Malaysia Digital Arrival Card online amid app glitches', 'CPF changes from January', 'How much screen time is too much for seniors?']);
+});
+
+test('a short outage is waited out; no credit or a wrong key is reported at once', async () => {
+  const reply = (status, text = '') => ({ ok: status === 200, status, text: async () => text, json: async () => ({ fine: true }) });
+  const run = async (answers) => { let n = 0; const waited = [];
+    const r = await callApi({}, { send: async () => { const a = answers[Math.min(n++, answers.length - 1)]; if (a instanceof Error) throw a; return a; }, pause: async (ms) => waited.push(ms) }).catch((e) => e);
+    return { r, n, waited }; };
+  let t = await run([reply(529, 'overloaded'), new Error('fetch failed'), reply(200)]);
+  assert.deepEqual([t.r, t.n, t.waited.length], [{ fine: true }, 3, 2]);
+  t = await run([reply(500, 'down')]); assert.ok(t.r instanceof Error && !(t.r instanceof NeedsOwner)); assert.equal(t.n, 4);
+  for (const a of [reply(400, 'Your credit balance is too low'), reply(401, 'invalid x-api-key')]) { t = await run([a]); assert.ok(t.r instanceof NeedsOwner); assert.equal(t.n, 1); }
+  t = await run([reply(400, 'bad request')]); assert.ok(t.r instanceof Error); assert.equal(t.n, 1);
+});
+
+test('the clock tries again later only while the briefing is missing, and only the last try alerts', async () => {
+  const { dueJobs, briefingDone } = require('../api/clock.mjs');
+  const at = (h) => new Date(Date.UTC(2027, 0, 6, h, 17));
+  assert.deepEqual([...Array(24).keys()].filter((h) => dueJobs(at(h)).includes('daily-briefing.yml')), [0, 2, 4, 6]);
+  let asked; assert.equal(await briefingDone(at(2), async (u) => { asked = u; return { status: 200 }; }), true); assert.match(asked, /news-daily\/2027-01-06\.json$/);
+  assert.equal(await briefingDone(at(2), async () => ({ status: 404 })), false);
+  assert.equal(await briefingDone(at(2), async () => { throw new Error('down'); }), false);
+  const was = process.env.GITHUB_ACTIONS; process.env.GITHUB_ACTIONS = 'true';
+  assert.deepEqual([0, 2, 4, 6].map((h) => lastTry(at(h), 'workflow_dispatch')), [false, false, false, true]); assert.equal(lastTry(at(1), 'schedule'), true);
+  if (was === undefined) delete process.env.GITHUB_ACTIONS; else process.env.GITHUB_ACTIONS = was;
 });
 
 test('item checks', async (t) => {
