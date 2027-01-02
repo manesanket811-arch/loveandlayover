@@ -2,6 +2,14 @@
   "date": "2027-01-02",
   "items": [
     {
+      "topic": "Travel",
+      "headline": "Going to JB? Use the online arrival card form if the app fails",
+      "summary": "Malaysia's arrival card (MDAC) became compulsory for Singapore passport holders and other foreign travellers on 1 January, and some people found the MyNIISe app hard to use or down. Most of the travellers The Straits Times spoke to at Woodlands filled in the online form instead, and crossings that morning were smooth. Indian passport holders also need a visa now, even for a day trip.",
+      "source": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/spore-visitors-to-johor-on-jan-1-submitted-malaysia-digital-arrival-card-online-as-app-had-glitches",
+      "related": "/blog/malaysia-visa-for-indians-2027.html"
+    },
+    {
       "topic": "Singapore",
       "headline": "Plaud AI note-taking app hit by data access incident",
       "summary": "AI startup Plaud found unauthorised access to a limited part of its AWS cloud storage on Dec 15 and says some customers' files were affected. The company has found no evidence the data has been misused, and says users' devices remain secure. Affected customers are being contacted, and the firm has published an FAQ on the incident.",
@@ -24,7 +32,7 @@
     },
     {
       "topic": "Jobs & money",
-      "headline": "Retail investors put record S$7.7 billion into Singapore stocks",
+      "headline": "Retail investors put S$7.7 billion into Singapore stocks in 2026",
       "summary": "Retail investors put S$7.7 billion into Singapore stocks in the year to Dec 29, the highest since 2020's S$9.3 billion and almost three times the S$2.6 billion seen in 2025. The SGX said the three local banks stayed the most popular, with buying also strong in real estate investment trusts.",
       "source": "The Business Times",
       "url": "https://www.businesstimes.com.sg/companies-markets/retail-investors-pour-s7-7-billion-singapore-stocks-2026"

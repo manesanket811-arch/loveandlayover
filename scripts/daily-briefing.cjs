@@ -62,7 +62,7 @@ Use ONLY facts stated in the article text you are given. Never invent numbers, d
 Plain, friendly British English. No em dashes (—) and no en dashes. Each summary is 2 or 3 sentences, and where relevant one practical line for Indian readers.
 You MUST return between 3 and 5 items, choosing the most useful stories for Indian readers. Skip crime, court cases, celebrity and brand launches, diplomacy, summits and politics. Only include a story if it changes something practical for someone living in, moving to or visiting Singapore (costs, jobs, visas, transport, rules, safety, events, travel). For each item add a field "why" with one short reason it matters to Indian readers in Singapore.
 Topics must be one of: ${TOPICS.map(t => `"${t}"`).join(', ')}.
-Headline: our own words, short, at most 75 characters.
+Headline: our own words, short, at most 75 characters. It must not claim more than the article: write "record", "first" or "highest" only if the article says exactly that, and keep any limit it gives (for example "highest since 2020" is not a record).
 Reply with JSON only, no other text, in this shape:
 {"items":[{"topic":"...","headline":"...","summary":"...","source":"outlet name","url":"exact article url from the list","why":"..."}]}`;
 
