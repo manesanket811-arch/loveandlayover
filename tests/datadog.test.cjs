@@ -80,6 +80,17 @@ test('emails and phone numbers typed into search are removed', () => {
   assert.equal(p.sent[0][1].search_term, 'call me [number] or [email]');
 });
 
+test('a local copy is never counted as a visit', () => {
+  const { GA_ID } = require('../scripts/site-chrome.cjs');
+  const load = (host) => {
+    const window = {}, loc = { hostname: host, pathname: '/', search: '' };
+    try { vm.runInNewContext(SRC, { window, location: loc, document: { title: 'x' } }); } catch { /* the real site goes on to need a full page */ }
+    return window[`ga-disable-${GA_ID}`] === true;
+  };
+  for (const h of ['localhost', '127.0.0.1', '192.168.1.20', '10.0.0.5', '172.20.10.2', 'macbook.local', '']) assert.ok(load(h), h);
+  for (const h of ['www.loveandlayover.in', 'loveandlayover.in']) assert.ok(!load(h), h);
+});
+
 test('the privacy page says what Datadog collects', () => {
   const s = fs.readFileSync(path.join(SITE, 'privacy.html'), 'utf8');
   for (const w of ['Datadog', 'cookie', 'approximate location from your IP address', '1 in 5 visits']) assert.ok(s.includes(w), w);

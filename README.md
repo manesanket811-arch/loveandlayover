@@ -32,7 +32,7 @@ src/         Readable CSS and JavaScript (minified into site/css and site/js)
 |---|---|
 | Rebuild every generated page | `node scripts/build-all.cjs` |
 | Check links, images and anchors | `node scripts/check-site.cjs` |
-| Preview locally | `cd site && python3 -m http.server 8765`, then open http://localhost:8765 |
+| Preview locally | `cd site && python3 -m http.server 8765`, then open http://localhost:8765 (local visits aren't counted in Google Analytics or Datadog) |
 | Minify CSS and JS after editing `src/` | `node scripts/minify.cjs` (needs `npm i esbuild`) |
 
 To add or edit a blog post, change its file in `data/posts/` (not the HTML in `site/blog/`), then run `build-all`.

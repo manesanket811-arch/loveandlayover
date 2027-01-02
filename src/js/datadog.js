@@ -23,6 +23,12 @@
 (function () {
   'use strict';
 
+  // A copy opened on your own computer or home network isn't a visit: no Datadog, no Google Analytics
+  if (/^$|^localhost$|^127\.|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|\.local$|^\[::1?\]$/.test(location.hostname)) {
+    window['ga-disable-G-5D7GNE6JQL'] = true;
+    return;
+  }
+
   var CDN = 'https://www.datadoghq-browser-agent.com/us5/v7/';
   var CLIENT_TOKEN = 'pub398e9055d3a8e18d44a22e64e505b1fa';
   var SITE = 'us5.datadoghq.com';
