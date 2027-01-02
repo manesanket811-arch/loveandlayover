@@ -394,7 +394,7 @@ Visitors can open these, but they stay out of Google on purpose.
 | [Photo credits](https://www.loveandlayover.in/credits.html) | Photo credits. Writes itself |
 | [Booking thank-you](https://www.loveandlayover.in/ask-us-thanks.html) | Thank-you page after a paid booking |
 
-**Old addresses that forward to another page:** `/faq.html` to `/destinations/`, `/itinerary-builder.html` to `/destinations/`, `/newsletter.html` to `/`, `/resources.html` to `/trip-finder.html`, `/testimonials.html` to `/work-with-us.html`
+**Old addresses that forward to another page:** `/faq.html` to `/destinations/`, `/for-brands.html` to `/work-with-us.html`, `/itinerary-builder.html` to `/destinations/`, `/newsletter.html` to `/`, `/resources.html` to `/trip-finder.html`, `/testimonials.html` to `/work-with-us.html`
 
 ## Documents and records
 

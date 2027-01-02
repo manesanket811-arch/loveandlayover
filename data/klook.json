@@ -1,26 +1,42 @@
 {
-  "_readme": "Klook affiliate links. Every link gets ?aid=<aid> added at build time. To change a product, edit its url here and run: node scripts/build-guides.cjs && node scripts/apply-affiliates.cjs. Leave aid empty to remove every Klook box from the site.",
+  "_readme": "Klook affiliate links. Every link gets ?aid=<aid> added at build time. To change a product, edit its url here and run: node scripts/build-guides.cjs && node scripts/apply-affiliates.cjs. Leave aid empty to remove every Klook box from the site. In \"posts\", \"before\" says which heading the box goes above (put it where people are ready to book, not at the end), and \"lang\": \"hi\" uses the Hindi name and text from the product.",
   "aid": "135467",
   "products": {
     "sg-uss": {
       "name": "Universal Studios Singapore tickets",
       "blurb": "Dated e-tickets for Sentosa's theme park. Book ahead for weekends and school holidays.",
-      "url": "https://www.klook.com/activity/117-universal-studios-singapore/"
+      "url": "https://www.klook.com/activity/117-universal-studios-singapore/",
+      "hi": {
+        "name": "यूनिवर्सल स्टूडियोज़ सिंगापुर का टिकट",
+        "blurb": "सेंटोसा का थीम पार्क। तारीख़ वाला ई-टिकट; वीकेंड और स्कूल की छुट्टियों के लिए पहले से बुक करें।"
+      }
     },
     "sg-gardens": {
       "name": "Gardens by the Bay: Flower Dome & Cloud Forest",
       "blurb": "Entry to the two cooled conservatories. The Supertree light show outside is free.",
-      "url": "https://www.klook.com/activity/127-gardens-by-the-bay-singapore/"
+      "url": "https://www.klook.com/activity/127-gardens-by-the-bay-singapore/",
+      "hi": {
+        "name": "Gardens by the Bay: फ़्लावर डोम और क्लाउड फ़ॉरेस्ट",
+        "blurb": "दोनों ठंडे ग्रीनहाउस की एंट्री। बाहर का सुपरट्री लाइट शो फ़्री है।"
+      }
     },
     "sg-safari": {
       "name": "Singapore Night Safari",
       "blurb": "Evening wildlife park with the tram ride. Reserve your time slot after booking.",
-      "url": "https://www.klook.com/activity/122-singapore-night-safari-singapore/"
+      "url": "https://www.klook.com/activity/122-singapore-night-safari-singapore/",
+      "hi": {
+        "name": "सिंगापुर नाइट सफ़ारी",
+        "blurb": "ट्रैम राइड के साथ रात का वाइल्डलाइफ़ पार्क। बुकिंग के बाद अपना टाइम स्लॉट चुनें।"
+      }
     },
     "sg-pass": {
       "name": "Klook Pass Singapore",
       "blurb": "Bundle several attractions in one pass. Worth it if you plan three or more paid sights.",
-      "url": "https://www.klook.com/activity/69622-klook-pass-singapore/"
+      "url": "https://www.klook.com/activity/69622-klook-pass-singapore/",
+      "hi": {
+        "name": "Klook Pass सिंगापुर",
+        "blurb": "एक पास में कई अट्रैक्शन। तीन या ज़्यादा पेड जगहें देखनी हों तो काम का है।"
+      }
     },
     "sg-hotels": {
       "name": "Hotels in Singapore",
@@ -40,17 +56,29 @@
     "my-petronas": {
       "name": "PETRONAS Twin Towers Skybridge & observation deck",
       "blurb": "Timed entry to the bridge and level 86. Slots sell out, so book a few days ahead.",
-      "url": "https://www.klook.com/activity/2750-petronas-twin-towers-kuala-lumpur/"
+      "url": "https://www.klook.com/activity/2750-petronas-twin-towers-kuala-lumpur/",
+      "hi": {
+        "name": "पेट्रोनास ट्विन टावर्स: स्काईब्रिज और ऑब्ज़र्वेशन डेक",
+        "blurb": "ब्रिज और 86वीं मंज़िल की एंट्री, तय समय पर। स्लॉट भर जाते हैं, इसलिए कुछ दिन पहले बुक करें।"
+      }
     },
     "my-genting": {
       "name": "Awana SkyWay cable car, Genting Highlands",
       "blurb": "The gondola up to Genting, with a free stop at Chin Swee Temple.",
-      "url": "https://www.klook.com/activity/15075/"
+      "url": "https://www.klook.com/activity/15075/",
+      "hi": {
+        "name": "गेंटिंग हाइलैंड्स: Awana SkyWay केबल कार",
+        "blurb": "गेंटिंग तक की केबल कार, रास्ते में चिन स्वी मंदिर पर फ़्री स्टॉप।"
+      }
     },
     "my-bus": {
       "name": "Singapore ⇄ Kuala Lumpur bus tickets",
       "blurb": "Compare coach operators, times and pick-up points on one page.",
-      "url": "https://www.klook.com/activity/133537-kuala-lumpur-singapore-bus-by-causewaylink/"
+      "url": "https://www.klook.com/activity/133537-kuala-lumpur-singapore-bus-by-causewaylink/",
+      "hi": {
+        "name": "सिंगापुर ⇄ कुआलालंपुर बस टिकट",
+        "blurb": "बस कंपनियाँ, समय और पिक-अप की जगहें एक ही पेज पर देखें।"
+      }
     },
     "th-safari": {
       "name": "Safari World Bangkok",
@@ -262,14 +290,16 @@
         "sg-gardens",
         "sg-safari",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"city-life-and-shopping\""
     },
     "singapore-first-timer-guide": {
       "items": [
         "sg-pass",
         "sg-uss",
         "sg-gardens"
-      ]
+      ],
+      "before": "<h2 id=\"neighbourhoods-to-explore\""
     },
     "singapore-5-day-itinerary": {
       "items": [
@@ -277,33 +307,38 @@
         "sg-gardens",
         "sg-safari",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"what-it-costs-for-one-person\""
     },
     "singapore-budget-travel": {
       "items": [
         "sg-pass",
         "sg-gardens"
-      ]
+      ],
+      "before": "<h2 id=\"a-cheap-3-day-plan\""
     },
     "singapore-with-parents-and-kids": {
       "items": [
         "sg-uss",
         "sg-safari",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"a-relaxed-5-day-family-itinerary\""
     },
     "singapore-trip-cost-from-india": {
       "items": [
         "sg-pass",
         "sg-uss",
         "sg-gardens"
-      ]
+      ],
+      "before": "<h2 id=\"sample-5-day-mid-range-budget\""
     },
     "singapore-layover-guide": {
       "items": [
         "sg-gardens",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"24-hour-layover-itinerary\""
     },
     "singapore-malaysia-7-day-itinerary": {
       "items": [
@@ -312,32 +347,37 @@
         "my-bus",
         "my-petronas",
         "my-genting"
-      ]
+      ],
+      "before": "<h2 id=\"budget-for-7-days-per-person-mid-range\""
     },
     "singapore-to-malaysia-by-bus-or-train": {
       "items": [
         "my-bus"
-      ]
+      ],
+      "before": "<h2 id=\"train-to-kl\""
     },
     "japan-5-day-itinerary": {
       "items": [
         "jp-jrpass",
         "jp-teamlab",
         "jp-usj"
-      ]
+      ],
+      "before": "<h2 id=\"vegetarian-and-jain-food-in-tokyo\""
     },
     "japan-10-day-itinerary": {
       "items": [
         "jp-jrpass",
         "jp-teamlab",
         "jp-usj"
-      ]
+      ],
+      "before": "<h2 id=\"what-10-days-cost\""
     },
     "vietnam-travel-guide": {
       "items": [
         "vn-halong",
         "vn-bana"
-      ]
+      ],
+      "before": "<h2 id=\"flights-from-india\""
     },
     "southeast-asia-budget-tips": {
       "items": [
@@ -352,7 +392,8 @@
         "sg-gardens",
         "sg-safari",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"what-to-pack\""
     },
     "singapore-honeymoon-itinerary": {
       "items": [
@@ -360,7 +401,8 @@
         "sg-uss",
         "sg-safari",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"romantic-extras-worth-the-splurge\""
     },
     "singapore-vs-thailand-vs-dubai": {
       "items": [
@@ -410,7 +452,8 @@
       "items": [
         "sg-hotels",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"little-india-and-farrer-park\""
     },
     "singapore-attraction-tickets-worth-it": {
       "items": [
@@ -418,14 +461,69 @@
         "sg-gardens",
         "sg-safari",
         "sg-pass"
-      ]
+      ],
+      "before": "<h2 id=\"free-things-that-beat-paid-ones\""
     },
     "night-safari-or-singapore-zoo": {
       "items": [
         "sg-safari",
         "sg-zoo",
         "sg-birds"
-      ]
+      ],
+      "before": "<h2 id=\"a-good-day-at-mandai\""
+    },
+    "malaysia-visa-for-indians-2027": {
+      "items": [
+        "my-bus",
+        "my-petronas",
+        "my-genting"
+      ],
+      "before": "<h2 id=\"still-worth-visiting-malaysia\""
+    },
+    "malaysia-visa-hindi": {
+      "items": [
+        "my-bus",
+        "my-petronas",
+        "my-genting"
+      ],
+      "before": "<h2 id=\"combo-trip\"",
+      "lang": "hi"
+    },
+    "singapore-to-malaysia-hindi": {
+      "items": [
+        "my-bus"
+      ],
+      "before": "<h2 id=\"5\"",
+      "lang": "hi"
+    },
+    "singapore-trip-cost-hindi": {
+      "items": [
+        "sg-pass",
+        "sg-uss",
+        "sg-gardens"
+      ],
+      "before": "<h2 id=\"sample-budget\"",
+      "lang": "hi"
+    },
+    "places-to-visit-in-singapore-hindi": {
+      "items": [
+        "sg-uss",
+        "sg-gardens",
+        "sg-safari",
+        "sg-pass"
+      ],
+      "before": "<h2 id=\"section-2-2-2\"",
+      "lang": "hi"
+    },
+    "singapore-5-day-itinerary-hindi": {
+      "items": [
+        "sg-uss",
+        "sg-gardens",
+        "sg-safari",
+        "sg-pass"
+      ],
+      "before": "<h2 id=\"section-2\"",
+      "lang": "hi"
     }
   },
   "home": [

@@ -63,6 +63,9 @@ const MOVED = {
   'resources.html': ['/trip-finder.html', 'Our travel tools have moved: try the trip finder and the trip cost calculator.'],
   'newsletter.html': ['/', 'This page has moved.'],
   'testimonials.html': ['/work-with-us.html', 'This page has moved.'],
+  // Addresses people type or guess, which used to show "page not found"
+  'for-brands.html': ['/work-with-us.html', 'Working with us is explained on this page.'],
+  'blog/index.html': ['/blog.html', 'All our guides are on one page.'],
 };
 for (const [file, [to, note]] of Object.entries(MOVED)) {
   fs.writeFileSync(path.join(ROOT, file), `<!DOCTYPE html>

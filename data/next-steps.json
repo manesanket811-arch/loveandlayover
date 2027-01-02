@@ -1,0 +1,137 @@
+{
+  "_readme": "One clear next step inside the most-read guides, because most visitors read one page and leave. Keyed by guide. \"before\" = the heading it goes above (the id of the h2): after the main answer, before people stop reading. Used by scripts/build-posts.cjs; tests/next-steps.test.cjs checks every link and heading. Hindi guides point to Hindi pages.",
+  "guides": {
+    "how-to-get-a-job-in-singapore": {
+      "before": "compass-the-points-test-for-the-ep",
+      "to": "/compass-score-calculator.html",
+      "title": "Would you get the 40 points?",
+      "text": "Answer a few questions and see your COMPASS score before you apply."
+    },
+    "good-salary-in-singapore": {
+      "before": "salary-by-salary",
+      "to": "/blog/how-to-get-a-job-in-singapore.html",
+      "title": "Want a job that pays this?",
+      "text": "Where to apply from India, which pass you need and how hiring works."
+    },
+    "malaysia-visa-for-indians-2027": {
+      "before": "document-checklist",
+      "to": "/blog/singapore-to-malaysia-by-bus-or-train.html",
+      "title": "Going from Singapore?",
+      "text": "Bus, train or flight: times, fares and which one to choose."
+    },
+    "singapore-mrt-map-and-guide": {
+      "before": "fares",
+      "to": "/singapore-area-finder.html",
+      "title": "Which area suits you?",
+      "text": "Moving here? Put in your budget and office, and see where to look for a home."
+    },
+    "singapore-trip-cost-hindi": {
+      "before": "flights",
+      "to": "/blog/singapore-5-day-itinerary-hindi.html",
+      "title": "इस बजट में 5 दिन कैसे घूमें?",
+      "text": "सुबह से रात तक का पूरा प्लान, हर दिन के लिए।"
+    },
+    "what-to-buy-in-singapore": {
+      "before": "where-to-shop",
+      "to": "/blog/gst-refund-singapore-tourists.html",
+      "title": "Visiting? Claim your GST back",
+      "text": "Who can claim, how much really comes back, and where the airport counters are."
+    },
+    "singapore-to-malaysia-by-bus-or-train": {
+      "before": "option-2-cross-border-buses-to-johor-bahru",
+      "to": "/blog/malaysia-visa-for-indians-2027.html",
+      "title": "Check your Malaysia visa first",
+      "text": "Indian passports need one again since 1 January 2027. See who does not, and how to apply."
+    },
+    "gold-limit-singapore-to-india": {
+      "before": "how-much-duty-is-there-on-gold",
+      "to": "/blog/what-to-buy-in-singapore.html",
+      "title": "What is worth buying here?",
+      "text": "Gifts, phones and more, with prices and where to find them."
+    },
+    "thaipusam-singapore-2027": {
+      "before": "silver-chariot-on-21-january-chetty-pusam",
+      "to": "/singapore-this-month.html",
+      "title": "What else is on this month?",
+      "text": "Festivals, light-ups and free events in Singapore, by date."
+    },
+    "malaysia-visa-hindi": {
+      "before": "arrival-card",
+      "to": "/blog/singapore-to-malaysia-hindi.html",
+      "title": "सिंगापुर से मलेशिया कैसे जाएँ?",
+      "text": "बस, ट्रेन या फ़्लाइट: समय, किराया और कौन सा रास्ता चुनें।"
+    },
+    "singapore-salary-hindi": {
+      "before": "in-rupees",
+      "to": "/blog/singapore-job-hindi.html",
+      "title": "ऐसी नौकरी मिलेगी कैसे?",
+      "text": "भारत से जॉब ढूँढने का पूरा तरीका, कदम दर कदम।"
+    },
+    "indian-groceries-in-singapore": {
+      "before": "indian-shops-near-you",
+      "to": "/blog/indian-restaurants-singapore.html",
+      "title": "Rather eat out tonight?",
+      "text": "Indian restaurants by area, with vegetarian and Jain options."
+    },
+    "singapore-malaysia-7-day-itinerary": {
+      "before": "day-4-singapore-to-kuala-lumpur",
+      "to": "/blog/malaysia-visa-for-indians-2027.html",
+      "title": "Sort the Malaysia visa early",
+      "text": "It has to be approved before you arrive. See the steps and documents."
+    },
+    "singapore-changes-2027-for-indians": {
+      "before": "3-one-pass-ai-and-tech-track",
+      "to": "/compass-score-calculator.html",
+      "title": "Do you still qualify in 2027?",
+      "text": "Check your COMPASS points for the Employment Pass in a minute."
+    },
+    "batam-trip-from-singapore": {
+      "before": "a-full-day-plan",
+      "to": "/blog/bintan-trip-from-singapore.html",
+      "title": "Batam or Bintan?",
+      "text": "Want a beach and a quiet weekend? Read about our own Bintan trip."
+    },
+    "chinese-new-year-singapore-2027": {
+      "before": "events",
+      "to": "/singapore-leave-planner.html",
+      "title": "Turn it into a longer break",
+      "text": "See which leave days give you the most time off around the 2027 holidays."
+    },
+    "singapore-visa-hindi": {
+      "before": "documents",
+      "to": "/blog/singapore-trip-cost-hindi.html",
+      "title": "ट्रिप में कुल कितना खर्च होगा?",
+      "text": "फ़्लाइट, होटल, खाना और टिकट, सब रुपये में।"
+    },
+    "work-permit-s-pass-hindi": {
+      "before": "employer-pays",
+      "to": "/blog/singapore-salary-hindi.html",
+      "title": "हाथ में कितने पैसे आएँगे?",
+      "text": "अलग-अलग काम की सैलरी और महीने का खर्च, रुपये में।"
+    },
+    "moving-to-singapore-from-india": {
+      "before": "step-2-understand-the-work-pass-rules",
+      "to": "/singapore-move-planner.html",
+      "title": "Get your own moving plan",
+      "text": "Enter your moving date, salary and family, and get dated steps and costs."
+    },
+    "moving-to-singapore-hindi": {
+      "before": "first-month",
+      "to": "/blog/renting-in-singapore-hindi.html",
+      "title": "रहने के लिए घर कैसे लें?",
+      "text": "किराया, डिपॉज़िट और घर देखते समय क्या पूछें।"
+    },
+    "singapore-trip-cost-from-india": {
+      "before": "flights-from-india",
+      "to": "/singapore-trip-cost-calculator.html",
+      "title": "What would your trip cost?",
+      "text": "Put in your days, people and style, and get your own total in rupees."
+    },
+    "bintan-trip-from-singapore": {
+      "before": "getting-around-bintan",
+      "to": "/blog/batam-trip-from-singapore.html",
+      "title": "Only have one day?",
+      "text": "Batam is closer and cheaper for a day out. See our full-day plan."
+    }
+  }
+}

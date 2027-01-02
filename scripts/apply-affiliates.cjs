@@ -18,8 +18,10 @@ for (const f of fs.readdirSync(BLOG).filter(f => f.endsWith('.html'))) {
   const before = fs.readFileSync(file, 'utf8');
   let html = before.replace(MARKED, '\n');
   const cfg = DATA.posts[f.replace(/\.html$/, '')];
-  const box = cfg ? klookBox(cfg.items, { id: 'book-tickets' }) : '';
+  const box = cfg ? klookBox(cfg.items, { id: 'book-tickets', lang: cfg.lang || 'en' }) : '';
   if (box) {
+    // A renamed heading must not quietly send the box back to the bottom of the page
+    if (cfg.before && !html.includes(cfg.before)) throw new Error(`${f}: no ${cfg.before} to put the Klook box above`);
     const anchor = [cfg.before, ...ANCHORS].find(a => a && html.includes(a));
     if (!anchor) throw new Error(`${f}: no place to put the Klook box`);
     const i = html.indexOf(anchor);

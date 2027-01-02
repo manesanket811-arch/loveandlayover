@@ -28,6 +28,9 @@ const credits = JSON.parse(fs.readFileSync(path.join(ROOT, 'images', 'destinatio
 // The older form, "video": "ID" with {{video}} in the body, still works.
 const VE = require('./video-embed.cjs');
 
+// One clear next step inside the most-read guides (data/next-steps.json)
+const NEXT = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'next-steps.json'), 'utf8')).guides;
+
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s = '') => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
 const strip = (h = '') => unesc(h.replace(/<[^>]+>/g, '')).trim();
@@ -37,10 +40,10 @@ const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null
 const UI = {
   en: { faq: 'FAQs', read: 'min read', updated: 'Updated', by: 'By Sanket &amp; Nikita, living in Singapore', follow: 'Follow our life in Singapore',
         followText: 'We live here and film it: new food finds, travel films and our Life in Singapore vlog series.', sub: 'Subscribe on YouTube', ig: 'Follow on Instagram',
-        toc: 'On this page', more: 'Keep planning', note: (d) => `Prices and opening details change often. Figures here are approximate as of ${d}, so please check official websites before you book.` },
+        toc: 'On this page', next: 'Next step', more: 'Keep planning', note: (d) => `Prices and opening details change often. Figures here are approximate as of ${d}, so please check official websites before you book.` },
   hi: { faq: 'अक्सर पूछे जाने वाले सवाल', read: 'मिनट में पढ़ें', updated: 'अपडेट', by: 'संकेत और निकिता, सिंगापुर से', follow: 'सिंगापुर में हमारी ज़िंदगी देखें',
         followText: 'हम सिंगापुर में रहते हैं और यहाँ की ज़िंदगी, खाना और घूमने की जगहें फ़िल्म करते हैं।', sub: 'YouTube पर सब्सक्राइब करें', ig: 'Instagram पर फ़ॉलो करें',
-        toc: 'इस पेज पर', more: 'आगे की प्लानिंग', note: (d) => `दाम और समय बदलते रहते हैं। ये आँकड़े ${d} के अनुमान हैं, बुकिंग से पहले ऑफ़िशियल वेबसाइट ज़रूर देखें।` },
+        next: 'अगला कदम', toc: 'इस पेज पर', more: 'आगे की प्लानिंग', note: (d) => `दाम और समय बदलते रहते हैं। ये आँकड़े ${d} के अनुमान हैं, बुकिंग से पहले ऑफ़िशियल वेबसाइट ज़रूर देखें।` },
 };
 const u0 = (p) => `/blog/${p.slug}.html`;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -101,6 +104,12 @@ function build(p) {
     return `<h2 id="${id}">${t}</h2>`;
   });
   if (faq.length) toc.push(['faq', T.faq]);
+  const next = NEXT[p.slug];
+  if (next) {
+    const h = `<h2 id="${next.before}">`;
+    if (!body.includes(h)) throw new Error(`${p.slug}: no heading "${next.before}" for its next step (data/next-steps.json)`);
+    body = body.replace(h, () => `<a class="next-step" href="${next.to}"><small>${T.next}</small><b>${esc(next.title)}</b><span>${esc(next.text)}</span></a>\n${h}`);
+  }
 
   // Our own notes ("Our home", "What surprised us most"…) get the magazine pull-quote style (issue #56)
   body = body.replace(/<div class="place"><h3>(?=(?:Our |What we |What surprised us))/g, '<div class="place ours"><h3>');

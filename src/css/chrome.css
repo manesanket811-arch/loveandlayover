@@ -566,6 +566,8 @@ html[data-theme="dark"] nav.tabs, html[data-theme="dark"] .dfilters { background
 html[data-theme="dark"] :is(.band-wa, .nband) { background: #0f2a1c !important; border-color: #1d4a32 !important; }
 html[data-theme="dark"] a.nmonth { background: #2a2114 !important; border-color: #4a3a22 !important; }
 html[data-theme="dark"] :is(.klook-box, aside.ll-video, label.check, button.tf-opt) { background: var(--card) !important; border-color: var(--line) !important; }
+html[data-theme="dark"] .klook-item { border-color: var(--line); }
+html[data-theme="dark"] .klook-item em { color: #ffb27a; }
 html[data-theme="dark"] :is(.shop-facts li, .shop-payid) { background: var(--sand-2) !important; }
 html[data-theme="dark"] :is(.card-img, .post-img, .mp-img):has(img.m-fade:not(.loaded)) { background: linear-gradient(90deg, #151f30, #1c2740, #151f30); background-size: 200% 100%; }
 html[data-theme="dark"] label.check:has(input:checked), html[data-theme="dark"] button.tf-opt[aria-pressed="true"], html[data-theme="dark"] button.tf-opt.on { background: #35210f !important; border-color: var(--accent) !important; }

@@ -24,7 +24,7 @@ const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return
 // ---- site counts ----
 const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos-data.json'), 'utf8'));
 const posts = fs.readdirSync(path.join(REPO, 'data', 'posts')).map((f) => JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'posts', f), 'utf8')));
-const guides = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html')).length;
+const guides = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html') && f !== 'index.html').length;
 const hindi = posts.filter((p) => p.lang === 'hi').length;
 const destinations = fs.readdirSync(path.join(ROOT, 'destinations')).filter((f) => f.endsWith('.html') && f !== 'index.html').length;
 const tools = (fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8').match(/<a class="tool"[^>]*? href="\/(?!ask-us)[^"]+"/g) || []).length;

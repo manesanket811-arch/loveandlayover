@@ -48,10 +48,18 @@
     if (a && window.gtag) window.gtag('event', 'whatsapp_click', { page_path: location.pathname });
   });
 
-  // Count clicks on affiliate links: Klook (which product) and other partners like Wise
+  // Count clicks on partner links: Klook (which product), Wise, and any other link marked sponsored (evisas.com)
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-klook], a[data-partner]');
-    if (a && window.gtag) window.gtag('event', 'affiliate_click', { partner: a.getAttribute('data-partner') || 'klook', affiliate_item: a.getAttribute('data-klook') || a.getAttribute('data-partner'), page_path: location.pathname });
+    var a = e.target.closest && e.target.closest('a[data-klook], a[data-partner], a[rel~="sponsored"]');
+    if (!a || !window.gtag) return;
+    var partner = a.getAttribute('data-partner') || (a.hasAttribute('data-klook') ? 'klook' : a.hostname.replace(/^www\./, '').split('.')[0]);
+    window.gtag('event', 'affiliate_click', { partner: partner, affiliate_item: a.getAttribute('data-klook') || partner, page_path: location.pathname });
+  });
+
+  // Count taps on the "Next step" card inside a guide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.next-step');
+    if (a && window.gtag) window.gtag('event', 'next_step_click', { to: a.getAttribute('href'), page_path: location.pathname });
   });
 
   // ---------- Reading history (issue #60) ----------
@@ -439,7 +447,7 @@
   // Staggered scroll reveals for common blocks below the first screen
   if ('IntersectionObserver' in window) {
     var SEL = 'main h2, main .card, main .post, main .dcard, main .mp-card, main .nitem, main .hn, main .stat, main .start-grid > a, ' +
-              'main .create-mini > div, main .brief-list > li, main .cost-card, main .table-wrap, main .post-faq details, main .klook-box, main .partner, main .tile, main .step';
+              'main .create-mini > div, main .brief-list > li, main .cost-card, main .table-wrap, main .post-faq details, main .partner, main .tile, main .step';
     var vh = window.innerHeight, seen = [], parents = [], counts = [];
     [].forEach.call(document.querySelectorAll(SEL), function (el) {
       if (el.closest('.reveal, .m-rv, .hero, .now-strip, .logo-marquee, header, footer, nav, [data-no-motion]')) return;
@@ -664,8 +672,10 @@
   var follow = document.querySelector('.post-follow, .author-box, .ll-author');
   if (follow && follow.parentNode) follow.parentNode.insertBefore(helpful, follow); else body.appendChild(helpful);
 
-  // "Read next": the first related guide slides in near the end
-  var rel = document.querySelector('.related a[href], .related-posts a[href]');
+  // "Read next": the first related guide slides in about halfway, where most readers are when they leave
+  // (skipping the one the guide's own "Next step" card already offers)
+  var step = document.querySelector('a.next-step');
+  var rel = [].filter.call(document.querySelectorAll('.related a[href], .related-posts a[href]'), function (a) { return !step || a.getAttribute('href') !== step.getAttribute('href'); })[0];
   if (rel && !sessionStorage.getItem('ll-next-off')) {
     var title = (rel.querySelector('h3, h4, b, strong') || rel).textContent.trim();
     var im = rel.querySelector('img');
@@ -673,7 +683,7 @@
     var src = im ? (im.currentSrc || im.src) : bg ? (bg.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1] : '';
     if (title) {
       var card = document.createElement('a'); card.className = 'll-next'; card.href = rel.getAttribute('href');
-      card.innerHTML = (src ? '<img src="' + src + '" alt="" loading="lazy">' : '') + '<span><small>Read next</small><b></b></span><button type="button" aria-label="Close">×</button>';
+      card.innerHTML = (src ? '<img src="' + src + '" alt="" loading="lazy">' : '') + '<span><small>' + (document.documentElement.lang === 'hi' ? 'आगे पढ़ें' : 'Read next') + '</small><b></b></span><button type="button" aria-label="Close">×</button>';
       card.querySelector('b').textContent = title.slice(0, 120);
       card.addEventListener('click', function (e) {
         if (e.target.closest('button')) { e.preventDefault(); card.classList.remove('show'); try { sessionStorage.setItem('ll-next-off', '1'); } catch (er) {} return; }
@@ -687,7 +697,7 @@
           nt = false;
           var max = document.documentElement.scrollHeight - window.innerHeight, k = max > 0 ? window.scrollY / max : 0;
           var footerTop = (document.querySelector('footer.ftr') || document.body).getBoundingClientRect().top;
-          card.classList.toggle('show', k > 0.62 && footerTop > window.innerHeight * 0.9 && !card.dataset.off);
+          card.classList.toggle('show', k > 0.45 && footerTop > window.innerHeight * 0.9 && !card.dataset.off);
         });
       }, { passive: true });
     }

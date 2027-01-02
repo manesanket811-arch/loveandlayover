@@ -16,15 +16,24 @@ function klookUrl(url) {
 const STYLE = `<style>.klook-box{margin:32px 0;padding:22px;border:1px solid #e8e2d9;border-radius:20px;background:#fffaf3}.klook-box h2{margin-top:0!important}.klook-note{margin:2px 0 14px!important}.partner-tag{font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--muted, #6b7280)!important;text-decoration:none!important}.partner-tag:hover{text-decoration:underline!important}.klook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.klook-item{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:var(--card, #fff);border:1px solid #e8e2d9;color:var(--ink, #0a1628)!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}.klook-item:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,22,40,.1)}.klook-item b{font-size:1rem;font-weight:700;line-height:1.35}.klook-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:560px){.klook-grid.n4{grid-template-columns:minmax(0,1fr)}}.klook-item span{font-size:.88rem;font-weight:400;line-height:1.5;color:var(--muted, #5b6472)}.klook-item em{margin-top:auto;padding-top:4px;font-style:normal;font-weight:700;font-size:.88rem;color:#b5561a}</style>`;
 
 // Returns '' when there is no affiliate ID or no products, so nothing renders
-function klookBox(keys, { id = 'book', heading = 'Tickets & tours we’d book' } = {}) {
-  const items = (keys || []).map(k => [k, DATA.products[k]]).filter(([, p]) => p);
+// lang 'hi' uses each product's Hindi name and text ("hi" in data/klook.json)
+const BOX = {
+  en: { heading: 'Tickets & tours we’d book', partner: 'Partner links', cta: 'Check prices on Klook →' },
+  hi: { heading: 'टिकट और टूर: हमारी पसंद', partner: 'पार्टनर लिंक', cta: 'Klook पर दाम देखें →' },
+};
+function klookBox(keys, { id = 'book', lang = 'en', heading = BOX[lang].heading } = {}) {
+  const T = BOX[lang];
+  const items = (keys || []).map(k => [k, DATA.products[k]]).filter(([, p]) => p).map(([k, p]) => {
+    if (lang !== 'en' && !p[lang]) throw new Error(`data/klook.json: ${k} has no "${lang}" text`);
+    return [k, { ...p, ...p[lang] }];
+  });
   if (!DATA.aid || !items.length) return '';
   return `${STYLE}
 <section class="klook-box" aria-labelledby="${id}">
   <h2 id="${id}">${esc(heading)}</h2>
-  <p class="klook-note"><a class="partner-tag" href="/about.html#affiliate-disclosure">Partner links</a></p>
+  <p class="klook-note"><a class="partner-tag" href="/about.html#affiliate-disclosure">${T.partner}</a></p>
   <div class="klook-grid${items.length === 4 ? ' n4' : ''}">
-${items.map(([k, p]) => `    <a class="klook-item" href="${esc(klookUrl(p.url))}" target="_blank" rel="sponsored noopener" data-klook="${esc(k)}"><b>${esc(p.name)}</b><span>${esc(p.blurb)}</span><em>Check prices on Klook →</em></a>`).join('\n')}
+${items.map(([k, p]) => `    <a class="klook-item" href="${esc(klookUrl(p.url))}" target="_blank" rel="sponsored noopener" data-klook="${esc(k)}"><b>${esc(p.name)}</b><span>${esc(p.blurb)}</span><em>${T.cta}</em></a>`).join('\n')}
   </div>
 </section>`;
 }
