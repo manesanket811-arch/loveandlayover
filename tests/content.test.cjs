@@ -185,3 +185,17 @@ test('holiday calendar file has every 2027 holiday in the guide', () => {
   for (const d of [...dates, '20270208']) assert.ok(ics.includes(`DTSTART;VALUE=DATE:${d}`), d);
   assert.equal(ics.match(/BEGIN:VEVENT/g).length, 12);
 });
+
+// The first thing a reader (or an AI answer) sees must be the answer, not an introduction to the page.
+test('guide openings answer the question first', () => {
+  const dir = path.join(__dirname, '../data/posts');
+  const vague = /opens more doors than|is the question we get most|Here's what to know, whether|most popular first|Now what\?/;
+  for (const f of fs.readdirSync(dir)) {
+    const { slug, body } = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (slug === 'thailand-food-guide') continue; // opens with its overview heading
+    const lead = body.match(/^<p class="lead">([\s\S]*?)<\/p>/);
+    assert.ok(lead, `${slug}: starts with the lead paragraph`);
+    assert.doesNotMatch(lead[1], vague, `${slug}: opening is a general introduction`);
+    assert.ok(!/^<strong>/.test(lead[1]) || !/^\s*<div class="tip"><b>The quick answer/.test(body.slice(lead[0].length)), `${slug}: the quick answer box repeats the opening`);
+  }
+});

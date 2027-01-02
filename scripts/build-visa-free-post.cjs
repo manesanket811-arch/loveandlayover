@@ -12,7 +12,7 @@ const sec=(type)=>G.filter(d=>d.visaType===type).sort((a,b)=>a.name.localeCompar
  `<div class="place"><h3>${d.name} <small>Best ${d.best.replace(/-/g,'–')}</small></h3><p>${visaText(d)}</p><div class="facts"><span>About ${fmt(d.inr.lo)}–${fmt(d.inr.hi)} a day</span><span><a href="/destinations/${d.slug}.html">${d.name} guide</a></span></div></div>`).join('\n');
 const names=t=>G.filter(d=>d.visaType===t).map(d=>d.name).sort();
 const list=a=>a.slice(0,-1).join(', ')+' and '+a.at(-1);
-const body=`<p class="lead">An Indian passport opens more doors than many people think. Across the countries we cover, a good number let Indians in without arranging a visa in advance, a few give a visa on arrival, and many others offer an online e-visa. Here's the full list, with what each one actually needs.</p>
+const body=`<p class="lead"><strong>Indians can visit ${list(names('free'))} without arranging a visa in advance.</strong> ${list(names('arrival'))} give a visa on arrival. These are from the countries we cover, and some still ask for a free online form or a permit.</p>
 <div class="tip"><b>Check before you book</b>Visa rules change, sometimes with little notice. Everything here was reviewed in ${'December 2026'}, but always confirm on the official government or embassy website before you pay for flights.</div>
 
 <h2>The quick list</h2>
