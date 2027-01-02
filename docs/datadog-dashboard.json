@@ -25,7 +25,7 @@
   {
    "definition": {
     "type": "note",
-    "content": "**www.loveandlayover.in**: real visitors only. Use **country** and **device** at the top to filter the visitor boxes. Some visitors block trackers, so the real numbers are a little higher.",
+    "content": "**www.loveandlayover.in**: real people only. Bots and servers (about 9 in 10 visits) are left out, so numbers are lower than on other Datadog pages. Use **country** and **device** at the top to filter the visitor boxes. Some visitors block trackers, so the real numbers are a little higher.",
     "background_color": "white",
     "font_size": "14",
     "text_align": "left",
@@ -38,7 +38,7 @@
     "x": 0,
     "y": 0,
     "width": 12,
-    "height": 1
+    "height": 2
    }
   },
   {
@@ -63,7 +63,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.error.count:>0"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.error.count:>0"
            },
            "indexes": [
             "*"
@@ -77,7 +77,7 @@
            "data_source": "rum",
            "name": "b",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -140,7 +140,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -198,7 +198,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:page_not_found"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:page_not_found"
            },
            "indexes": [
             "*"
@@ -255,7 +255,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline @ci.status:error"
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.status:error"
            },
            "indexes": [
             "*"
@@ -312,7 +312,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.frustration.type:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.frustration.type:*"
            },
            "indexes": [
             "*"
@@ -369,7 +369,7 @@
            "data_source": "logs",
            "name": "a",
            "search": {
-            "query": "service:love-and-layovers status:(warn OR error)"
+            "query": "service:love-and-layovers -@network.client.geoip.as.type:hosting status:(warn OR error)"
            },
            "indexes": [
             "*"
@@ -427,7 +427,7 @@
            "data_source": "rum",
            "name": "e",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:error"
            },
            "indexes": [
             "*"
@@ -441,7 +441,7 @@
            "data_source": "ci_pipelines",
            "name": "d",
            "search": {
-            "query": "ci_level:pipeline @ci.pipeline.name:\"Deploy site\""
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.pipeline.name:\"Deploy site\""
            },
            "indexes": [
             "*"
@@ -476,7 +476,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 1,
+    "y": 2,
     "width": 12,
     "height": 6
    }
@@ -503,7 +503,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -543,7 +543,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session @geo.country:India"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @geo.country:India"
            },
            "indexes": [
             "*"
@@ -583,7 +583,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session @geo.country:Singapore"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @geo.country:Singapore"
            },
            "indexes": [
             "*"
@@ -623,7 +623,7 @@
            "data_source": "rum",
            "name": "v",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -637,7 +637,7 @@
            "data_source": "rum",
            "name": "s",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -677,7 +677,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -718,7 +718,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session @session.view.count:1"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @session.view.count:1"
            },
            "indexes": [
             "*"
@@ -732,7 +732,7 @@
            "data_source": "rum",
            "name": "b",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -779,7 +779,7 @@
            "data_source": "rum",
            "name": "s",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -793,7 +793,7 @@
            "data_source": "rum",
            "name": "v",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -836,7 +836,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -894,7 +894,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -945,7 +945,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -996,7 +996,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -1037,6 +1037,46 @@
      },
      {
       "definition": {
+       "type": "query_value",
+       "title": "Bot visits left out of this dashboard",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device (@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 9,
+       "y": 6,
+       "width": 3,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
        "type": "toplist",
        "title": "Phone or computer system",
        "requests": [
@@ -1047,7 +1087,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -1058,7 +1098,7 @@
            "group_by": [
             {
              "facet": "@os.name",
-             "limit": 10,
+             "limit": 5,
              "sort": {
               "aggregation": "count",
               "order": "desc"
@@ -1081,9 +1121,9 @@
       },
       "layout": {
        "x": 9,
-       "y": 6,
+       "y": 8,
        "width": 3,
-       "height": 4
+       "height": 2
       }
      },
      {
@@ -1098,7 +1138,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session -@session.referrer:*loveandlayover.in*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @session.referrer:* -@session.referrer:*loveandlayover.in*"
            },
            "indexes": [
             "*"
@@ -1149,7 +1189,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -1192,7 +1232,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 7,
+    "y": 8,
     "width": 12,
     "height": 15
    }
@@ -1218,7 +1258,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -1241,7 +1281,7 @@
            "data_source": "rum",
            "name": "b",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -1253,11 +1293,10 @@
            "group_by": [
             {
              "facet": "@view.url_path",
-             "limit": 20,
+             "limit": 100,
              "sort": {
-              "aggregation": "median",
-              "order": "desc",
-              "metric": "@view.time_spent"
+              "aggregation": "count",
+              "order": "desc"
              }
             }
            ]
@@ -1266,7 +1305,7 @@
            "data_source": "rum",
            "name": "c",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -1278,11 +1317,10 @@
            "group_by": [
             {
              "facet": "@view.url_path",
-             "limit": 20,
+             "limit": 100,
              "sort": {
-              "aggregation": "pc75",
-              "order": "desc",
-              "metric": "@view.largest_contentful_paint"
+              "aggregation": "count",
+              "order": "desc"
              }
             }
            ]
@@ -1331,7 +1369,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -1342,7 +1380,7 @@
            "group_by": [
             {
              "facet": "@view.url_path",
-             "limit": 15,
+             "limit": 50,
              "sort": {
               "aggregation": "count",
               "order": "desc"
@@ -1386,7 +1424,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.url_path:/blog/* -@view.url_path:*hindi*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.url_path:/blog/* -@view.url_path:*hindi*"
            },
            "indexes": [
             "*"
@@ -1437,7 +1475,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.url_path:*hindi*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.url_path:*hindi*"
            },
            "indexes": [
             "*"
@@ -1488,7 +1526,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.url_path:/destinations/*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.url_path:/destinations/*"
            },
            "indexes": [
             "*"
@@ -1539,7 +1577,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view (@view.url_path:*calculator* OR @view.url_path:*planner* OR @view.url_path:*finder* OR @view.url_path:*checker*)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view (@view.url_path:*calculator* OR @view.url_path:*planner* OR @view.url_path:*finder* OR @view.url_path:*checker*)"
            },
            "indexes": [
             "*"
@@ -1590,7 +1628,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -1633,7 +1671,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 22,
+    "y": 23,
     "width": 12,
     "height": 15
    }
@@ -1660,7 +1698,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:affiliate_click"
            },
            "indexes": [
             "*"
@@ -1700,7 +1738,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:affiliate_click"
            },
            "indexes": [
             "*"
@@ -1714,7 +1752,7 @@
            "data_source": "rum",
            "name": "b",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session"
            },
            "indexes": [
             "*"
@@ -1760,7 +1798,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(book_call_link OR book_call_click)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(book_call_link OR book_call_click)"
            },
            "indexes": [
             "*"
@@ -1800,7 +1838,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(generate_lead OR enquiry_form OR enquiry_form_email_app)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(generate_lead OR enquiry_form OR enquiry_form_email_app)"
            },
            "indexes": [
             "*"
@@ -1840,7 +1878,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:video_play"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:video_play"
            },
            "indexes": [
             "*"
@@ -1880,7 +1918,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:chat_question"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:chat_question"
            },
            "indexes": [
             "*"
@@ -1921,7 +1959,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:affiliate_click"
            },
            "indexes": [
             "*"
@@ -1960,7 +1998,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:affiliate_click"
            },
            "indexes": [
             "*"
@@ -2011,7 +2049,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(youtube_click OR youtube_subscribe_click OR instagram_click OR whatsapp_click OR whatsapp_channel_click)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(youtube_click OR youtube_subscribe_click OR instagram_click OR whatsapp_click OR whatsapp_channel_click)"
            },
            "indexes": [
             "*"
@@ -2062,7 +2100,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(book_call_link OR book_call_click OR generate_lead OR enquiry_form OR enquiry_form_email_app)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(book_call_link OR book_call_click OR generate_lead OR enquiry_form OR enquiry_form_email_app)"
            },
            "indexes": [
             "*"
@@ -2113,7 +2151,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(globe_use OR salary_calc_use OR salary_by_job OR transfer_calc_use OR compass_use OR layover_plan OR leave_planner OR visa_check OR malaysia_trip_check OR area_finder OR today_plan OR trip_budget_use OR chat_question OR video_play OR share_image)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(globe_use OR salary_calc_use OR salary_by_job OR transfer_calc_use OR compass_use OR layover_plan OR leave_planner OR visa_check OR malaysia_trip_check OR area_finder OR today_plan OR trip_budget_use OR chat_question OR video_play OR share_image)"
            },
            "indexes": [
             "*"
@@ -2165,7 +2203,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @operation.name:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @operation.name:*"
            },
            "indexes": [
             "*"
@@ -2188,7 +2226,7 @@
            "data_source": "rum",
            "name": "b",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @operation.name:* @operation.status:failure"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @operation.name:* @operation.status:failure"
            },
            "indexes": [
             "*"
@@ -2199,7 +2237,7 @@
            "group_by": [
             {
              "facet": "@operation.name",
-             "limit": 15,
+             "limit": 100,
              "sort": {
               "aggregation": "count",
               "order": "desc"
@@ -2211,7 +2249,7 @@
            "data_source": "rum",
            "name": "c",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @operation.name:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @operation.name:*"
            },
            "indexes": [
             "*"
@@ -2223,11 +2261,10 @@
            "group_by": [
             {
              "facet": "@operation.name",
-             "limit": 15,
+             "limit": 100,
              "sort": {
-              "aggregation": "median",
-              "order": "desc",
-              "metric": "@operation.duration"
+              "aggregation": "count",
+              "order": "desc"
              }
             }
            ]
@@ -2268,7 +2305,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 37,
+    "y": 38,
     "width": 12,
     "height": 13
    }
@@ -2295,7 +2332,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2353,7 +2390,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2411,7 +2448,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2469,7 +2506,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2528,7 +2565,7 @@
            "data_source": "rum",
            "name": "m",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @device.type:Mobile"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @device.type:Mobile"
            },
            "indexes": [
             "*"
@@ -2543,7 +2580,7 @@
            "data_source": "rum",
            "name": "d",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @device.type:Desktop"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @device.type:Desktop"
            },
            "indexes": [
             "*"
@@ -2587,7 +2624,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2640,7 +2677,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2693,7 +2730,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:resource"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:resource"
            },
            "indexes": [
             "*"
@@ -2746,7 +2783,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:resource -@resource.url_host:*loveandlayover.in"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:resource -@resource.url_host:*loveandlayover.in"
            },
            "indexes": [
             "*"
@@ -2799,7 +2836,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:long_task"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:long_task"
            },
            "indexes": [
             "*"
@@ -2850,7 +2887,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -2895,7 +2932,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 50,
+    "y": 51,
     "width": 12,
     "height": 14
    }
@@ -2923,7 +2960,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:error"
            },
            "indexes": [
             "*"
@@ -2970,7 +3007,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:error"
            },
            "indexes": [
             "*"
@@ -3021,7 +3058,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:page_not_found"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:page_not_found"
            },
            "indexes": [
             "*"
@@ -3072,7 +3109,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:error"
            },
            "indexes": [
             "*"
@@ -3123,7 +3160,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:error"
            },
            "indexes": [
             "*"
@@ -3175,7 +3212,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.frustration.type:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.frustration.type:*"
            },
            "indexes": [
             "*"
@@ -3236,7 +3273,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:resource @resource.status_code:>=400"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:resource @resource.status_code:>=400"
            },
            "indexes": [
             "*"
@@ -3279,7 +3316,7 @@
       "definition": {
        "type": "log_stream",
        "title": "Latest warnings and errors",
-       "query": "service:love-and-layovers status:(warn OR error)",
+       "query": "service:love-and-layovers -@network.client.geoip.as.type:hosting status:(warn OR error)",
        "indexes": [],
        "columns": [
         "status_line",
@@ -3305,7 +3342,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 64,
+    "y": 65,
     "width": 12,
     "height": 17
    }
@@ -3332,7 +3369,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline @ci.pipeline.name:\"Deploy site\" @ci.status:success"
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.pipeline.name:\"Deploy site\" @ci.status:success"
            },
            "indexes": [
             "*"
@@ -3372,7 +3409,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline @ci.pipeline.name:\"Deploy site\""
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.pipeline.name:\"Deploy site\""
            },
            "indexes": [
             "*"
@@ -3413,7 +3450,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline @ci.status:error"
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.status:error"
            },
            "indexes": [
             "*"
@@ -3470,7 +3507,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline @ci.pipeline.name:\"Daily Singapore briefing\" @ci.status:error"
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.pipeline.name:\"Daily Singapore briefing\" @ci.status:error"
            },
            "indexes": [
             "*"
@@ -3528,7 +3565,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline "
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" "
            },
            "indexes": [
             "*"
@@ -3578,7 +3615,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline "
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" "
            },
            "indexes": [
             "*"
@@ -3628,7 +3665,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:pipeline "
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" "
            },
            "indexes": [
             "*"
@@ -3651,7 +3688,7 @@
            "data_source": "ci_pipelines",
            "name": "b",
            "search": {
-            "query": "ci_level:pipeline @ci.status:error"
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.status:error"
            },
            "indexes": [
             "*"
@@ -3662,7 +3699,7 @@
            "group_by": [
             {
              "facet": "@ci.pipeline.name",
-             "limit": 15,
+             "limit": 100,
              "sort": {
               "aggregation": "count",
               "order": "desc"
@@ -3674,7 +3711,7 @@
            "data_source": "ci_pipelines",
            "name": "c",
            "search": {
-            "query": "ci_level:pipeline "
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" "
            },
            "indexes": [
             "*"
@@ -3686,11 +3723,10 @@
            "group_by": [
             {
              "facet": "@ci.pipeline.name",
-             "limit": 15,
+             "limit": 100,
              "sort": {
-              "aggregation": "median",
-              "order": "desc",
-              "metric": "@duration"
+              "aggregation": "count",
+              "order": "desc"
              }
             }
            ]
@@ -3699,7 +3735,7 @@
            "data_source": "ci_pipelines",
            "name": "d",
            "search": {
-            "query": "ci_level:pipeline "
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" "
            },
            "indexes": [
             "*"
@@ -3711,11 +3747,10 @@
            "group_by": [
             {
              "facet": "@ci.pipeline.name",
-             "limit": 15,
+             "limit": 100,
              "sort": {
-              "aggregation": "max",
-              "order": "desc",
-              "metric": "@duration"
+              "aggregation": "count",
+              "order": "desc"
              }
             }
            ]
@@ -3769,7 +3804,7 @@
            "data_source": "ci_pipelines",
            "name": "a",
            "search": {
-            "query": "ci_level:job @ci.status:error"
+            "query": "ci_level:job @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.status:error"
            },
            "indexes": [
             "*"
@@ -3812,7 +3847,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 81,
+    "y": 82,
     "width": 12,
     "height": 12
    }
