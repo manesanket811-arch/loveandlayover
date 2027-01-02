@@ -373,6 +373,7 @@ These get old. Update them for the new year or season, or decide to stop.
 | Hostinger | The domain loveandlayover.in |
 | Cloudflare | Small service for payments and timed jobs |
 | Google Search Console and Analytics | Search results and visitors |
+| Datadog | Visitors, clicks, speed and errors. The dashboard is `docs/datadog-dashboard.json`: import it in Datadog |
 | YouTube, Instagram, WhatsApp Channel | Where the site links to |
 | Klook, Wise, evisas.com | Partner links that can earn money |
 | Cal.com | Bookings for the free call |
