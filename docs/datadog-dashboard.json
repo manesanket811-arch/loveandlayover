@@ -354,6 +354,11 @@
              "comparator": "<",
              "value": 99.5,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 99.5,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -416,6 +421,11 @@
              "comparator": ">",
              "value": 2500000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 2500000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -491,6 +501,11 @@
              "comparator": "<",
              "value": 99.9,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 99.9,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -566,6 +581,11 @@
              "comparator": "<",
              "value": 95,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 95,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -583,7 +603,7 @@
      {
       "definition": {
        "type": "note",
-       "content": "A box turns **yellow** when it needs a look and **red** when it needs action. No colour means it is fine. Bots are left out.",
+       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Plain counts, such as visits, have no target. Bots are left out.",
        "background_color": "yellow",
        "font_size": "14",
        "text_align": "left",
@@ -896,6 +916,204 @@
      {
       "definition": {
        "type": "query_value",
+       "title": "Visits against a week earlier",
+       "title_size": "16",
+       "title_align": "left",
+       "autoscale": true,
+       "precision": 0,
+       "text_align": "center",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * (a - week_before(a)) / week_before(a)",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           },
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": -30,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": "<",
+             "value": -10,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": -10,
+             "palette": "black_on_light_green"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 4,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "From Google against a week earlier",
+       "title_size": "16",
+       "title_align": "left",
+       "autoscale": true,
+       "precision": 0,
+       "text_align": "center",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @session.referrer:*google*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * (a - week_before(a)) / week_before(a)",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           },
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": -30,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": "<",
+             "value": -10,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": -10,
+             "palette": "black_on_light_green"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 4,
+       "y": 0,
+       "width": 4,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Page views against a week earlier",
+       "title_size": "16",
+       "title_align": "left",
+       "autoscale": true,
+       "precision": 0,
+       "text_align": "center",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * (a - week_before(a)) / week_before(a)",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           },
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": -30,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": "<",
+             "value": -10,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": -10,
+             "palette": "black_on_light_green"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 8,
+       "y": 0,
+       "width": 4,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
        "title": "From AI tools like ChatGPT",
        "title_size": "16",
        "title_align": "left",
@@ -931,7 +1149,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 0,
+       "y": 2,
        "width": 3,
        "height": 2
       }
@@ -981,7 +1199,7 @@
       },
       "layout": {
        "x": 3,
-       "y": 0,
+       "y": 2,
        "width": 3,
        "height": 2
       }
@@ -1038,7 +1256,7 @@
       },
       "layout": {
        "x": 6,
-       "y": 0,
+       "y": 2,
        "width": 3,
        "height": 2
       }
@@ -1101,7 +1319,7 @@
       },
       "layout": {
        "x": 9,
-       "y": 0,
+       "y": 2,
        "width": 3,
        "height": 2
       }
@@ -1161,7 +1379,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 2,
+       "y": 4,
        "width": 8,
        "height": 5
       }
@@ -1222,7 +1440,7 @@
       },
       "layout": {
        "x": 8,
-       "y": 2,
+       "y": 4,
        "width": 4,
        "height": 5
       }
@@ -1233,7 +1451,7 @@
     "x": 0,
     "y": 0,
     "width": 12,
-    "height": 8
+    "height": 10
    }
   },
   {
@@ -1435,7 +1653,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 8,
+    "y": 10,
     "width": 12,
     "height": 5
    }
@@ -1608,6 +1826,11 @@
              "comparator": ">",
              "value": 2500000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 2500000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -1683,7 +1906,7 @@
    },
    "layout": {
     "x": 0,
-    "y": 13,
+    "y": 15,
     "width": 12,
     "height": 7
    }
@@ -2342,6 +2565,11 @@
              "comparator": ">",
              "value": 2500000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 2500000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -2404,6 +2632,11 @@
              "comparator": ">",
              "value": 200000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 200000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -2460,6 +2693,11 @@
              "comparator": ">",
              "value": 0.1,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0.1,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -2820,6 +3058,11 @@
              "comparator": "<",
              "value": 99.5,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 99.5,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -2895,6 +3138,11 @@
              "comparator": "<",
              "value": 99.9,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 99.9,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -2970,6 +3218,11 @@
              "comparator": "<",
              "value": 75,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 75,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -3045,6 +3298,11 @@
              "comparator": "<",
              "value": 50,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 50,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -3120,6 +3378,11 @@
              "comparator": "<",
              "value": 50,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 50,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -3195,6 +3458,11 @@
              "comparator": "<",
              "value": 50,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 50,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -3719,6 +3987,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           },
@@ -3834,6 +4107,11 @@
              "comparator": "<",
              "value": 95,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 95,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -3896,6 +4174,11 @@
              "comparator": ">",
              "value": 180000000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 180000000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -3951,6 +4234,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -4192,6 +4480,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           },
@@ -4302,11 +4595,11 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Errors",
+       "title": "Pages with an error",
        "title_size": "16",
        "title_align": "left",
        "autoscale": true,
-       "precision": 0,
+       "precision": 2,
        "text_align": "center",
        "requests": [
         {
@@ -4316,7 +4609,21 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.error.count:>0"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
            },
            "indexes": [
             "*"
@@ -4329,7 +4636,30 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "100 * default_zero(a) / b",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           },
+           "conditional_formats": [
+            {
+             "comparator": ">",
+             "value": 2,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": ">",
+             "value": 0.5,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0.5,
+             "palette": "black_on_light_green"
+            }
+           ]
           }
          ]
         }
@@ -4383,6 +4713,11 @@
              "comparator": ">",
              "value": 5,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 5,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -4438,6 +4773,11 @@
              "comparator": ">",
              "value": 50,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 50,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -6389,6 +6729,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           },
@@ -6480,6 +6825,11 @@
              "comparator": ">",
              "value": 1800000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 1800000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -6542,6 +6892,11 @@
              "comparator": ">",
              "value": 800000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 800000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -6604,6 +6959,11 @@
              "comparator": ">",
              "value": 4000000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 4000000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -6679,6 +7039,11 @@
              "comparator": "<",
              "value": 75,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 75,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -6754,6 +7119,11 @@
              "comparator": "<",
              "value": 75,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 75,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -6816,6 +7186,11 @@
              "comparator": ">",
              "value": 300000000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 300000000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7427,6 +7802,11 @@
              "comparator": "<",
              "value": 90,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 90,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7477,6 +7857,11 @@
              "comparator": "<",
              "value": 90,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 90,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7527,6 +7912,11 @@
              "comparator": "<",
              "value": 90,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 90,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7577,6 +7967,11 @@
              "comparator": "<",
              "value": 90,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 90,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7627,6 +8022,11 @@
              "comparator": "<",
              "value": 90,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 90,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7689,6 +8089,11 @@
              "comparator": "<",
              "value": 99.5,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 99.5,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7830,6 +8235,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           },
@@ -7853,6 +8263,11 @@
              "comparator": ">",
              "value": 2500000000.0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 2500000000.0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -7995,6 +8410,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -8050,6 +8470,11 @@
              "comparator": ">",
              "value": 2,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 2,
+             "palette": "black_on_light_green"
             }
            ]
           }
@@ -8105,6 +8530,11 @@
              "comparator": ">",
              "value": 0,
              "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "black_on_light_green"
             }
            ]
           }
