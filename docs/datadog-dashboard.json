@@ -43,54 +43,58 @@
    "widget_ids": [
     "@5",
     "@6",
-    "@7"
+    "@7",
+    "@8"
    ]
   },
   {
    "id": "a64eb1c9-1f83-5055-a607-1a99f9f5acd1",
    "name": "Clicks and income",
    "widget_ids": [
-    "@8",
-    "@9"
+    "@9",
+    "@10",
+    "@11"
    ]
   },
   {
    "id": "bb1f4d30-845c-57e2-a4bd-e37639b59b47",
    "name": "Reliability (SRE)",
    "widget_ids": [
-    "@10",
-    "@11",
-    "@12"
+    "@12",
+    "@13",
+    "@14"
    ]
   },
   {
    "id": "f12a6bca-d3d6-5983-8101-94b11326dbd7",
    "name": "Updates and problems",
    "widget_ids": [
-    "@13",
-    "@14"
+    "@15",
+    "@16",
+    "@17"
    ]
   },
   {
    "id": "a1fbc002-024e-5d1a-8a6e-72692a6c88eb",
    "name": "Speed",
    "widget_ids": [
-    "@15",
-    "@16"
+    "@18",
+    "@19",
+    "@20"
    ]
   },
   {
    "id": "4bc1b24a-e58b-5419-afef-5c6921d7ab0c",
    "name": "All details",
    "widget_ids": [
-    "@17",
-    "@18",
-    "@19",
-    "@20",
     "@21",
     "@22",
     "@23",
-    "@24"
+    "@24",
+    "@25",
+    "@26",
+    "@27",
+    "@28"
    ]
   }
  ],
@@ -324,7 +328,7 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 99,
+           "value": 99.5,
            "palette": "white_on_red"
           },
           {
@@ -404,17 +408,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 85,
+           "value": 90,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 95,
+           "value": 97,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 95,
+           "value": 97,
            "palette": "white_on_green"
           }
          ]
@@ -464,7 +468,7 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 100,
+           "value": 200,
            "palette": "white_on_red"
           },
           {
@@ -527,17 +531,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 50,
+           "value": 100,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 100,
+           "value": 175,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 100,
+           "value": 175,
            "palette": "white_on_green"
           }
          ]
@@ -605,7 +609,10 @@
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 6,
@@ -650,22 +657,25 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 0,
+           "value": 1,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 1,
+           "value": 2,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 1,
+           "value": 2,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 9,
@@ -677,7 +687,7 @@
      {
       "definition": {
        "type": "note",
-       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Visits are good from 300 a week, Google visits from 100, and clicks from 1. Bots are left out.",
+       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Levels come from the history of the site, so a colour change means a real change. Bots are left out.",
        "background_color": "yellow",
        "font_size": "14",
        "text_align": "left",
@@ -1029,22 +1039,25 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": -30,
+           "value": -35,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": -10,
+           "value": -15,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": -10,
+           "value": -15,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 0,
@@ -1095,22 +1108,25 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": -30,
+           "value": -35,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": -10,
+           "value": -15,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": -10,
+           "value": -15,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 4,
@@ -1161,22 +1177,25 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": -30,
+           "value": -35,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": -10,
+           "value": -15,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": -10,
+           "value": -15,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 8,
@@ -1217,9 +1236,29 @@
           {
            "formula": "default_zero(a)"
           }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 2,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 5,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 5,
+           "palette": "white_on_green"
+          }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 0,
@@ -1267,9 +1306,29 @@
             }
            }
           }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 30000000000.0,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 60000000000.0,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 60000000000.0,
+           "palette": "white_on_green"
+          }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 3,
@@ -1324,9 +1383,29 @@
           {
            "formula": "a / b"
           }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 1.3,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 1.6,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 1.6,
+           "palette": "white_on_green"
+          }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 6,
@@ -1387,9 +1466,29 @@
             }
            }
           }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": ">",
+           "value": 88,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": ">",
+           "value": 82,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": "<=",
+           "value": 82,
+           "palette": "white_on_green"
+          }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 9,
@@ -1988,6 +2087,382 @@
   {
    "definition": {
     "type": "group",
+    "title": "Visitors day by day",
+    "title_align": "left",
+    "layout_type": "ordered",
+    "background_color": "vivid_orange",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Visits: this week and the week before",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "This week"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        },
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "week_before(a)",
+           "alias": "Week before"
+          }
+         ],
+         "style": {
+          "palette": "grey",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1w"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Visits from Google and everywhere else, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @session.referrer:*google*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Google"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        },
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @session.referrer:*google*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a - default_zero(b)",
+           "alias": "Everywhere else"
+          }
+         ],
+         "style": {
+          "palette": "blue",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "India and Singapore, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @geo.country:India"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "India"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        },
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session @geo.country:Singapore"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Singapore"
+          }
+         ],
+         "style": {
+          "palette": "blue",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 4,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Page views from AI tools, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view (@view.url_query.utm_source:(*chatgpt* OR *openai* OR *perplexity* OR *gemini* OR *copilot* OR *claude*) OR @view.referrer_url.url_host:(*chatgpt* OR *perplexity* OR *gemini* OR *copilot* OR *claude.ai*))"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "default_zero(a)",
+           "alias": "From AI tools"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 4,
+       "width": 6,
+       "height": 4
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 22,
+    "width": 12,
+    "height": 9
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
     "title": "Income",
     "title_align": "left",
     "layout_type": "ordered",
@@ -2045,7 +2520,10 @@
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 0,
@@ -2090,22 +2568,25 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 0,
+           "value": 1,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 1,
+           "value": 2,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 1,
+           "value": 2,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 4,
@@ -2165,7 +2646,10 @@
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1mo"
+       }
       },
       "layout": {
        "x": 8,
@@ -2636,6 +3120,212 @@
   {
    "definition": {
     "type": "group",
+    "title": "Clicks day by day",
+    "title_align": "left",
+    "layout_type": "ordered",
+    "background_color": "vivid_orange",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Partner, booking and brand clicks, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:affiliate_click"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "default_zero(a)",
+           "alias": "Partner links"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        },
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(book_call_link OR book_call_click)"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "default_zero(a)",
+           "alias": "Call booking"
+          }
+         ],
+         "style": {
+          "palette": "blue",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        },
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(generate_lead OR enquiry_form OR enquiry_form_email_app OR media_kit_pdf OR media_kit_brief_copy)"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "default_zero(a)",
+           "alias": "Brand enquiries"
+          }
+         ],
+         "style": {
+          "palette": "green",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Calculators, planners and other tools used, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.name:(salary_calc_use OR salary_by_job OR compass_use OR transfer_calc_use OR trip_budget_use OR layover_plan OR visa_check OR trip_finder_complete OR area_finder OR malaysia_trip_check OR leave_planner OR today_plan OR globe_use OR chat_question)"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "default_zero(a)",
+           "alias": "Times used"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 17,
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
     "title": "Targets and the allowance left",
     "title_align": "left",
     "layout_type": "ordered",
@@ -2778,7 +3468,7 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 99,
+           "value": 99.5,
            "palette": "white_on_red"
           },
           {
@@ -2858,17 +3548,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 60,
+           "value": 75,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 75,
+           "value": 85,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 75,
+           "value": 85,
            "palette": "white_on_green"
           }
          ]
@@ -3747,17 +4437,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 85,
+           "value": 90,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 95,
+           "value": 97,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 95,
+           "value": 97,
            "palette": "white_on_green"
           }
          ]
@@ -3814,17 +4504,17 @@
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 420000000000.0,
+           "value": 300000000000.0,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 180000000000.0,
+           "value": 150000000000.0,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 180000000000.0,
+           "value": 150000000000.0,
            "palette": "white_on_green"
           }
          ]
@@ -3874,22 +4564,25 @@
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 3,
+           "value": 5,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 0,
+           "value": 1,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 0,
+           "value": 1,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 8,
@@ -4353,22 +5046,25 @@
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 25,
+           "value": 15,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 5,
+           "value": 3,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 5,
+           "value": 3,
            "palette": "white_on_green"
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 4,
@@ -4380,11 +5076,11 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Taps that did nothing",
+       "title": "Dead taps per 100 visits",
        "title_size": "16",
        "title_align": "left",
        "autoscale": true,
-       "precision": 0,
+       "precision": 1,
        "text_align": "center",
        "requests": [
         {
@@ -4403,27 +5099,41 @@
             "aggregation": "count"
            },
            "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
           }
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "100 * default_zero(a) / b"
           }
          ],
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 200,
+           "value": 40,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 50,
+           "value": 20,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 50,
+           "value": 20,
            "palette": "white_on_green"
           }
          ]
@@ -4556,6 +5266,168 @@
     "y": 12,
     "width": 12,
     "height": 7
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
+    "title": "Problems day by day",
+    "title_align": "left",
+    "layout_type": "ordered",
+    "background_color": "vivid_orange",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Failed automatic jobs, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline @git.repository.name:\"manesanket811-arch/loveandlayover\" @ci.status:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "default_zero(a)",
+           "alias": "Failed jobs"
+          }
+         ],
+         "style": {
+          "palette": "red",
+          "line_type": "solid",
+          "line_width": "normal",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Taps that did nothing, for every 100 visits, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "sum",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.frustration.type:*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * default_zero(a) / b",
+           "alias": "Dead taps"
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "markers": [
+        {
+         "value": "y = 40",
+         "display_type": "error dashed",
+         "label": "Too many: 40"
+        }
+       ],
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 19,
+    "width": 12,
+    "height": 5
    }
   },
   {
@@ -5041,6 +5913,191 @@
   {
    "definition": {
     "type": "group",
+    "title": "Speed day by day",
+    "title_align": "left",
+    "layout_type": "ordered",
+    "background_color": "vivid_orange",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Fast pages, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "avg",
+        "max",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.largest_contentful_paint:>2500000000"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @view.largest_contentful_paint:>=0"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * (1 - default_zero(a) / b)",
+           "alias": "Pages shown within 2.5 s",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           }
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true,
+        "max": "100"
+       },
+       "markers": [
+        {
+         "value": "y = 75",
+         "display_type": "error dashed",
+         "label": "Target 75%"
+        }
+       ],
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Reaction to a tap, 30 days",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "avg",
+        "max",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.interaction_to_next_paint",
+            "interval": 86400000
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Time to react",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "nanosecond"
+            }
+           }
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "markers": [
+        {
+         "value": "y = 200000000",
+         "display_type": "error dashed",
+         "label": "Limit 0.2 s"
+        }
+       ],
+       "time": {
+        "live_span": "1mo"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 6,
+       "height": 4
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 13,
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
     "title": "More about visitors",
     "title_align": "left",
     "layout_type": "ordered",
@@ -5445,9 +6502,29 @@
           {
            "formula": "default_zero(a)"
           }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 70,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 110,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 110,
+           "palette": "white_on_green"
+          }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 0,
@@ -5488,9 +6565,29 @@
           {
            "formula": "default_zero(a)"
           }
+         ],
+         "conditional_formats": [
+          {
+           "comparator": "<",
+           "value": 80,
+           "palette": "white_on_red"
+          },
+          {
+           "comparator": "<",
+           "value": 125,
+           "palette": "white_on_yellow"
+          },
+          {
+           "comparator": ">=",
+           "value": 125,
+           "palette": "white_on_green"
+          }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 4,
@@ -7079,17 +8176,17 @@
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 8000000000.0,
+           "value": 5000000000.0,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 4000000000.0,
+           "value": 3000000000.0,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 4000000000.0,
+           "value": 3000000000.0,
            "palette": "white_on_green"
           }
          ]
@@ -7159,17 +8256,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 60,
+           "value": 75,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 75,
+           "value": 85,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 75,
+           "value": 85,
            "palette": "white_on_green"
           }
          ]
@@ -7239,17 +8336,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 60,
+           "value": 75,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 75,
+           "value": 90,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 75,
+           "value": 90,
            "palette": "white_on_green"
           }
          ]
@@ -7922,7 +9019,7 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 50,
+           "value": 75,
            "palette": "white_on_red"
           },
           {
@@ -7977,17 +9074,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 50,
+           "value": 85,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_green"
           }
          ]
@@ -8032,17 +9129,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 50,
+           "value": 85,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_green"
           }
          ]
@@ -8087,17 +9184,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 50,
+           "value": 85,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_green"
           }
          ]
@@ -8142,17 +9239,17 @@
          "conditional_formats": [
           {
            "comparator": "<",
-           "value": 50,
+           "value": 85,
            "palette": "white_on_red"
           },
           {
            "comparator": "<",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_yellow"
           },
           {
            "comparator": ">=",
-           "value": 90,
+           "value": 95,
            "palette": "white_on_green"
           }
          ]
@@ -8530,7 +9627,7 @@
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 1,
+           "value": 2,
            "palette": "white_on_red"
           },
           {
@@ -8545,7 +9642,10 @@
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 0,
@@ -8557,11 +9657,11 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Repeated angry taps",
+       "title": "Angry taps per 100 visits",
        "title_size": "16",
        "title_align": "left",
        "autoscale": true,
-       "precision": 0,
+       "precision": 1,
        "text_align": "center",
        "requests": [
         {
@@ -8580,27 +9680,41 @@
             "aggregation": "count"
            },
            "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:session "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
           }
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "100 * default_zero(a) / b"
           }
          ],
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 10,
+           "value": 3,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 2,
+           "value": 1,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 2,
+           "value": 1,
            "palette": "white_on_green"
           }
          ]
@@ -8665,7 +9779,10 @@
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 8,
