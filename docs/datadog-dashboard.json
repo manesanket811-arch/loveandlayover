@@ -55,25 +55,25 @@
    ]
   },
   {
-   "id": "a1fbc002-024e-5d1a-8a6e-72692a6c88eb",
-   "name": "Speed",
-   "widget_ids": [
-    "@10",
-    "@11"
-   ]
-  },
-  {
    "id": "bb1f4d30-845c-57e2-a4bd-e37639b59b47",
    "name": "Reliability (SRE)",
    "widget_ids": [
-    "@12",
-    "@13",
-    "@14"
+    "@10",
+    "@11",
+    "@12"
    ]
   },
   {
    "id": "f12a6bca-d3d6-5983-8101-94b11326dbd7",
    "name": "Updates and problems",
+   "widget_ids": [
+    "@13",
+    "@14"
+   ]
+  },
+  {
+   "id": "a1fbc002-024e-5d1a-8a6e-72692a6c88eb",
+   "name": "Speed",
    "widget_ids": [
     "@15",
     "@16"
@@ -2511,486 +2511,6 @@
   {
    "definition": {
     "type": "group",
-    "title": "Google's three speed checks",
-    "title_align": "left",
-    "layout_type": "ordered",
-    "background_color": "vivid_orange",
-    "show_title": true,
-    "widgets": [
-     {
-      "definition": {
-       "type": "query_value",
-       "title": "Page appears (good: 2.5 s)",
-       "title_size": "16",
-       "title_align": "left",
-       "autoscale": true,
-       "precision": 2,
-       "text_align": "center",
-       "requests": [
-        {
-         "response_format": "scalar",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "pc75",
-            "metric": "@view.largest_contentful_paint"
-           },
-           "group_by": []
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "number_format": {
-            "unit": {
-             "type": "canonical_unit",
-             "unit_name": "nanosecond"
-            }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 4000000000.0,
-             "palette": "black_on_light_red"
-            },
-            {
-             "comparator": ">",
-             "value": 2500000000.0,
-             "palette": "black_on_light_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 2500000000.0,
-             "palette": "black_on_light_green"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      "layout": {
-       "x": 0,
-       "y": 0,
-       "width": 4,
-       "height": 2
-      }
-     },
-     {
-      "definition": {
-       "type": "query_value",
-       "title": "Reaction to a tap (good: 0.2 s)",
-       "title_size": "16",
-       "title_align": "left",
-       "autoscale": true,
-       "precision": 0,
-       "text_align": "center",
-       "requests": [
-        {
-         "response_format": "scalar",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "pc75",
-            "metric": "@view.interaction_to_next_paint"
-           },
-           "group_by": []
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "number_format": {
-            "unit": {
-             "type": "canonical_unit",
-             "unit_name": "nanosecond"
-            }
-           },
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 500000000.0,
-             "palette": "black_on_light_red"
-            },
-            {
-             "comparator": ">",
-             "value": 200000000.0,
-             "palette": "black_on_light_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 200000000.0,
-             "palette": "black_on_light_green"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      "layout": {
-       "x": 4,
-       "y": 0,
-       "width": 4,
-       "height": 2
-      }
-     },
-     {
-      "definition": {
-       "type": "query_value",
-       "title": "Page jumping (good: 0.1)",
-       "title_size": "16",
-       "title_align": "left",
-       "autoscale": true,
-       "precision": 2,
-       "text_align": "center",
-       "requests": [
-        {
-         "response_format": "scalar",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "pc75",
-            "metric": "@view.cumulative_layout_shift"
-           },
-           "group_by": []
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "conditional_formats": [
-            {
-             "comparator": ">",
-             "value": 0.25,
-             "palette": "black_on_light_red"
-            },
-            {
-             "comparator": ">",
-             "value": 0.1,
-             "palette": "black_on_light_yellow"
-            },
-            {
-             "comparator": "<=",
-             "value": 0.1,
-             "palette": "black_on_light_green"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      "layout": {
-       "x": 8,
-       "y": 0,
-       "width": 4,
-       "height": 2
-      }
-     },
-     {
-      "definition": {
-       "type": "timeseries",
-       "title": "Page appears: phone and computer",
-       "title_size": "16",
-       "title_align": "left",
-       "show_legend": true,
-       "legend_layout": "horizontal",
-       "legend_columns": [
-        "avg",
-        "max",
-        "value"
-       ],
-       "requests": [
-        {
-         "response_format": "timeseries",
-         "display_type": "line",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @device.type:Mobile"
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "pc75",
-            "metric": "@view.largest_contentful_paint"
-           },
-           "group_by": []
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "alias": "Phone",
-           "number_format": {
-            "unit": {
-             "type": "canonical_unit",
-             "unit_name": "nanosecond"
-            }
-           }
-          }
-         ],
-         "style": {
-          "palette": "orange",
-          "line_type": "solid",
-          "line_width": "thick",
-          "order_by": "values"
-         }
-        },
-        {
-         "response_format": "timeseries",
-         "display_type": "line",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @device.type:Desktop"
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "pc75",
-            "metric": "@view.largest_contentful_paint"
-           },
-           "group_by": []
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "alias": "Computer",
-           "number_format": {
-            "unit": {
-             "type": "canonical_unit",
-             "unit_name": "nanosecond"
-            }
-           }
-          }
-         ],
-         "style": {
-          "palette": "blue",
-          "line_type": "solid",
-          "line_width": "thick",
-          "order_by": "values"
-         }
-        }
-       ],
-       "yaxis": {
-        "include_zero": true
-       },
-       "markers": [
-        {
-         "value": "y = 2500000000",
-         "display_type": "error dashed",
-         "label": "Target 2.5 s"
-        }
-       ]
-      },
-      "layout": {
-       "x": 0,
-       "y": 2,
-       "width": 12,
-       "height": 4
-      }
-     }
-    ]
-   },
-   "layout": {
-    "x": 0,
-    "y": 0,
-    "width": 12,
-    "height": 7
-   }
-  },
-  {
-   "definition": {
-    "type": "group",
-    "title": "What to fix",
-    "title_align": "left",
-    "layout_type": "ordered",
-    "background_color": "vivid_orange",
-    "show_title": true,
-    "widgets": [
-     {
-      "definition": {
-       "type": "toplist",
-       "title": "Slowest pages",
-       "title_size": "16",
-       "title_align": "left",
-       "requests": [
-        {
-         "response_format": "scalar",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "pc75",
-            "metric": "@view.largest_contentful_paint"
-           },
-           "group_by": [
-            {
-             "facet": "@view.url_path",
-             "limit": 10,
-             "sort": {
-              "aggregation": "pc75",
-              "order": "desc",
-              "metric": "@view.largest_contentful_paint"
-             }
-            }
-           ]
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "number_format": {
-            "unit": {
-             "type": "canonical_unit",
-             "unit_name": "nanosecond"
-            }
-           },
-           "limit": {
-            "count": 10,
-            "order": "desc"
-           }
-          }
-         ]
-        }
-       ],
-       "style": {
-        "display": {
-         "type": "stacked",
-         "legend": "automatic"
-        },
-        "scaling": "relative",
-        "palette": "orange"
-       }
-      },
-      "layout": {
-       "x": 0,
-       "y": 0,
-       "width": 6,
-       "height": 5
-      }
-     },
-     {
-      "definition": {
-       "type": "toplist",
-       "title": "Largest files",
-       "title_size": "16",
-       "title_align": "left",
-       "requests": [
-        {
-         "response_format": "scalar",
-         "queries": [
-          {
-           "data_source": "rum",
-           "name": "a",
-           "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:resource @resource.url_host:www.loveandlayover.in "
-           },
-           "indexes": [
-            "*"
-           ],
-           "compute": {
-            "aggregation": "max",
-            "metric": "@resource.size"
-           },
-           "group_by": [
-            {
-             "facet": "@resource.url_path",
-             "limit": 10,
-             "sort": {
-              "aggregation": "max",
-              "order": "desc",
-              "metric": "@resource.size"
-             }
-            }
-           ]
-          }
-         ],
-         "formulas": [
-          {
-           "formula": "a",
-           "number_format": {
-            "unit": {
-             "type": "canonical_unit",
-             "unit_name": "byte"
-            }
-           },
-           "limit": {
-            "count": 10,
-            "order": "desc"
-           }
-          }
-         ]
-        }
-       ],
-       "style": {
-        "display": {
-         "type": "stacked",
-         "legend": "automatic"
-        },
-        "scaling": "relative",
-        "palette": "blue"
-       }
-      },
-      "layout": {
-       "x": 6,
-       "y": 0,
-       "width": 6,
-       "height": 5
-      }
-     }
-    ]
-   },
-   "layout": {
-    "x": 0,
-    "y": 7,
-    "width": 12,
-    "height": 6
-   }
-  },
-  {
-   "definition": {
-    "type": "group",
     "title": "Targets and the allowance left",
     "title_align": "left",
     "layout_type": "ordered",
@@ -4911,6 +4431,486 @@
     "y": 12,
     "width": 12,
     "height": 7
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
+    "title": "Google's three speed checks",
+    "title_align": "left",
+    "layout_type": "ordered",
+    "background_color": "vivid_orange",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Page appears (good: 2.5 s)",
+       "title_size": "16",
+       "title_align": "left",
+       "autoscale": true,
+       "precision": 2,
+       "text_align": "center",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "nanosecond"
+            }
+           },
+           "conditional_formats": [
+            {
+             "comparator": ">",
+             "value": 4000000000.0,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": ">",
+             "value": 2500000000.0,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 2500000000.0,
+             "palette": "black_on_light_green"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 4,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Reaction to a tap (good: 0.2 s)",
+       "title_size": "16",
+       "title_align": "left",
+       "autoscale": true,
+       "precision": 0,
+       "text_align": "center",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.interaction_to_next_paint"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "nanosecond"
+            }
+           },
+           "conditional_formats": [
+            {
+             "comparator": ">",
+             "value": 500000000.0,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": ">",
+             "value": 200000000.0,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 200000000.0,
+             "palette": "black_on_light_green"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 4,
+       "y": 0,
+       "width": 4,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Page jumping (good: 0.1)",
+       "title_size": "16",
+       "title_align": "left",
+       "autoscale": true,
+       "precision": 2,
+       "text_align": "center",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.cumulative_layout_shift"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": ">",
+             "value": 0.25,
+             "palette": "black_on_light_red"
+            },
+            {
+             "comparator": ">",
+             "value": 0.1,
+             "palette": "black_on_light_yellow"
+            },
+            {
+             "comparator": "<=",
+             "value": 0.1,
+             "palette": "black_on_light_green"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 8,
+       "y": 0,
+       "width": 4,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Page appears: phone and computer",
+       "title_size": "16",
+       "title_align": "left",
+       "show_legend": true,
+       "legend_layout": "horizontal",
+       "legend_columns": [
+        "avg",
+        "max",
+        "value"
+       ],
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @device.type:Mobile"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Phone",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "nanosecond"
+            }
+           }
+          }
+         ],
+         "style": {
+          "palette": "orange",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        },
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view @device.type:Desktop"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Computer",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "nanosecond"
+            }
+           }
+          }
+         ],
+         "style": {
+          "palette": "blue",
+          "line_type": "solid",
+          "line_width": "thick",
+          "order_by": "values"
+         }
+        }
+       ],
+       "yaxis": {
+        "include_zero": true
+       },
+       "markers": [
+        {
+         "value": "y = 2500000000",
+         "display_type": "error dashed",
+         "label": "Target 2.5 s"
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 2,
+       "width": 12,
+       "height": 4
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 0,
+    "width": 12,
+    "height": 7
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
+    "title": "What to fix",
+    "title_align": "left",
+    "layout_type": "ordered",
+    "background_color": "vivid_orange",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Slowest pages",
+       "title_size": "16",
+       "title_align": "left",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 10,
+             "sort": {
+              "aggregation": "pc75",
+              "order": "desc",
+              "metric": "@view.largest_contentful_paint"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "nanosecond"
+            }
+           },
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ],
+       "style": {
+        "display": {
+         "type": "stacked",
+         "legend": "automatic"
+        },
+        "scaling": "relative",
+        "palette": "orange"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 6,
+       "height": 5
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Largest files",
+       "title_size": "16",
+       "title_align": "left",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:resource @resource.url_host:www.loveandlayover.in "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "max",
+            "metric": "@resource.size"
+           },
+           "group_by": [
+            {
+             "facet": "@resource.url_path",
+             "limit": 10,
+             "sort": {
+              "aggregation": "max",
+              "order": "desc",
+              "metric": "@resource.size"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "byte"
+            }
+           },
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ],
+       "style": {
+        "display": {
+         "type": "stacked",
+         "legend": "automatic"
+        },
+        "scaling": "relative",
+        "palette": "blue"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 6,
+       "height": 5
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 7,
+    "width": 12,
+    "height": 6
    }
   },
   {
