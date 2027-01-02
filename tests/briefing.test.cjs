@@ -1,7 +1,7 @@
 // The daily briefing job's rules, tested on sample stories. No API call, no cost.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { rejectReason, OFFTOPIC, BAD } = require('../scripts/daily-briefing.cjs');
+const { rejectReason, pickLeads, OFFTOPIC, BAD } = require('../scripts/daily-briefing.cjs');
 
 test('off-topic filter drops politics, diplomacy and celebrity stories', () => {
   for (const h of ['PM Wong seeks closer ties with European leaders at G20 summit in Miami',
@@ -20,6 +20,13 @@ test('off-topic filter keeps practical stories', () => {
 test('crime and court stories are filtered out', () => {
   for (const h of ['Man jailed for 3 years for scam', 'Woman charged with murder', 'Driver convicted of drink driving'])
     assert.ok(BAD.test(h), `drops: ${h}`);
+});
+
+test('the most useful stories are read first, not just the newest', () => {
+  const at = (h) => new Date(Date.UTC(2027, 0, 1, h)), s = (title, h, link = title) => ({ title, link, date: at(h) });
+  const r = pickLeads([s('How much screen time is too much for seniors?', 22), s('Visitors to Johor submit Malaysia Digital Arrival Card online amid app glitches', 2),
+    s('Man jailed for scam', 20), s('CPF changes from January', 5), s('Old visa story', 0), s('Done MRT story', 9, 'done')], new Set(['done']), at(1));
+  assert.deepEqual(r.map((x) => x.title), ['Visitors to Johor submit Malaysia Digital Arrival Card online amid app glitches', 'CPF changes from January', 'How much screen time is too much for seniors?']);
 });
 
 test('item checks', async (t) => {

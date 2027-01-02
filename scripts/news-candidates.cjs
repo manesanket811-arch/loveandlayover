@@ -15,10 +15,11 @@ const FEEDS = [
 // Higher weight = more relevant to our readers. Matched case-insensitively against title + summary.
 const GOOD = [
   [5, /\bindia|indian|deepavali|diwali|pongal|thaipusam|holi\b|little india/],
-  [4, /\bvisa|work pass|employment pass|\bs pass|dependant|\bltvp|\bmom\b|manpower|\bica\b|immigration|passport|\bpr\b|permanent resident|citizenship|compass|one pass/],
+  [4, /\bvisa|arrival card|work pass|employment pass|\bs pass|dependant|\bltvp|\bmom\b|manpower|\bica\b|immigration|passport|\bpr\b|permanent resident|citizenship|compass|one pass/],
   [3, /changi|airport|airline|flight|scoot|singapore airlines|indigo|air india|\bmrt\b|\blrt\b|\bbus\b|fare|rts link|johor|causeway|woodlands|tuas|malaysia/],
   [3, /\bcpf\b|\bgst\b|\bcoe\b|\bhdb\b|rent|salary|wage|jobs?\b|hiring|layoff|retrench|cost of living|budget 20|tax|levy|electricity|water price/],
   [2, /festival|concert|event|exhibition|attraction|opening|opens|reopen|closure|closing|sentosa|gardens by the bay|marina bay|zoo|museum|countdown|fireworks|light-up|holiday|long weekend/],
+  [2, /data breach|cyber|\bscams?\b|\bbanks?\b|paynow|school|polytechnic|universit|hospital|clinic|insurance/],
   [2, /\brules?\b|\bban\b|\bfine[sd]?\b|penalt|new law|regulation|e-scooter|smoking|vape|littering|weather|haze|heatwave|monsoon|dengue/],
 ];
 const BAD = /\bcourt|jail|sentenc|charged|accused|murder|molest|remanded|trial|convicted|obituary|dies\b|died\b|stabb|assault|drug|etomidate|scam victim|sexual|voyeur|crash kills/;
@@ -43,6 +44,11 @@ async function feed(name, url) {
   } catch (e) { console.error(`! ${name}: ${e.message.split('\n')[0]}`); return []; }
 }
 
+// How useful a story looks to our readers. The daily briefing job uses it too.
+const score = (text) => GOOD.reduce((t, [w, re]) => t + (re.test(text.toLowerCase()) ? w : 0), 0);
+module.exports = { score };
+if (require.main !== module) return;
+
 (async () => {
   const cutoff = Date.now() - HOURS * 36e5;
   const all = (await Promise.all(FEEDS.map(([n, u]) => feed(n, u)))).flat()
@@ -50,8 +56,7 @@ async function feed(name, url) {
   const seen = new Set();
   const ranked = all.map(s => {
     const text = `${s.title} ${s.summary}`.toLowerCase();
-    const score = GOOD.reduce((t, [w, re]) => t + (re.test(text) ? w : 0), 0) - (BAD.test(text) ? 6 : 0);
-    return { ...s, score };
+    return { ...s, score: score(text) - (BAD.test(text) ? 6 : 0) };
   }).filter(s => {
     const k = s.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').slice(0, 7).join(' ');
     if (seen.has(k)) return false; seen.add(k); return true;

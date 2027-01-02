@@ -1,7 +1,9 @@
 // Daily Singapore briefing, written by a model and run from GitHub Actions every morning.
 // 1. Reads the public RSS feeds of Singapore outlets (last ~30 hours).
-// 2. Opens the best candidates and keeps only those whose text can actually be read.
-// 3. Asks the Anthropic API to write 3-6 items from that text, in our style.
+// 2. Opens the most useful-looking stories first, until 10 could actually be read. (Some outlets refuse
+//    GitHub's machines; those stories are skipped and no longer use up a place.)
+// 3. Asks the Anthropic API to write 3-5 items from that text, in our style. If too few pass the checks,
+//    asks once more and says what was wrong. On a quiet news day 2 good items are enough.
 // 4. Checks every item (real link from the articles read, allowed topic, no em dashes,
 //    short headline). Writes data/news-daily/<date>.json, or exits with an error and writes nothing.
 // Needs ANTHROPIC_API_KEY (repo secret). Optional: BRIEFING_MODEL.
@@ -9,6 +11,8 @@ const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const { REPO, SITE_DIR } = require('./paths.cjs');
+const { score } = require('./news-candidates.cjs');
+const READ = 10, TRY = 30, MIN = 2;   // articles to read, stories to try, fewest items worth publishing
 
 const DIR = path.join(REPO, 'data', 'news-daily');
 const MODEL = process.env.BRIEFING_MODEL || 'claude-haiku-5-5';   // cheapest model: keeps the daily cost to a few cents
@@ -39,6 +43,7 @@ async function feed([name, url]) {
     const xml = await get(url);
     return [...xml.matchAll(/<item\b[\s\S]*?<\/item>/g)].map(([it]) => ({
       source: name, title: tag(it, 'title'), link: tag(it, 'link'), date: new Date(tag(it, 'pubDate') || tag(it, 'dc:date')),
+      about: tag(it, 'description').slice(0, 300),
     }));
   } catch (e) { console.error(`! feed ${name}: ${e.message.split('\n')[0]}`); return []; }
 }
@@ -57,14 +62,14 @@ Use ONLY facts stated in the article text you are given. Never invent numbers, d
 Plain, friendly British English. No em dashes (—) and no en dashes. Each summary is 2 or 3 sentences, and where relevant one practical line for Indian readers.
 You MUST return between 3 and 5 items, choosing the most useful stories for Indian readers. Skip crime, court cases, celebrity and brand launches, diplomacy, summits and politics. Only include a story if it changes something practical for someone living in, moving to or visiting Singapore (costs, jobs, visas, transport, rules, safety, events, travel). For each item add a field "why" with one short reason it matters to Indian readers in Singapore.
 Topics must be one of: ${TOPICS.map(t => `"${t}"`).join(', ')}.
-Headline: our own words, at most 90 characters.
+Headline: our own words, short, at most 75 characters.
 Reply with JSON only, no other text, in this shape:
 {"items":[{"topic":"...","headline":"...","summary":"...","source":"outlet name","url":"exact article url from the list","why":"..."}]}`;
 
-async function writeItems(articles) {
+async function writeItems(articles, note = '') {
   const body = {
     model: MODEL, max_tokens: 2500, system: SYSTEM,
-    messages: [{ role: 'user', content: 'Articles (JSON):\n' + JSON.stringify(articles.map(a => ({ url: a.url, source: a.source, title: a.title, text: a.text }))) }],
+    messages: [{ role: 'user', content: 'Articles (JSON):\n' + JSON.stringify(articles.map(a => ({ url: a.url, source: a.source, title: a.title, text: a.text }))) + note }],
   };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -82,9 +87,9 @@ async function writeItems(articles) {
 
 // A reply that doesn't parse is retried (up to 3 tries in all); API errors are not.
 class BadReply extends Error {}
-async function writeItemsWithRetry(articles) {
+async function writeItemsWithRetry(articles, note) {
   for (let attempt = 1; ; attempt++) {
-    try { return await writeItems(articles); }
+    try { return await writeItems(articles, note); }
     catch (e) {
       if (!(e instanceof BadReply) || attempt >= 3) throw e;
       console.log(`attempt ${attempt}: ${e.message}; trying again`);
@@ -106,7 +111,13 @@ function rejectReason(it, readUrls, haveUrls) {
     : null;
 }
 
-module.exports = { rejectReason, OFFTOPIC, BAD, TOPICS };
+// The most useful stories first, then the newest. Court, crime and politics stories are left out.
+const pickLeads = (stories, haveUrls, cutoff) => stories
+  .filter(s => s.title && s.link && s.date > cutoff && !BAD.test(s.title) && !OFFTOPIC.test(s.title) && !haveUrls.has(s.link))
+  .map(s => ({ ...s, score: 2 * score(s.title) + score(s.about || '') }))
+  .sort((a, b) => b.score - a.score || b.date - a.date).slice(0, TRY);
+
+module.exports = { rejectReason, pickLeads, OFFTOPIC, BAD, TOPICS };
 if (require.main !== module) return;
 
 (async () => {
@@ -115,19 +126,18 @@ if (require.main !== module) return;
   const file = path.join(DIR, today + '.json');
   const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { date: today, items: [] };
   // Started twice (the clock and GitHub's late backup schedule)? Today's briefing is already done.
-  if (existing.items.length >= 3 && !process.env.FORCE) { console.log(`today's briefing already has ${existing.items.length} items; nothing to do`); return; }
+  if (existing.items.length >= MIN && !process.env.FORCE) { console.log(`today's briefing already has ${existing.items.length} items; nothing to do`); return; }
   const haveUrls = new Set(existing.items.map(i => i.url));
 
-  // 1. Leads: last ~30 hours, newest first, no duplicates, skip court and crime stories
+  // 1. Leads: last ~30 hours
   const cutoff = Date.now() - 30 * 36e5;
-  const leads = (await Promise.all(FEEDS.map(feed))).flat()
-    .filter(s => s.title && s.link && s.date > cutoff && !BAD.test(s.title) && !OFFTOPIC.test(s.title) && !haveUrls.has(s.link))
-    .sort((a, b) => b.date - a.date).slice(0, 10);
+  const leads = pickLeads((await Promise.all(FEEDS.map(feed))).flat(), haveUrls, cutoff);
   console.log(`leads: ${leads.length}`);
 
   // 2. Read each article; drop any we cannot read (we never publish from headlines alone)
   const articles = [];
   for (const l of leads) {
+    if (articles.length >= READ) break;
     const text = await articleText(l.link);
     if (text.length >= 300) articles.push({ url: l.link, source: l.source, title: l.title, text });
     else console.log(`unreadable, skipped: ${l.link}`);
@@ -136,18 +146,23 @@ if (require.main !== module) return;
   if (articles.length < 3) throw new Error('fewer than 3 readable articles today; nothing written');
 
   // 3. Draft, then check every item
-  const drafted = await writeItemsWithRetry(articles);
-  console.log(`drafted: ${drafted.length} items`);
   const readUrls = new Map(articles.map(a => [a.url, a]));
-  const kept = [];
-  for (const it of drafted) {
-    const why = rejectReason(it, readUrls, haveUrls);
-    if (why) { console.log(`dropped (${why}): ${it.headline}`); continue; }
-    const out = { topic: it.topic, headline: it.headline.trim(), summary: it.summary.trim(), source: it.source || readUrls.get(it.url).source, url: it.url };
-    if (relatedOk(it.related)) out.related = it.related;
-    kept.push(out);
+  let kept = [], note = '';
+  for (let round = 1; round <= 2; round++) {
+    const drafted = await writeItemsWithRetry(articles, note), dropped = [], good = [];
+    console.log(`drafted: ${drafted.length} items`);
+    for (const it of drafted) {
+      const why = rejectReason(it, readUrls, haveUrls);
+      if (why) { console.log(`dropped (${why}): ${it.headline}`); dropped.push(`"${it.headline}": ${why}`); continue; }
+      const out = { topic: it.topic, headline: it.headline.trim(), summary: it.summary.trim(), source: it.source || readUrls.get(it.url).source, url: it.url };
+      if (relatedOk(it.related)) out.related = it.related;
+      good.push(out);
+    }
+    if (good.length > kept.length) kept = good;
+    if (kept.length >= 3) break;
+    note = `\n\nA first try gave only ${good.length} usable items.${dropped.length ? ` Rejected: ${dropped.join('; ')}.` : ''} Look again and return 3 to 5 items that follow every rule. Return fewer only if the other articles really have nothing practical in them.`;
   }
-  if (kept.length < 3) throw new Error(`only ${kept.length} items passed checks; nothing written`);
+  if (kept.length < MIN) throw new Error(`only ${kept.length} items passed checks; nothing written`);
 
   // 4. Write (keep earlier items from today, cap at 6 new) and tidy old files
   const items = [...existing.items, ...kept.slice(0, 6)];
