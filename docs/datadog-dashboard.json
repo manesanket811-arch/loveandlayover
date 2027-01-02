@@ -5090,7 +5090,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.frustration.type:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @context.tapped:(control OR picture) @action.frustration.type:*"
            },
            "indexes": [
             "*"
@@ -5123,17 +5123,17 @@
          "conditional_formats": [
           {
            "comparator": ">",
-           "value": 40,
+           "value": 5,
            "palette": "white_on_red"
           },
           {
            "comparator": ">",
-           "value": 20,
+           "value": 2,
            "palette": "white_on_yellow"
           },
           {
            "comparator": "<=",
-           "value": 20,
+           "value": 2,
            "palette": "white_on_green"
           }
          ]
@@ -5206,7 +5206,7 @@
      {
       "definition": {
        "type": "query_table",
-       "title": "What people tapped for nothing",
+       "title": "Buttons, links and pictures that did nothing",
        "title_size": "16",
        "title_align": "left",
        "has_search_bar": "never",
@@ -5218,7 +5218,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.frustration.type:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @context.tapped:(control OR picture) @action.frustration.type:*"
            },
            "indexes": [
             "*"
@@ -5229,6 +5229,14 @@
            "group_by": [
             {
              "facet": "@action.target.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            },
+            {
+             "facet": "@view.url_path",
              "limit": 15,
              "sort": {
               "aggregation": "count",
@@ -5359,7 +5367,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @action.frustration.type:*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @context.tapped:(control OR picture) @action.frustration.type:*"
            },
            "indexes": [
             "*"
@@ -5405,9 +5413,9 @@
        },
        "markers": [
         {
-         "value": "y = 40",
+         "value": "y = 5",
          "display_type": "error dashed",
-         "label": "Too many: 40"
+         "label": "Too many: 5"
         }
        ],
        "time": {
@@ -9793,6 +9801,70 @@
      },
      {
       "definition": {
+       "type": "query_table",
+       "title": "Taps on plain text (just reading, nothing to fix)",
+       "title_size": "16",
+       "title_align": "left",
+       "has_search_bar": "never",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device -(@geo.as.type:hosting OR @geo.as.domain:(lumen.com OR microsoft.com OR meta.com) OR @device.type:Bot OR @browser.name:(HeadlessChrome OR Bytespider) OR @geo.country:China) @type:action @context.tapped:text @action.frustration.type:*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@action.target.name",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            },
+            {
+             "facet": "@view.url_path",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Times",
+           "cell_display_mode": "bar",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 2,
+       "width": 12,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
        "type": "toplist",
        "title": "Missing pages people tried to open",
        "title_size": "16",
@@ -9847,7 +9919,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 2,
+       "y": 6,
        "width": 4,
        "height": 4
       }
@@ -9908,7 +9980,7 @@
       },
       "layout": {
        "x": 4,
-       "y": 2,
+       "y": 6,
        "width": 4,
        "height": 4
       }
@@ -9969,7 +10041,7 @@
       },
       "layout": {
        "x": 8,
-       "y": 2,
+       "y": 6,
        "width": 4,
        "height": 4
       }
@@ -10033,7 +10105,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 6,
+       "y": 10,
        "width": 12,
        "height": 4
       }
@@ -10061,7 +10133,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 10,
+       "y": 14,
        "width": 12,
        "height": 5
       }
@@ -10072,7 +10144,7 @@
     "x": 0,
     "y": 74,
     "width": 12,
-    "height": 16
+    "height": 20
    }
   }
  ]
