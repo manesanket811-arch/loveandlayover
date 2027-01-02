@@ -232,7 +232,7 @@ ${FREE && S.bookingEmbedUrl ? `<section id="calendar" class="shop-cal-wrap" hidd
 
 <h2>How it works</h2>
 <ol class="shop-steps">
-${FREE ? `<li><strong>Pick a time</strong> in the calendar on this page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>` : `<li><strong>Pay securely</strong> with UPI, card or net banking through Razorpay.</li>
+${FREE ? `<li><strong><a href="#book">Pick a time</a></strong> in the calendar on this page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>` : `<li><strong>Pay securely</strong> with UPI, card or net banking through Razorpay.</li>
 <li><strong>Pick a time</strong> on the next page. You'll get a calendar invite with the ${esc(S.platform)} link.</li>`}
 <li><strong>Send your questions</strong> in advance if you like, so we can come prepared.</li>
 <li><strong>Talk to us</strong> for ${S.minutes} minutes and leave with clear next steps.</li>

@@ -173,6 +173,13 @@
     window.gtag = wrapped;
   }
 
+  function tapped(el) {
+    if (!el || !el.closest) return 'text';
+    if (el.closest('a[href], button, input, select, textarea, label, summary, [role="button"], [role="slider"], [role="tab"]')) return 'control';
+    if (el.closest('img, svg, canvas, video, picture')) return 'picture';
+    return /pointer|zoom|grab/.test(getComputedStyle(el).cursor) ? 'control' : 'text';
+  }
+
   function start() {
     load('datadog-rum.js', function () {
       if (!window.DD_RUM) return;
@@ -197,7 +204,12 @@
         trackUserInteractions: true,
         trackLongTasks: true,
         defaultPrivacyLevel: 'mask-user-input',
-        beforeSend: function (event) {
+        beforeSend: function (event, info) {
+          // What was tapped: a control, a picture or plain text. A tap on text while reading needs no response,
+          // so the dashboard counts dead taps on controls and pictures, and lists text taps separately.
+          if (event.type === 'action' && event.action && event.action.type === 'click') {
+            try { event.context.tapped = tapped(info.events[0].target); } catch (err) {}
+          }
           return !(event.type === 'error' && event.error && event.error.resource && isGoogle(event.error.resource.url));
         }
       });

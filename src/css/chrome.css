@@ -413,8 +413,13 @@ html[data-theme="dark"] .post-body a:not(.btn):not([class*="klook"]):not(.partne
 
 /* Photo lightbox */
 .post-body img, .guide-figure img { cursor: zoom-in; }
+.post-body a img, .guide-figure a img { cursor: pointer; }
 .ll-lightbox { position: fixed; inset: 0; z-index: 2100; display: grid; place-items: center; padding: 24px; background: rgba(10,22,40,.9); animation: llFade .2s ease both; cursor: zoom-out; }
-.ll-lightbox img { max-width: 100%; max-height: 86vh; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: llZoom .3s cubic-bezier(.2,.8,.2,1) both; cursor: default; }
+.ll-lightbox img { max-width: 100%; max-height: 86vh; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: llZoom .3s cubic-bezier(.2,.8,.2,1) both; cursor: zoom-in; }
+.ll-lightbox.zoomed { display: flex; overflow: auto; padding: 0; overscroll-behavior: contain; }
+.ll-lightbox.zoomed img { max-width: none; max-height: none; border-radius: 0; cursor: zoom-out; flex: none; margin: auto; }
+.ll-lightbox.zoomed p { display: none; }
+.ll-lb-x { position: fixed; top: 14px; right: 14px; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #0a1628; font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
 .ll-lightbox p { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: rgba(255,255,255,.8); font-size: .88rem; padding: 0 20px; }
 @keyframes llZoom { from { transform: scale(.94); opacity: 0; } }
 

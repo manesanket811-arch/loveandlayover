@@ -91,6 +91,13 @@ test('a local copy is never counted as a visit', () => {
   for (const h of ['www.loveandlayover.in', 'loveandlayover.in']) assert.ok(!load(h), h);
 });
 
+test('each tap is marked as a control, a picture or plain text', () => {
+  const src = SRC.match(/function tapped\(el\) \{[\s\S]*?\n  \}/)[0];
+  const el = (hit, cursor = 'auto') => ({ closest: (q) => (hit && q.includes(hit) ? {} : null), cursor });
+  const tapped = vm.runInNewContext(`(${src})`, { getComputedStyle: (e) => e });
+  assert.deepEqual([tapped(el('button')), tapped(el('img')), tapped(el('')), tapped(el('', 'pointer')), tapped(null)], ['control', 'picture', 'text', 'control', 'text']);
+});
+
 test('the privacy page says what Datadog collects', () => {
   const s = fs.readFileSync(path.join(SITE, 'privacy.html'), 'utf8');
   for (const w of ['Datadog', 'cookie', 'approximate location from your IP address', '1 in 5 visits']) assert.ok(s.includes(w), w);

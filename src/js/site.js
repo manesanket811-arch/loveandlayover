@@ -612,16 +612,29 @@
   // Photo lightbox
   body.addEventListener('click', function (e) {
     var img = e.target.closest('img');
-    if (!img || img.closest('a') || img.naturalWidth < 300) return;
+    if (!img || img.closest('a')) return;
+    // Drawings (SVG) can report no natural size: go by how wide they're shown
+    if (/\.svg(\?|$)/.test(img.currentSrc || img.src) ? img.clientWidth < 200 : img.naturalWidth < 300) return;
     var box = document.createElement('div'); box.className = 'll-lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Photo');
     var big = new Image(); big.src = img.currentSrc || img.src; big.alt = img.alt || '';
     box.appendChild(big);
     if (img.alt) { var p = document.createElement('p'); p.textContent = img.alt; box.appendChild(p); }
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'll-lb-x'; x.textContent = '×'; x.setAttribute('aria-label', hindi ? 'बंद करें' : 'Close');
+    box.appendChild(x);
+    // Tap the picture to zoom in on that spot, tap again to zoom back out; drag to look around
+    big.addEventListener('click', function (ev) {
+      var r = big.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+      big.style.animation = 'none';
+      if (!box.classList.contains('zoomed')) {
+        big.style.width = Math.round(Math.max(r.width * 2.5, /\.svg/.test(big.src) ? 1600 : 900)) + 'px'; box.classList.add('zoomed');
+        box.scrollLeft = big.offsetLeft + big.offsetWidth * fx - box.clientWidth / 2; box.scrollTop = big.offsetTop + big.offsetHeight * fy - box.clientHeight / 2;
+      } else { big.style.width = ''; box.classList.remove('zoomed'); }
+    });
     var close = function () { box.remove(); document.removeEventListener('keydown', esc); };
     var esc = function (ev) { if (ev.key === 'Escape') close(); };
     box.addEventListener('click', function (ev) { if (ev.target !== big) close(); });
     document.addEventListener('keydown', esc);
-    document.body.appendChild(box);
+    document.body.appendChild(box); x.focus({ preventScroll: true });
     track('photo_open');
   });
 

@@ -144,7 +144,7 @@ ${header('news')}
 <div class="wrap mlayout">
   <article class="post-body">${top.length ? `<h2 id="top-picks">Our top picks for ${esc(MONTHS[+m - 1])}</h2>
 <div class="tops">
-${top.map(e => `  <div class="top"><small>${esc(range(e))}</small><b>${esc(e.name)}</b><p>${esc(e.desc)}</p></div>`).join('\n')}
+${top.map(e => `  <div class="top"><small>${esc(range(e))}</small><b>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>` : esc(e.name)}</b><p>${esc(e.desc)}</p></div>`).join('\n')}
 </div>` : ''}
 ${events.length ? `<h2 id="whats-on">What's on in ${esc(name)}</h2>
 <div class="table-wrap"><table>

@@ -84,7 +84,8 @@ ${GA}
   .sh h1 em { font-style: italic; color: #f0a559; font-weight: 600; }
   .sh p { color: rgba(255,255,255,.85); max-width: 680px; font-size: 1.05rem; }
   .sh .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .sh .pills span { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
+  .wrap.calc [id] { scroll-margin-top: 96px; }
+  .sh .pills a { color: inherit; text-decoration: none;  font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
   .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; padding-top: 34px; padding-bottom: 40px; }
   .panel { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: var(--shadow-sm); }
   .panel h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 800; margin-bottom: 14px; }
@@ -140,7 +141,7 @@ ${header('')}
     <nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/moving-to-singapore-from-india.html">Moving to Singapore</a> › Salary &amp; EP calculator</nav>
     <h1>Singapore salary &amp; <em>Employment Pass</em> calculator</h1>
     <p>Check whether an offer qualifies for an Employment Pass in 2026 and 2027, what you'll take home after tax, whether you can bring your family, and how much you could save.</p>
-    <div class="pills"><span>EP &amp; S Pass check</span><span>2026 and 2027 rules</span><span>Take-home in S$ and ₹</span><span>Family passes</span><span>Savings estimate</span></div>
+    <div class="pills"><a href="#ep">EP &amp; S Pass check</a><a href="#how-it-works">2026 and 2027 rules</a><a href="#take-home">Take-home in S$ and ₹</a><a href="#family">Family passes</a><a href="#savings">Savings estimate</a></div>
   </div>
 </section>
 
@@ -187,12 +188,12 @@ ${header('')}
 
   <div class="res" aria-live="polite">
     <div class="r r-verdict"><div class="r-head"><small>Our verdict</small><span class="badge" id="vBadge"></span></div><b class="big" id="vTitle"></b><p id="vText"></p></div>
-    <div class="r"><div class="r-head"><small>Employment Pass</small><span class="badge" id="epBadge"></span></div><b class="big" id="epMin"></b><p id="epText"></p></div>
+    <div class="r" id="ep"><div class="r-head"><small>Employment Pass</small><span class="badge" id="epBadge"></span></div><b class="big" id="epMin"></b><p id="epText"></p></div>
     <div class="grid2">
-      <div class="r"><div class="r-head"><small>Take-home / month</small></div><b class="big" id="takeHome"></b><p id="takeHomeInr"></p></div>
-      <div class="r"><div class="r-head"><small>Could save / month</small></div><b class="big" id="save"></b><p id="saveInr"></p></div>
+      <div class="r" id="take-home"><div class="r-head"><small>Take-home / month</small></div><b class="big" id="takeHome"></b><p id="takeHomeInr"></p></div>
+      <div class="r" id="savings"><div class="r-head"><small>Could save / month</small></div><b class="big" id="save"></b><p id="saveInr"></p></div>
     </div>
-    <div class="r"><div class="r-head"><small>Family passes</small></div><div class="fam">
+    <div class="r" id="family"><div class="r-head"><small>Family passes</small></div><div class="fam">
       <div><span>Spouse &amp; children (Dependant's Pass)</span><span class="badge" id="dpBadge"></span></div>
       <div><span>Parents (Long-Term Visit Pass)</span><span class="badge" id="ltvpBadge"></span></div>
     </div></div>

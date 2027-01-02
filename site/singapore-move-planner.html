@@ -133,7 +133,8 @@
   .sh h1 em { font-style: italic; color: #f0a559; font-weight: 600; }
   .sh p { color: rgba(255,255,255,.88); max-width: 680px; font-size: 1.05rem; }
   .sh .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .sh .pills span { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
+  .wrap.mp [id] { scroll-margin-top: 96px; }
+  .sh .pills a { color: inherit; text-decoration: none;  font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
   .mp { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 34px; padding-bottom: 40px; }
   .panel { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm); position: sticky; top: 92px; }
   .panel h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 800; margin-bottom: 14px; }
@@ -246,7 +247,7 @@
     <h1>Your <em>personal</em> Singapore move plan</h1>
     <p>Tell us when you're moving and who's coming. You'll get every step from job offer to your first three months, dated, in the right order, with our guide for each one.</p>
     <!-- hindi-links --><p class="hi-line" lang="hi"><span>हिंदी में</span><a href="/blog/moving-to-singapore-hindi.html" hreflang="hi">भारत से सिंगापुर कैसे शिफ़्ट हों? स्टेप बाय स्टेप गाइड</a></p><!-- /hindi-links -->
-    <div class="pills"><span>Dated checklist</span><span>EP &amp; family pass check</span><span>Costs in S$ and ₹</span><span>Add to your calendar</span><span>Saved on your device</span></div>
+    <div class="pills"><a href="#steps">Dated checklist</a><a href="#checks">EP &amp; family pass check</a><a href="#costs">Costs in S$ and ₹</a><a href="#ics">Add to your calendar</a><a href="#how-it-works">Saved on your device</a></div>
   </div>
 </section>
 
@@ -288,7 +289,7 @@
     <div class="hero-r"><div><small id="cdLabel">Your move</small><b id="cd">Moving 1 Mar 2027</b><p id="cdText">24 steps, from your IPA letter to your first weekend trip.</p></div><div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div></div>
     <div id="checks"><div class="chk no" style="margin-bottom:10px"><i aria-hidden="true">!</i><div><b>Employment Pass salary: check this</b><p>The minimum for your age under the 2027 rules is S$7,750 a month. Below that, an Employment Pass is unlikely.</p></div></div><div class="chk ok" style="margin-bottom:10px"><i aria-hidden="true">✓</i><div><b>Dependant's Pass for your family: looks fine</b><p>Your salary meets the S$6,000 fixed monthly salary needed for your family to join you.</p></div></div></div>
     <div class="cards">
-      <div class="c"><small>Take-home / month</small><b id="mTake">S$6,683</b><p id="mTakeInr">₹4.7 lakh after tax</p></div>
+      <div class="c" id="costs"><small>Take-home / month</small><b id="mTake">S$6,683</b><p id="mTakeInr">₹4.7 lakh after tax</p></div>
       <div class="c"><small>Living costs / month</small><b id="mCost">S$3,900–6,300</b><p id="mCostInr">You could save S$383–2,783 a month</p></div>
       <div class="c"><small>Cash for your flat</small><b id="mUp">S$5,734–8,192</b><p id="mUpText">₹4.0 lakh–5.7 lakh: deposit, first month, stamp duty</p></div>
     </div>

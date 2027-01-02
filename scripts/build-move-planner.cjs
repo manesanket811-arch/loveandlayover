@@ -80,7 +80,8 @@ ${GA}
   .sh h1 em { font-style: italic; color: #f0a559; font-weight: 600; }
   .sh p { color: rgba(255,255,255,.88); max-width: 680px; font-size: 1.05rem; }
   .sh .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .sh .pills span { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
+  .wrap.mp [id] { scroll-margin-top: 96px; }
+  .sh .pills a { color: inherit; text-decoration: none;  font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
   .mp { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 34px; padding-bottom: 40px; }
   .panel { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm); position: sticky; top: 92px; }
   .panel h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 800; margin-bottom: 14px; }
@@ -149,7 +150,7 @@ ${header('')}
     <nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/move.html">Move</a> › Move planner</nav>
     <h1>Your <em>personal</em> Singapore move plan</h1>
     <p>Tell us when you're moving and who's coming. You'll get every step from job offer to your first three months, dated, in the right order, with our guide for each one.</p>
-    <div class="pills"><span>Dated checklist</span><span>EP &amp; family pass check</span><span>Costs in S$ and ₹</span><span>Add to your calendar</span><span>Saved on your device</span></div>
+    <div class="pills"><a href="#steps">Dated checklist</a><a href="#checks">EP &amp; family pass check</a><a href="#costs">Costs in S$ and ₹</a><a href="#ics">Add to your calendar</a><a href="#how-it-works">Saved on your device</a></div>
   </div>
 </section>
 
@@ -191,7 +192,7 @@ ${header('')}
     <div class="hero-r"><div><small id="cdLabel">Your move</small><b id="cd">Moving 1 Mar 2027</b><p id="cdText">${sample.total} steps, from your IPA letter to your first weekend trip.</p></div><div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div></div>
     <div id="checks">${checksHtml}</div>
     <div class="cards">
-      <div class="c"><small>Take-home / month</small><b id="mTake">${sgd0(M.takeHome)}</b><p id="mTakeInr">${inr0(M.takeHome)} after tax</p></div>
+      <div class="c" id="costs"><small>Take-home / month</small><b id="mTake">${sgd0(M.takeHome)}</b><p id="mTakeInr">${inr0(M.takeHome)} after tax</p></div>
       <div class="c"><small>Living costs / month</small><b id="mCost">${sgd0(M.monthly[0])}–${sgd0(M.monthly[1]).replace('S$', '')}</b><p id="mCostInr">You could save ${sgd0(Math.max(0, M.save[0]))}–${sgd0(M.save[1]).replace('S$', '')} a month</p></div>
       <div class="c"><small>Cash for your flat</small><b id="mUp">${sgd0(M.upfront[0])}–${sgd0(M.upfront[1]).replace('S$', '')}</b><p id="mUpText">${inr0(M.upfront[0])}–${inr0(M.upfront[1]).replace('₹', '')}: deposit, first month, stamp duty</p></div>
     </div>
