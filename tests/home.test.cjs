@@ -64,10 +64,12 @@ test('budget globe: every place has a guide, a price and a position, and the sli
     assert.ok(Math.abs(p.la) <= 90 && Math.abs(p.lo) <= 180, p.s);
   }
   assert.equal(+g.match(/id="gbBudget"[^>]*max="(\d+)"/)[1] >= Math.max(...places.map((p) => p.c)), true);
-  assert.match(g, new RegExp(`<b>${places.filter((p) => p.c <= 70000).length} of our ${places.length} places</b>`));
+  assert.match(g, new RegExp(`<b id="gbNum"[^>]*>${places.filter((p) => p.c <= 70000).length} of our ${places.length} places</b>`));
   assert.match(g, /data-src="\/js\/globe\.js(\?v=[\w-]+)?"/);   // loaded late, never with the page
   assert.doesNotMatch(home, /<script[^>]* src="\/js\/globe\.js/);
-  for (const w of [1024, 2048]) for (const k of ['day', 'night']) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'assets', 'globe', `${k}-${w}.webp`)), `${k}-${w}`);
+  const pic = (n) => path.join(__dirname, '..', 'site', 'assets', 'globe', `${n}.webp`);
+  for (const n of ['world-2048', 'world-4096', ...places.map((p) => p.s)]) assert.ok(fs.statSync(pic(n)).size < 7e5, n);
+  assert.match(g, /Sentinel-2 cloudless by EOX[\s\S]*CC BY 4\.0/);   // the licence asks for this credit
   for (const p of places) assert.doesNotThrow(() => new Date().toLocaleTimeString('en-IN', { timeZone: p.tz }), `${p.s} needs a time zone`), assert.ok(p.tz, p.s);
-  assert.match(g, /id="gbTour"/);   // moving pictures need a pause button
+  assert.match(g, /id="gbMove"/);   // moving pictures need a pause button
 });
