@@ -1,13 +1,31 @@
 {
  "title": "Love & Layovers: website",
- "description": "Visitors, popular pages, partner clicks, speed and errors. Source: docs/datadog-dashboard.json in the site repository.",
+ "description": "Visitors, popular pages, partner clicks, speed, errors, logs and site updates. Source: docs/datadog-dashboard.json in the site repository.",
  "layout_type": "ordered",
  "reflow_type": "fixed",
+ "template_variables": [
+  {
+   "name": "country",
+   "prefix": "@geo.country",
+   "defaults": [
+    "*"
+   ],
+   "available_values": []
+  },
+  {
+   "name": "device",
+   "prefix": "@device.type",
+   "defaults": [
+    "*"
+   ],
+   "available_values": []
+  }
+ ],
  "widgets": [
   {
    "definition": {
     "type": "note",
-    "content": "**www.loveandlayover.in**: real visitors only. Times are in your own time zone. Some visitors block trackers, so the real numbers are a little higher.",
+    "content": "**www.loveandlayover.in**: real visitors only. Use **country** and **device** at the top to filter the visitor boxes. Some visitors block trackers, so the real numbers are a little higher.",
     "background_color": "white",
     "font_size": "14",
     "text_align": "left",
@@ -21,6 +39,446 @@
     "y": 0,
     "width": 12,
     "height": 1
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
+    "title": "Is everything OK?",
+    "layout_type": "ordered",
+    "background_color": "vivid_yellow",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Pages with an error",
+       "autoscale": true,
+       "precision": 1,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.error.count:>0"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * a / b",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 2,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 5,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 5,
+             "palette": "white_on_red"
+            }
+           ],
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Main content appears (good: under 2.5 s)",
+       "autoscale": true,
+       "precision": 1,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 2500000000.0,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 4000000000.0,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 4000000000.0,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 2,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Missing pages opened (404)",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:page_not_found"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 10,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 50,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 50,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 4,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Failed site updates and jobs",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline @ci.status:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 2,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 2,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Angry or dead clicks",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.frustration.type:*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 20,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 100,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 100,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 8,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Warnings and errors in the logs",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "logs",
+           "name": "a",
+           "search": {
+            "query": "service:love-and-layovers status:(warn OR error)"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 50,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 200,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 200,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 10,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Site updates and errors: did an update break something?",
+       "show_legend": true,
+       "legend_layout": "auto",
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "e",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "ci_pipelines",
+           "name": "d",
+           "search": {
+            "query": "ci_level:pipeline @ci.pipeline.name:\"Deploy site\""
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "e",
+           "alias": "Errors"
+          },
+          {
+           "formula": "d",
+           "alias": "Site updates"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 2,
+       "width": 12,
+       "height": 3
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 1,
+    "width": 12,
+    "height": 6
    }
   },
   {
@@ -45,7 +503,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -85,7 +543,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session @geo.country:India"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session @geo.country:India"
            },
            "indexes": [
             "*"
@@ -114,7 +572,7 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Page views",
+       "title": "Visits from Singapore",
        "autoscale": true,
        "precision": 0,
        "requests": [
@@ -125,7 +583,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session @geo.country:Singapore"
            },
            "indexes": [
             "*"
@@ -165,7 +623,7 @@
            "data_source": "rum",
            "name": "v",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
            },
            "indexes": [
             "*"
@@ -179,7 +637,7 @@
            "data_source": "rum",
            "name": "s",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -208,9 +666,9 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Partner link clicks",
+       "title": "Time per visit (middle value)",
        "autoscale": true,
-       "precision": 0,
+       "precision": 1,
        "requests": [
         {
          "response_format": "scalar",
@@ -219,13 +677,14 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
            ],
            "compute": {
-            "aggregation": "count"
+            "aggregation": "median",
+            "metric": "@session.time_spent"
            },
            "group_by": []
           }
@@ -248,7 +707,7 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Pages with an error",
+       "title": "Visits that saw only one page",
        "autoscale": true,
        "precision": 1,
        "requests": [
@@ -257,9 +716,9 @@
          "queries": [
           {
            "data_source": "rum",
-           "name": "e",
+           "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view @view.error.count:>0"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session @session.view.count:1"
            },
            "indexes": [
             "*"
@@ -271,9 +730,9 @@
           },
           {
            "data_source": "rum",
-           "name": "v",
+           "name": "b",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -286,24 +745,7 @@
          ],
          "formulas": [
           {
-           "formula": "100 * e / v",
-           "conditional_formats": [
-            {
-             "comparator": "<=",
-             "value": 2,
-             "palette": "white_on_green"
-            },
-            {
-             "comparator": "<=",
-             "value": 5,
-             "palette": "white_on_yellow"
-            },
-            {
-             "comparator": ">",
-             "value": 5,
-             "palette": "white_on_red"
-            }
-           ],
+           "formula": "100 * a / b",
            "number_format": {
             "unit": {
              "type": "canonical_unit",
@@ -337,7 +779,7 @@
            "data_source": "rum",
            "name": "s",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -351,7 +793,7 @@
            "data_source": "rum",
            "name": "v",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
            },
            "indexes": [
             "*"
@@ -378,8 +820,66 @@
       "layout": {
        "x": 0,
        "y": 2,
-       "width": 8,
-       "height": 3
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "geomap",
+       "title": "Where visitors are",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@geo.country_iso_code",
+             "limit": 250,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 250,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ],
+       "style": {
+        "palette": "hostmap_blues",
+        "palette_flip": false
+       },
+       "view": {
+        "focus": "WORLD"
+       }
+      },
+      "layout": {
+       "x": 6,
+       "y": 2,
+       "width": 6,
+       "height": 4
       }
      },
      {
@@ -394,7 +894,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -427,10 +927,61 @@
        ]
       },
       "layout": {
-       "x": 8,
-       "y": 2,
-       "width": 4,
-       "height": 3
+       "x": 0,
+       "y": 6,
+       "width": 3,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "City",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@geo.city",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 3,
+       "y": 6,
+       "width": 3,
+       "height": 4
       }
      },
      {
@@ -445,7 +996,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -478,10 +1029,61 @@
        ]
       },
       "layout": {
-       "x": 0,
-       "y": 5,
-       "width": 4,
-       "height": 3
+       "x": 6,
+       "y": 6,
+       "width": 3,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Phone or computer system",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@os.name",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 9,
+       "y": 6,
+       "width": 3,
+       "height": 4
       }
      },
      {
@@ -496,7 +1098,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session -@session.referrer:*loveandlayover.in*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session -@session.referrer:*loveandlayover.in*"
            },
            "indexes": [
             "*"
@@ -529,10 +1131,10 @@
        ]
       },
       "layout": {
-       "x": 4,
-       "y": 5,
-       "width": 4,
-       "height": 3
+       "x": 0,
+       "y": 10,
+       "width": 6,
+       "height": 4
       }
      },
      {
@@ -547,7 +1149,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:session"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
@@ -580,19 +1182,19 @@
        ]
       },
       "layout": {
-       "x": 8,
-       "y": 5,
-       "width": 4,
-       "height": 3
+       "x": 6,
+       "y": 10,
+       "width": 6,
+       "height": 4
       }
      }
     ]
    },
    "layout": {
     "x": 0,
-    "y": 1,
+    "y": 7,
     "width": 12,
-    "height": 9
+    "height": 15
    }
   },
   {
@@ -605,8 +1207,9 @@
     "widgets": [
      {
       "definition": {
-       "type": "toplist",
+       "type": "query_table",
        "title": "Most read pages",
+       "has_search_bar": "never",
        "requests": [
         {
          "response_format": "scalar",
@@ -615,7 +1218,175 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 20,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "median",
+            "metric": "@view.time_spent"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 20,
+             "sort": {
+              "aggregation": "median",
+              "order": "desc",
+              "metric": "@view.time_spent"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "rum",
+           "name": "c",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 20,
+             "sort": {
+              "aggregation": "pc75",
+              "order": "desc",
+              "metric": "@view.largest_contentful_paint"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Views",
+           "cell_display_mode": "bar",
+           "limit": {
+            "count": 20,
+            "order": "desc"
+           }
+          },
+          {
+           "formula": "b",
+           "alias": "Time on page",
+           "cell_display_mode": "number"
+          },
+          {
+           "formula": "c",
+           "alias": "Main content appears",
+           "cell_display_mode": "number"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 7,
+       "height": 6
+      }
+     },
+     {
+      "definition": {
+       "type": "change",
+       "title": "Pages rising and falling (compared with a week earlier)",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "week_before(a)"
+          },
+          {
+           "formula": "a"
+          }
+         ],
+         "change_type": "absolute",
+         "increase_good": true,
+         "order_by": "change",
+         "order_dir": "desc",
+         "show_present": true
+        }
+       ]
+      },
+      "layout": {
+       "x": 7,
+       "y": 0,
+       "width": 5,
+       "height": 6
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Guides",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.url_path:/blog/* -@view.url_path:*hindi*"
            },
            "indexes": [
             "*"
@@ -649,15 +1420,15 @@
       },
       "layout": {
        "x": 0,
-       "y": 0,
+       "y": 6,
        "width": 6,
-       "height": 5
+       "height": 4
       }
      },
      {
       "definition": {
        "type": "toplist",
-       "title": "Guides",
+       "title": "Hindi guides",
        "requests": [
         {
          "response_format": "scalar",
@@ -666,7 +1437,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view @view.url_path:/blog/*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.url_path:*hindi*"
            },
            "indexes": [
             "*"
@@ -700,9 +1471,9 @@
       },
       "layout": {
        "x": 6,
-       "y": 0,
+       "y": 6,
        "width": 6,
-       "height": 5
+       "height": 4
       }
      },
      {
@@ -717,7 +1488,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view @view.url_path:/destinations/*"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @view.url_path:/destinations/*"
            },
            "indexes": [
             "*"
@@ -751,7 +1522,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 5,
+       "y": 10,
        "width": 4,
        "height": 4
       }
@@ -768,7 +1539,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view (@view.url_path:*calculator* OR @view.url_path:*planner* OR @view.url_path:*finder* OR @view.url_path:*checker*)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view (@view.url_path:*calculator* OR @view.url_path:*planner* OR @view.url_path:*finder* OR @view.url_path:*checker*)"
            },
            "indexes": [
             "*"
@@ -802,7 +1573,7 @@
       },
       "layout": {
        "x": 4,
-       "y": 5,
+       "y": 10,
        "width": 4,
        "height": 4
       }
@@ -810,7 +1581,7 @@
      {
       "definition": {
        "type": "toplist",
-       "title": "Time on page (middle value)",
+       "title": "Last page before leaving",
        "requests": [
         {
          "response_format": "scalar",
@@ -819,23 +1590,21 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
            },
            "indexes": [
             "*"
            ],
            "compute": {
-            "aggregation": "median",
-            "metric": "@view.time_spent"
+            "aggregation": "count"
            },
            "group_by": [
             {
-             "facet": "@view.url_path",
-             "limit": 15,
+             "facet": "@session.last_view.url_path",
+             "limit": 10,
              "sort": {
-              "aggregation": "median",
-              "order": "desc",
-              "metric": "@view.time_spent"
+              "aggregation": "count",
+              "order": "desc"
              }
             }
            ]
@@ -855,7 +1624,7 @@
       },
       "layout": {
        "x": 8,
-       "y": 5,
+       "y": 10,
        "width": 4,
        "height": 4
       }
@@ -864,9 +1633,9 @@
    },
    "layout": {
     "x": 0,
-    "y": 10,
+    "y": 22,
     "width": 12,
-    "height": 10
+    "height": 15
    }
   },
   {
@@ -877,6 +1646,266 @@
     "background_color": "vivid_orange",
     "show_title": true,
     "widgets": [
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Partner link clicks",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Partner clicks per 100 visits",
+       "autoscale": true,
+       "precision": 1,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:session"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "100 * a / b",
+           "number_format": {
+            "unit": {
+             "type": "canonical_unit",
+             "unit_name": "percent"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 2,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Call booking clicks",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(book_call_link OR book_call_click)"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 4,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Enquiries",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(generate_lead OR enquiry_form OR enquiry_form_email_app)"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Videos played",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:video_play"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 8,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Chat questions",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:chat_question"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 10,
+       "y": 0,
+       "width": 2,
+       "height": 2
+      }
+     },
      {
       "definition": {
        "type": "timeseries",
@@ -892,7 +1921,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
            },
            "indexes": [
             "*"
@@ -914,7 +1943,7 @@
       },
       "layout": {
        "x": 0,
-       "y": 0,
+       "y": 2,
        "width": 6,
        "height": 3
       }
@@ -931,7 +1960,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:affiliate_click"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:affiliate_click"
            },
            "indexes": [
             "*"
@@ -965,7 +1994,7 @@
       },
       "layout": {
        "x": 6,
-       "y": 0,
+       "y": 2,
        "width": 6,
        "height": 3
       }
@@ -982,7 +2011,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:(youtube_click OR youtube_subscribe_click OR instagram_click OR whatsapp_click OR whatsapp_channel_click)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(youtube_click OR youtube_subscribe_click OR instagram_click OR whatsapp_click OR whatsapp_channel_click)"
            },
            "indexes": [
             "*"
@@ -1016,9 +2045,9 @@
       },
       "layout": {
        "x": 0,
-       "y": 3,
+       "y": 5,
        "width": 4,
-       "height": 3
+       "height": 4
       }
      },
      {
@@ -1033,7 +2062,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:(book_call_link OR book_call_click OR generate_lead OR enquiry_form OR enquiry_form_email_app)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(book_call_link OR book_call_click OR generate_lead OR enquiry_form OR enquiry_form_email_app)"
            },
            "indexes": [
             "*"
@@ -1067,9 +2096,9 @@
       },
       "layout": {
        "x": 4,
-       "y": 3,
+       "y": 5,
        "width": 4,
-       "height": 3
+       "height": 4
       }
      },
      {
@@ -1084,7 +2113,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:(globe_use OR salary_calc_use OR salary_by_job OR transfer_calc_use OR compass_use OR layover_plan OR leave_planner OR visa_check OR malaysia_trip_check OR area_finder OR today_plan OR trip_budget_use OR chat_question OR video_play OR share_image)"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:(globe_use OR salary_calc_use OR salary_by_job OR transfer_calc_use OR compass_use OR layover_plan OR leave_planner OR visa_check OR malaysia_trip_check OR area_finder OR today_plan OR trip_budget_use OR chat_question OR video_play OR share_image)"
            },
            "indexes": [
             "*"
@@ -1118,8 +2147,120 @@
       },
       "layout": {
        "x": 8,
-       "y": 3,
+       "y": 5,
        "width": 4,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "query_table",
+       "title": "Chat, salary calculator and call booking: do they work?",
+       "has_search_bar": "never",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @operation.name:*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@operation.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "rum",
+           "name": "b",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @operation.name:* @operation.status:failure"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@operation.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "rum",
+           "name": "c",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @operation.name:*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "median",
+            "metric": "@operation.duration"
+           },
+           "group_by": [
+            {
+             "facet": "@operation.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "median",
+              "order": "desc",
+              "metric": "@operation.duration"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Used",
+           "cell_display_mode": "bar",
+           "limit": {
+            "count": 15,
+            "order": "desc"
+           }
+          },
+          {
+           "formula": "b",
+           "alias": "Failed",
+           "cell_display_mode": "number"
+          },
+          {
+           "formula": "c",
+           "alias": "Time taken",
+           "cell_display_mode": "number"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 9,
+       "width": 12,
        "height": 3
       }
      }
@@ -1127,9 +2268,9 @@
    },
    "layout": {
     "x": 0,
-    "y": 20,
+    "y": 37,
     "width": 12,
-    "height": 7
+    "height": 13
    }
   },
   {
@@ -1154,7 +2295,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
            },
            "indexes": [
             "*"
@@ -1194,7 +2335,7 @@
       "layout": {
        "x": 0,
        "y": 0,
-       "width": 4,
+       "width": 3,
        "height": 2
       }
      },
@@ -1212,7 +2353,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
            },
            "indexes": [
             "*"
@@ -1250,9 +2391,9 @@
        ]
       },
       "layout": {
-       "x": 4,
+       "x": 3,
        "y": 0,
-       "width": 4,
+       "width": 3,
        "height": 2
       }
      },
@@ -1270,7 +2411,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
            },
            "indexes": [
             "*"
@@ -1308,9 +2449,67 @@
        ]
       },
       "layout": {
-       "x": 8,
+       "x": 6,
        "y": 0,
-       "width": 4,
+       "width": 3,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Server answers (good: under 0.8 s)",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.first_byte"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 800000000.0,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 1800000000.0,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 1800000000.0,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 9,
+       "y": 0,
+       "width": 3,
        "height": 2
       }
      },
@@ -1329,7 +2528,7 @@
            "data_source": "rum",
            "name": "m",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view @device.type:Mobile"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @device.type:Mobile"
            },
            "indexes": [
             "*"
@@ -1344,7 +2543,7 @@
            "data_source": "rum",
            "name": "d",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view @device.type:Desktop"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view @device.type:Desktop"
            },
            "indexes": [
             "*"
@@ -1373,7 +2572,7 @@
        "x": 0,
        "y": 2,
        "width": 6,
-       "height": 3
+       "height": 4
       }
      },
      {
@@ -1388,7 +2587,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:view "
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
            },
            "indexes": [
             "*"
@@ -1426,6 +2625,269 @@
        "x": 6,
        "y": 2,
        "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Main content appears, by country",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.largest_contentful_paint"
+           },
+           "group_by": [
+            {
+             "facet": "@geo.country",
+             "limit": 10,
+             "sort": {
+              "aggregation": "pc75",
+              "order": "desc",
+              "metric": "@view.largest_contentful_paint"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 6,
+       "width": 4,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Largest files",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:resource"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "max",
+            "metric": "@resource.size"
+           },
+           "group_by": [
+            {
+             "facet": "@resource.url_path",
+             "limit": 10,
+             "sort": {
+              "aggregation": "max",
+              "order": "desc",
+              "metric": "@resource.size"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 4,
+       "y": 6,
+       "width": 4,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Slowest outside services",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:resource -@resource.url_host:*loveandlayover.in"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@resource.duration"
+           },
+           "group_by": [
+            {
+             "facet": "@resource.url_host",
+             "limit": 10,
+             "sort": {
+              "aggregation": "pc75",
+              "order": "desc",
+              "metric": "@resource.duration"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 8,
+       "y": 6,
+       "width": 4,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Pages that freeze the browser most (long tasks)",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:long_task"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 10,
+       "width": 6,
+       "height": 3
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Pages that jump the most",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:view "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "pc75",
+            "metric": "@view.cumulative_layout_shift"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 10,
+             "sort": {
+              "aggregation": "pc75",
+              "order": "desc",
+              "metric": "@view.cumulative_layout_shift"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 6,
+       "y": 10,
+       "width": 6,
        "height": 3
       }
      }
@@ -1433,9 +2895,9 @@
    },
    "layout": {
     "x": 0,
-    "y": 27,
+    "y": 50,
     "width": 12,
-    "height": 6
+    "height": 14
    }
   },
   {
@@ -1461,7 +2923,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
            },
            "indexes": [
             "*"
@@ -1493,7 +2955,7 @@
        "x": 0,
        "y": 0,
        "width": 6,
-       "height": 3
+       "height": 4
       }
      },
      {
@@ -1508,7 +2970,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
            },
            "indexes": [
             "*"
@@ -1544,7 +3006,7 @@
        "x": 6,
        "y": 0,
        "width": 6,
-       "height": 3
+       "height": 4
       }
      },
      {
@@ -1559,7 +3021,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:action @action.name:page_not_found"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.name:page_not_found"
            },
            "indexes": [
             "*"
@@ -1593,9 +3055,9 @@
       },
       "layout": {
        "x": 0,
-       "y": 3,
-       "width": 6,
-       "height": 3
+       "y": 4,
+       "width": 4,
+       "height": 4
       }
      },
      {
@@ -1610,7 +3072,7 @@
            "data_source": "rum",
            "name": "a",
            "search": {
-            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user @type:error"
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
            },
            "indexes": [
             "*"
@@ -1643,19 +3105,716 @@
        ]
       },
       "layout": {
-       "x": 6,
-       "y": 3,
+       "x": 4,
+       "y": 4,
+       "width": 4,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Errors by browser",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@browser.name",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 8,
+       "y": 4,
+       "width": 4,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "query_table",
+       "title": "Angry and dead clicks: where the site frustrates people",
+       "has_search_bar": "never",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:action @action.frustration.type:*"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@view.url_path",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            },
+            {
+             "facet": "@action.frustration.type",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Clicks",
+           "cell_display_mode": "bar",
+           "limit": {
+            "count": 15,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 8,
        "width": 6,
-       "height": 3
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Files and requests that failed",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "rum",
+           "name": "a",
+           "search": {
+            "query": "@application.id:2b36cb95-5c53-4b4c-afd7-5cc7207d8d8c @session.type:user $country $device @type:resource @resource.status_code:>=400"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@resource.url",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 6,
+       "y": 8,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "log_stream",
+       "title": "Latest warnings and errors",
+       "query": "service:love-and-layovers status:(warn OR error)",
+       "indexes": [],
+       "columns": [
+        "status_line",
+        "timestamp",
+        "content"
+       ],
+       "show_date_column": true,
+       "show_message_column": true,
+       "message_display": "inline",
+       "sort": {
+        "column": "time",
+        "order": "desc"
+       }
+      },
+      "layout": {
+       "x": 0,
+       "y": 12,
+       "width": 12,
+       "height": 4
       }
      }
     ]
    },
    "layout": {
     "x": 0,
-    "y": 33,
+    "y": 64,
     "width": 12,
-    "height": 7
+    "height": 17
+   }
+  },
+  {
+   "definition": {
+    "type": "group",
+    "title": "Site updates and automatic jobs (GitHub)",
+    "layout_type": "ordered",
+    "background_color": "gray",
+    "show_title": true,
+    "widgets": [
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Site updates put live",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline @ci.pipeline.name:\"Deploy site\" @ci.status:success"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 0,
+       "width": 3,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Time to put an update live",
+       "autoscale": true,
+       "precision": 1,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline @ci.pipeline.name:\"Deploy site\""
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "median",
+            "metric": "@duration"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 3,
+       "y": 0,
+       "width": 3,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Failed runs, all jobs",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline @ci.status:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 2,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 2,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 6,
+       "y": 0,
+       "width": 3,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "query_value",
+       "title": "Daily briefing failures",
+       "autoscale": true,
+       "precision": 0,
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline @ci.pipeline.name:\"Daily Singapore briefing\" @ci.status:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": []
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "conditional_formats": [
+            {
+             "comparator": "<=",
+             "value": 0,
+             "palette": "white_on_green"
+            },
+            {
+             "comparator": "<=",
+             "value": 1,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">",
+             "value": 1,
+             "palette": "white_on_red"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 9,
+       "y": 0,
+       "width": 3,
+       "height": 2
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "Runs by result",
+       "show_legend": true,
+       "legend_layout": "auto",
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "bars",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.status",
+             "limit": 5,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 2,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "timeseries",
+       "title": "How long each job takes",
+       "show_legend": true,
+       "legend_layout": "auto",
+       "requests": [
+        {
+         "response_format": "timeseries",
+         "display_type": "line",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "median",
+            "metric": "@duration"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.pipeline.name",
+             "limit": 10,
+             "sort": {
+              "aggregation": "median",
+              "order": "desc",
+              "metric": "@duration"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 6,
+       "y": 2,
+       "width": 6,
+       "height": 4
+      }
+     },
+     {
+      "definition": {
+       "type": "query_table",
+       "title": "Every automatic job",
+       "has_search_bar": "never",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:pipeline "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.pipeline.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "ci_pipelines",
+           "name": "b",
+           "search": {
+            "query": "ci_level:pipeline @ci.status:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.pipeline.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "ci_pipelines",
+           "name": "c",
+           "search": {
+            "query": "ci_level:pipeline "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "median",
+            "metric": "@duration"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.pipeline.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "median",
+              "order": "desc",
+              "metric": "@duration"
+             }
+            }
+           ]
+          },
+          {
+           "data_source": "ci_pipelines",
+           "name": "d",
+           "search": {
+            "query": "ci_level:pipeline "
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "max",
+            "metric": "@duration"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.pipeline.name",
+             "limit": 15,
+             "sort": {
+              "aggregation": "max",
+              "order": "desc",
+              "metric": "@duration"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "alias": "Runs",
+           "cell_display_mode": "bar",
+           "limit": {
+            "count": 15,
+            "order": "desc"
+           }
+          },
+          {
+           "formula": "b",
+           "alias": "Failed",
+           "cell_display_mode": "number"
+          },
+          {
+           "formula": "c",
+           "alias": "Usual time",
+           "cell_display_mode": "number"
+          },
+          {
+           "formula": "d",
+           "alias": "Longest time",
+           "cell_display_mode": "number"
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 0,
+       "y": 6,
+       "width": 7,
+       "height": 5
+      }
+     },
+     {
+      "definition": {
+       "type": "toplist",
+       "title": "Steps that fail",
+       "requests": [
+        {
+         "response_format": "scalar",
+         "queries": [
+          {
+           "data_source": "ci_pipelines",
+           "name": "a",
+           "search": {
+            "query": "ci_level:job @ci.status:error"
+           },
+           "indexes": [
+            "*"
+           ],
+           "compute": {
+            "aggregation": "count"
+           },
+           "group_by": [
+            {
+             "facet": "@ci.job.name",
+             "limit": 10,
+             "sort": {
+              "aggregation": "count",
+              "order": "desc"
+             }
+            }
+           ]
+          }
+         ],
+         "formulas": [
+          {
+           "formula": "a",
+           "limit": {
+            "count": 10,
+            "order": "desc"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "layout": {
+       "x": 7,
+       "y": 6,
+       "width": 5,
+       "height": 5
+      }
+     }
+    ]
+   },
+   "layout": {
+    "x": 0,
+    "y": 81,
+    "width": 12,
+    "height": 12
    }
   }
  ]
