@@ -435,7 +435,7 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "Visits",
+       "title": "Visits, last 7 days",
        "title_size": "16",
        "title_align": "left",
        "autoscale": true,
@@ -462,11 +462,32 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 100,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 200,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 200,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 0,
@@ -478,7 +499,7 @@
      {
       "definition": {
        "type": "query_value",
-       "title": "From Google",
+       "title": "From Google, last 7 days",
        "title_size": "16",
        "title_align": "left",
        "autoscale": true,
@@ -505,11 +526,32 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 50,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 100,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 100,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "time": {
+        "live_span": "1w"
+       }
       },
       "layout": {
        "x": 3,
@@ -548,7 +590,25 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 0,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 1,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 1,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
@@ -591,7 +651,25 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 0,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 1,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 1,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
@@ -607,7 +685,7 @@
      {
       "definition": {
        "type": "note",
-       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Plain counts, such as visits, have no target. Bots are left out.",
+       "content": "**Green** = all good. **Yellow** = warning, take a look. **Red** = bad, needs action. Visits are good from 200 a week, Google visits from 100, and clicks from 1. Bots are left out.",
        "background_color": "yellow",
        "font_size": "14",
        "text_align": "left",
@@ -1958,7 +2036,25 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 0,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 1,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 1,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
@@ -2001,7 +2097,25 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 0,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 1,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 1,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
@@ -2044,7 +2158,25 @@
          ],
          "formulas": [
           {
-           "formula": "default_zero(a)"
+           "formula": "default_zero(a)",
+           "conditional_formats": [
+            {
+             "comparator": "<",
+             "value": 0,
+             "palette": "white_on_red"
+            },
+            {
+             "comparator": "<",
+             "value": 1,
+             "palette": "white_on_yellow"
+            },
+            {
+             "comparator": ">=",
+             "value": 1,
+             "palette": "custom_bg",
+             "custom_bg_color": "#3FB618"
+            }
+           ]
           }
          ]
         }
