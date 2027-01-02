@@ -199,3 +199,16 @@ test('guide openings answer the question first', () => {
     assert.ok(!/^<strong>/.test(lead[1]) || !/^\s*<div class="tip"><b>The quick answer/.test(body.slice(lead[0].length)), `${slug}: the quick answer box repeats the opening`);
   }
 });
+
+// Readers and AI answers trust a guide more when it points to the official source.
+test('guides link to an official source', () => {
+  const dir = path.join(__dirname, '../data/posts');
+  const official = /^(?:[\w-]+\.)*(?:gov|gov\.[a-z]{2}|go\.[a-z]{2}|nic\.in|visitsingapore\.com|sentosa\.com\.sg|mandai\.com|japan\.travel)$/;
+  const without = ['thailand-food-guide']; // a food guide with nothing official to check
+  for (const f of fs.readdirSync(dir)) {
+    const { slug, body } = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (without.includes(slug)) continue;
+    const hosts = [...body.matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).hostname);
+    assert.ok(hosts.some((h) => official.test(h)), `${slug}: no link to an official source`);
+  }
+});

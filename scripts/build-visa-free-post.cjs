@@ -59,7 +59,16 @@ ${sec('evisa')}
 </ul>
 
 <h2>Which one should you pick?</h2>
-<p>For a first trip abroad with no visa fuss, Thailand, Nepal and Hong Kong are easy wins. For a short luxury trip, Qatar and the Maldives are close to home. For a full trip cost from India, see <a href="/destinations/bali.html#from-india">Bali</a>, <a href="/blog/vietnam-travel-guide.html">Vietnam</a>, <a href="/blog/japan-5-day-itinerary.html">Japan</a>, <a href="/destinations/egypt.html#from-india">Egypt</a>, <a href="/destinations/greece.html#from-india">Greece</a> and <a href="/destinations/portugal.html#from-india">Portugal</a>. Not sure? Try our <a href="/trip-finder.html">trip finder quiz</a> or browse every <a href="/destinations/">destination guide</a>, where you can filter by easy visa and the best time to go.</p>`;
+<p>For a first trip abroad with no visa fuss, Thailand, Nepal and Hong Kong are easy wins. For a short luxury trip, Qatar and the Maldives are close to home. For a full trip cost from India, see <a href="/destinations/bali.html#from-india">Bali</a>, <a href="/blog/vietnam-travel-guide.html">Vietnam</a>, <a href="/blog/japan-5-day-itinerary.html">Japan</a>, <a href="/destinations/egypt.html#from-india">Egypt</a>, <a href="/destinations/greece.html#from-india">Greece</a> and <a href="/destinations/portugal.html#from-india">Portugal</a>. Not sure? Try our <a href="/trip-finder.html">trip finder quiz</a> or browse every <a href="/destinations/">destination guide</a>, where you can filter by easy visa and the best time to go.</p>
+
+<h2 id="official-links">Official links</h2>
+<ul>
+<li><a href="https://tdac.immigration.go.th/arrival-card/" target="_blank" rel="noopener">Thailand Digital Arrival Card</a>: the official form, with no fee</li>
+<li><a href="https://lovebali.baliprov.go.id/" target="_blank" rel="noopener">Love Bali</a>: the official site to pay Bali's IDR 150,000 tourist levy</li>
+<li><a href="https://evisa.gov.vn/" target="_blank" rel="noopener">Vietnam e-visa</a>: the official application site</li>
+<li><a href="https://malaysiavisa.imi.gov.my/" target="_blank" rel="noopener">MyVISA</a>: Malaysia's official visa site</li>
+<li><a href="https://www.evisa.mofa.go.jp/index" target="_blank" rel="noopener">Japan eVISA</a>: the foreign ministry's official site</li>
+</ul>`;
 const free=names('free'),arr=names('arrival'),ev=names('evisa');
 const p={slug:'visa-free-countries-for-indians',title:'Visa-Free Countries for Indians: Easy Trips in 2027',
 description:'Which countries can Indians visit without a visa, with a visa on arrival or a quick e-visa? Full list with entry rules, best time and daily costs.',
