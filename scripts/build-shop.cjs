@@ -323,8 +323,9 @@ ${FREE ? `<h2>Free 1:1 calls</h2>
 <h2>What we collect</h2>
 <ul>
 <li><strong>Analytics:</strong> we use Google Analytics to understand which pages are read. It uses cookies and collects information such as pages visited, device type and approximate location. It doesn't tell us who you are.</li>
+<li><strong>Site health and use (Datadog):</strong> we use Datadog to see whether the site works, how fast it loads and which features people use. It sets a cookie to group one visit together, and collects the pages you open, what you click, how you reached us, errors, page speed, your device and browser, and your approximate location from your IP address. For about 1 in 5 visits it also records how the page looked and moved, so we can find and fix problems. Anything you type into a form is hidden in that recording. We don't use it to find out who you are.</li>
 <li><strong>Saved in your browser only:</strong> your light or dark mode choice, your move planner ticks, and the last few pages you read here (so the homepage can show "Continue reading"). This stays on your device and is never sent to us. Clearing this site's data in your browser removes it.</li>
-<li><strong>Chat box and search:</strong> your question is matched on your own device with the guides on this site. It is not sent to an AI service. We count the words people type through Google Analytics, with email addresses and long numbers removed from chat questions, so we know which guides to write. Please don&rsquo;t type personal details.</li>
+<li><strong>Chat box and search:</strong> your question is matched on your own device with the guides on this site. It is not sent to an AI service. We count the words people type through Google Analytics and Datadog, with email addresses and long numbers removed from chat questions, so we know which guides to write. Please don&rsquo;t type personal details.</li>
 <li><strong>When you book a call:</strong> your name, email, phone number and the payment ID, which Razorpay collects at checkout and shares with us, plus anything you enter when booking a time slot (Google Calendar) or send us by email.</li>
 <li><strong>When you email us:</strong> your email address and message.</li>
 </ul>
@@ -338,7 +339,7 @@ ${FREE ? `<h2>Free 1:1 calls</h2>
 </ul>
 <p>We don't sell your information or use it for unrelated marketing.</p>
 <h2>Services we use</h2>
-<p>Razorpay (payments), Google (Analytics, Calendar and Meet), YouTube (embedded videos, using the privacy-enhanced mode until you press play) and Cloudflare (runs the payment back end). Each processes data under its own policy.</p>
+<p>Razorpay (payments), Google (Analytics, Calendar and Meet), Datadog (site health and use), YouTube (embedded videos, using the privacy-enhanced mode until you press play) and Cloudflare (runs the payment back end). Each processes data under its own policy.</p>
 <h2>Keeping and deleting data</h2>
 <p>We keep booking and payment records as long as needed for the call, accounting and legal reasons. To see or delete your information, email ${mail}.</p>
 <h2>Changes</h2>

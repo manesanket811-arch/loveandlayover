@@ -54,6 +54,9 @@ for (const f of fs.readdirSync(DATA).filter(f => f.endsWith('.json'))) {
 // Card image and title for "Keep planning": posts built here use their own data,
 // other pages come from the blog listing data (data/blog.json).
 const BLOG = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'blog.json'), 'utf8')).posts;
+// Each guide's topic, from the same list: a standard article tag, also used by src/js/datadog.js
+const TOPIC = {};
+for (const s of JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'blog.json'), 'utf8')).sections) for (const u of s.posts) TOPIC[u] = TOPIC[u] || s.kicker;
 const LISTED = {};
 for (const [href, c] of Object.entries(BLOG)) { const m = href.match(/^\/blog\/([\w-]+)\.html$/); if (m) LISTED[m[1]] = { img: c.img, title: c.title }; }
 function card(slug) {
@@ -138,7 +141,7 @@ ${alt}<meta name="robots" content="index, follow, max-image-preview:large, max-s
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="article:published_time" content="${p.published}">
+<meta property="article:published_time" content="${p.published}">${TOPIC[`/blog/${p.slug}.html`] ? `\n<meta property="article:section" content="${TOPIC[`/blog/${p.slug}.html`].replace(/&/g, '&amp;')}">` : ''}
 <meta property="article:modified_time" content="${modified}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
